@@ -1464,6 +1464,30 @@
     Changes saved!
   </div>
 
+  <!-- ================= FIREBASE SDK & INITIALIZATION ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDs-G2lWjIK04DQv3Ik4GsWrOu25QXnexs",
+      authDomain: "excelmathwithlucas.firebaseapp.com",
+      projectId: "excelmathwithlucas",
+      storageBucket: "excelmathwithlucas.firebasestorage.app",
+      messagingSenderId: "1089410140017",
+      appId: "1:1089410140017:web:7ad3523403e1249b8558d0",
+      measurementId: "G-WMV9Q3CYVX"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+
+    // Expose globally so your existing inline scripts can access them
+    window.firebaseApp = app;
+    window.firebaseAnalytics = analytics;
+  </script>
+
   <script>
     const MASTER_PIN = "94668661";
     const HOMEPAGE_GUIDE_VIDEO_SRC = "portal-walkthrough.mp4";
@@ -2169,7 +2193,7 @@
           const snapped = snapLineCoordinates(eng.startX, eng.startY, endX, endY);
           finalShape = { type: 'line', x1: eng.startX, y1: eng.startY, x2: snapped.x, y2: snapped.y };
         } else if (eng.currentTool === 'circle') {
-          const r = Math.hypot(endX - eng.startX, endY - endY) / 2;
+          const r = Math.hypot(endX - eng.startX, endY - eng.startY) / 2;
           finalShape = { type: 'circle', cx: (eng.startX + endX) / 2, cy: (eng.startY + endY) / 2, r };
         } else if (eng.currentTool === 'rect') {
           finalShape = { type: 'rect', x: Math.min(eng.startX, endX), y: Math.min(eng.startY, endY), w: Math.abs(endX - eng.startX), h: Math.abs(endY - endY) };
