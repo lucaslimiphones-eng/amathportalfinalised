@@ -1054,10 +1054,10 @@
                 <div id="videoSpeedControls" class="flex items-center gap-1.5 text-[11px]">
                   <span class="text-gray-400 font-bold">SPEED:</span>
                   <div class="flex items-center gap-1">
-                    <button type="button" onclick="setVideoSpeed(1)" class="speed-btn px-2 py-0.5 border border-gray-600 bg-emerald-500 text-black font-bold text-xs" data-speed="1">1x</button>
-                    <button type="button" onclick="setVideoSpeed(1.25)" class="speed-btn px-2 py-0.5 border border-gray-600 bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs" data-speed="1.25">1.25x</button>
-                    <button type="button" onclick="setVideoSpeed(1.5)" class="speed-btn px-2 py-0.5 border border-gray-600 bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs" data-speed="1.5">1.5x</button>
-                    <button type="button" onclick="setVideoSpeed(2)" class="speed-btn px-2 py-0.5 border border-gray-600 bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs" data-speed="2">2x</button>
+                    <button type="button" onclick="setVideoSpeed(1)" class="speed-btn px-2 py-0.5 border border-gray-600 bg-emerald-500 text-black font-bold text-xs cursor-pointer" data-speed="1">1x</button>
+                    <button type="button" onclick="setVideoSpeed(1.25)" class="speed-btn px-2 py-0.5 border border-gray-600 bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs cursor-pointer" data-speed="1.25">1.25x</button>
+                    <button type="button" onclick="setVideoSpeed(1.5)" class="speed-btn px-2 py-0.5 border border-gray-600 bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs cursor-pointer" data-speed="1.5">1.5x</button>
+                    <button type="button" onclick="setVideoSpeed(2)" class="speed-btn px-2 py-0.5 border border-gray-600 bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs cursor-pointer" data-speed="2">2x</button>
                   </div>
                   <select 
                     id="customSpeedDropdown" 
@@ -1464,6 +1464,9 @@
     Changes saved!
   </div>
 
+  <!-- ================= YOUTUBE IFRAME PLAYER API ================= -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
   <!-- ================= FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
@@ -1574,6 +1577,78 @@
 
     const FORMULA_SHEET_IMAGE_SRC = "IMG_00691fac-85d6-44d7-9a1a-2c5e7a45bedb.png";
     let currentStudent = null;
+
+    /* ================= YOUTUBE IFRAME CONTROLLER & SPEED ENGINE ================= */
+    let currentPlaybackSpeed = 1;
+    let ytActivePlayer = null;
+    let ytApiReady = false;
+
+    window.onYouTubeIframeAPIReady = function() {
+      ytApiReady = true;
+      initActiveYouTubeController();
+    };
+
+    function isYouTubeUrl(url) {
+      if (!url) return false;
+      return /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([\w-]{11})/.test(url.trim());
+    }
+
+    function sendYouTubeIframeCommand(iframe, func, args = []) {
+      if (!iframe || !iframe.contentWindow) return;
+      try {
+        iframe.contentWindow.postMessage(JSON.stringify({
+          event: 'listening',
+          id: iframe.id || 'activeMediaIframe',
+          channel: 'widget'
+        }), '*');
+        iframe.contentWindow.postMessage(JSON.stringify({
+          event: 'command',
+          func: func,
+          args: args
+        }), '*');
+      } catch (e) {}
+    }
+
+    function initActiveYouTubeController() {
+      const iframe = document.getElementById('activeMediaIframe');
+      if (!iframe || iframe.classList.contains('hidden')) return;
+      if (!iframe.src || !iframe.src.includes('youtube.com/embed/')) return;
+
+      // Send initial postMessage handshake so YouTube accepts commands immediately
+      sendYouTubeIframeCommand(iframe, 'setPlaybackRate', [Math.min(currentPlaybackSpeed, 2)]);
+
+      if (ytApiReady && window.YT && window.YT.Player) {
+        try {
+          if (ytActivePlayer && typeof ytActivePlayer.destroy === 'function') {
+            ytActivePlayer.destroy();
+          }
+        } catch (e) {}
+
+        try {
+          ytActivePlayer = new YT.Player('activeMediaIframe', {
+            events: {
+              onReady: function(event) {
+                const ytRate = Math.min(currentPlaybackSpeed, 2);
+                if (event.target && typeof event.target.setPlaybackRate === 'function') {
+                  event.target.setPlaybackRate(ytRate);
+                }
+              },
+              onStateChange: function(event) {
+                // Re-apply chosen speed when video starts playing so YouTube doesn't reset to 1x
+                if (event.data === YT.PlayerState.PLAYING) {
+                  const ytRate = Math.min(currentPlaybackSpeed, 2);
+                  if (event.target && typeof event.target.setPlaybackRate === 'function') {
+                    event.target.setPlaybackRate(ytRate);
+                  }
+                }
+              }
+            }
+          });
+        } catch (err) {
+          ytActivePlayer = null;
+        }
+      }
+    }
 
     /* ================= WORKSPACE RESIZING SYSTEMS ================= */
     let currentDrawerSize = 'standard';
@@ -2545,6 +2620,7 @@
           if (video) {
             video.classList.remove('hidden');
             video.src = formattedUrl;
+            video.playbackRate = currentPlaybackSpeed;
             video.load();
           }
         } else {
@@ -2552,6 +2628,9 @@
           if (iframe) {
             iframe.classList.remove('hidden');
             iframe.src = formattedUrl;
+            if (isYouTubeUrl(rawUrl)) {
+              iframe.onload = () => sendYouTubeIframeCommand(iframe, 'setPlaybackRate', [Math.min(currentPlaybackSpeed, 2)]);
+            }
           }
         }
       } else {
@@ -2601,6 +2680,7 @@
               if (video) {
                 video.classList.remove('hidden');
                 video.src = formattedUrl;
+                video.playbackRate = currentPlaybackSpeed;
                 video.load();
               }
             } else {
@@ -2608,6 +2688,9 @@
               if (iframe) {
                 iframe.classList.remove('hidden');
                 iframe.src = formattedUrl;
+                if (isYouTubeUrl(rawUrl)) {
+                  iframe.onload = () => sendYouTubeIframeCommand(iframe, 'setPlaybackRate', [Math.min(currentPlaybackSpeed, 2)]);
+                }
               }
             }
           } else {
@@ -2876,7 +2959,10 @@
 
       const ytMatch = trimmed.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([\w-]{11})/);
       if (ytMatch && ytMatch[1]) {
-        return `https://www.youtube.com/embed/${ytMatch[1]}?enablejsapi=1&rel=0`;
+        const originParam = (window.location.origin && window.location.origin !== 'null' && !window.location.origin.startsWith('file:'))
+          ? `&origin=${encodeURIComponent(window.location.origin)}`
+          : '';
+        return `https://www.youtube.com/embed/${ytMatch[1]}?enablejsapi=1&rel=0${originParam}`;
       }
 
       if (trimmed.includes('drive.google.com') && trimmed.includes('/view')) {
@@ -2899,12 +2985,18 @@
       }
 
       if (iframe && !iframe.classList.contains('hidden')) {
+        if (ytActivePlayer && typeof ytActivePlayer.seekTo === 'function') {
+          ytActivePlayer.seekTo(seconds, true);
+          if (typeof ytActivePlayer.playVideo === 'function') {
+            ytActivePlayer.playVideo();
+          }
+          showToast(`Jumped to ${formatTimestampDisplay(seconds)}`);
+          return;
+        }
+
         try {
-          iframe.contentWindow.postMessage(JSON.stringify({
-            event: 'command',
-            func: 'seekTo',
-            args: [seconds, true]
-          }), '*');
+          sendYouTubeIframeCommand(iframe, 'seekTo', [seconds, true]);
+          sendYouTubeIframeCommand(iframe, 'playVideo', []);
           showToast(`Jumped to ${formatTimestampDisplay(seconds)}`);
         } catch (e) {
           let currentSrc = iframe.src;
@@ -3125,22 +3217,56 @@
     }
 
     function setVideoSpeed(speed) {
+      currentPlaybackSpeed = speed;
       const video = document.getElementById('activeMediaVideo');
-      if (video) video.playbackRate = speed;
+      const splitLeftVid = document.getElementById('splitLeftVideo');
+      const splitRightVid = document.getElementById('splitRightVideo');
+      const iframe = document.getElementById('activeMediaIframe');
+      const splitLeftIframe = document.getElementById('splitLeftIframe');
+      const splitRightIframe = document.getElementById('splitRightIframe');
 
+      // 1. Update all HTML5 <video> players
+      if (video) video.playbackRate = speed;
+      if (splitLeftVid) splitLeftVid.playbackRate = speed;
+      if (splitRightVid) splitRightVid.playbackRate = speed;
+
+      // 2. Update active YouTube IFrame Player API & postMessage
+      const isYouTubeActive = iframe && !iframe.classList.contains('hidden') && iframe.src && iframe.src.includes('youtube.com/embed/');
+      const ytSpeed = Math.min(speed, 2); // YouTube officially supports 0.25x to 2.0x
+
+      if (isYouTubeActive) {
+        if (ytActivePlayer && typeof ytActivePlayer.setPlaybackRate === 'function') {
+          ytActivePlayer.setPlaybackRate(ytSpeed);
+        }
+        sendYouTubeIframeCommand(iframe, 'setPlaybackRate', [ytSpeed]);
+      }
+
+      if (splitLeftIframe && !splitLeftIframe.classList.contains('hidden') && splitLeftIframe.src && splitLeftIframe.src.includes('youtube.com/embed/')) {
+        sendYouTubeIframeCommand(splitLeftIframe, 'setPlaybackRate', [ytSpeed]);
+      }
+      if (splitRightIframe && !splitRightIframe.classList.contains('hidden') && splitRightIframe.src && splitRightIframe.src.includes('youtube.com/embed/')) {
+        sendYouTubeIframeCommand(splitRightIframe, 'setPlaybackRate', [ytSpeed]);
+      }
+
+      // 3. Highlight active speed button & dropdown
+      const uiSpeed = (isYouTubeActive && speed > 2) ? 2 : speed;
       document.querySelectorAll('.speed-btn').forEach(btn => {
         const btnSpeed = parseFloat(btn.getAttribute('data-speed'));
-        if (btnSpeed === speed) {
-          btn.className = "speed-btn px-2 py-0.5 border border-gray-600 bg-emerald-500 text-black font-bold text-xs";
+        if (btnSpeed === uiSpeed) {
+          btn.className = "speed-btn px-2 py-0.5 border border-gray-600 bg-emerald-500 text-black font-bold text-xs cursor-pointer";
         } else {
-          btn.className = "speed-btn px-2 py-0.5 border border-gray-600 bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs";
+          btn.className = "speed-btn px-2 py-0.5 border border-gray-600 bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs cursor-pointer";
         }
       });
 
       const customSelect = document.getElementById('customSpeedDropdown');
-      if (customSelect) customSelect.value = speed.toString();
+      if (customSelect) customSelect.value = uiSpeed.toString();
 
-      showToast(`Video Speed: ${speed}x`);
+      if (isYouTubeActive && speed > 2) {
+        showToast(`YouTube max speed is 2x (set to 2x)`);
+      } else {
+        showToast(`Video Speed: ${speed}x`);
+      }
     }
 
     /* ================= PROGRESS & CHAPTER DATA ================= */
@@ -3657,6 +3783,7 @@
           iframe.src = '';
           videoPlayer.classList.remove('hidden');
           videoPlayer.src = formattedUrl;
+          videoPlayer.playbackRate = currentPlaybackSpeed;
           videoPlayer.load();
           placeholder.classList.add('hidden');
         } else {
@@ -3665,6 +3792,13 @@
           iframe.classList.remove('hidden');
           iframe.src = formattedUrl;
           placeholder.classList.add('hidden');
+
+          if (isYouTubeUrl(rawUrl)) {
+            iframe.onload = () => {
+              initActiveYouTubeController();
+            };
+            initActiveYouTubeController();
+          }
         }
       } else {
         videoPlayer.classList.add('hidden');
