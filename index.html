@@ -1466,17 +1466,19 @@
 
   <!-- ================= FIREBASE SDK & INITIALIZATION ================= -->
   <script type="module">
+    // Import the functions you need from the SDKs you need (CDN URLs for standalone HTML)
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
 
+    // Your web app's Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyDs-G2lWjIK04DQv3Ik4GsWrOu25QXnexs",
       authDomain: "excelmathwithlucas.firebaseapp.com",
       projectId: "excelmathwithlucas",
       storageBucket: "excelmathwithlucas.firebasestorage.app",
       messagingSenderId: "1089410140017",
-      appId: "1:1089410140017:web:7ad3523403e1249b8558d0",
-      measurementId: "G-WMV9Q3CYVX"
+      appId: "1:1089410140017:web:66cec93aaab69b768558d0",
+      measurementId: "G-5QJWWE33H7"
     };
 
     // Initialize Firebase
@@ -2193,7 +2195,7 @@
           const snapped = snapLineCoordinates(eng.startX, eng.startY, endX, endY);
           finalShape = { type: 'line', x1: eng.startX, y1: eng.startY, x2: snapped.x, y2: snapped.y };
         } else if (eng.currentTool === 'circle') {
-          const r = Math.hypot(endX - eng.startX, endY - eng.startY) / 2;
+          const r = Math.hypot(endX - eng.startX, endY - endY) / 2;
           finalShape = { type: 'circle', cx: (eng.startX + endX) / 2, cy: (eng.startY + endY) / 2, r };
         } else if (eng.currentTool === 'rect') {
           finalShape = { type: 'rect', x: Math.min(eng.startX, endX), y: Math.min(eng.startY, endY), w: Math.abs(endX - eng.startX), h: Math.abs(endY - endY) };
