@@ -696,7 +696,7 @@
                   TEACHER QUICK LOGIN
                 </span>
                 <span id="homeTeacherSubtext" class="text-[10px] text-gray-600 dark:text-neutral-400 block">
-                  Enter Master PIN directly to unlock chapters, tabs, URLs &amp; title editing
+                  Enter Master PIN directly to unlock chapters, tabs, file uploads &amp; title editing
                 </span>
               </div>
             </div>
@@ -954,7 +954,7 @@
               class="hidden px-3 py-1.5 border-2 border-black dark:border-neutral-300 bg-amber-300 text-black font-mono-code text-xs font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_rgba(0,0,1)] hover:bg-amber-200 cursor-pointer flex items-center gap-1.5"
             >
               <span>⚙️</span>
-              <span>EDIT TABS &amp; URLS</span>
+              <span>UPLOAD FILES &amp; EDIT TABS</span>
             </button>
 
             <button 
@@ -1100,8 +1100,8 @@
               
               <div id="mediaPlaceholder" class="hidden absolute inset-0 bg-neutral-900 text-white flex flex-col items-center justify-center p-6 text-center">
                 <h3 class="text-sm sm:text-base font-bold font-mono-code uppercase mb-1">No Resource Configured Yet</h3>
-                <p class="text-xs text-gray-400 max-w-sm mb-4">Set your video or PDF link via Teacher Login or by clicking "Edit Tabs & URLs".</p>
-                <button type="button" onclick="handleTeacherAuthClick()" class="px-3 py-1.5 border border-emerald-400 bg-emerald-950 text-emerald-300 font-mono-code text-xs font-bold uppercase">Configure Resource →</button>
+                <p class="text-xs text-gray-400 max-w-sm mb-4">Upload a video/PDF from your device or paste a link via Teacher Login.</p>
+                <button type="button" onclick="isTeacherUnlocked ? openTeacherTabsModal() : handleTeacherAuthClick()" class="px-3 py-1.5 border border-emerald-400 bg-emerald-950 text-emerald-300 font-mono-code text-xs font-bold uppercase cursor-pointer">Upload File / Configure →</button>
               </div>
             </div>
 
@@ -1410,7 +1410,7 @@
   <div id="authModal" class="hidden fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-neutral-300 w-full max-w-sm shadow-[8px_8px_0px_0px_rgba(0,0,1)] p-5 flex flex-col font-mono-code">
       <h3 class="font-black text-sm uppercase tracking-tight mb-1 text-black dark:text-white">TEACHER AUTHENTICATION</h3>
-      <p class="text-[11px] text-gray-500 dark:text-neutral-400 mb-4">Enter master PIN to unlock text editing &amp; tabs studio.</p>
+      <p class="text-[11px] text-gray-500 dark:text-neutral-400 mb-4">Enter master PIN to unlock text editing, file uploads &amp; tabs studio.</p>
       
       <input 
         type="password" 
@@ -1434,25 +1434,25 @@
         <div>
           <h3 class="font-black text-sm sm:text-base uppercase text-black dark:text-white flex items-center gap-1.5">
             <span>⚙️</span>
-            <span>MANAGE CHAPTER RESOURCES</span>
+            <span>UPLOAD FILES &amp; MANAGE TABS</span>
           </h3>
           <span id="teacherModalChapterLabel" class="text-[11px] text-gray-600 dark:text-neutral-400 font-bold uppercase">CHAPTER 01</span>
         </div>
-        <button type="button" onclick="closeTeacherTabsModal()" class="px-2 py-1 bg-black text-white dark:bg-white dark:text-black font-bold text-xs uppercase">✕ CLOSE</button>
+        <button type="button" onclick="closeTeacherTabsModal()" class="px-2 py-1 bg-black text-white dark:bg-white dark:text-black font-bold text-xs uppercase cursor-pointer">✕ CLOSE</button>
       </div>
 
       <div class="flex-1 overflow-y-auto py-4 space-y-4" id="teacherTabsListContainer"></div>
 
       <div class="pt-3 border-t-2 border-black dark:border-neutral-700 flex flex-wrap items-center justify-between gap-2">
-        <button type="button" onclick="addNewTabToCurrentChapter()" class="px-3 py-1.5 bg-cyan-300 text-black text-xs font-bold uppercase border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,1)]">
+        <button type="button" onclick="addNewTabToCurrentChapter()" class="px-3 py-1.5 bg-cyan-300 text-black text-xs font-bold uppercase border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
           ➕ ADD NEW TAB
         </button>
 
         <div class="flex items-center gap-2">
-          <button type="button" onclick="closeTeacherTabsModal()" class="px-3 py-1.5 border-2 border-black text-xs font-bold uppercase bg-white dark:bg-neutral-800 text-black dark:text-white">
+          <button type="button" onclick="closeTeacherTabsModal()" class="px-3 py-1.5 border-2 border-black text-xs font-bold uppercase bg-white dark:bg-neutral-800 text-black dark:text-white cursor-pointer">
             Cancel
           </button>
-          <button type="button" onclick="saveTeacherTabsChanges()" class="px-4 py-1.5 bg-emerald-400 text-black text-xs font-black uppercase border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,1)]">
+          <button type="button" onclick="saveTeacherTabsChanges()" class="px-4 py-1.5 bg-emerald-400 text-black text-xs font-black uppercase border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
             💾 Save &amp; Sync All Devices
           </button>
         </div>
@@ -1464,11 +1464,12 @@
     Changes saved!
   </div>
 
-  <!-- ================= FIREBASE SDK & REAL-TIME FIRESTORE SYNC ================= -->
+  <!-- ================= FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+    import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDs-G2lWjIK04DQv3Ik4GsWrOu25QXnexs",
@@ -1483,10 +1484,46 @@
     const app = initializeApp(firebaseConfig);
     const analytics = getAnalytics(app);
     const db = getFirestore(app);
+    const storage = getStorage(app);
 
     window.firebaseApp = app;
     window.firebaseAnalytics = analytics;
     window.firebaseDb = db;
+    window.firebaseStorage = storage;
+
+    // Upload file (Video, PDF, Image, Document) from Teacher's Device to Firebase Storage
+    window.uploadTabFileToFirebase = function(file, chapterId, tabIndex, onProgress, onComplete, onError) {
+      if (!file) return;
+      const safeFileName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const storagePath = `chapters/ch_${chapterId}/${safeFileName}`;
+      const storageRef = ref(storage, storagePath);
+
+      const metadata = {
+        contentType: file.type || 'application/octet-stream'
+      };
+
+      const uploadTask = uploadBytesResumable(storageRef, file, metadata);
+
+      uploadTask.on(
+        'state_changed',
+        (snapshot) => {
+          const percent = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+          if (onProgress) onProgress(percent);
+        },
+        (error) => {
+          console.error("Firebase Storage upload failed:", error);
+          if (onError) onError(error);
+        },
+        async () => {
+          try {
+            const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+            if (onComplete) onComplete(downloadURL, file);
+          } catch (err) {
+            if (onError) onError(err);
+          }
+        }
+      );
+    };
 
     // Document reference where the entire curriculum is synced across all devices
     const curriculumDocRef = doc(db, "portal", "curriculum");
@@ -2828,8 +2865,9 @@
     /* ================= URL & EMBED HELPERS ================= */
     function isDirectVideoFile(url) {
       if (!url) return false;
-      const clean = url.split('?')[0].toLowerCase();
-      return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov') || clean.endsWith('.ogg');
+      if (url.startsWith('blob:') || url.startsWith('data:video/')) return true;
+      const clean = decodeURIComponent(url.split('?')[0]).toLowerCase();
+      return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov') || clean.endsWith('.ogg') || clean.endsWith('.m4v');
     }
 
     function formatResourceUrl(url, type) {
@@ -2932,7 +2970,7 @@
         if (title) title.textContent = `${tab.title} READY TO PRINT / EXPORT`;
 
         downloadBtn.href = fileUrl;
-        const filename = fileUrl.split('/').pop().split('?')[0] || 'worksheet.pdf';
+        const filename = decodeURIComponent(fileUrl.split('/').pop().split('?')[0]) || 'worksheet.pdf';
         downloadBtn.setAttribute('download', filename);
         printBtn.href = fileUrl;
       } else {
@@ -3600,7 +3638,7 @@
         if (worksheetTab && worksheetTab.url && worksheetTab.url.trim() !== '') {
           const cleanUrl = worksheetTab.url.trim();
           quickBtn.href = cleanUrl;
-          quickBtn.setAttribute('download', cleanUrl.split('/').pop().split('?')[0] || `Chapter_${ch.id}_Worksheet.pdf`);
+          quickBtn.setAttribute('download', decodeURIComponent(cleanUrl.split('/').pop().split('?')[0]) || `Chapter_${ch.id}_Worksheet.pdf`);
           quickBtn.classList.remove('hidden');
           quickBtn.classList.add('inline-flex');
         } else {
@@ -3758,7 +3796,7 @@
       }
       if (homeBadgeIcon) homeBadgeIcon.textContent = "🔓";
       if (homeHeading) homeHeading.textContent = "TEACHER STUDIO ACTIVE";
-      if (homeSubtext) homeSubtext.textContent = "All changes sync automatically to every student device in real time";
+      if (homeSubtext) homeSubtext.textContent = "All changes & file uploads sync automatically to every student device in real time";
 
       if (teacherAuthBtn) teacherAuthBtn.textContent = "TEACHER LOGOUT";
       if (editTextToggle) { editTextToggle.classList.remove('hidden'); editTextToggle.classList.add('flex'); }
@@ -3767,7 +3805,7 @@
       if (manageTabsBtn) manageTabsBtn.classList.remove('hidden');
       if (indicator) indicator.classList.remove('hidden');
 
-      showToast('Teacher master mode unlocked! Live cloud sync active.');
+      showToast('Teacher master mode unlocked! File upload & live cloud sync active.');
     }
 
     function lockTeacherMode() {
@@ -3797,7 +3835,7 @@
       if (homeLockedControls) homeLockedControls.classList.remove('hidden');
       if (homeBadgeIcon) homeBadgeIcon.textContent = "🔐";
       if (homeHeading) homeHeading.textContent = "TEACHER QUICK LOGIN";
-      if (homeSubtext) homeSubtext.textContent = "Enter Master PIN directly to unlock chapters, tabs, URLs & title editing";
+      if (homeSubtext) homeSubtext.textContent = "Enter Master PIN directly to unlock chapters, tabs, file uploads & title editing";
 
       if (teacherAuthBtn) teacherAuthBtn.textContent = "TEACHER LOGIN";
       if (editTextToggle) editTextToggle.classList.add('hidden');
@@ -3902,13 +3940,13 @@
 
       ch.tabs.forEach((tab, tIdx) => {
         const card = document.createElement('div');
-        card.className = "p-3 border-2 border-black dark:border-neutral-700 bg-gray-50 dark:bg-neutral-800 space-y-2";
+        card.className = "p-3.5 border-2 border-black dark:border-neutral-700 bg-gray-50 dark:bg-neutral-800 space-y-2.5";
         const timestampsFormatted = (tab.timestamps || []).map(t => `${t.time}:${t.label}`).join(', ');
 
         card.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="text-xs font-black uppercase text-black dark:text-white">TAB ${tIdx + 1}</span>
-            <button type="button" onclick="deleteTabFromCurrentChapter(${tIdx})" class="text-[10px] text-red-600 dark:text-red-400 font-bold uppercase underline">Delete Tab</button>
+            <button type="button" onclick="deleteTabFromCurrentChapter(${tIdx})" class="text-[10px] text-red-600 dark:text-red-400 font-bold uppercase underline cursor-pointer">Delete Tab</button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -3920,15 +3958,43 @@
             <div>
               <label class="block text-[10px] font-bold uppercase text-gray-600 dark:text-neutral-400">Type</label>
               <select id="tab_type_${tIdx}" class="w-full p-1.5 border border-black dark:border-neutral-600 bg-white dark:bg-neutral-900 text-black dark:text-white text-xs font-bold">
-                <option value="video" ${tab.type === 'video' ? 'selected' : ''}>🎬 Video (YouTube, MP4, Embed)</option>
-                <option value="document" ${tab.type === 'document' ? 'selected' : ''}>📄 Document (PDF, Google Drive)</option>
+                <option value="video" ${tab.type === 'video' ? 'selected' : ''}>🎬 Video (MP4, WebM, YouTube)</option>
+                <option value="document" ${tab.type === 'document' ? 'selected' : ''}>📄 Document / PDF (PDF, Images, Drive)</option>
               </select>
             </div>
           </div>
 
+          <!-- DIRECT DEVICE FILE UPLOAD BOX -->
+          <div class="p-2.5 border-2 border-dashed border-black dark:border-emerald-500/70 bg-emerald-50/70 dark:bg-emerald-950/30 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[10px] font-black uppercase text-emerald-900 dark:text-emerald-300">
+                📤 Upload Video, PDF, or Document from Device
+              </span>
+              <label class="px-3 py-1 bg-black hover:bg-neutral-800 text-white dark:bg-emerald-400 dark:hover:bg-emerald-300 dark:text-black text-[10px] font-black uppercase border border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-pointer inline-flex items-center gap-1">
+                <span>📁 Choose File</span>
+                <input 
+                  type="file" 
+                  accept="video/*,application/pdf,image/*,.doc,.docx,.ppt,.pptx" 
+                  class="hidden" 
+                  onchange="handleDeviceFileUpload(this, ${tIdx})" 
+                />
+              </label>
+            </div>
+
+            <div id="upload_progress_box_${tIdx}" class="hidden space-y-1 pt-1">
+              <div class="flex justify-between text-[10px] font-bold text-black dark:text-white">
+                <span id="upload_filename_${tIdx}" class="truncate max-w-[70%]">Uploading...</span>
+                <span id="upload_percent_${tIdx}" class="text-emerald-700 dark:text-emerald-400 font-black">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-gray-200 dark:bg-neutral-700 border border-black overflow-hidden">
+                <div id="upload_bar_${tIdx}" class="h-full bg-emerald-500 transition-all duration-150" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
           <div>
-            <label class="block text-[10px] font-bold uppercase text-gray-600 dark:text-neutral-400">Resource URL / File Link</label>
-            <input type="text" id="tab_url_${tIdx}" value="${escapeHtml(tab.url || '')}" placeholder="e.g. https://www.youtube.com/watch?v=... or PDF link" class="w-full p-1.5 border border-black dark:border-neutral-600 bg-white dark:bg-neutral-900 text-black dark:text-white text-xs" />
+            <label class="block text-[10px] font-bold uppercase text-gray-600 dark:text-neutral-400">Resource URL / Cloud File Link</label>
+            <input type="text" id="tab_url_${tIdx}" value="${escapeHtml(tab.url || '')}" placeholder="Auto-filled on upload, or paste YouTube / Google Drive link" class="w-full p-1.5 border border-black dark:border-neutral-600 bg-white dark:bg-neutral-900 text-black dark:text-white text-xs" />
           </div>
 
           <div>
@@ -3939,6 +4005,60 @@
 
         container.appendChild(card);
       });
+    }
+
+    function handleDeviceFileUpload(inputEl, tIdx) {
+      if (!inputEl.files || inputEl.files.length === 0 || currentChapterIndex === null) return;
+      const file = inputEl.files[0];
+      const ch = chapters[currentChapterIndex];
+
+      const progressBox = document.getElementById(`upload_progress_box_${tIdx}`);
+      const filenameEl = document.getElementById(`upload_filename_${tIdx}`);
+      const percentEl = document.getElementById(`upload_percent_${tIdx}`);
+      const barEl = document.getElementById(`upload_bar_${tIdx}`);
+      const urlInput = document.getElementById(`tab_url_${tIdx}`);
+      const typeSelect = document.getElementById(`tab_type_${tIdx}`);
+
+      // Automatically detect whether uploaded file is a video or document/PDF
+      const isVideo = file.type.startsWith('video/') || /\.(mp4|webm|mov|ogg|m4v)$/i.test(file.name);
+      if (typeSelect) {
+        typeSelect.value = isVideo ? 'video' : 'document';
+      }
+
+      if (progressBox) progressBox.classList.remove('hidden');
+      if (filenameEl) filenameEl.textContent = `Uploading: ${file.name}`;
+      if (percentEl) percentEl.textContent = '0%';
+      if (barEl) barEl.style.width = '0%';
+
+      if (typeof window.uploadTabFileToFirebase === 'function') {
+        window.uploadTabFileToFirebase(
+          file,
+          ch.id,
+          tIdx,
+          (percent) => {
+            if (percentEl) percentEl.textContent = `${percent}%`;
+            if (barEl) barEl.style.width = `${percent}%`;
+          },
+          (downloadURL) => {
+            if (urlInput) urlInput.value = downloadURL;
+            if (filenameEl) filenameEl.textContent = `✅ Uploaded: ${file.name}`;
+            if (percentEl) percentEl.textContent = '100% DONE';
+            showToast(`✅ "${file.name}" uploaded! Click "Save & Sync All Devices" to publish.`);
+          },
+          (error) => {
+            if (filenameEl) filenameEl.textContent = `❌ Upload failed: ${error.message || 'Check Firebase Storage rules'}`;
+            if (percentEl) percentEl.textContent = 'ERROR';
+            showToast('⚠️ Cloud upload failed. Ensure Firebase Storage rules allow uploads.');
+          }
+        );
+      } else {
+        // Fallback local preview URL if Firebase module hasn't initialized
+        const localBlobUrl = URL.createObjectURL(file);
+        if (urlInput) urlInput.value = localBlobUrl;
+        if (filenameEl) filenameEl.textContent = `⚠️ Local Preview Only: ${file.name}`;
+        if (percentEl) percentEl.textContent = 'LOCAL';
+        if (barEl) barEl.style.width = '100%';
+      }
     }
 
     function escapeHtml(str) {
@@ -4001,6 +4121,7 @@
       renderChapterTabsBar();
       loadActiveMedia();
       updateProgressDisplay();
+      if (isSplitScreenActive) setupSplitScreenPanes();
       showToast('All tab resources saved & synced to all student devices!');
     }
 
