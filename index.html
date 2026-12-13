@@ -183,15 +183,17 @@
 </head>
 <body class="bg-gray-100 dark:bg-neutral-950 text-gray-900 dark:text-neutral-100 min-h-screen flex flex-col antialiased transition-colors duration-200 select-none">
 
-  <!-- ================= 8-DIGIT STUDENT LOGIN GATE ================= -->
+  <!-- ================= 8-DIGIT STUDENT & TEACHER LOGIN GATE ================= -->
   <div id="authGateOverlay" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-neutral-200 w-full max-w-sm p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_0px_rgba(255,255,255,0.9)] text-center flex flex-col font-mono-code">
-      <div class="w-14 h-14 mx-auto rounded-full border-2 border-black dark:border-neutral-200 bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-2xl mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+      <div id="gateIconBadge" class="w-14 h-14 mx-auto rounded-full border-2 border-black dark:border-neutral-200 bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-2xl mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
         🔑
       </div>
-      <h2 class="text-xl font-black uppercase tracking-tight mb-1 text-black dark:text-white">STUDENT LOGIN</h2>
-      <p class="text-xs text-gray-600 dark:text-neutral-400 mb-6">Enter your 8-digit access code to enter your personalized portal.</p>
-      <div class="space-y-4 text-left">
+      <h2 id="gateTitleText" class="text-xl font-black uppercase tracking-tight mb-1 text-black dark:text-white">STUDENT LOGIN</h2>
+      <p id="gateSubtitleText" class="text-xs text-gray-600 dark:text-neutral-400 mb-6">Enter your 8-digit access code to enter your personalized portal.</p>
+      
+      <!-- Student Login Form -->
+      <div id="gateStudentForm" class="space-y-4 text-left">
         <div>
           <label class="block text-[11px] font-bold uppercase mb-1 dark:text-neutral-300">8-Digit Access Code</label>
           <input 
@@ -212,10 +214,45 @@
           Unlock Portal →
         </button>
       </div>
+
+      <!-- Direct Teacher Master Login Form on Gate -->
+      <div id="gateTeacherForm" class="hidden space-y-4 text-left">
+        <div>
+          <label class="block text-[11px] font-bold uppercase mb-1 text-amber-700 dark:text-amber-400">Teacher Master PIN</label>
+          <input 
+            type="password" 
+            id="gateTeacherPasscodeInput" 
+            maxlength="12"
+            placeholder="••••••••" 
+            class="w-full border-2 border-black dark:border-amber-400 p-3 text-center text-lg tracking-[0.3em] font-bold bg-amber-50 dark:bg-neutral-800 text-black dark:text-white focus:bg-white dark:focus:bg-neutral-700 focus:outline-none"
+            onkeydown="if(event.key === 'Enter') verifyGateTeacherPin()"
+            autocomplete="off"
+          />
+        </div>
+        <button 
+          type="button" 
+          onclick="verifyGateTeacherPin()" 
+          class="w-full py-3 border-2 border-black bg-amber-300 hover:bg-amber-200 text-black text-xs font-black uppercase tracking-wider shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] cursor-pointer"
+        >
+          Enter as Teacher (Lucas) →
+        </button>
+      </div>
+
       <div id="authErrorBox" class="hidden w-full border-2 border-red-600 bg-red-50 dark:bg-red-950/40 p-2.5 mt-4 text-left">
         <p class="text-[11px] text-red-600 dark:text-red-400 font-bold" id="authErrorMsg">Invalid 8-digit code. Please verify or WhatsApp Lucas.</p>
       </div>
-      <div class="mt-6 border-t-2 border-gray-200 dark:border-neutral-800 pt-3 text-center">
+
+      <!-- Immediate Teacher / Student Toggle -->
+      <div class="mt-5 pt-3 border-t-2 border-gray-200 dark:border-neutral-800 flex flex-col gap-2.5">
+        <button 
+          type="button" 
+          id="toggleGateRoleBtn"
+          onclick="toggleGateLoginMode()" 
+          class="w-full py-2 px-3 border-2 border-black dark:border-neutral-500 bg-amber-200 hover:bg-amber-300 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-black dark:text-amber-300 text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-pointer"
+        >
+          🔐 Teacher Login (Master Access)
+        </button>
+
         <p class="text-[10px] text-gray-500 dark:text-neutral-400 uppercase">
           Need your code? WhatsApp Lucas: <a href="https://wa.me/6581980012?text=Hi%20Lucas,%20I%20need%20my%208-digit%20portal%20access%20code." target="_blank" class="font-bold underline text-emerald-700 dark:text-emerald-400">81980012</a>
         </p>
@@ -649,6 +686,75 @@
       <!-- ================= VIEW 1: HOME PAGE ================= -->
       <section id="homeViewContainer" class="w-full max-w-4xl mx-auto p-4 sm:p-8 flex flex-col gap-6 pb-40">
         <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-neutral-700 p-6 sm:p-10 shadow-[6px_6px_0px_0px_rgba(0,0,1)] text-center flex flex-col items-center">
+
+          <!-- IMMEDIATE TEACHER LOGIN / STUDIO QUICK-ACCESS BAR -->
+          <div id="homeTeacherQuickBar" class="w-full border-4 border-black dark:border-amber-400 bg-neutral-100 dark:bg-neutral-800 p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_rgba(0,0,1)] font-mono-code mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-left min-w-0">
+              <span id="homeTeacherBadgeIcon" class="text-2xl shrink-0">🔐</span>
+              <div class="min-w-0">
+                <span id="homeTeacherHeading" class="text-xs font-black uppercase text-black dark:text-white block">
+                  TEACHER QUICK LOGIN
+                </span>
+                <span id="homeTeacherSubtext" class="text-[10px] text-gray-600 dark:text-neutral-400 block">
+                  Enter Master PIN directly to unlock chapters, tabs, URLs &amp; title editing
+                </span>
+              </div>
+            </div>
+
+            <!-- Locked Controls: Instant PIN Input + Button -->
+            <div id="homeTeacherLockedControls" class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+              <input 
+                type="password" 
+                id="homeTeacherPinInput" 
+                placeholder="Master PIN" 
+                class="w-full sm:w-36 border-2 border-black dark:border-neutral-400 px-3 py-1.5 text-xs font-bold tracking-widest bg-white dark:bg-neutral-900 text-black dark:text-white focus:outline-none"
+                onkeydown="if(event.key === 'Enter') verifyHomeTeacherPin()"
+                autocomplete="off"
+              />
+              <button 
+                type="button" 
+                onclick="verifyHomeTeacherPin()" 
+                class="px-3.5 py-1.5 border-2 border-black dark:border-white bg-amber-300 hover:bg-amber-200 text-black text-xs font-black uppercase cursor-pointer shrink-0 shadow-[2px_2px_0px_0px_rgba(0,0,1)]"
+              >
+                Unlock →
+              </button>
+            </div>
+
+            <!-- Unlocked Controls: Instant Studio Actions -->
+            <div id="homeTeacherUnlockedControls" class="hidden flex-wrap items-center gap-1.5 w-full sm:w-auto justify-end shrink-0">
+              <span class="text-[10px] font-black uppercase bg-emerald-400 text-black px-2 py-1 border border-black">
+                🔓 UNLOCKED
+              </span>
+              <button 
+                type="button" 
+                onclick="addNewChapter()" 
+                class="px-2.5 py-1 border-2 border-black bg-emerald-300 hover:bg-emerald-200 text-black text-[10px] font-black uppercase cursor-pointer"
+              >
+                ➕ Chapter
+              </button>
+              <button 
+                type="button" 
+                onclick="toggleEditTextMode()" 
+                class="px-2.5 py-1 border-2 border-black bg-amber-200 hover:bg-amber-100 text-black text-[10px] font-black uppercase cursor-pointer"
+              >
+                Rename: <span id="homeEditTextStatus" class="text-red-600">OFF</span>
+              </button>
+              <button 
+                type="button" 
+                onclick="exportPortalConfiguration()" 
+                class="px-2.5 py-1 border-2 border-black bg-cyan-200 hover:bg-cyan-100 text-black text-[10px] font-black uppercase cursor-pointer"
+              >
+                💾 Export
+              </button>
+              <button 
+                type="button" 
+                onclick="lockTeacherMode()" 
+                class="px-2.5 py-1 border-2 border-black bg-red-500 hover:bg-red-400 text-white text-[10px] font-black uppercase cursor-pointer"
+              >
+                Lock
+              </button>
+            </div>
+          </div>
 
           <!-- Installation Invitation Banner -->
           <div class="w-full border-4 border-black dark:border-emerald-400 bg-emerald-300 dark:bg-emerald-950 p-4 sm:p-5 shadow-[4px_4px_0px_0px_rgba(0,0,1)] text-left font-mono-code mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -1301,7 +1407,7 @@
   </div>
 
   <!-- PASSWORD PIN MODAL -->
-  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-4">
+  <div id="authModal" class="hidden fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-neutral-300 w-full max-w-sm shadow-[8px_8px_0px_0px_rgba(0,0,1)] p-5 flex flex-col font-mono-code">
       <h3 class="font-black text-sm uppercase tracking-tight mb-1 text-black dark:text-white">TEACHER AUTHENTICATION</h3>
       <p class="text-[11px] text-gray-500 dark:text-neutral-400 mb-4">Enter master PIN to unlock text editing &amp; tabs studio.</p>
@@ -1625,7 +1731,6 @@
       if (isClosedLoop) {
         const resampled = resamplePath(pts, 64);
 
-        // Calculate radial distance statistics from center
         let rSum = 0;
         for (let p of resampled) {
           rSum += Math.hypot(p.x - cx, p.y - cy);
@@ -1636,22 +1741,11 @@
           rVariance += Math.pow(Math.hypot(p.x - cx, p.y - cy) - meanR, 2);
         }
         const radialStdDev = Math.sqrt(rVariance / resampled.length) / (meanR || 1);
-
-        // Calculate corner characteristics
         const corners = countSharpCorners(resampled);
-
-        // Calculate perimeter to bounding-box perimeter ratio
-        // Perfect Circle: ~3.14 / 4 = 0.785
-        // Perfect Rectangle: ~4.0 / 4 = 1.000
         const bbPerimeter = 2 * (w + h);
         const perimeterRatio = totalLen / (bbPerimeter || 1);
-
-        // Aspect ratio (width to height closeness)
         const aspect = minDim / (maxDim || 1);
 
-        // Score models:
-        // A circle has low radial variance, low corner count (< 3), and perimeter ratio <= 0.88.
-        // A rectangle has higher radial variance, sharp corners (>= 3), or high perimeter ratio.
         const circleScore = (radialStdDev < 0.18 ? 2 : 0) + (corners <= 2 ? 2 : 0) + (perimeterRatio < 0.89 ? 2 : 0) + (aspect > 0.65 ? 1 : 0);
         const rectScore = (radialStdDev >= 0.16 ? 2 : 0) + (corners >= 3 ? 3 : 0) + (perimeterRatio >= 0.88 ? 2 : 0);
 
@@ -1662,7 +1756,6 @@
         }
       }
 
-      // Check for straight line
       if (directDist >= 20) {
         let maxDev = 0;
         for (let p of pts) {
@@ -1904,7 +1997,6 @@
       eng.preStrokeSnapshot.height = eng.canvas.height;
       eng.preStrokeSnapshot.getContext('2d').drawImage(eng.canvas, 0, 0);
 
-      // BIT-BY-BIT ERASER: Single tap dab
       if (eng.currentTool === 'eraser') {
         eng.ctx.save();
         eng.ctx.globalCompositeOperation = 'destination-out';
@@ -1948,7 +2040,6 @@
       const currX = e.clientX - rect.left;
       const currY = e.clientY - rect.top;
 
-      // BIT-BY-BIT ERASER: continuous, smooth line & dab removal
       if (eng.currentTool === 'eraser') {
         eng.ctx.save();
         eng.ctx.globalCompositeOperation = 'destination-out';
@@ -2016,7 +2107,6 @@
         return;
       }
 
-      // PREVIEW FOR GEOMETRIC SHAPES
       if (eng.currentTool === 'line' || eng.currentTool === 'circle' || eng.currentTool === 'rect') {
         eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height);
         eng.ctx.drawImage(eng.preStrokeSnapshot, 0, 0);
@@ -2079,7 +2169,7 @@
           const snapped = snapLineCoordinates(eng.startX, eng.startY, endX, endY);
           finalShape = { type: 'line', x1: eng.startX, y1: eng.startY, x2: snapped.x, y2: snapped.y };
         } else if (eng.currentTool === 'circle') {
-          const r = Math.hypot(endX - eng.startX, endY - eng.startY) / 2;
+          const r = Math.hypot(endX - eng.startX, endY - endY) / 2;
           finalShape = { type: 'circle', cx: (eng.startX + endX) / 2, cy: (eng.startY + endY) / 2, r };
         } else if (eng.currentTool === 'rect') {
           finalShape = { type: 'rect', x: Math.min(eng.startX, endX), y: Math.min(eng.startY, endY), w: Math.abs(endX - eng.startX), h: Math.abs(endY - endY) };
@@ -2793,12 +2883,90 @@
       }
     }
 
-    /* ================= STUDENT AUTH ================= */
+    /* ================= STUDENT & GATE AUTH ================= */
+    let isGateTeacherMode = false;
+
+    function toggleGateLoginMode() {
+      isGateTeacherMode = !isGateTeacherMode;
+      const studentForm = document.getElementById('gateStudentForm');
+      const teacherForm = document.getElementById('gateTeacherForm');
+      const titleText = document.getElementById('gateTitleText');
+      const subtitleText = document.getElementById('gateSubtitleText');
+      const iconBadge = document.getElementById('gateIconBadge');
+      const toggleBtn = document.getElementById('toggleGateRoleBtn');
+      const errBox = document.getElementById('authErrorBox');
+
+      if (errBox) errBox.classList.add('hidden');
+
+      if (isGateTeacherMode) {
+        if (studentForm) studentForm.classList.add('hidden');
+        if (teacherForm) teacherForm.classList.remove('hidden');
+        if (titleText) titleText.textContent = "TEACHER LOGIN";
+        if (subtitleText) subtitleText.textContent = "Enter your master PIN to immediately enter & manage the portal.";
+        if (iconBadge) {
+          iconBadge.textContent = "🔐";
+          iconBadge.className = "w-14 h-14 mx-auto rounded-full border-2 border-black dark:border-neutral-200 bg-amber-200 dark:bg-amber-950/60 flex items-center justify-center text-2xl mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]";
+        }
+        if (toggleBtn) toggleBtn.textContent = "← Back to Student 8-Digit Login";
+        const tInput = document.getElementById('gateTeacherPasscodeInput');
+        if (tInput) setTimeout(() => tInput.focus(), 50);
+      } else {
+        if (teacherForm) teacherForm.classList.add('hidden');
+        if (studentForm) studentForm.classList.remove('hidden');
+        if (titleText) titleText.textContent = "STUDENT LOGIN";
+        if (subtitleText) subtitleText.textContent = "Enter your 8-digit access code to enter your personalized portal.";
+        if (iconBadge) {
+          iconBadge.textContent = "🔑";
+          iconBadge.className = "w-14 h-14 mx-auto rounded-full border-2 border-black dark:border-neutral-200 bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-2xl mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]";
+        }
+        if (toggleBtn) toggleBtn.textContent = "🔐 Teacher Login (Master Access)";
+        const sInput = document.getElementById('studentPasscodeInput');
+        if (sInput) setTimeout(() => sInput.focus(), 50);
+      }
+    }
+
+    function verifyGateTeacherPin() {
+      const input = document.getElementById('gateTeacherPasscodeInput');
+      const val = input ? input.value.trim() : '';
+      const errBox = document.getElementById('authErrorBox');
+      const errMsg = document.getElementById('authErrorMsg');
+
+      if (val === MASTER_PIN) {
+        if (errBox) errBox.classList.add('hidden');
+        if (input) input.value = '';
+        const gate = document.getElementById('authGateOverlay');
+        if (gate) gate.classList.add('hidden');
+        const welcomeHeader = document.getElementById('personalizedWelcomeHeader');
+        if (welcomeHeader) {
+          welcomeHeader.innerHTML = `WELCOME LUCAS <span class="text-emerald-700 dark:text-emerald-400">TO EXCELMATHWITHLUCAS</span>`;
+        }
+        unlockTeacherMode();
+      } else {
+        if (errMsg) errMsg.textContent = "Incorrect Teacher Master PIN.";
+        if (errBox) errBox.classList.remove('hidden');
+        if (input) input.value = '';
+      }
+    }
+
     function verifyStudentPin() {
       const input = document.getElementById('studentPasscodeInput');
       const val = input ? input.value.trim() : '';
       const errBox = document.getElementById('authErrorBox');
       const errMsg = document.getElementById('authErrorMsg');
+
+      // Also allow typing Master PIN directly in the student box as a shortcut
+      if (val === MASTER_PIN) {
+        if (errBox) errBox.classList.add('hidden');
+        if (input) input.value = '';
+        const gate = document.getElementById('authGateOverlay');
+        if (gate) gate.classList.add('hidden');
+        const welcomeHeader = document.getElementById('personalizedWelcomeHeader');
+        if (welcomeHeader) {
+          welcomeHeader.innerHTML = `WELCOME LUCAS <span class="text-emerald-700 dark:text-emerald-400">TO EXCELMATHWITHLUCAS</span>`;
+        }
+        unlockTeacherMode();
+        return;
+      }
 
       if (!val || val.length !== 8) {
         if (errMsg) errMsg.textContent = "Please enter a valid 8-digit code.";
@@ -3455,9 +3623,27 @@
       }
     }
 
+    function verifyHomeTeacherPin() {
+      const input = document.getElementById('homeTeacherPinInput');
+      const val = input ? input.value.trim() : '';
+      if (val === MASTER_PIN) {
+        if (input) input.value = '';
+        unlockTeacherMode();
+      } else {
+        showToast('❌ Incorrect Master PIN.');
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
+      }
+    }
+
     function unlockTeacherMode() {
       isTeacherUnlocked = true;
       closeAuthModal();
+
+      const gate = document.getElementById('authGateOverlay');
+      if (gate) gate.classList.add('hidden');
 
       const teacherAuthBtn = document.getElementById('teacherAuthBtn');
       const editTextToggle = document.getElementById('editTextToggle');
@@ -3465,6 +3651,22 @@
       const teacherExportBtn = document.getElementById('teacherExportBtn');
       const manageTabsBtn = document.getElementById('teacherManageTabsBtn');
       const indicator = document.getElementById('teacherActiveIndicator');
+
+      // Home page quick-access panel updates
+      const homeLockedControls = document.getElementById('homeTeacherLockedControls');
+      const homeUnlockedControls = document.getElementById('homeTeacherUnlockedControls');
+      const homeBadgeIcon = document.getElementById('homeTeacherBadgeIcon');
+      const homeHeading = document.getElementById('homeTeacherHeading');
+      const homeSubtext = document.getElementById('homeTeacherSubtext');
+
+      if (homeLockedControls) homeLockedControls.classList.add('hidden');
+      if (homeUnlockedControls) {
+        homeUnlockedControls.classList.remove('hidden');
+        homeUnlockedControls.classList.add('flex');
+      }
+      if (homeBadgeIcon) homeBadgeIcon.textContent = "🔓";
+      if (homeHeading) homeHeading.textContent = "TEACHER STUDIO ACTIVE";
+      if (homeSubtext) homeSubtext.textContent = "Edit chapter titles, add topics, or open any chapter to configure video & PDF URLs";
 
       if (teacherAuthBtn) teacherAuthBtn.textContent = "TEACHER LOGOUT";
       if (editTextToggle) { editTextToggle.classList.remove('hidden'); editTextToggle.classList.add('flex'); }
@@ -3483,15 +3685,33 @@
       const teacherAuthBtn = document.getElementById('teacherAuthBtn');
       const editTextToggle = document.getElementById('editTextToggle');
       const editTextStatus = document.getElementById('editTextStatus');
+      const homeEditTextStatus = document.getElementById('homeEditTextStatus');
       const teacherAddBar = document.getElementById('teacherAddChapterBar');
       const teacherExportBtn = document.getElementById('teacherExportBtn');
       const manageTabsBtn = document.getElementById('teacherManageTabsBtn');
       const chTitle = document.getElementById('currentChapterTitle');
       const indicator = document.getElementById('teacherActiveIndicator');
 
+      // Reset Home page quick-access panel
+      const homeLockedControls = document.getElementById('homeTeacherLockedControls');
+      const homeUnlockedControls = document.getElementById('homeTeacherUnlockedControls');
+      const homeBadgeIcon = document.getElementById('homeTeacherBadgeIcon');
+      const homeHeading = document.getElementById('homeTeacherHeading');
+      const homeSubtext = document.getElementById('homeTeacherSubtext');
+
+      if (homeUnlockedControls) {
+        homeUnlockedControls.classList.add('hidden');
+        homeUnlockedControls.classList.remove('flex');
+      }
+      if (homeLockedControls) homeLockedControls.classList.remove('hidden');
+      if (homeBadgeIcon) homeBadgeIcon.textContent = "🔐";
+      if (homeHeading) homeHeading.textContent = "TEACHER QUICK LOGIN";
+      if (homeSubtext) homeSubtext.textContent = "Enter Master PIN directly to unlock chapters, tabs, URLs & title editing";
+
       if (teacherAuthBtn) teacherAuthBtn.textContent = "TEACHER LOGIN";
       if (editTextToggle) editTextToggle.classList.add('hidden');
       if (editTextStatus) { editTextStatus.textContent = "OFF"; editTextStatus.className = "text-red-600 font-black"; }
+      if (homeEditTextStatus) { homeEditTextStatus.textContent = "OFF"; homeEditTextStatus.className = "text-red-600"; }
       if (teacherAddBar) teacherAddBar.classList.add('hidden');
       if (teacherExportBtn) teacherExportBtn.classList.add('hidden');
       if (manageTabsBtn) manageTabsBtn.classList.add('hidden');
@@ -3506,14 +3726,17 @@
       isEditingText = !isEditingText;
 
       const status = document.getElementById('editTextStatus');
+      const homeStatus = document.getElementById('homeEditTextStatus');
       const chTitle = document.getElementById('currentChapterTitle');
 
       if (isEditingText) {
         if (status) { status.textContent = "ON"; status.className = "text-emerald-500 font-black"; }
+        if (homeStatus) { homeStatus.textContent = "ON"; homeStatus.className = "text-emerald-700 font-black"; }
         if (chTitle) chTitle.contentEditable = "true";
         showToast('Text Editing ON: Click chapter titles to rename them!');
       } else {
         if (status) { status.textContent = "OFF"; status.className = "text-red-600 font-black"; }
+        if (homeStatus) { homeStatus.textContent = "OFF"; homeStatus.className = "text-red-600"; }
         if (chTitle) chTitle.contentEditable = "false";
         saveChaptersToStorage();
         showToast('Text Editing OFF. All title changes saved!');
