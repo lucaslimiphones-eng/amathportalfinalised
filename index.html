@@ -1097,6 +1097,13 @@
                 controls 
                 playsinline 
               ></video>
+
+              <img 
+                id="activeMediaImage" 
+                class="w-full h-full object-contain hidden bg-neutral-950" 
+                src="" 
+                alt="Uploaded Worksheet or Solution" 
+              />
               
               <div id="mediaPlaceholder" class="hidden absolute inset-0 bg-neutral-900 text-white flex flex-col items-center justify-center p-6 text-center">
                 <h3 class="text-sm sm:text-base font-bold font-mono-code uppercase mb-1">No Resource Configured Yet</h3>
@@ -1148,6 +1155,7 @@
               <div class="flex-1 bg-neutral-950 relative overflow-hidden">
                 <iframe id="splitLeftIframe" class="w-full h-full border-0 hidden" src="" title="Left Pane Document"></iframe>
                 <video id="splitLeftVideo" class="w-full h-full object-contain hidden" controls playsinline></video>
+                <img id="splitLeftImage" class="w-full h-full object-contain hidden" src="" alt="Left Pane Image" />
                 <div id="splitLeftPlaceholder" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-gray-400 text-xs">
                   <span>📄</span>
                   <p class="font-bold mt-1">No Resource Configured for This Tab</p>
@@ -1237,6 +1245,7 @@
               <div id="splitRightContentView" class="hidden flex-1 bg-black relative flex flex-col overflow-hidden">
                 <video id="splitRightVideo" class="w-full h-full object-contain hidden" controls playsinline></video>
                 <iframe id="splitRightIframe" class="w-full h-full border-0 hidden" src="" title="Split Right Content"></iframe>
+                <img id="splitRightImage" class="w-full h-full object-contain hidden" src="" alt="Split Right Image" />
                 <div id="splitRightPlaceholder" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-gray-400 text-xs font-mono-code">
                   <span>📹</span>
                   <p class="font-bold mt-1">No Resource Configured for This Tab</p>
@@ -1464,9 +1473,6 @@
     Changes saved!
   </div>
 
-  <!-- ================= YOUTUBE IFRAME PLAYER API ================= -->
-  <script src="https://www.youtube.com/iframe_api"></script>
-
   <!-- ================= FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
@@ -1578,15 +1584,9 @@
     const FORMULA_SHEET_IMAGE_SRC = "IMG_00691fac-85d6-44d7-9a1a-2c5e7a45bedb.png";
     let currentStudent = null;
 
-    /* ================= YOUTUBE IFRAME CONTROLLER & SPEED ENGINE ================= */
+    /* ================= NON-DESTRUCTIVE YOUTUBE SPEED & SEEK CONTROLLER ================= */
     let currentPlaybackSpeed = 1;
-    let ytActivePlayer = null;
-    let ytApiReady = false;
-
-    window.onYouTubeIframeAPIReady = function() {
-      ytApiReady = true;
-      initActiveYouTubeController();
-    };
+    let ytHandshakeInterval = null;
 
     function isYouTubeUrl(url) {
       if (!url) return false;
@@ -1609,45 +1609,22 @@
       } catch (e) {}
     }
 
-    function initActiveYouTubeController() {
-      const iframe = document.getElementById('activeMediaIframe');
-      if (!iframe || iframe.classList.contains('hidden')) return;
-      if (!iframe.src || !iframe.src.includes('youtube.com/embed/')) return;
+    function bindYouTubeIframeSpeedSync(iframe) {
+      if (!iframe) return;
+      clearInterval(ytHandshakeInterval);
+      const ytSpeed = Math.min(currentPlaybackSpeed, 2);
+      sendYouTubeIframeCommand(iframe, 'setPlaybackRate', [ytSpeed]);
 
-      // Send initial postMessage handshake so YouTube accepts commands immediately
-      sendYouTubeIframeCommand(iframe, 'setPlaybackRate', [Math.min(currentPlaybackSpeed, 2)]);
-
-      if (ytApiReady && window.YT && window.YT.Player) {
-        try {
-          if (ytActivePlayer && typeof ytActivePlayer.destroy === 'function') {
-            ytActivePlayer.destroy();
-          }
-        } catch (e) {}
-
-        try {
-          ytActivePlayer = new YT.Player('activeMediaIframe', {
-            events: {
-              onReady: function(event) {
-                const ytRate = Math.min(currentPlaybackSpeed, 2);
-                if (event.target && typeof event.target.setPlaybackRate === 'function') {
-                  event.target.setPlaybackRate(ytRate);
-                }
-              },
-              onStateChange: function(event) {
-                // Re-apply chosen speed when video starts playing so YouTube doesn't reset to 1x
-                if (event.data === YT.PlayerState.PLAYING) {
-                  const ytRate = Math.min(currentPlaybackSpeed, 2);
-                  if (event.target && typeof event.target.setPlaybackRate === 'function') {
-                    event.target.setPlaybackRate(ytRate);
-                  }
-                }
-              }
-            }
-          });
-        } catch (err) {
-          ytActivePlayer = null;
+      // Send handshake & speed command briefly after load so YouTube widget registers it reliably
+      let attempts = 0;
+      ytHandshakeInterval = setInterval(() => {
+        attempts++;
+        if (iframe.classList.contains('hidden') || !iframe.src || !iframe.src.includes('youtube.com/embed/') || attempts > 8) {
+          clearInterval(ytHandshakeInterval);
+          return;
         }
-      }
+        sendYouTubeIframeCommand(iframe, 'setPlaybackRate', [Math.min(currentPlaybackSpeed, 2)]);
+      }, 600);
     }
 
     /* ================= WORKSPACE RESIZING SYSTEMS ================= */
@@ -2599,46 +2576,61 @@
       switchSplitRightTab(splitRightSelectedValue);
     }
 
-    function switchSplitLeftTab(tabId) {
-      if (currentChapterIndex === null) return;
-      const ch = chapters[currentChapterIndex];
-      const tab = ch.tabs.find(t => t.id === tabId);
-      const iframe = document.getElementById('splitLeftIframe');
-      const video = document.getElementById('splitLeftVideo');
-      const placeholder = document.getElementById('splitLeftPlaceholder');
-      const openBtn = document.getElementById('splitLeftOpenBtn');
-
+    function renderMediaIntoPane(tab, iframe, video, imageEl, placeholder) {
       if (tab && tab.url && tab.url.trim() !== '') {
         const rawUrl = tab.url.trim();
         const formattedUrl = formatResourceUrl(rawUrl, tab.type);
-
-        if (openBtn) openBtn.href = rawUrl;
         if (placeholder) placeholder.classList.add('hidden');
 
         if (tab.type === 'video' && isDirectVideoFile(rawUrl)) {
           if (iframe) { iframe.classList.add('hidden'); iframe.src = ''; }
+          if (imageEl) { imageEl.classList.add('hidden'); imageEl.src = ''; }
           if (video) {
             video.classList.remove('hidden');
             video.src = formattedUrl;
             video.playbackRate = currentPlaybackSpeed;
             video.load();
           }
+        } else if (isDirectImageFile(rawUrl)) {
+          if (video) { video.classList.add('hidden'); video.pause(); }
+          if (iframe) { iframe.classList.add('hidden'); iframe.src = ''; }
+          if (imageEl) {
+            imageEl.classList.remove('hidden');
+            imageEl.src = formattedUrl;
+          }
         } else {
           if (video) { video.classList.add('hidden'); video.pause(); }
+          if (imageEl) { imageEl.classList.add('hidden'); imageEl.src = ''; }
           if (iframe) {
             iframe.classList.remove('hidden');
             iframe.src = formattedUrl;
             if (isYouTubeUrl(rawUrl)) {
-              iframe.onload = () => sendYouTubeIframeCommand(iframe, 'setPlaybackRate', [Math.min(currentPlaybackSpeed, 2)]);
+              iframe.onload = () => bindYouTubeIframeSpeedSync(iframe);
             }
           }
         }
       } else {
         if (video) { video.classList.add('hidden'); video.pause(); }
+        if (imageEl) { imageEl.classList.add('hidden'); imageEl.src = ''; }
         if (iframe) { iframe.classList.add('hidden'); iframe.src = ''; }
         if (placeholder) placeholder.classList.remove('hidden');
-        if (openBtn) openBtn.href = '#';
       }
+    }
+
+    function switchSplitLeftTab(tabId) {
+      if (currentChapterIndex === null) return;
+      const ch = chapters[currentChapterIndex];
+      const tab = ch.tabs.find(t => t.id === tabId);
+      const iframe = document.getElementById('splitLeftIframe');
+      const video = document.getElementById('splitLeftVideo');
+      const imageEl = document.getElementById('splitLeftImage');
+      const placeholder = document.getElementById('splitLeftPlaceholder');
+      const openBtn = document.getElementById('splitLeftOpenBtn');
+
+      if (openBtn) {
+        openBtn.href = (tab && tab.url && tab.url.trim() !== '') ? tab.url.trim() : '#';
+      }
+      renderMediaIntoPane(tab, iframe, video, imageEl, placeholder);
     }
 
     function switchSplitRightTab(selectedKey) {
@@ -2647,6 +2639,7 @@
       const contentView = document.getElementById('splitRightContentView');
       const video = document.getElementById('splitRightVideo');
       const iframe = document.getElementById('splitRightIframe');
+      const imageEl = document.getElementById('splitRightImage');
       const placeholder = document.getElementById('splitRightPlaceholder');
       const undoBtn = document.getElementById('splitCanvasUndoBtn');
       const clearBtn = document.getElementById('splitCanvasClearBtn');
@@ -2654,6 +2647,7 @@
       if (selectedKey === 'notepad') {
         if (contentView) contentView.classList.add('hidden');
         if (video) { video.pause(); video.classList.add('hidden'); }
+        if (imageEl) { imageEl.src = ''; imageEl.classList.add('hidden'); }
         if (iframe) { iframe.src = ''; iframe.classList.add('hidden'); }
         if (canvasView) canvasView.classList.remove('hidden');
         if (undoBtn) undoBtn.classList.remove('hidden');
@@ -2668,36 +2662,7 @@
         if (currentChapterIndex !== null) {
           const ch = chapters[currentChapterIndex];
           const tab = ch.tabs.find(t => t.id === selectedKey);
-
-          if (tab && tab.url && tab.url.trim() !== '') {
-            const rawUrl = tab.url.trim();
-            const formattedUrl = formatResourceUrl(rawUrl, tab.type);
-
-            if (placeholder) placeholder.classList.add('hidden');
-
-            if (tab.type === 'video' && isDirectVideoFile(rawUrl)) {
-              if (iframe) { iframe.classList.add('hidden'); iframe.src = ''; }
-              if (video) {
-                video.classList.remove('hidden');
-                video.src = formattedUrl;
-                video.playbackRate = currentPlaybackSpeed;
-                video.load();
-              }
-            } else {
-              if (video) { video.classList.add('hidden'); video.pause(); }
-              if (iframe) {
-                iframe.classList.remove('hidden');
-                iframe.src = formattedUrl;
-                if (isYouTubeUrl(rawUrl)) {
-                  iframe.onload = () => sendYouTubeIframeCommand(iframe, 'setPlaybackRate', [Math.min(currentPlaybackSpeed, 2)]);
-                }
-              }
-            }
-          } else {
-            if (video) { video.classList.add('hidden'); video.pause(); }
-            if (iframe) { iframe.classList.add('hidden'); iframe.src = ''; }
-            if (placeholder) placeholder.classList.remove('hidden');
-          }
+          renderMediaIntoPane(tab, iframe, video, imageEl, placeholder);
         }
       }
     }
@@ -2953,6 +2918,13 @@
       return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov') || clean.endsWith('.ogg') || clean.endsWith('.m4v');
     }
 
+    function isDirectImageFile(url) {
+      if (!url) return false;
+      if (url.startsWith('data:image/')) return true;
+      const clean = decodeURIComponent(url.split('?')[0]).toLowerCase();
+      return clean.endsWith('.png') || clean.endsWith('.jpg') || clean.endsWith('.jpeg') || clean.endsWith('.webp') || clean.endsWith('.gif');
+    }
+
     function formatResourceUrl(url, type) {
       if (!url) return '';
       let trimmed = url.trim();
@@ -2985,28 +2957,9 @@
       }
 
       if (iframe && !iframe.classList.contains('hidden')) {
-        if (ytActivePlayer && typeof ytActivePlayer.seekTo === 'function') {
-          ytActivePlayer.seekTo(seconds, true);
-          if (typeof ytActivePlayer.playVideo === 'function') {
-            ytActivePlayer.playVideo();
-          }
-          showToast(`Jumped to ${formatTimestampDisplay(seconds)}`);
-          return;
-        }
-
-        try {
-          sendYouTubeIframeCommand(iframe, 'seekTo', [seconds, true]);
-          sendYouTubeIframeCommand(iframe, 'playVideo', []);
-          showToast(`Jumped to ${formatTimestampDisplay(seconds)}`);
-        } catch (e) {
-          let currentSrc = iframe.src;
-          if (currentSrc.includes('youtube.com/embed/')) {
-            currentSrc = currentSrc.replace(/&start=\d+/, '').replace(/\?start=\d+/, '');
-            const sep = currentSrc.includes('?') ? '&' : '?';
-            iframe.src = `${currentSrc}${sep}start=${seconds}&autoplay=1`;
-            showToast(`Jumped to ${formatTimestampDisplay(seconds)}`);
-          }
-        }
+        sendYouTubeIframeCommand(iframe, 'seekTo', [seconds, true]);
+        sendYouTubeIframeCommand(iframe, 'playVideo', []);
+        showToast(`Jumped to ${formatTimestampDisplay(seconds)}`);
       }
     }
 
@@ -3230,14 +3183,11 @@
       if (splitLeftVid) splitLeftVid.playbackRate = speed;
       if (splitRightVid) splitRightVid.playbackRate = speed;
 
-      // 2. Update active YouTube IFrame Player API & postMessage
+      // 2. Update active YouTube IFrame via postMessage (works cleanly without destroying iframe)
       const isYouTubeActive = iframe && !iframe.classList.contains('hidden') && iframe.src && iframe.src.includes('youtube.com/embed/');
-      const ytSpeed = Math.min(speed, 2); // YouTube officially supports 0.25x to 2.0x
+      const ytSpeed = Math.min(speed, 2);
 
       if (isYouTubeActive) {
-        if (ytActivePlayer && typeof ytActivePlayer.setPlaybackRate === 'function') {
-          ytActivePlayer.setPlaybackRate(ytSpeed);
-        }
         sendYouTubeIframeCommand(iframe, 'setPlaybackRate', [ytSpeed]);
       }
 
@@ -3741,6 +3691,7 @@
 
       const iframe = document.getElementById('activeMediaIframe');
       const videoPlayer = document.getElementById('activeMediaVideo');
+      const imageViewer = document.getElementById('activeMediaImage');
       const placeholder = document.getElementById('mediaPlaceholder');
       const statusLabel = document.getElementById('mediaStatusLabel');
       const speedControls = document.getElementById('videoSpeedControls');
@@ -3781,28 +3732,39 @@
         if (tab.type === 'video' && isDirectVideoFile(rawUrl)) {
           iframe.classList.add('hidden');
           iframe.src = '';
+          if (imageViewer) { imageViewer.classList.add('hidden'); imageViewer.src = ''; }
           videoPlayer.classList.remove('hidden');
           videoPlayer.src = formattedUrl;
           videoPlayer.playbackRate = currentPlaybackSpeed;
           videoPlayer.load();
           placeholder.classList.add('hidden');
+        } else if (isDirectImageFile(rawUrl)) {
+          videoPlayer.classList.add('hidden');
+          videoPlayer.pause();
+          iframe.classList.add('hidden');
+          iframe.src = '';
+          if (imageViewer) {
+            imageViewer.classList.remove('hidden');
+            imageViewer.src = formattedUrl;
+          }
+          placeholder.classList.add('hidden');
         } else {
           videoPlayer.classList.add('hidden');
           videoPlayer.pause();
+          if (imageViewer) { imageViewer.classList.add('hidden'); imageViewer.src = ''; }
           iframe.classList.remove('hidden');
           iframe.src = formattedUrl;
           placeholder.classList.add('hidden');
 
           if (isYouTubeUrl(rawUrl)) {
-            iframe.onload = () => {
-              initActiveYouTubeController();
-            };
-            initActiveYouTubeController();
+            iframe.onload = () => bindYouTubeIframeSpeedSync(iframe);
+            bindYouTubeIframeSpeedSync(iframe);
           }
         }
       } else {
         videoPlayer.classList.add('hidden');
         videoPlayer.pause();
+        if (imageViewer) { imageViewer.classList.add('hidden'); imageViewer.src = ''; }
         iframe.classList.add('hidden');
         iframe.src = '';
         placeholder.classList.remove('hidden');
@@ -4155,8 +4117,9 @@
 
       // Automatically detect whether uploaded file is a video or document/PDF
       const isVideo = file.type.startsWith('video/') || /\.(mp4|webm|mov|ogg|m4v)$/i.test(file.name);
+      const detectedType = isVideo ? 'video' : 'document';
       if (typeSelect) {
-        typeSelect.value = isVideo ? 'video' : 'document';
+        typeSelect.value = detectedType;
       }
 
       if (progressBox) progressBox.classList.remove('hidden');
@@ -4175,20 +4138,36 @@
           },
           (downloadURL) => {
             if (urlInput) urlInput.value = downloadURL;
-            if (filenameEl) filenameEl.textContent = `✅ Uploaded: ${file.name}`;
+            if (filenameEl) filenameEl.textContent = `✅ Uploaded & Published: ${file.name}`;
             if (percentEl) percentEl.textContent = '100% DONE';
-            showToast(`✅ "${file.name}" uploaded! Click "Save & Sync All Devices" to publish.`);
+
+            // Immediately persist & render on the page so it's visible right away
+            if (ch.tabs[tIdx]) {
+              ch.tabs[tIdx].type = detectedType;
+              ch.tabs[tIdx].url = downloadURL;
+              saveChaptersToStorage();
+              renderChapterTabsBar();
+              loadActiveMedia();
+              if (isSplitScreenActive) setupSplitScreenPanes();
+            }
+
+            showToast(`✅ "${file.name}" uploaded & live!`);
           },
           (error) => {
             if (filenameEl) filenameEl.textContent = `❌ Upload failed: ${error.message || 'Check Firebase Storage rules'}`;
             if (percentEl) percentEl.textContent = 'ERROR';
-            showToast('⚠️ Cloud upload failed. Ensure Firebase Storage rules allow uploads.');
+            showToast('⚠️ Cloud upload failed. Check Firebase Storage rules.');
           }
         );
       } else {
-        // Fallback local preview URL if Firebase module hasn't initialized
         const localBlobUrl = URL.createObjectURL(file);
         if (urlInput) urlInput.value = localBlobUrl;
+        if (ch.tabs[tIdx]) {
+          ch.tabs[tIdx].type = detectedType;
+          ch.tabs[tIdx].url = localBlobUrl;
+          renderChapterTabsBar();
+          loadActiveMedia();
+        }
         if (filenameEl) filenameEl.textContent = `⚠️ Local Preview Only: ${file.name}`;
         if (percentEl) percentEl.textContent = 'LOCAL';
         if (barEl) barEl.style.width = '100%';
