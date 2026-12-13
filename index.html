@@ -723,7 +723,7 @@
             <!-- Unlocked Controls: Instant Studio Actions -->
             <div id="homeTeacherUnlockedControls" class="hidden flex-wrap items-center gap-1.5 w-full sm:w-auto justify-end shrink-0">
               <span class="text-[10px] font-black uppercase bg-emerald-400 text-black px-2 py-1 border border-black">
-                🔓 UNLOCKED
+                🔓 UNLOCKED (CLOUD SYNC ON)
               </span>
               <button 
                 type="button" 
@@ -1453,7 +1453,7 @@
             Cancel
           </button>
           <button type="button" onclick="saveTeacherTabsChanges()" class="px-4 py-1.5 bg-emerald-400 text-black text-xs font-black uppercase border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,1)]">
-            💾 Save All Changes
+            💾 Save &amp; Sync All Devices
           </button>
         </div>
       </div>
@@ -1464,13 +1464,12 @@
     Changes saved!
   </div>
 
-  <!-- ================= FIREBASE SDK & INITIALIZATION ================= -->
+  <!-- ================= FIREBASE SDK & REAL-TIME FIRESTORE SYNC ================= -->
   <script type="module">
-    // Import the functions you need from the SDKs you need (CDN URLs for standalone HTML)
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
 
-    // Your web app's Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyDs-G2lWjIK04DQv3Ik4GsWrOu25QXnexs",
       authDomain: "excelmathwithlucas.firebaseapp.com",
@@ -1481,13 +1480,49 @@
       measurementId: "G-5QJWWE33H7"
     };
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const analytics = getAnalytics(app);
+    const db = getFirestore(app);
 
-    // Expose globally so your existing inline scripts can access them
     window.firebaseApp = app;
     window.firebaseAnalytics = analytics;
+    window.firebaseDb = db;
+
+    // Document reference where the entire curriculum is synced across all devices
+    const curriculumDocRef = doc(db, "portal", "curriculum");
+
+    // Save function called whenever Teacher edits chapters/tabs/URLs
+    window.syncChaptersToFirebase = async function(chaptersData) {
+      try {
+        await setDoc(curriculumDocRef, {
+          chapters: chaptersData,
+          updatedAt: new Date().toISOString()
+        });
+        console.log("Synced to Firebase Firestore");
+      } catch (err) {
+        console.error("Firebase sync error:", err);
+        if (typeof showToast === 'function') {
+          showToast("⚠️ Cloud sync failed. Check Firestore rules.");
+        }
+      }
+    };
+
+    // Real-time listener: automatically pushes updates to all student devices in Singapore
+    onSnapshot(curriculumDocRef, (snapshot) => {
+      if (snapshot.exists()) {
+        const data = snapshot.data();
+        if (data && Array.isArray(data.chapters) && data.chapters.length > 0) {
+          window.applyRemoteChaptersUpdate(data.chapters);
+        }
+      } else {
+        // First-time initialization: seed Firestore with default chapters if empty
+        if (typeof chapters !== 'undefined' && chapters.length > 0) {
+          window.syncChaptersToFirebase(chapters);
+        }
+      }
+    }, (error) => {
+      console.error("Firestore listener error:", error);
+    });
   </script>
 
   <script>
@@ -1739,7 +1774,6 @@
       const cx = (minX + maxX) / 2;
       const cy = (minY + maxY) / 2;
 
-      // Angular sweep calculation around centroid
       let totalAngleSweep = 0;
       let prevAngle = Math.atan2(pts[0].y - cy, pts[0].x - cx);
       for (let i = 1; i < pts.length; i++) {
@@ -2195,10 +2229,10 @@
           const snapped = snapLineCoordinates(eng.startX, eng.startY, endX, endY);
           finalShape = { type: 'line', x1: eng.startX, y1: eng.startY, x2: snapped.x, y2: snapped.y };
         } else if (eng.currentTool === 'circle') {
-          const r = Math.hypot(endX - eng.startX, endY - endY) / 2;
+          const r = Math.hypot(endX - eng.startX, endY - eng.startY) / 2;
           finalShape = { type: 'circle', cx: (eng.startX + endX) / 2, cy: (eng.startY + endY) / 2, r };
         } else if (eng.currentTool === 'rect') {
-          finalShape = { type: 'rect', x: Math.min(eng.startX, endX), y: Math.min(eng.startY, endY), w: Math.abs(endX - eng.startX), h: Math.abs(endY - endY) };
+          finalShape = { type: 'rect', x: Math.min(eng.startX, endX), y: Math.min(eng.startY, endY), w: Math.abs(endX - eng.startX), h: Math.abs(endY - eng.startY) };
         }
 
         if (finalShape) {
@@ -2980,7 +3014,6 @@
       const errBox = document.getElementById('authErrorBox');
       const errMsg = document.getElementById('authErrorMsg');
 
-      // Also allow typing Master PIN directly in the student box as a shortcut
       if (val === MASTER_PIN) {
         if (errBox) errBox.classList.add('hidden');
         if (input) input.value = '';
@@ -3333,7 +3366,41 @@
 
     function saveChaptersToStorage() {
       localStorage.setItem('portal_custom_chapters', JSON.stringify(chapters));
+      // Sync to Firebase Firestore so all student devices across Singapore update automatically
+      if (typeof window.syncChaptersToFirebase === 'function') {
+        window.syncChaptersToFirebase(chapters);
+      }
     }
+
+    // Called automatically by Firebase onSnapshot when cloud updates arrive
+    window.applyRemoteChaptersUpdate = function(remoteChapters) {
+      chapters = remoteChapters;
+      localStorage.setItem('portal_custom_chapters', JSON.stringify(chapters));
+
+      const searchInput = document.getElementById('chapterSearchInput');
+      renderChapterNav(searchInput ? searchInput.value : '');
+      updateProgressDisplay();
+
+      if (currentChapterIndex !== null) {
+        if (currentChapterIndex >= chapters.length) {
+          selectHomeView();
+        } else {
+          const ch = chapters[currentChapterIndex];
+          const chTitle = document.getElementById('currentChapterTitle');
+          const pTitle = document.getElementById('pinnedChapterTitle');
+          if (chTitle) chTitle.textContent = ch.title;
+          if (pTitle) pTitle.textContent = ch.title;
+
+          if (!ch.tabs.some(t => t.id === activeTabId)) {
+            activeTabId = ch.tabs.length > 0 ? ch.tabs[0].id : null;
+          }
+          renderChapterTabsBar();
+          loadActiveMedia();
+          updateTabCheckboxUI();
+          if (isSplitScreenActive) setupSplitScreenPanes();
+        }
+      }
+    };
 
     function selectHomeView() {
       currentChapterIndex = null;
@@ -3678,7 +3745,6 @@
       const manageTabsBtn = document.getElementById('teacherManageTabsBtn');
       const indicator = document.getElementById('teacherActiveIndicator');
 
-      // Home page quick-access panel updates
       const homeLockedControls = document.getElementById('homeTeacherLockedControls');
       const homeUnlockedControls = document.getElementById('homeTeacherUnlockedControls');
       const homeBadgeIcon = document.getElementById('homeTeacherBadgeIcon');
@@ -3692,7 +3758,7 @@
       }
       if (homeBadgeIcon) homeBadgeIcon.textContent = "🔓";
       if (homeHeading) homeHeading.textContent = "TEACHER STUDIO ACTIVE";
-      if (homeSubtext) homeSubtext.textContent = "Edit chapter titles, add topics, or open any chapter to configure video & PDF URLs";
+      if (homeSubtext) homeSubtext.textContent = "All changes sync automatically to every student device in real time";
 
       if (teacherAuthBtn) teacherAuthBtn.textContent = "TEACHER LOGOUT";
       if (editTextToggle) { editTextToggle.classList.remove('hidden'); editTextToggle.classList.add('flex'); }
@@ -3701,7 +3767,7 @@
       if (manageTabsBtn) manageTabsBtn.classList.remove('hidden');
       if (indicator) indicator.classList.remove('hidden');
 
-      showToast('Teacher master mode unlocked! Edit controls active.');
+      showToast('Teacher master mode unlocked! Live cloud sync active.');
     }
 
     function lockTeacherMode() {
@@ -3718,7 +3784,6 @@
       const chTitle = document.getElementById('currentChapterTitle');
       const indicator = document.getElementById('teacherActiveIndicator');
 
-      // Reset Home page quick-access panel
       const homeLockedControls = document.getElementById('homeTeacherLockedControls');
       const homeUnlockedControls = document.getElementById('homeTeacherUnlockedControls');
       const homeBadgeIcon = document.getElementById('homeTeacherBadgeIcon');
@@ -3765,7 +3830,7 @@
         if (homeStatus) { homeStatus.textContent = "OFF"; homeStatus.className = "text-red-600"; }
         if (chTitle) chTitle.contentEditable = "false";
         saveChaptersToStorage();
-        showToast('Text Editing OFF. All title changes saved!');
+        showToast('Text Editing OFF. All title changes synced!');
       }
     }
 
@@ -3778,7 +3843,7 @@
       renderChapterNav();
       const pTitle = document.getElementById('pinnedChapterTitle');
       if (pTitle) pTitle.textContent = clean;
-      showToast('Chapter title updated & saved!');
+      showToast('Chapter title updated & synced to all devices!');
     }
 
     function addNewChapter() {
@@ -3804,7 +3869,7 @@
       saveChaptersToStorage();
       renderChapterNav();
       selectChapter(chapters.length - 1);
-      showToast(`Chapter ${nextNum} added successfully!`);
+      showToast(`Chapter ${nextNum} added & synced to all devices!`);
     }
 
     function openTeacherTabsModal() {
@@ -3936,7 +4001,7 @@
       renderChapterTabsBar();
       loadActiveMedia();
       updateProgressDisplay();
-      showToast('All tab resources saved successfully!');
+      showToast('All tab resources saved & synced to all student devices!');
     }
 
     function exportPortalConfiguration() {
