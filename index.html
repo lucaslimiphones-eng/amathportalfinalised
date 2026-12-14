@@ -108,6 +108,13 @@
       flex: 1 1 auto !important; height: 100% !important; max-height: 100% !important; aspect-ratio: auto !important;
     }
 
+    /* Floating Picture-in-Picture Mini Video Player */
+    #floatingVideoPipWindow {
+      touch-action: none;
+    }
+    #floatingVideoPipWindow.pip-small { width: 320px; max-width: 92vw; }
+    #floatingVideoPipWindow.pip-large { width: 480px; max-width: 95vw; }
+
     .a4-portrait-sheet { width: 100%; max-width: 380px; aspect-ratio: 210 / 297; }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -128,6 +135,34 @@
     <div class="flex items-center gap-2">
       <button type="button" onclick="resetAllTextOverrides()" class="text-[10px] font-black bg-white hover:bg-red-100 text-red-700 px-2.5 py-1 border-2 border-black uppercase cursor-pointer">↺ Reset All Text</button>
       <button type="button" onclick="toggleEditTextMode()" class="text-[10px] font-black bg-black hover:bg-neutral-800 text-emerald-400 px-3 py-1 border-2 border-black uppercase cursor-pointer">✓ Done Editing</button>
+    </div>
+  </div>
+
+  <!-- FEATURE #9: FLOATING PICTURE-IN-PICTURE MINI VIDEO PLAYER -->
+  <div id="floatingVideoPipWindow" data-no-text-edit="true" class="hidden fixed bottom-4 right-4 z-50 bg-black border-4 border-emerald-400 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex-col overflow-hidden font-mono-code pip-small">
+    <div id="pipDragHandle" class="bg-neutral-900 border-b border-neutral-700 px-2.5 py-1.5 flex items-center justify-between gap-2 cursor-move select-none">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="text-xs">📌</span>
+        <span id="pipWindowTitle" class="text-[10px] font-black uppercase text-emerald-400 truncate">FLOATING LESSON</span>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="togglePipWindowSize()" id="pipSizeToggleBtn" title="Toggle Mini-Player Size"
+          class="px-1.5 py-0.5 bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-600 text-[9px] font-black uppercase cursor-pointer">
+          + SIZE
+        </button>
+        <button type="button" onclick="dockFloatingVideoBack()" title="Return video to main lesson player"
+          class="px-1.5 py-0.5 bg-cyan-400 hover:bg-cyan-300 text-black text-[9px] font-black uppercase cursor-pointer">
+          ↙ DOCK
+        </button>
+        <button type="button" onclick="closeFloatingVideoPip()" title="Close floating video"
+          class="px-1.5 py-0.5 bg-red-600 hover:bg-red-500 text-white text-[9px] font-black uppercase cursor-pointer">
+          ✕
+        </button>
+      </div>
+    </div>
+    <div class="w-full aspect-video bg-black relative">
+      <iframe id="ytIframe_pip" class="w-full h-full border-0 hidden" src="" title="Floating YouTube Lesson" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <video id="pipMediaVideo" class="w-full h-full object-contain hidden" controls playsinline></video>
     </div>
   </div>
 
@@ -336,6 +371,13 @@
     </div>
 
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Live Active Students Pill (Visible when Teacher Mode is unlocked) -->
+      <button type="button" id="headerOnlineStudentsBadge" data-no-text-edit="true" onclick="selectHomeView()" title="Click to view Live Student Command Center"
+        class="hidden items-center gap-1.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-300 px-2 sm:px-2.5 py-1 sm:py-1.5 border-2 border-black dark:border-emerald-400 font-mono-code text-[10px] sm:text-xs font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+        <span id="headerOnlineStudentsText">0 ONLINE</span>
+      </button>
+
       <a id="topNavWhatsAppBtn" href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20work%20to%20be%20marked%20or%20I%20have%20a%20question." target="_blank"
         title="Submit work or ask doubts directly to Lucas via WhatsApp (81980012)"
         class="flex items-center gap-1 bg-emerald-400 hover:bg-emerald-300 text-black px-2 sm:px-3 py-1 sm:py-1.5 border-2 border-black font-mono-code text-xs font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer">
@@ -477,6 +519,22 @@
       <section id="homeViewContainer" class="w-full max-w-4xl mx-auto p-4 sm:p-8 flex flex-col gap-6 pb-40">
         <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-neutral-700 p-6 sm:p-10 shadow-[6px_6px_0px_0px_rgba(0,0,1)] text-center flex flex-col items-center">
 
+          <!-- FEATURE #8: LIVE TEACHER BROADCAST NOTICE BOARD (SHOWN TO STUDENTS WHEN ACTIVE) -->
+          <div id="broadcastNoticeBanner" data-no-text-edit="true" class="hidden w-full border-4 border-black dark:border-cyan-400 bg-cyan-200 dark:bg-cyan-950 p-4 sm:p-5 shadow-[5px_5px_0px_0px_rgba(0,0,1)] text-left font-mono-code mb-6">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="text-2xl sm:text-3xl animate-bounce shrink-0">📢</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap mb-1">
+                    <span class="text-[10px] font-black uppercase tracking-widest bg-black text-cyan-300 px-2 py-0.5">NOTICE FROM LUCAS</span>
+                    <span id="broadcastNoticeTimestamp" class="text-[10px] font-bold text-cyan-900 dark:text-cyan-300 uppercase"></span>
+                  </div>
+                  <p id="broadcastNoticeText" class="text-xs sm:text-sm font-black text-black dark:text-white leading-snug whitespace-pre-wrap"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- TEACHER QUICK LOGIN / STUDIO BAR -->
           <div id="homeTeacherQuickBar" data-no-text-edit="true" class="w-full border-4 border-black dark:border-amber-400 bg-neutral-100 dark:bg-neutral-800 p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_rgba(0,0,1)] font-mono-code mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 text-left min-w-0">
@@ -503,20 +561,47 @@
             </div>
           </div>
 
-          <!-- LIVE CLOUD-SYNCED TEACHER COMMAND CENTER -->
+          <!-- LIVE CLOUD-SYNCED TEACHER COMMAND CENTER (ACTIVE STUDENT PRESENCE + BROADCAST COMPOSER + TELEMETRY) -->
           <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full border-4 border-black dark:border-emerald-400 bg-white dark:bg-neutral-900 p-4 sm:p-5 shadow-[5px_5px_0px_0px_rgba(0,0,1)] font-mono-code mb-6 text-left">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-black dark:border-neutral-700">
               <div class="flex items-center gap-2">
                 <span class="text-2xl">📊</span>
                 <div>
                   <h3 class="text-xs sm:text-sm font-black uppercase text-black dark:text-white tracking-wider">LIVE STUDENT COMMAND CENTER</h3>
-                  <p class="text-[10px] text-gray-500 dark:text-neutral-400 uppercase font-bold">Real-Time Progress, Streaks, Lockdown Minutes &amp; Traffic-Light Topic Confidence</p>
+                  <p class="text-[10px] text-gray-500 dark:text-neutral-400 uppercase font-bold">Real-Time Online Presence, Current Location, Progress &amp; Topic Confidence</p>
                 </div>
               </div>
-              <span class="text-[10px] font-black bg-emerald-400 text-black px-2 py-0.5 border border-black uppercase flex items-center gap-1">
-                <span class="w-2 h-2 rounded-full bg-black animate-ping"></span> LIVE FIRESTORE SYNC
-              </span>
+              <div id="activeNowSummaryPill" class="text-[10px] font-black bg-emerald-400 text-black px-2.5 py-1 border border-black uppercase flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-black animate-ping"></span>
+                <span id="activeNowSummaryText">CHECKING ONLINE STUDENTS...</span>
+              </div>
             </div>
+
+            <!-- Teacher Broadcast Notice Composer (#8) -->
+            <div class="p-3 mb-4 border-2 border-black dark:border-cyan-500 bg-cyan-50 dark:bg-cyan-950/30 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-black uppercase text-cyan-950 dark:text-cyan-300 flex items-center gap-1">
+                  <span>📢</span><span>BROADCAST NOTICE TO ALL STUDENT DASHBOARDS</span>
+                </span>
+                <span class="text-[9px] font-bold text-gray-500 dark:text-neutral-400 uppercase">INSTANT CLOUD SYNC</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="teacherBroadcastInput" placeholder="e.g. No class this Friday — complete Ch 06 Worksheet Q1-Q6 before Monday!"
+                  onkeydown="if(event.key === 'Enter') publishTeacherBroadcastNotice()"
+                  class="flex-1 border-2 border-black dark:border-neutral-500 px-3 py-1.5 text-xs font-bold bg-white dark:bg-neutral-900 text-black dark:text-white focus:outline-none" />
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="publishTeacherBroadcastNotice()"
+                    class="px-3 py-1.5 border-2 border-black bg-cyan-300 hover:bg-cyan-200 text-black text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
+                    📢 Post Notice
+                  </button>
+                  <button type="button" onclick="clearTeacherBroadcastNotice()"
+                    class="px-2.5 py-1.5 border-2 border-black bg-white dark:bg-neutral-800 hover:bg-red-100 text-red-700 dark:text-red-300 text-[10px] font-black uppercase cursor-pointer">
+                    Clear
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <div id="teacherStudentTelemetryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
           </div>
 
@@ -716,14 +801,12 @@
               </div>
               <span id="tabCompletionStatusTag" class="text-[10px] font-bold px-2 py-0.5 border border-emerald-600 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 uppercase shrink-0">NOT COMPLETED</span>
 
-              <!-- Clean Slate Chapter Reset Button -->
               <button type="button" data-no-text-edit="true" onclick="resetCurrentChapterCheckmarks()" title="Clear completed checkmarks for this chapter to redo from scratch"
                 class="px-2.5 py-1 border-2 border-black dark:border-neutral-500 bg-neutral-100 dark:bg-neutral-800 hover:bg-red-100 dark:hover:bg-red-950/60 text-red-700 dark:text-red-300 text-[10px] font-black uppercase cursor-pointer">
                 ↺ Clean Slate Chapter
               </button>
             </div>
 
-            <!-- Traffic-Light Confidence Selector -->
             <div id="chapterConfidenceGroup" data-no-text-edit="true" class="flex items-center gap-1.5 flex-wrap pt-2 lg:pt-0 border-t lg:border-t-0 border-gray-200 dark:border-neutral-800">
               <span class="text-[10px] font-black uppercase text-gray-500 dark:text-neutral-400 mr-0.5">TOPIC CONFIDENCE:</span>
               <button type="button" onclick="setCurrentChapterConfidence('solid')" data-conf-btn="solid"
@@ -745,7 +828,7 @@
           <section id="mediaContainer" class="bg-black border-2 border-black dark:border-neutral-700 shadow-[4px_4px_0px_0px_rgba(0,0,1)] overflow-hidden flex flex-col">
             <div class="bg-gray-900 border-b border-gray-700 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-white text-xs font-mono-code shrink-0">
               <span id="mediaStatusLabel" class="flex items-center gap-2"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>MEDIA PLAYER</span>
-              <div class="flex items-center gap-3">
+              <div class="flex items-center gap-2.5 flex-wrap">
                 <div id="videoSpeedControls" class="flex items-center gap-1.5 text-[11px]">
                   <span class="text-gray-400 font-bold">SPEED:</span>
                   <div class="flex items-center gap-1">
@@ -758,6 +841,11 @@
                     <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1.0x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2.0x</option>
                   </select>
                 </div>
+                <!-- Feature #9: Float Video Button -->
+                <button type="button" id="floatVideoBtn" data-no-text-edit="true" onclick="toggleFloatingVideoPip()"
+                  class="hidden px-2 py-0.5 bg-emerald-400 hover:bg-emerald-300 text-black font-black text-[11px] uppercase rounded cursor-pointer items-center gap-1">
+                  <span>📌</span><span>Float Video</span>
+                </button>
                 <button type="button" onclick="toggleMediaFullscreen()" class="hover:text-emerald-400 underline font-mono-code cursor-pointer">Full Screen</button>
               </div>
             </div>
@@ -1058,7 +1146,6 @@
   </div>
 
   <div id="toast" data-no-text-edit="true" class="fixed bottom-4 left-4 bg-black text-white dark:bg-white dark:text-black font-mono-code text-xs px-4 py-2.5 border-2 border-white dark:border-black shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">Changes saved!</div>
-
   <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
@@ -1115,11 +1202,15 @@
 
     const curriculumDocRef = doc(db, "portal", "curriculum");
 
-    window.syncPortalToFirebase = async function(chaptersData, overridesData) {
+    window.syncPortalToFirebase = async function(chaptersData, overridesData, noticeData) {
       try {
+        const noticeToSave = typeof noticeData !== 'undefined'
+          ? noticeData
+          : (typeof currentBroadcastNotice !== 'undefined' ? currentBroadcastNotice : null);
         await setDoc(curriculumDocRef, {
           chapters: chaptersData,
           textOverrides: overridesData || {},
+          broadcastNotice: noticeToSave,
           updatedAt: new Date().toISOString()
         });
       } catch (err) {
@@ -1132,6 +1223,9 @@
       if (snapshot.metadata && snapshot.metadata.hasPendingWrites) return;
       if (snapshot.exists()) {
         const data = snapshot.data();
+        if (data && typeof window.applyRemoteBroadcastNotice === 'function') {
+          window.applyRemoteBroadcastNotice(data.broadcastNotice || null);
+        }
         if (data && data.textOverrides && typeof window.applyRemoteTextOverrides === 'function') {
           window.applyRemoteTextOverrides(data.textOverrides);
         }
@@ -1139,7 +1233,11 @@
           window.applyRemoteChaptersUpdate(data.chapters);
         }
       } else if (typeof chapters !== 'undefined' && chapters.length > 0) {
-        window.syncPortalToFirebase(chapters, typeof textOverrides !== 'undefined' ? textOverrides : {});
+        window.syncPortalToFirebase(
+          chapters,
+          typeof textOverrides !== 'undefined' ? textOverrides : {},
+          typeof currentBroadcastNotice !== 'undefined' ? currentBroadcastNotice : null
+        );
       }
     }, (error) => console.error("Firestore listener error:", error));
 
@@ -1189,6 +1287,251 @@
     const FORMULA_SHEET_IMAGE_SRC = "IMG_00691fac-85d6-44d7-9a1a-2c5e7a45bedb.png";
     let currentStudent = null;
     window.remoteStudentsTelemetry = {};
+
+    /* ================= FEATURE #8: TEACHER BROADCAST NOTICE BOARD ================= */
+    let currentBroadcastNotice = null;
+
+    function loadBroadcastNoticeFromStorage() {
+      try {
+        const raw = localStorage.getItem('portal_broadcast_notice');
+        currentBroadcastNotice = raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        currentBroadcastNotice = null;
+      }
+      renderBroadcastNoticeBanner();
+    }
+
+    window.applyRemoteBroadcastNotice = function(noticeObj) {
+      currentBroadcastNotice = (noticeObj && noticeObj.text && noticeObj.text.trim()) ? noticeObj : null;
+      if (currentBroadcastNotice) {
+        localStorage.setItem('portal_broadcast_notice', JSON.stringify(currentBroadcastNotice));
+      } else {
+        localStorage.removeItem('portal_broadcast_notice');
+      }
+      renderBroadcastNoticeBanner();
+    };
+
+    function renderBroadcastNoticeBanner() {
+      const banner = document.getElementById('broadcastNoticeBanner');
+      const textEl = document.getElementById('broadcastNoticeText');
+      const timeEl = document.getElementById('broadcastNoticeTimestamp');
+      const inputEl = document.getElementById('teacherBroadcastInput');
+      if (!banner || !textEl) return;
+
+      if (currentBroadcastNotice && currentBroadcastNotice.text && currentBroadcastNotice.text.trim() !== '') {
+        banner.classList.remove('hidden');
+        textEl.textContent = currentBroadcastNotice.text.trim();
+        if (timeEl) {
+          timeEl.textContent = currentBroadcastNotice.updatedAt
+            ? `• POSTED ${new Date(currentBroadcastNotice.updatedAt).toLocaleDateString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`
+            : '';
+        }
+        if (inputEl && document.activeElement !== inputEl) {
+          inputEl.value = currentBroadcastNotice.text.trim();
+        }
+      } else {
+        banner.classList.add('hidden');
+        textEl.textContent = '';
+        if (timeEl) timeEl.textContent = '';
+        if (inputEl && document.activeElement !== inputEl) inputEl.value = '';
+      }
+    }
+
+    function publishTeacherBroadcastNotice() {
+      if (!isTeacherUnlocked) return;
+      const inputEl = document.getElementById('teacherBroadcastInput');
+      const msg = inputEl ? inputEl.value.trim() : '';
+      if (!msg) {
+        showToast("Type a notice message first!");
+        return;
+      }
+      currentBroadcastNotice = {
+        text: msg,
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem('portal_broadcast_notice', JSON.stringify(currentBroadcastNotice));
+      renderBroadcastNoticeBanner();
+      if (typeof window.syncPortalToFirebase === 'function') {
+        window.syncPortalToFirebase(chapters, textOverrides, currentBroadcastNotice);
+      }
+      showToast("📢 Notice posted to all student dashboards!");
+    }
+
+    function clearTeacherBroadcastNotice() {
+      if (!isTeacherUnlocked) return;
+      currentBroadcastNotice = null;
+      localStorage.removeItem('portal_broadcast_notice');
+      const inputEl = document.getElementById('teacherBroadcastInput');
+      if (inputEl) inputEl.value = '';
+      renderBroadcastNoticeBanner();
+      if (typeof window.syncPortalToFirebase === 'function') {
+        window.syncPortalToFirebase(chapters, textOverrides, null);
+      }
+      showToast("Notice cleared from student dashboards.");
+    }
+
+    /* ================= FEATURE #9: FLOATING PICTURE-IN-PICTURE MINI VIDEO PLAYER ================= */
+    let isPipActive = false;
+    let pipSizeMode = 'small';
+
+    function updateFloatVideoButtonVisibility(hasVideo) {
+      const btn = document.getElementById('floatVideoBtn');
+      if (!btn) return;
+      if (hasVideo) {
+        btn.classList.remove('hidden');
+        btn.classList.add('inline-flex');
+      } else {
+        btn.classList.add('hidden');
+        btn.classList.remove('inline-flex');
+      }
+    }
+
+    function toggleFloatingVideoPip() {
+      if (isPipActive) {
+        dockFloatingVideoBack();
+        return;
+      }
+      if (currentChapterIndex === null || !activeTabId) return;
+      const ch = chapters[currentChapterIndex];
+      const tab = ch.tabs.find(t => t.id === activeTabId);
+      if (!tab || !tab.url || !tab.url.trim()) {
+        showToast("No video loaded on this tab to float.");
+        return;
+      }
+
+      const rawUrl = tab.url.trim();
+      const ytId = extractYouTubeVideoId(rawUrl);
+      const isHtmlVideo = tab.type === 'video' && isDirectVideoFile(rawUrl);
+
+      if (!ytId && !isHtmlVideo) {
+        showToast("Float Video works on video lessons!");
+        return;
+      }
+
+      const pipWindow = document.getElementById('floatingVideoPipWindow');
+      const pipTitle = document.getElementById('pipWindowTitle');
+      const pipVideo = document.getElementById('pipMediaVideo');
+      const mainVideo = document.getElementById('activeMediaVideo');
+
+      if (!pipWindow) return;
+      isPipActive = true;
+      pipWindow.classList.remove('hidden');
+      pipWindow.classList.add('flex');
+      if (pipTitle) pipTitle.textContent = `CH ${ch.id} • ${tab.title}`;
+
+      if (ytId) {
+        let resumeSec = 0;
+        if (ytPlayers.main && typeof ytPlayers.main.getCurrentTime === 'function') {
+          try {
+            resumeSec = Math.floor(ytPlayers.main.getCurrentTime() || 0);
+            ytPlayers.main.pauseVideo();
+          } catch (e) {}
+        }
+        if (pipVideo) { pipVideo.classList.add('hidden'); pipVideo.pause(); }
+        showYouTubeInSlot('pip', ytId, resumeSec);
+      } else if (isHtmlVideo && pipVideo && mainVideo) {
+        hideYouTubeInSlot('pip');
+        const resumeSec = mainVideo.currentTime || 0;
+        const wasPlaying = !mainVideo.paused;
+        mainVideo.pause();
+        pipVideo.classList.remove('hidden');
+        pipVideo.src = rawUrl;
+        pipVideo.playbackRate = currentPlaybackSpeed;
+        pipVideo.onloadedmetadata = () => {
+          try { pipVideo.currentTime = resumeSec; } catch (e) {}
+          if (wasPlaying) pipVideo.play().catch(() => {});
+        };
+        pipVideo.load();
+      }
+      showToast("📌 Video floating! Drag header to move anywhere.");
+    }
+
+    function dockFloatingVideoBack() {
+      const pipWindow = document.getElementById('floatingVideoPipWindow');
+      const pipVideo = document.getElementById('pipMediaVideo');
+      const mainVideo = document.getElementById('activeMediaVideo');
+
+      if (isPipActive) {
+        if (ytCurrentVideoIds.pip && ytPlayers.pip && typeof ytPlayers.pip.getCurrentTime === 'function') {
+          try {
+            const t = Math.floor(ytPlayers.pip.getCurrentTime() || 0);
+            if (ytPlayers.main && typeof ytPlayers.main.seekTo === 'function') {
+              ytPlayers.main.seekTo(t, true);
+              ytPlayers.main.playVideo();
+            }
+          } catch (e) {}
+        } else if (pipVideo && !pipVideo.classList.contains('hidden') && mainVideo && !mainVideo.classList.contains('hidden')) {
+          try {
+            mainVideo.currentTime = pipVideo.currentTime || 0;
+            mainVideo.play().catch(() => {});
+          } catch (e) {}
+        }
+      }
+
+      hideYouTubeInSlot('pip');
+      if (pipVideo) { pipVideo.pause(); pipVideo.classList.add('hidden'); pipVideo.src = ''; }
+      if (pipWindow) { pipWindow.classList.add('hidden'); pipWindow.classList.remove('flex'); }
+      isPipActive = false;
+      showToast("↙ Video docked back to lesson player");
+    }
+
+    function closeFloatingVideoPip() {
+      const pipWindow = document.getElementById('floatingVideoPipWindow');
+      const pipVideo = document.getElementById('pipMediaVideo');
+      hideYouTubeInSlot('pip');
+      if (pipVideo) { pipVideo.pause(); pipVideo.classList.add('hidden'); pipVideo.src = ''; }
+      if (pipWindow) { pipWindow.classList.add('hidden'); pipWindow.classList.remove('flex'); }
+      isPipActive = false;
+    }
+
+    function togglePipWindowSize() {
+      const pipWindow = document.getElementById('floatingVideoPipWindow');
+      const btn = document.getElementById('pipSizeToggleBtn');
+      if (!pipWindow) return;
+      pipSizeMode = pipSizeMode === 'small' ? 'large' : 'small';
+      pipWindow.classList.remove('pip-small', 'pip-large');
+      pipWindow.classList.add(`pip-${pipSizeMode}`);
+      if (btn) btn.textContent = pipSizeMode === 'small' ? '+ SIZE' : '- SIZE';
+    }
+
+    function initDraggablePipWindow() {
+      const pipWindow = document.getElementById('floatingVideoPipWindow');
+      const handle = document.getElementById('pipDragHandle');
+      if (!pipWindow || !handle) return;
+
+      let dragging = false, offsetX = 0, offsetY = 0;
+
+      handle.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragging = true;
+        const rect = pipWindow.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        pipWindow.style.right = 'auto';
+        pipWindow.style.bottom = 'auto';
+        pipWindow.style.left = `${rect.left}px`;
+        pipWindow.style.top = `${rect.top}px`;
+        try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      handle.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const maxLeft = Math.max(8, window.innerWidth - pipWindow.offsetWidth - 8);
+        const maxTop = Math.max(8, window.innerHeight - pipWindow.offsetHeight - 8);
+        const nextLeft = Math.min(maxLeft, Math.max(8, e.clientX - offsetX));
+        const nextTop = Math.min(maxTop, Math.max(8, e.clientY - offsetY));
+        pipWindow.style.left = `${nextLeft}px`;
+        pipWindow.style.top = `${nextTop}px`;
+      });
+
+      const stopDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      handle.addEventListener('pointerup', stopDrag);
+      handle.addEventListener('pointercancel', stopDrag);
+    }
 
     /* ================= TOP EXAM TRAP CALLOUT STRIP PER CHAPTER ================= */
     const DEFAULT_EXAM_TRAPS = {
@@ -1259,7 +1602,7 @@
       localStorage.setItem(getStudentConfidenceKey(), JSON.stringify(mapObj));
       renderTrafficLightHeatmap();
       updateChapterConfidenceButtonsUI();
-      if (currentStudent) pushCurrentStudentTelemetry();
+      if (currentStudent) pushCurrentStudentTelemetry(true);
     }
 
     function setCurrentChapterConfidence(level) {
@@ -1360,31 +1703,96 @@
       }
     }
 
-    /* ================= LIVE TEACHER COMMAND CENTER ================= */
+    /* ================= LIVE ACTIVE STUDENT PRESENCE & TEACHER COMMAND CENTER ================= */
+    let studentHeartbeatInterval = null;
+
+    function getCurrentStudentActivityLabel() {
+      if (currentChapterIndex !== null && chapters[currentChapterIndex]) {
+        const ch = chapters[currentChapterIndex];
+        const tab = (ch.tabs || []).find(t => t.id === activeTabId);
+        return `CH ${ch.id}: ${ch.title}${tab ? ' (' + tab.title + ')' : ''}`;
+      }
+      return "Home Dashboard";
+    }
+
+    function isStudentCurrentlyOnline(data) {
+      if (!data || data.isOnline === false || !data.lastActiveAt) return false;
+      const diffMs = Date.now() - new Date(data.lastActiveAt).getTime();
+      return diffMs >= -10000 && diffMs < 90000; // Active heartbeat within last 90 seconds
+    }
+
+    function formatRelativeSeenTime(isoString) {
+      if (!isoString) return 'Never logged in';
+      const diffSec = Math.max(1, Math.floor((Date.now() - new Date(isoString).getTime()) / 1000));
+      if (diffSec < 60) return `${diffSec}s ago`;
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}m ago`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr}h ago`;
+      return new Date(isoString).toLocaleDateString([], { month: 'short', day: 'numeric' });
+    }
+
+    function startStudentPresenceHeartbeat() {
+      clearInterval(studentHeartbeatInterval);
+      if (!currentStudent) return;
+      pushCurrentStudentTelemetry(true);
+      studentHeartbeatInterval = setInterval(() => {
+        if (currentStudent && !document.hidden) {
+          pushCurrentStudentTelemetry(true);
+        }
+      }, 25000);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!currentStudent) return;
+      if (!document.hidden) pushCurrentStudentTelemetry(true);
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (currentStudent) pushCurrentStudentTelemetry(false);
+    });
+
+    setInterval(() => {
+      if (isTeacherUnlocked && typeof renderTeacherCommandCenter === 'function') {
+        renderTeacherCommandCenter();
+      }
+    }, 12000);
+
     function renderTeacherCommandCenter() {
       const panel = document.getElementById('teacherCommandCenterPanel');
       const grid = document.getElementById('teacherStudentTelemetryGrid');
-      if (!panel || !grid) return;
+      const headerBadge = document.getElementById('headerOnlineStudentsBadge');
+      const headerBadgeText = document.getElementById('headerOnlineStudentsText');
+      const summaryText = document.getElementById('activeNowSummaryText');
 
       if (!isTeacherUnlocked) {
-        panel.classList.add('hidden');
+        panel?.classList.add('hidden');
+        headerBadge?.classList.add('hidden');
+        headerBadge?.classList.remove('flex');
         return;
       }
-      panel.classList.remove('hidden');
+
+      panel?.classList.remove('hidden');
+      if (headerBadge) {
+        headerBadge.classList.remove('hidden');
+        headerBadge.classList.add('flex');
+      }
 
       let totalTabs = 0;
       chapters.forEach(ch => { totalTabs += (ch.tabs ? ch.tabs.length : 0); });
-      const todayStr = new Date().toISOString().slice(0, 10);
+      const onlineNames = [];
 
-      grid.innerHTML = '';
+      if (grid) grid.innerHTML = '';
+
       AUTHORIZED_STUDENTS.forEach(student => {
         const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[student.code]) || {};
+        const onlineNow = isStudentCurrentlyOnline(data);
+        if (onlineNow) onlineNames.push(student.name.toUpperCase());
+
         const completedArr = Array.isArray(data.completedTabs) ? data.completedTabs : [];
         const pct = totalTabs > 0 ? Math.round((completedArr.length / totalTabs) * 100) : 0;
         const streak = data.streakCount || 0;
         const lockdownMins = data.lockdownMinutes || 0;
-        const lastDate = data.lastStudyDate || '';
-        const isActiveToday = lastDate === todayStr;
         const confMap = data.confidenceMap || {};
 
         let solidC = 0, shakyC = 0, helpC = 0;
@@ -1405,67 +1813,80 @@
           return `<span title="CH ${ch.id}: ${escapeHtml(ch.title)} (${st || 'Unrated'})" class="h-2 flex-1 rounded-xs ${bg}"></span>`;
         }).join('');
 
-        let lastTopicStr = 'Not started yet';
-        if (data.lastLesson && typeof data.lastLesson.chapterIndex === 'number' && chapters[data.lastLesson.chapterIndex]) {
+        let activityLabel = data.currentActivity || '';
+        if (!activityLabel && data.lastLesson && typeof data.lastLesson.chapterIndex === 'number' && chapters[data.lastLesson.chapterIndex]) {
           const ch = chapters[data.lastLesson.chapterIndex];
-          lastTopicStr = `CH ${ch.id}: ${ch.title}`;
+          activityLabel = `CH ${ch.id}: ${ch.title}`;
         }
+        if (!activityLabel) activityLabel = 'Not started yet';
 
-        const card = document.createElement('div');
-        card.className = "border-2 border-black dark:border-neutral-600 bg-gray-50 dark:bg-neutral-800 p-3.5 flex flex-col justify-between gap-2.5 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]";
-        card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <span class="font-black text-sm uppercase text-black dark:text-white">${student.name}</span>
-              <span class="text-[9px] font-black px-1.5 py-0.5 border border-black ${isActiveToday ? 'bg-emerald-400 text-black' : 'bg-neutral-200 dark:bg-neutral-700 text-gray-700 dark:text-neutral-300'}">
-                ${isActiveToday ? '● ACTIVE TODAY' : (lastDate ? `LAST: ${lastDate}` : 'NO LOGIN YET')}
-              </span>
-            </div>
-            <div class="text-[10px] text-gray-500 dark:text-neutral-400 font-bold mb-2">PIN: ${student.code}</div>
+        if (grid) {
+          const card = document.createElement('div');
+          card.className = `border-2 ${onlineNow ? 'border-emerald-500 ring-2 ring-emerald-400/50' : 'border-black dark:border-neutral-600'} bg-gray-50 dark:bg-neutral-800 p-3.5 flex flex-col justify-between gap-2.5 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]`;
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="font-black text-sm uppercase text-black dark:text-white flex items-center gap-1.5">
+                  ${onlineNow ? '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping inline-block"></span>' : '<span class="w-2.5 h-2.5 rounded-full bg-gray-400 inline-block"></span>'}
+                  <span>${student.name}</span>
+                </span>
+                <span class="text-[9px] font-black px-1.5 py-0.5 border border-black ${onlineNow ? 'bg-emerald-400 text-black' : 'bg-neutral-200 dark:bg-neutral-700 text-gray-700 dark:text-neutral-300'}">
+                  ${onlineNow ? '🟢 ONLINE NOW' : `OFFLINE • ${formatRelativeSeenTime(data.lastActiveAt || data.updatedAt)}`}
+                </span>
+              </div>
+              <div class="text-[10px] text-gray-500 dark:text-neutral-400 font-bold mb-2">PIN: ${student.code}</div>
 
-            <div class="flex justify-between text-[10px] font-black mb-1 text-black dark:text-neutral-200">
-              <span>SYLLABUS</span>
-              <span>${pct}% (${completedArr.length}/${totalTabs})</span>
-            </div>
-            <div class="w-full h-2.5 bg-gray-200 dark:bg-neutral-700 border border-black overflow-hidden mb-2.5">
-              <div class="h-full bg-emerald-500" style="width: ${pct}%"></div>
-            </div>
+              <!-- Live Activity / Last Location Box -->
+              <div class="text-[10px] ${onlineNow ? 'bg-emerald-100 dark:bg-emerald-950/60 border-emerald-600 text-emerald-950 dark:text-emerald-200' : 'bg-amber-100 dark:bg-amber-950/50 border-black dark:border-amber-700/50 text-black dark:text-amber-200'} border p-1.5 mb-2.5 truncate" title="${escapeHtml(activityLabel)}">
+                <span class="font-black">${onlineNow ? '👀 VIEWING NOW:' : '📍 LAST ON:'}</span> ${escapeHtml(activityLabel)}
+              </div>
 
-            <div class="grid grid-cols-2 gap-1.5 text-[10px] font-bold mb-2">
+              <div class="flex justify-between text-[10px] font-black mb-1 text-black dark:text-neutral-200">
+                <span>SYLLABUS</span>
+                <span>${pct}% (${completedArr.length}/${totalTabs})</span>
+              </div>
+              <div class="w-full h-2.5 bg-gray-200 dark:bg-neutral-700 border border-black overflow-hidden mb-2.5">
+                <div class="h-full bg-emerald-500" style="width: ${pct}%"></div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-1.5 text-[10px] font-bold mb-2">
+                <div class="p-1.5 bg-white dark:bg-neutral-900 border border-black dark:border-neutral-700">
+                  <span class="text-gray-500 block text-[9px]">STREAK</span>
+                  <span class="text-orange-600 dark:text-orange-400 font-black">🔥 ${streak} DAY${streak === 1 ? '' : 'S'}</span>
+                </div>
+                <div class="p-1.5 bg-white dark:bg-neutral-900 border border-black dark:border-neutral-700">
+                  <span class="text-gray-500 block text-[9px]">LOCKDOWN</span>
+                  <span class="text-cyan-700 dark:text-cyan-400 font-black">🔒 ${lockdownMins} MINS</span>
+                </div>
+              </div>
+
               <div class="p-1.5 bg-white dark:bg-neutral-900 border border-black dark:border-neutral-700">
-                <span class="text-gray-500 block text-[9px]">STREAK</span>
-                <span class="text-orange-600 dark:text-orange-400 font-black">🔥 ${streak} DAY${streak === 1 ? '' : 'S'}</span>
-              </div>
-              <div class="p-1.5 bg-white dark:bg-neutral-900 border border-black dark:border-neutral-700">
-                <span class="text-gray-500 block text-[9px]">LOCKDOWN</span>
-                <span class="text-cyan-700 dark:text-cyan-400 font-black">🔒 ${lockdownMins} MINS</span>
+                <div class="flex justify-between text-[9px] font-black mb-1">
+                  <span class="text-emerald-700 dark:text-emerald-400">🟢 ${solidC}</span>
+                  <span class="text-amber-700 dark:text-amber-400">🟡 ${shakyC}</span>
+                  <span class="text-red-600 dark:text-red-400">🔴 ${helpC}${helpTopics.length ? ` (${helpTopics.join(', ')})` : ''}</span>
+                </div>
+                <div class="flex gap-0.5 w-full">${miniStripHtml}</div>
               </div>
             </div>
 
-            <div class="p-1.5 bg-white dark:bg-neutral-900 border border-black dark:border-neutral-700 mb-2">
-              <div class="flex justify-between text-[9px] font-black mb-1">
-                <span class="text-emerald-700 dark:text-emerald-400">🟢 ${solidC}</span>
-                <span class="text-amber-700 dark:text-amber-400">🟡 ${shakyC}</span>
-                <span class="text-red-600 dark:text-red-400">🔴 ${helpC}${helpTopics.length ? ` (${helpTopics.join(', ')})` : ''}</span>
-              </div>
-              <div class="flex gap-0.5 w-full">${miniStripHtml}</div>
-            </div>
-
-            <div class="text-[10px] bg-amber-100 dark:bg-amber-950/50 border border-black dark:border-amber-700/50 p-1.5 text-black dark:text-amber-200 truncate" title="${escapeHtml(lastTopicStr)}">
-              <span class="font-bold">LAST TOPIC:</span> ${escapeHtml(lastTopicStr)}
-            </div>
-          </div>
-
-          <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your A-Math progress (${pct}% complete${helpTopics.length ? ', saw you flagged ' + helpTopics.join(', ') + ' for help' : ''}). Let's review together!`)}" target="_blank"
-            class="w-full py-1.5 bg-black hover:bg-neutral-800 text-white dark:bg-emerald-400 dark:text-black text-[10px] font-black uppercase text-center border border-black cursor-pointer">
-            💬 Send Progress Check-In
-          </a>
-        `;
-        grid.appendChild(card);
+            <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your A-Math progress (${pct}% complete${helpTopics.length ? ', saw you flagged ' + helpTopics.join(', ') + ' for help' : ''}). Let's review together!`)}" target="_blank"
+              class="w-full py-1.5 bg-black hover:bg-neutral-800 text-white dark:bg-emerald-400 dark:text-black text-[10px] font-black uppercase text-center border border-black cursor-pointer">
+              💬 Send Progress Check-In
+            </a>
+          `;
+          grid.appendChild(card);
+        }
       });
+
+      const onlineLabel = onlineNames.length > 0
+        ? `${onlineNames.length} ONLINE (${onlineNames.join(', ')})`
+        : '0 STUDENTS ONLINE';
+      if (headerBadgeText) headerBadgeText.textContent = onlineLabel;
+      if (summaryText) summaryText.textContent = onlineLabel;
     }
 
-    function pushCurrentStudentTelemetry() {
+    function pushCurrentStudentTelemetry(isOnlineFlag = true) {
       if (!currentStudent || typeof window.syncStudentTelemetryToFirebase !== 'function') return;
       const code = currentStudent.code;
       const completedTabs = getStudentCompletedTabs();
@@ -1481,6 +1902,9 @@
 
       window.syncStudentTelemetryToFirebase(code, {
         name: currentStudent.name,
+        isOnline: isOnlineFlag,
+        lastActiveAt: new Date().toISOString(),
+        currentActivity: getCurrentStudentActivityLabel(),
         completedTabs,
         confidenceMap,
         streakCount,
@@ -1806,10 +2230,10 @@
       localStorage.setItem('portal_text_overrides', JSON.stringify(textOverrides));
       clearTimeout(textSyncDebounceTimer);
       if (immediateSync) {
-        if (typeof window.syncPortalToFirebase === 'function') window.syncPortalToFirebase(chapters, textOverrides);
+        if (typeof window.syncPortalToFirebase === 'function') window.syncPortalToFirebase(chapters, textOverrides, currentBroadcastNotice);
       } else {
         textSyncDebounceTimer = setTimeout(() => {
-          if (typeof window.syncPortalToFirebase === 'function') window.syncPortalToFirebase(chapters, textOverrides);
+          if (typeof window.syncPortalToFirebase === 'function') window.syncPortalToFirebase(chapters, textOverrides, currentBroadcastNotice);
         }, 600);
       }
     }
@@ -1987,11 +2411,11 @@
 
     /* ================= YOUTUBE IFRAME API CONTROLLER ================= */
     let currentPlaybackSpeed = 1;
-    let ytPlayers = { main: null, splitLeft: null, splitRight: null };
-    let ytCurrentVideoIds = { main: null, splitLeft: null, splitRight: null };
+    let ytPlayers = { main: null, splitLeft: null, splitRight: null, pip: null };
+    let ytCurrentVideoIds = { main: null, splitLeft: null, splitRight: null, pip: null };
 
     window.onYouTubeIframeAPIReady = function() {
-      ['main', 'splitLeft', 'splitRight'].forEach(slot => { if (ytCurrentVideoIds[slot]) attachYouTubeController(slot); });
+      ['main', 'splitLeft', 'splitRight', 'pip'].forEach(slot => { if (ytCurrentVideoIds[slot]) attachYouTubeController(slot); });
     };
 
     (function loadYouTubeApiScript() {
@@ -2008,7 +2432,10 @@
       return match ? match[1] : null;
     }
 
-    function buildYouTubeEmbedSrc(videoId) { return `https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0&playsinline=1`; }
+    function buildYouTubeEmbedSrc(videoId, startSeconds = 0) {
+      const startParam = startSeconds > 0 ? `&start=${Math.floor(startSeconds)}` : '';
+      return `https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0&playsinline=1${startParam}`;
+    }
 
     function sendYouTubePostMessage(iframeEl, func, args = []) {
       if (!iframeEl || !iframeEl.contentWindow) return;
@@ -2048,17 +2475,21 @@
       }
     }
 
-    function showYouTubeInSlot(slot, videoId) {
+    function showYouTubeInSlot(slot, videoId, startSeconds = 0) {
       const iframeEl = document.getElementById(`ytIframe_${slot}`);
       if (!iframeEl) return;
       iframeEl.classList.remove('hidden');
-      if (ytCurrentVideoIds[slot] === videoId && iframeEl.src.includes(videoId)) { attachYouTubeController(slot); return; }
+      if (ytCurrentVideoIds[slot] === videoId && iframeEl.src.includes(videoId) && startSeconds === 0) { attachYouTubeController(slot); return; }
       ytCurrentVideoIds[slot] = videoId;
       if (ytPlayers[slot] && typeof ytPlayers[slot].loadVideoById === 'function') {
-        try { ytPlayers[slot].loadVideoById(videoId); ytPlayers[slot].setPlaybackRate(Math.min(currentPlaybackSpeed, 2)); return; } catch (e) {}
+        try {
+          ytPlayers[slot].loadVideoById({ videoId, startSeconds });
+          ytPlayers[slot].setPlaybackRate(Math.min(currentPlaybackSpeed, 2));
+          return;
+        } catch (e) {}
       }
       iframeEl.onload = () => attachYouTubeController(slot);
-      iframeEl.src = buildYouTubeEmbedSrc(videoId);
+      iframeEl.src = buildYouTubeEmbedSrc(videoId, startSeconds);
     }
 
     function hideYouTubeInSlot(slot) {
@@ -2587,6 +3018,7 @@
       isSplitScreenActive = !isSplitScreenActive;
       const singlePane = document.getElementById('singlePaneControls'), splitPane = document.getElementById('splitScreenContainer'), btnText = document.getElementById('splitScreenBtnText'), toggleBtn = document.getElementById('splitScreenToggleBtn');
       if (isSplitScreenActive) {
+        closeFloatingVideoPip();
         singlePane?.classList.add('hidden');
         if (splitPane) { splitPane.classList.remove('hidden'); splitPane.classList.add('flex'); }
         if (btnText) btnText.textContent = "SINGLE SCREEN";
@@ -2753,7 +3185,7 @@
           const key = `portal_lockdown_mins_${currentStudent.code}`;
           const prevMins = parseInt(localStorage.getItem(key) || '0', 10);
           localStorage.setItem(key, (prevMins + focusSprintInitialMinutes).toString());
-          pushCurrentStudentTelemetry();
+          pushCurrentStudentTelemetry(true);
         }
         openSmartBreakModal(focusSprintInitialMinutes);
       } else {
@@ -2794,7 +3226,7 @@
         localStorage.setItem(countKey, streakCount.toString());
       }
       if (streakText) { streakText.innerHTML = ''; streakText.textContent = `${streakCount} DAY${streakCount > 1 ? 'S' : ''}`; scheduleTextScan(); }
-      if (currentStudent) pushCurrentStudentTelemetry();
+      if (currentStudent) pushCurrentStudentTelemetry(true);
     }
     function initDarkMode() {
       const savedTheme = localStorage.getItem('portal_theme'), isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -2971,10 +3403,16 @@
       updateChapterConfidenceButtonsUI();
       updateDynamicWhatsAppLinks();
       checkLastLessonResume();
+      startStudentPresenceHeartbeat();
       scheduleTextScan();
       showToast(`Welcome back, ${student.name}!`);
     }
-    function studentSignOut() { localStorage.removeItem('portal_student_code'); window.location.reload(); }
+    function studentSignOut() {
+      if (currentStudent) pushCurrentStudentTelemetry(false);
+      clearInterval(studentHeartbeatInterval);
+      localStorage.removeItem('portal_student_code');
+      window.location.reload();
+    }
     function checkActiveStudentSession() {
       const savedCode = localStorage.getItem('portal_student_code');
       if (savedCode) { const matched = AUTHORIZED_STUDENTS.find(s => s.code === savedCode); if (matched) unlockPortalForStudent(matched); }
@@ -2983,8 +3421,8 @@
     function setVideoSpeed(speed) {
       currentPlaybackSpeed = speed;
       const ytSpeed = Math.min(speed, 2);
-      ['activeMediaVideo', 'splitLeftVideo', 'splitRightVideo'].forEach(id => { const el = document.getElementById(id); if (el) el.playbackRate = speed; });
-      ['main', 'splitLeft', 'splitRight'].forEach(slot => {
+      ['activeMediaVideo', 'splitLeftVideo', 'splitRightVideo', 'pipMediaVideo'].forEach(id => { const el = document.getElementById(id); if (el) el.playbackRate = speed; });
+      ['main', 'splitLeft', 'splitRight', 'pip'].forEach(slot => {
         if (ytPlayers[slot] && typeof ytPlayers[slot].setPlaybackRate === 'function') { try { ytPlayers[slot].setPlaybackRate(ytSpeed); } catch (e) {} }
         const ytIframe = document.getElementById(`ytIframe_${slot}`);
         if (ytIframe && !ytIframe.classList.contains('hidden')) sendYouTubePostMessage(ytIframe, 'setPlaybackRate', [ytSpeed]);
@@ -3008,7 +3446,7 @@
       if (!k) return;
       localStorage.setItem(k, JSON.stringify(tabsArray));
       updateProgressDisplay();
-      pushCurrentStudentTelemetry();
+      pushCurrentStudentTelemetry(true);
     }
     function isTabCompleted(tabId) { return getStudentCompletedTabs().includes(tabId); }
     function toggleCurrentTabCompletion(checked) {
@@ -3043,7 +3481,7 @@
     function recordLastLesson(chapIdx, tabId) {
       if (!currentStudent) return;
       localStorage.setItem(`last_lesson_${currentStudent.code}`, JSON.stringify({ chapterIndex: chapIdx, tabId }));
-      pushCurrentStudentTelemetry();
+      pushCurrentStudentTelemetry(true);
     }
     function checkLastLessonResume() {
       if (!currentStudent) return;
@@ -3178,13 +3616,14 @@
     let chapters = [], currentChapterIndex = null, activeTabId = null, isEditingText = false, isTeacherUnlocked = false;
 
     function initData() {
-      initDarkMode(); initPWA(); loadTextOverridesFromStorage();
+      initDarkMode(); initPWA(); loadTextOverridesFromStorage(); loadBroadcastNoticeFromStorage();
       const storedChapters = localStorage.getItem('portal_custom_chapters');
       if (storedChapters) { try { chapters = JSON.parse(storedChapters); } catch (e) { chapters = CHECKLIST_CHAPTERS; } }
       else chapters = CHECKLIST_CHAPTERS;
 
       renderChapterNav(); selectHomeView(); checkActiveStudentSession();
       initUnifiedCanvas('drawer'); initUnifiedCanvas('split');
+      initDraggablePipWindow();
       checkAndUpdateDailyStreak(); loadHomepageGuideVideo();
       renderTrafficLightHeatmap();
       scanAndBindAllTextNodes(); initUniversalTextObserver();
@@ -3192,7 +3631,7 @@
 
     function saveChaptersToStorage() {
       localStorage.setItem('portal_custom_chapters', JSON.stringify(chapters));
-      if (typeof window.syncPortalToFirebase === 'function') window.syncPortalToFirebase(chapters, textOverrides);
+      if (typeof window.syncPortalToFirebase === 'function') window.syncPortalToFirebase(chapters, textOverrides, currentBroadcastNotice);
     }
 
     window.applyRemoteChaptersUpdate = function(remoteChapters) {
@@ -3229,7 +3668,9 @@
       if (homeBtn) homeBtn.className = "w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-mono-code font-bold border-b-2 border-black dark:border-neutral-700 bg-black text-white dark:bg-white dark:text-black transition-colors shrink-0 cursor-pointer";
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      updateProgressDisplay(); renderTrafficLightHeatmap(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter(); scheduleTextScan();
+      updateProgressDisplay(); renderTrafficLightHeatmap(); renderBroadcastNoticeBanner(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter();
+      if (currentStudent) pushCurrentStudentTelemetry(true);
+      scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3320,6 +3761,9 @@
       if (!tab) return;
       const iframe = document.getElementById('activeMediaIframe'), videoPlayer = document.getElementById('activeMediaVideo'), imageViewer = document.getElementById('activeMediaImage'), placeholder = document.getElementById('mediaPlaceholder'), statusLabel = document.getElementById('mediaStatusLabel'), speedControls = document.getElementById('videoSpeedControls');
       const ytId = tab.url ? extractYouTubeVideoId(tab.url) : null;
+      const isAnyVideo = Boolean(tab.url && tab.url.trim() !== '' && (ytId || (tab.type === 'video' && isDirectVideoFile(tab.url))));
+      updateFloatVideoButtonVisibility(isAnyVideo);
+
       if (tab.type === 'video' || ytId) { speedControls?.classList.remove('hidden'); speedControls?.classList.add('flex'); }
       else { speedControls?.classList.add('hidden'); speedControls?.classList.remove('flex'); }
 
@@ -3400,8 +3844,9 @@
       if (teacherExportBtn) { teacherExportBtn.classList.remove('hidden'); teacherExportBtn.classList.add('flex'); }
       document.getElementById('teacherManageTabsBtn')?.classList.remove('hidden');
       document.getElementById('teacherActiveIndicator')?.classList.remove('hidden');
+      renderBroadcastNoticeBanner();
       renderTeacherCommandCenter();
-      showToast('Teacher master mode unlocked! Live Student Telemetry & Studio active.');
+      showToast('Teacher master mode unlocked! Live Student Presence & Studio active.');
     }
 
     function lockTeacherMode() {
@@ -3631,11 +4076,11 @@
     }
 
     function exportPortalConfiguration() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ chapters, textOverrides, studentsTelemetry: window.remoteStudentsTelemetry }, null, 2));
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ chapters, textOverrides, broadcastNotice: currentBroadcastNotice, studentsTelemetry: window.remoteStudentsTelemetry }, null, 2));
       const a = document.createElement('a');
       a.setAttribute("href", dataStr); a.setAttribute("download", `ExcelMath_Portal_${new Date().toISOString().slice(0,10)}.json`);
       document.body.appendChild(a); a.click(); a.remove();
-      showToast('Curriculum, custom text & telemetry JSON exported!');
+      showToast('Curriculum, notices & telemetry JSON exported!');
     }
 
     function showToast(msg) {
