@@ -216,47 +216,100 @@
     </div>
   </div>
 
-  <!-- FOCUS LOCKDOWN SETUP MODAL -->
-  <div id="focusSetupModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- FOCUS LOCKDOWN SETUP MODAL (WITH AMBIENT SOUNDSCAPE PICKER) -->
+  <div id="focusSetupModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-neutral-200 w-full max-w-md p-6 shadow-[8px_8px_0px_0px_rgba(0,0,1)] font-mono-code">
       <div class="flex items-center gap-2 mb-2">
         <span class="text-2xl">🎯</span>
         <h3 class="text-base font-black uppercase text-black dark:text-white">FULL FOCUS LOCKDOWN MODE</h3>
       </div>
-      <p class="text-xs text-gray-600 dark:text-neutral-400 mb-4">Set your study sprint with an active countdown tracking your focus.</p>
+      <p class="text-xs text-gray-600 dark:text-neutral-400 mb-4">Lock in with a timed study sprint, built-in ambient focus audio, and a smart 5-minute eye-rest break prompt.</p>
 
       <div class="space-y-4">
         <div>
-          <label class="block text-[11px] font-bold uppercase mb-1 dark:text-neutral-300">Choose Duration</label>
+          <label class="block text-[11px] font-bold uppercase mb-1 dark:text-neutral-300">1. Choose Sprint Duration</label>
           <div class="grid grid-cols-4 gap-2">
-            <button type="button" onclick="selectFocusPreset(15)" class="focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-xs font-black uppercase">15m</button>
-            <button type="button" onclick="selectFocusPreset(25)" class="focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-emerald-400 text-black text-xs font-black uppercase">25m</button>
-            <button type="button" onclick="selectFocusPreset(45)" class="focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-xs font-black uppercase">45m</button>
-            <button type="button" onclick="selectFocusPreset(60)" class="focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-xs font-black uppercase">60m</button>
+            <button type="button" onclick="selectFocusPreset(15)" class="focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-xs font-black uppercase cursor-pointer">15m</button>
+            <button type="button" onclick="selectFocusPreset(25)" class="focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-emerald-400 text-black text-xs font-black uppercase cursor-pointer">25m</button>
+            <button type="button" onclick="selectFocusPreset(45)" class="focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-xs font-black uppercase cursor-pointer">45m</button>
+            <button type="button" onclick="selectFocusPreset(60)" class="focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-xs font-black uppercase cursor-pointer">60m</button>
           </div>
         </div>
         <div>
           <label class="block text-[11px] font-bold uppercase mb-1 dark:text-neutral-300">Or Custom Minutes (1 - 180)</label>
-          <input type="number" id="customFocusInput" min="1" max="180" value="25" class="w-full border-2 border-black dark:border-neutral-400 p-2.5 text-sm font-bold bg-gray-50 dark:bg-neutral-800 text-black dark:text-white focus:outline-none" />
+          <input type="number" id="customFocusInput" min="1" max="180" value="25" class="w-full border-2 border-black dark:border-neutral-400 p-2 text-sm font-bold bg-gray-50 dark:bg-neutral-800 text-black dark:text-white focus:outline-none" />
         </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase mb-1 dark:text-neutral-300">2. Built-In Ambient Focus Soundscape (No Ads / Offline)</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="selectSetupSoundscape('off')" data-setup-sound="off" class="setup-sound-btn px-2.5 py-2 border-2 border-black dark:border-neutral-400 bg-emerald-400 text-black text-xs font-black uppercase text-left flex items-center gap-1.5 cursor-pointer"><span>🔇</span><span>Silent</span></button>
+            <button type="button" onclick="selectSetupSoundscape('rain')" data-setup-sound="rain" class="setup-sound-btn px-2.5 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-black dark:text-white text-xs font-black uppercase text-left flex items-center gap-1.5 cursor-pointer"><span>🌧️</span><span>Soft Rain</span></button>
+            <button type="button" onclick="selectSetupSoundscape('brown')" data-setup-sound="brown" class="setup-sound-btn px-2.5 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-black dark:text-white text-xs font-black uppercase text-left flex items-center gap-1.5 cursor-pointer"><span>🌊</span><span>Brown Noise</span></button>
+            <button type="button" onclick="selectSetupSoundscape('lofi')" data-setup-sound="lofi" class="setup-sound-btn px-2.5 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-black dark:text-white text-xs font-black uppercase text-left flex items-center gap-1.5 cursor-pointer"><span>🎹</span><span>Lo-Fi Chords</span></button>
+          </div>
+        </div>
+
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeFocusSetupModal()" class="px-4 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-xs font-bold uppercase">Cancel</button>
-          <button type="button" onclick="startFocusLockdown()" class="px-5 py-2 border-2 border-black dark:border-white bg-black dark:bg-white text-white dark:text-black text-xs font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)]">Start Lockdown 🔒</button>
+          <button type="button" onclick="closeFocusSetupModal()" class="px-4 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-xs font-bold uppercase cursor-pointer">Cancel</button>
+          <button type="button" onclick="startFocusLockdown()" class="px-5 py-2 border-2 border-black dark:border-white bg-black dark:bg-white text-white dark:text-black text-xs font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">Start Lockdown 🔒</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- LOCKDOWN ACTIVE FLOATING TOP BAR -->
-  <div id="focusLockdownBar" class="hidden sticky top-0 inset-x-0 z-40 bg-black text-white border-b-2 border-emerald-400 px-4 py-2 flex items-center justify-between font-mono-code shadow-md">
+  <!-- SMART BREAK & 20-20-20 EYE-REST PROMPT MODAL -->
+  <div id="smartBreakModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-emerald-400 w-full max-w-md p-6 shadow-[8px_8px_0px_0px_rgba(0,0,1)] font-mono-code text-center">
+      <div class="w-16 h-16 mx-auto rounded-full border-2 border-black bg-emerald-300 flex items-center justify-center text-3xl mb-3 shadow-[3px_3px_0px_0px_rgba(0,0,1)]">🏆</div>
+      <span class="text-[10px] font-black uppercase tracking-widest bg-black text-emerald-400 px-2.5 py-0.5 inline-block mb-2">FOCUS SPRINT COMPLETE</span>
+      <h3 class="text-lg font-black uppercase text-black dark:text-white mb-1" id="smartBreakSummaryHeading">25 MINUTES LOGGED TO YOUR PROFILE!</h3>
+      <p class="text-xs text-gray-600 dark:text-neutral-300 mb-4 leading-relaxed">
+        Give your eyes and working memory a <strong>5-minute reset</strong> before the next set of questions: look 20 feet away, stretch your wrists, and drink water.
+      </p>
+
+      <div class="p-4 border-2 border-black dark:border-neutral-600 bg-cyan-50 dark:bg-neutral-800 mb-4">
+        <span class="text-[10px] font-bold uppercase text-cyan-900 dark:text-cyan-300 block mb-1">SMART EYE-REST BREAK TIMER</span>
+        <div id="smartBreakTimerDisplay" class="text-3xl font-black tracking-widest text-black dark:text-white mb-2">05:00</div>
+        <button type="button" id="startSmartBreakBtn" onclick="startFiveMinuteBreakTimer()"
+          class="px-4 py-1.5 border-2 border-black bg-cyan-300 hover:bg-cyan-200 text-black text-xs font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
+          ▶ Start 5-Min Rest Countdown
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2 justify-center">
+        <button type="button" onclick="closeSmartBreakModal(); openFocusSetupModal();"
+          class="px-4 py-2.5 border-2 border-black bg-emerald-400 hover:bg-emerald-300 text-black text-xs font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
+          ⚡ Start Next Sprint
+        </button>
+        <button type="button" onclick="closeSmartBreakModal()"
+          class="px-4 py-2.5 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-black dark:text-white text-xs font-bold uppercase cursor-pointer">
+          Back to Study
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCKDOWN ACTIVE FLOATING TOP BAR (WITH LIVE SOUNDSCAPE SWITCHER & VOLUME) -->
+  <div id="focusLockdownBar" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-40 bg-black text-white border-b-2 border-emerald-400 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 font-mono-code shadow-md">
     <div class="flex items-center gap-2">
       <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-      <span class="text-xs font-black uppercase tracking-wider text-emerald-400">LOCKDOWN SPRINT IN PROGRESS</span>
-      <span class="hidden sm:inline text-[11px] text-neutral-400">| Full portal access enabled</span>
+      <span class="text-xs font-black uppercase tracking-wider text-emerald-400">LOCKDOWN SPRINT</span>
     </div>
-    <div class="flex items-center gap-3">
+
+    <!-- Live Ambient Soundscape Controls -->
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <span class="hidden md:inline text-[10px] text-neutral-400 font-bold uppercase">AUDIO:</span>
+      <button type="button" onclick="setAmbientSoundscape('off')" data-bar-sound="off" class="bar-sound-btn px-2 py-0.5 text-[10px] font-black uppercase border border-neutral-600 bg-emerald-400 text-black rounded cursor-pointer">🔇 Off</button>
+      <button type="button" onclick="setAmbientSoundscape('rain')" data-bar-sound="rain" class="bar-sound-btn px-2 py-0.5 text-[10px] font-black uppercase border border-neutral-600 bg-neutral-800 text-neutral-200 hover:bg-neutral-700 rounded cursor-pointer">🌧️ Rain</button>
+      <button type="button" onclick="setAmbientSoundscape('brown')" data-bar-sound="brown" class="bar-sound-btn px-2 py-0.5 text-[10px] font-black uppercase border border-neutral-600 bg-neutral-800 text-neutral-200 hover:bg-neutral-700 rounded cursor-pointer">🌊 Brown</button>
+      <button type="button" onclick="setAmbientSoundscape('lofi')" data-bar-sound="lofi" class="bar-sound-btn px-2 py-0.5 text-[10px] font-black uppercase border border-neutral-600 bg-neutral-800 text-neutral-200 hover:bg-neutral-700 rounded cursor-pointer">🎹 Lo-Fi</button>
+      <input type="range" id="ambientVolumeSlider" min="0" max="100" value="35" oninput="setAmbientVolume(this.value)" title="Ambient Sound Volume" class="w-14 sm:w-20 accent-emerald-400 cursor-pointer ml-1" />
+    </div>
+
+    <div class="flex items-center gap-2.5">
       <span id="focusTimeRemainingDisplay" class="text-xs sm:text-sm font-black tracking-widest text-amber-300 bg-neutral-900 px-3 py-0.5 border border-neutral-700">25:00</span>
-      <button type="button" onclick="confirmExitFocusLockdown()" class="text-[10px] font-bold bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white px-2 py-0.5 border border-neutral-600 uppercase">End Early</button>
+      <button type="button" onclick="confirmExitFocusLockdown()" class="text-[10px] font-bold bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white px-2 py-0.5 border border-neutral-600 uppercase cursor-pointer">End Early</button>
     </div>
   </div>
 
@@ -451,14 +504,14 @@
             </div>
           </div>
 
-          <!-- LIVE CLOUD-SYNCED TEACHER COMMAND CENTER -->
+          <!-- LIVE CLOUD-SYNCED TEACHER COMMAND CENTER (WITH STUDENT TRAFFIC-LIGHT HEATMAPS) -->
           <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full border-4 border-black dark:border-emerald-400 bg-white dark:bg-neutral-900 p-4 sm:p-5 shadow-[5px_5px_0px_0px_rgba(0,0,1)] font-mono-code mb-6 text-left">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-black dark:border-neutral-700">
               <div class="flex items-center gap-2">
                 <span class="text-2xl">📊</span>
                 <div>
                   <h3 class="text-xs sm:text-sm font-black uppercase text-black dark:text-white tracking-wider">LIVE STUDENT COMMAND CENTER</h3>
-                  <p class="text-[10px] text-gray-500 dark:text-neutral-400 uppercase font-bold">Real-Time Cloud Telemetry: Progress, Streaks, Lockdown Minutes &amp; Last Active Topic</p>
+                  <p class="text-[10px] text-gray-500 dark:text-neutral-400 uppercase font-bold">Real-Time Progress, Streaks, Lockdown Minutes &amp; Traffic-Light Topic Confidence</p>
                 </div>
               </div>
               <span class="text-[10px] font-black bg-emerald-400 text-black px-2 py-0.5 border border-black uppercase flex items-center gap-1">
@@ -551,6 +604,7 @@
             <button type="button" onclick="resumeLastLesson()" class="w-full sm:w-auto px-4 py-2 border-2 border-black dark:border-neutral-200 bg-black text-white dark:bg-white dark:text-black text-xs font-bold uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">Resume Lesson →</button>
           </div>
 
+          <!-- SYLLABUS COMPLETION PROGRESS BAR -->
           <div class="w-full border-2 border-black dark:border-neutral-700 p-5 bg-white dark:bg-neutral-800/80 shadow-[3px_3px_0px_0px_rgba(0,0,1)] mb-4 text-left font-mono-code">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-bold uppercase flex items-center gap-1.5 text-black dark:text-white">
@@ -565,6 +619,24 @@
               <span id="completedItemsCountText">0 of 68 lessons completed</span>
               <span class="text-emerald-700 dark:text-emerald-400">TARGET: GRADE A1</span>
             </div>
+          </div>
+
+          <!-- FEATURE #4: TRAFFIC-LIGHT SYLLABUS HEATMAP CARD -->
+          <div id="studentHeatmapCard" data-no-text-edit="true" class="w-full border-2 border-black dark:border-neutral-700 p-5 bg-white dark:bg-neutral-800/80 shadow-[3px_3px_0px_0px_rgba(0,0,1)] mb-5 text-left font-mono-code">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-xs font-black uppercase flex items-center gap-1.5 text-black dark:text-white">
+                  <span>🚦</span><span>TRAFFIC-LIGHT SYLLABUS CONFIDENCE HEATMAP</span>
+                </span>
+                <span class="text-[10px] text-gray-500 dark:text-neutral-400 block">Rate each topic inside its chapter (Solid / Shaky / Need Help) • Click any tile to jump</span>
+              </div>
+              <div id="heatmapLegendCounts" class="flex flex-wrap items-center gap-1.5 text-[10px] font-black">
+                <span class="px-2 py-0.5 bg-emerald-200 text-emerald-950 border border-black">🟢 0 SOLID</span>
+                <span class="px-2 py-0.5 bg-amber-200 text-amber-950 border border-black">🟡 0 SHAKY</span>
+                <span class="px-2 py-0.5 bg-red-200 text-red-950 border border-black">🔴 0 HELP</span>
+              </div>
+            </div>
+            <div id="studentTrafficHeatmapGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
           </div>
 
           <div class="w-full border-4 border-black dark:border-neutral-700 bg-amber-300 dark:bg-amber-400 text-black p-5 shadow-[4px_4px_0px_0px_rgba(0,0,1)] text-left font-mono-code mb-6">
@@ -627,12 +699,32 @@
             </div>
           </div>
 
-          <div class="bg-white dark:bg-neutral-900 border-2 border-black dark:border-neutral-700 p-3 shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex items-center justify-between font-mono-code text-xs">
-            <div class="flex items-center gap-2">
-              <input type="checkbox" id="tabCompletionCheckbox" onchange="toggleCurrentTabCompletion(this.checked)" class="w-4 h-4 text-emerald-600 border-2 border-black cursor-pointer accent-black dark:accent-emerald-500" />
-              <label for="tabCompletionCheckbox" class="font-bold cursor-pointer uppercase select-none text-black dark:text-neutral-200">Mark this lesson / worksheet as completed</label>
+          <!-- COMPLETION CHECKBOX + TRAFFIC-LIGHT TOPIC CONFIDENCE SELECTOR -->
+          <div class="bg-white dark:bg-neutral-900 border-2 border-black dark:border-neutral-700 p-3 shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex flex-col md:flex-row md:items-center justify-between gap-3 font-mono-code text-xs">
+            <div class="flex items-center justify-between md:justify-start gap-2.5">
+              <div class="flex items-center gap-2">
+                <input type="checkbox" id="tabCompletionCheckbox" onchange="toggleCurrentTabCompletion(this.checked)" class="w-4 h-4 text-emerald-600 border-2 border-black cursor-pointer accent-black dark:accent-emerald-500" />
+                <label for="tabCompletionCheckbox" class="font-bold cursor-pointer uppercase select-none text-black dark:text-neutral-200">Mark this lesson / worksheet as completed</label>
+              </div>
+              <span id="tabCompletionStatusTag" class="text-[10px] font-bold px-2 py-0.5 border border-emerald-600 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 uppercase shrink-0">NOT COMPLETED</span>
             </div>
-            <span id="tabCompletionStatusTag" class="text-[10px] font-bold px-2 py-0.5 border border-emerald-600 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 uppercase">NOT COMPLETED</span>
+
+            <!-- Traffic-Light Confidence Selector -->
+            <div id="chapterConfidenceGroup" data-no-text-edit="true" class="flex items-center gap-1.5 flex-wrap pt-2 md:pt-0 border-t md:border-t-0 border-gray-200 dark:border-neutral-800">
+              <span class="text-[10px] font-black uppercase text-gray-500 dark:text-neutral-400 mr-0.5">TOPIC CONFIDENCE:</span>
+              <button type="button" onclick="setCurrentChapterConfidence('solid')" data-conf-btn="solid"
+                class="conf-btn px-2.5 py-1 border-2 border-black dark:border-neutral-500 bg-white dark:bg-neutral-800 text-black dark:text-white text-[10px] font-black uppercase transition cursor-pointer">
+                🟢 SOLID
+              </button>
+              <button type="button" onclick="setCurrentChapterConfidence('shaky')" data-conf-btn="shaky"
+                class="conf-btn px-2.5 py-1 border-2 border-black dark:border-neutral-500 bg-white dark:bg-neutral-800 text-black dark:text-white text-[10px] font-black uppercase transition cursor-pointer">
+                🟡 SHAKY
+              </button>
+              <button type="button" onclick="setCurrentChapterConfidence('help')" data-conf-btn="help"
+                class="conf-btn px-2.5 py-1 border-2 border-black dark:border-neutral-500 bg-white dark:bg-neutral-800 text-black dark:text-white text-[10px] font-black uppercase transition cursor-pointer">
+                🔴 NEED HELP
+              </button>
+            </div>
           </div>
 
           <!-- Single Pane Media Area -->
@@ -1086,6 +1178,124 @@
     let currentStudent = null;
     window.remoteStudentsTelemetry = {};
 
+    /* ================= FEATURE #4: TRAFFIC-LIGHT SYLLABUS CONFIDENCE HEATMAP ================= */
+    function getStudentConfidenceKey() {
+      return currentStudent ? `confidence_${currentStudent.code}` : 'confidence_guest';
+    }
+
+    function getStudentConfidenceMap() {
+      try {
+        return JSON.parse(localStorage.getItem(getStudentConfidenceKey())) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setStudentConfidenceMap(mapObj) {
+      localStorage.setItem(getStudentConfidenceKey(), JSON.stringify(mapObj));
+      renderTrafficLightHeatmap();
+      updateChapterConfidenceButtonsUI();
+      if (currentStudent) pushCurrentStudentTelemetry();
+    }
+
+    function setCurrentChapterConfidence(level) {
+      if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
+      const chId = chapters[currentChapterIndex].id;
+      const map = getStudentConfidenceMap();
+      if (map[chId] === level) {
+        delete map[chId]; // Clicking active rating toggles it off
+        showToast(`Cleared confidence rating for Chapter ${chId}`);
+      } else {
+        map[chId] = level;
+        const labels = { solid: '🟢 Solid', shaky: '🟡 Shaky', help: '🔴 Need Help' };
+        showToast(`Chapter ${chId} marked as ${labels[level]}`);
+      }
+      setStudentConfidenceMap(map);
+    }
+
+    function updateChapterConfidenceButtonsUI() {
+      const buttons = document.querySelectorAll('.conf-btn');
+      if (!buttons.length) return;
+      const activeLevel = (currentChapterIndex !== null && chapters[currentChapterIndex])
+        ? getStudentConfidenceMap()[chapters[currentChapterIndex].id]
+        : null;
+
+      buttons.forEach(btn => {
+        const lvl = btn.getAttribute('data-conf-btn');
+        const isSelected = lvl === activeLevel;
+        if (lvl === 'solid') {
+          btn.className = isSelected
+            ? "conf-btn px-2.5 py-1 border-2 border-black bg-emerald-400 text-black text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-pointer"
+            : "conf-btn px-2.5 py-1 border-2 border-black dark:border-neutral-500 bg-white dark:bg-neutral-800 hover:bg-emerald-100 text-black dark:text-white text-[10px] font-black uppercase transition cursor-pointer";
+        } else if (lvl === 'shaky') {
+          btn.className = isSelected
+            ? "conf-btn px-2.5 py-1 border-2 border-black bg-amber-300 text-black text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-pointer"
+            : "conf-btn px-2.5 py-1 border-2 border-black dark:border-neutral-500 bg-white dark:bg-neutral-800 hover:bg-amber-100 text-black dark:text-white text-[10px] font-black uppercase transition cursor-pointer";
+        } else if (lvl === 'help') {
+          btn.className = isSelected
+            ? "conf-btn px-2.5 py-1 border-2 border-black bg-red-500 text-white text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-pointer"
+            : "conf-btn px-2.5 py-1 border-2 border-black dark:border-neutral-500 bg-white dark:bg-neutral-800 hover:bg-red-100 text-black dark:text-white text-[10px] font-black uppercase transition cursor-pointer";
+        }
+      });
+    }
+
+    function renderTrafficLightHeatmap() {
+      const grid = document.getElementById('studentTrafficHeatmapGrid');
+      const legend = document.getElementById('heatmapLegendCounts');
+      if (!grid) return;
+
+      const map = getStudentConfidenceMap();
+      let solidCount = 0, shakyCount = 0, helpCount = 0;
+
+      grid.innerHTML = '';
+      chapters.forEach((ch, idx) => {
+        const status = map[ch.id] || 'unrated';
+        if (status === 'solid') solidCount++;
+        else if (status === 'shaky') shakyCount++;
+        else if (status === 'help') helpCount++;
+
+        let cardCls = "border-2 border-black dark:border-neutral-600 bg-gray-100 dark:bg-neutral-900 text-gray-800 dark:text-neutral-200 hover:bg-gray-200";
+        let dotIcon = "⚪";
+        let statusTag = "UNRATED";
+
+        if (status === 'solid') {
+          cardCls = "border-2 border-black bg-emerald-200 dark:bg-emerald-900/70 text-emerald-950 dark:text-emerald-100 hover:bg-emerald-300";
+          dotIcon = "🟢";
+          statusTag = "SOLID";
+        } else if (status === 'shaky') {
+          cardCls = "border-2 border-black bg-amber-200 dark:bg-amber-900/70 text-amber-950 dark:text-amber-100 hover:bg-amber-300";
+          dotIcon = "🟡";
+          statusTag = "SHAKY";
+        } else if (status === 'help') {
+          cardCls = "border-2 border-black bg-red-200 dark:bg-red-900/70 text-red-950 dark:text-red-100 hover:bg-red-300";
+          dotIcon = "🔴";
+          statusTag = "NEED HELP";
+        }
+
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.onclick = () => selectChapter(idx);
+        tile.title = `CH ${ch.id}: ${ch.title} (${statusTag})`;
+        tile.className = `p-2 text-left transition shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-pointer flex flex-col justify-between gap-1 ${cardCls}`;
+        tile.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="font-black text-[10px]">CH ${ch.id}</span>
+            <span class="text-xs">${dotIcon}</span>
+          </div>
+          <span class="text-[10px] font-bold leading-tight line-clamp-2 w-full">${escapeHtml(ch.title)}</span>
+        `;
+        grid.appendChild(tile);
+      });
+
+      if (legend) {
+        legend.innerHTML = `
+          <span class="px-2 py-0.5 bg-emerald-200 text-emerald-950 border border-black">🟢 ${solidCount} SOLID</span>
+          <span class="px-2 py-0.5 bg-amber-200 text-amber-950 border border-black">🟡 ${shakyCount} SHAKY</span>
+          <span class="px-2 py-0.5 bg-red-200 text-red-950 border border-black">🔴 ${helpCount} HELP</span>
+        `;
+      }
+    }
+
     /* ================= LIVE TEACHER COMMAND CENTER ================= */
     function renderTeacherCommandCenter() {
       const panel = document.getElementById('teacherCommandCenterPanel');
@@ -1111,6 +1321,26 @@
         const lockdownMins = data.lockdownMinutes || 0;
         const lastDate = data.lastStudyDate || '';
         const isActiveToday = lastDate === todayStr;
+        const confMap = data.confidenceMap || {};
+
+        let solidC = 0, shakyC = 0, helpC = 0;
+        const helpTopics = [];
+        chapters.forEach(ch => {
+          const st = confMap[ch.id];
+          if (st === 'solid') solidC++;
+          else if (st === 'shaky') shakyC++;
+          else if (st === 'help') {
+            helpC++;
+            helpTopics.push(`CH ${ch.id}`);
+          }
+        });
+
+        // Mini 17-chapter traffic-light strip for teacher view
+        const miniStripHtml = chapters.map(ch => {
+          const st = confMap[ch.id];
+          const bg = st === 'solid' ? 'bg-emerald-500' : st === 'shaky' ? 'bg-amber-400' : st === 'help' ? 'bg-red-500' : 'bg-gray-300 dark:bg-neutral-600';
+          return `<span title="CH ${ch.id}: ${escapeHtml(ch.title)} (${st || 'Unrated'})" class="h-2 flex-1 rounded-xs ${bg}"></span>`;
+        }).join('');
 
         let lastTopicStr = 'Not started yet';
         if (data.lastLesson && typeof data.lastLesson.chapterIndex === 'number' && chapters[data.lastLesson.chapterIndex]) {
@@ -1149,12 +1379,22 @@
               </div>
             </div>
 
+            <!-- Traffic-Light Confidence Summary -->
+            <div class="p-1.5 bg-white dark:bg-neutral-900 border border-black dark:border-neutral-700 mb-2">
+              <div class="flex justify-between text-[9px] font-black mb-1">
+                <span class="text-emerald-700 dark:text-emerald-400">🟢 ${solidC}</span>
+                <span class="text-amber-700 dark:text-amber-400">🟡 ${shakyC}</span>
+                <span class="text-red-600 dark:text-red-400">🔴 ${helpC}${helpTopics.length ? ` (${helpTopics.join(', ')})` : ''}</span>
+              </div>
+              <div class="flex gap-0.5 w-full">${miniStripHtml}</div>
+            </div>
+
             <div class="text-[10px] bg-amber-100 dark:bg-amber-950/50 border border-black dark:border-amber-700/50 p-1.5 text-black dark:text-amber-200 truncate" title="${escapeHtml(lastTopicStr)}">
               <span class="font-bold">LAST TOPIC:</span> ${escapeHtml(lastTopicStr)}
             </div>
           </div>
 
-          <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your A-Math progress (${pct}% complete, last on ${lastTopicStr}). Keep pushing for A1!`)}" target="_blank"
+          <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your A-Math progress (${pct}% complete${helpTopics.length ? ', saw you flagged ' + helpTopics.join(', ') + ' for help' : ''}). Let's review together!`)}" target="_blank"
             class="w-full py-1.5 bg-black hover:bg-neutral-800 text-white dark:bg-emerald-400 dark:text-black text-[10px] font-black uppercase text-center border border-black cursor-pointer">
             💬 Send Progress Check-In
           </a>
@@ -1167,6 +1407,7 @@
       if (!currentStudent || typeof window.syncStudentTelemetryToFirebase !== 'function') return;
       const code = currentStudent.code;
       const completedTabs = getStudentCompletedTabs();
+      const confidenceMap = getStudentConfidenceMap();
       const streakCount = parseInt(localStorage.getItem(`portal_streak_count_${code}`) || localStorage.getItem('portal_streak_count') || '1', 10);
       const lastStudyDate = localStorage.getItem(`portal_last_study_date_${code}`) || localStorage.getItem('portal_last_study_date') || new Date().toISOString().slice(0, 10);
       const lockdownMinutes = parseInt(localStorage.getItem(`portal_lockdown_mins_${code}`) || '0', 10);
@@ -1179,11 +1420,220 @@
       window.syncStudentTelemetryToFirebase(code, {
         name: currentStudent.name,
         completedTabs,
+        confidenceMap,
         streakCount,
         lastStudyDate,
         lockdownMinutes,
         lastLesson
       });
+    }
+
+    /* ================= FEATURE #10: AMBIENT FOCUS SOUNDSCAPES (WEB AUDIO API) & SMART BREAKS ================= */
+    const ambientAudioState = {
+      ctx: null,
+      masterGain: null,
+      activeNodes: [],
+      lofiTimer: null,
+      currentMode: 'off',
+      volume: 0.35
+    };
+
+    let selectedSetupSound = 'off';
+    let smartBreakInterval = null;
+    let smartBreakSecondsLeft = 300;
+
+    function selectSetupSoundscape(mode) {
+      selectedSetupSound = mode;
+      document.querySelectorAll('.setup-sound-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-setup-sound') === mode;
+        btn.className = isMatch
+          ? "setup-sound-btn px-2.5 py-2 border-2 border-black dark:border-neutral-400 bg-emerald-400 text-black text-xs font-black uppercase text-left flex items-center gap-1.5 cursor-pointer"
+          : "setup-sound-btn px-2.5 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-black dark:text-white text-xs font-black uppercase text-left flex items-center gap-1.5 cursor-pointer";
+      });
+    }
+
+    function ensureAmbientAudioContext() {
+      if (!ambientAudioState.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        ambientAudioState.ctx = new AudioCtx();
+        ambientAudioState.masterGain = ambientAudioState.ctx.createGain();
+        ambientAudioState.masterGain.gain.value = ambientAudioState.volume;
+        ambientAudioState.masterGain.connect(ambientAudioState.ctx.destination);
+      }
+      if (ambientAudioState.ctx.state === 'suspended') {
+        ambientAudioState.ctx.resume();
+      }
+      return ambientAudioState.ctx;
+    }
+
+    function stopAmbientSoundscape() {
+      clearInterval(ambientAudioState.lofiTimer);
+      ambientAudioState.lofiTimer = null;
+      ambientAudioState.activeNodes.forEach(node => {
+        try { if (typeof node.stop === 'function') node.stop(); } catch (e) {}
+        try { if (typeof node.disconnect === 'function') node.disconnect(); } catch (e) {}
+      });
+      ambientAudioState.activeNodes = [];
+    }
+
+    function setAmbientVolume(val) {
+      const normalized = Math.max(0, Math.min(1, parseInt(val, 10) / 100));
+      ambientAudioState.volume = normalized;
+      if (ambientAudioState.masterGain && ambientAudioState.ctx) {
+        ambientAudioState.masterGain.gain.setTargetAtTime(normalized, ambientAudioState.ctx.currentTime, 0.05);
+      }
+    }
+
+    function setAmbientSoundscape(mode) {
+      ambientAudioState.currentMode = mode;
+      document.querySelectorAll('.bar-sound-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-bar-sound') === mode;
+        btn.className = isMatch
+          ? "bar-sound-btn px-2 py-0.5 text-[10px] font-black uppercase border border-emerald-400 bg-emerald-400 text-black rounded cursor-pointer"
+          : "bar-sound-btn px-2 py-0.5 text-[10px] font-black uppercase border border-neutral-600 bg-neutral-800 text-neutral-200 hover:bg-neutral-700 rounded cursor-pointer";
+      });
+
+      stopAmbientSoundscape();
+      if (mode === 'off') return;
+
+      const ctx = ensureAmbientAudioContext();
+      if (!ctx) return;
+
+      if (mode === 'rain') {
+        // Pink-filtered rain noise with gentle modulation
+        const bufferSize = 2 * ctx.sampleRate;
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.03;
+          b6 = white * 0.115926;
+        }
+        const source = ctx.createBufferSource();
+        source.buffer = noiseBuffer;
+        source.loop = true;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 950;
+        filter.Q.value = 0.5;
+        source.connect(filter);
+        filter.connect(ambientAudioState.masterGain);
+        source.start();
+        ambientAudioState.activeNodes.push(source, filter);
+        showToast("🌧️ Ambient Soft Rain Audio Active");
+      } else if (mode === 'brown') {
+        // Deep brown noise for deep focus
+        const bufferSize = 2 * ctx.sampleRate;
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = output[i];
+          output[i] *= 0.25;
+        }
+        const source = ctx.createBufferSource();
+        source.buffer = noiseBuffer;
+        source.loop = true;
+        const lowpass = ctx.createBiquadFilter();
+        lowpass.type = 'lowpass';
+        lowpass.frequency.value = 320;
+        source.connect(lowpass);
+        lowpass.connect(ambientAudioState.masterGain);
+        source.start();
+        ambientAudioState.activeNodes.push(source, lowpass);
+        showToast("🌊 Deep Brown Noise Audio Active");
+      } else if (mode === 'lofi') {
+        // Warm ambient lo-fi synth chord progression (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
+        const chords = [
+          [174.61, 220.00, 261.63, 329.63],
+          [164.81, 196.00, 246.94, 293.66],
+          [146.83, 174.61, 220.00, 261.63],
+          [130.81, 164.81, 196.00, 246.94]
+        ];
+        let step = 0;
+        const playChord = () => {
+          if (ambientAudioState.currentMode !== 'lofi' || !ambientAudioState.ctx) return;
+          const now = ctx.currentTime;
+          const freqs = chords[step % chords.length];
+          step++;
+          freqs.forEach(f => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const filter = ctx.createBiquadFilter();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(650, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.055, now + 0.6);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 3.8);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ambientAudioState.masterGain);
+            osc.start(now);
+            osc.stop(now + 3.9);
+          });
+        };
+        playChord();
+        ambientAudioState.lofiTimer = setInterval(playChord, 4000);
+        showToast("🎹 Warm Lo-Fi Focus Chords Active");
+      }
+    }
+
+    function openSmartBreakModal(completedMinutes) {
+      const heading = document.getElementById('smartBreakSummaryHeading');
+      const display = document.getElementById('smartBreakTimerDisplay');
+      const startBtn = document.getElementById('startSmartBreakBtn');
+      if (heading) heading.textContent = `${completedMinutes} MINUTE${completedMinutes > 1 ? 'S' : ''} LOGGED TO YOUR PROFILE!`;
+      clearInterval(smartBreakInterval);
+      smartBreakSecondsLeft = 300;
+      if (display) display.textContent = "05:00";
+      if (startBtn) {
+        startBtn.disabled = false;
+        startBtn.textContent = "▶ Start 5-Min Rest Countdown";
+      }
+      document.getElementById('smartBreakModal')?.classList.remove('hidden');
+    }
+
+    function closeSmartBreakModal() {
+      clearInterval(smartBreakInterval);
+      document.getElementById('smartBreakModal')?.classList.add('hidden');
+    }
+
+    function startFiveMinuteBreakTimer() {
+      const display = document.getElementById('smartBreakTimerDisplay');
+      const startBtn = document.getElementById('startSmartBreakBtn');
+      clearInterval(smartBreakInterval);
+      smartBreakSecondsLeft = 300;
+      if (startBtn) {
+        startBtn.disabled = true;
+        startBtn.textContent = "👁️ Resting Eyes (5:00)...";
+      }
+      smartBreakInterval = setInterval(() => {
+        smartBreakSecondsLeft--;
+        const m = Math.floor(smartBreakSecondsLeft / 60);
+        const s = smartBreakSecondsLeft % 60;
+        if (display) display.textContent = `${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
+        if (smartBreakSecondsLeft <= 0) {
+          clearInterval(smartBreakInterval);
+          if (display) display.textContent = "00:00";
+          if (startBtn) {
+            startBtn.disabled = false;
+            startBtn.textContent = "✅ Break Complete!";
+          }
+          showToast("⏰ 5-minute break complete! Ready for your next sprint.");
+        }
+      }, 1000);
     }
 
     /* ================= INTERACTIVE GRAPHING CALCULATOR (DESMOS - SHIFTED UP & FULL SCREEN) ================= */
@@ -2188,7 +2638,7 @@
       if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.add('hidden');
     });
 
-    /* FOCUS LOCKDOWN (WITH CLOUD TELEMETRY MINUTE TRACKING) */
+    /* FOCUS LOCKDOWN (WITH AMBIENT SOUNDSCAPES & SMART BREAK PROMPT) */
     let focusTimerInterval = null, focusTimeRemaining = 0, focusSprintInitialMinutes = 0;
     function openFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.remove('hidden'); }
     function closeFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.add('hidden'); }
@@ -2197,8 +2647,8 @@
       if (customInput) customInput.value = minutes;
       document.querySelectorAll('.focus-preset-btn').forEach(btn => {
         btn.className = btn.textContent.trim().toLowerCase() === `${minutes}m`
-          ? "focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-emerald-400 text-black text-xs font-black uppercase"
-          : "focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-xs font-black uppercase text-black dark:text-white";
+          ? "focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-emerald-400 text-black text-xs font-black uppercase cursor-pointer"
+          : "focus-preset-btn px-2 py-2 border-2 border-black dark:border-neutral-400 bg-white dark:bg-neutral-800 text-xs font-black uppercase text-black dark:text-white cursor-pointer";
       });
     }
     function startFocusLockdown() {
@@ -2214,6 +2664,7 @@
         focusBtn.classList.add('bg-neutral-800', 'text-emerald-400');
         focusBtn.innerHTML = '<span>🔒</span><span class="hidden lg:inline">IN LOCKDOWN</span>';
       }
+      setAmbientSoundscape(selectedSetupSound);
       updateFocusTimerUI();
       clearInterval(focusTimerInterval);
       focusTimerInterval = setInterval(() => { focusTimeRemaining--; updateFocusTimerUI(); if (focusTimeRemaining <= 0) endFocusLockdown(true); }, 1000);
@@ -2228,19 +2679,24 @@
     function confirmExitFocusLockdown() { if (confirm("End your focus sprint early?")) endFocusLockdown(false); }
     function endFocusLockdown(completedSuccessfully) {
       clearInterval(focusTimerInterval);
+      stopAmbientSoundscape();
       document.getElementById('focusLockdownBar')?.classList.add('hidden');
       const focusBtn = document.getElementById('focusLockdownBtn');
       if (focusBtn) {
         focusBtn.className = "flex items-center gap-1 bg-red-500 hover:bg-red-400 text-white px-2 sm:px-2.5 py-1 sm:py-1.5 border-2 border-black font-mono-code text-xs font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer";
         focusBtn.innerHTML = '<span>🔒</span><span class="hidden lg:inline">LOCKDOWN</span>';
       }
-      if (completedSuccessfully && currentStudent && focusSprintInitialMinutes > 0) {
-        const key = `portal_lockdown_mins_${currentStudent.code}`;
-        const prevMins = parseInt(localStorage.getItem(key) || '0', 10);
-        localStorage.setItem(key, (prevMins + focusSprintInitialMinutes).toString());
-        pushCurrentStudentTelemetry();
+      if (completedSuccessfully) {
+        if (currentStudent && focusSprintInitialMinutes > 0) {
+          const key = `portal_lockdown_mins_${currentStudent.code}`;
+          const prevMins = parseInt(localStorage.getItem(key) || '0', 10);
+          localStorage.setItem(key, (prevMins + focusSprintInitialMinutes).toString());
+          pushCurrentStudentTelemetry();
+        }
+        openSmartBreakModal(focusSprintInitialMinutes);
+      } else {
+        showToast("Focus mode ended.");
       }
-      showToast(completedSuccessfully ? "🏆 FOCUS SPRINT COMPLETE! Logged to your study profile!" : "Focus mode ended.");
     }
 
     /* MOTIVATION, STREAK, DARK MODE, FORMULA DRAWER */
@@ -2424,7 +2880,7 @@
       if (welcomeHeader) welcomeHeader.innerHTML = `${student.greeting.replace('ExcelMathWithLucas', '<span class="text-emerald-700 dark:text-emerald-400">ExcelMathWithLucas</span>')}`;
       if (progressTitle) progressTitle.textContent = `${student.name.toUpperCase()}'S SYLLABUS PROGRESS`;
 
-      // Hydrate from Firestore so progress syncs across iPad and laptop
+      // Hydrate progress & traffic-light confidence map from Firestore across devices
       if (typeof window.fetchStudentTelemetryFromFirebase === 'function') {
         const cloudData = await window.fetchStudentTelemetryFromFirebase(student.code);
         if (cloudData) {
@@ -2432,6 +2888,11 @@
             const localTabs = getStudentCompletedTabs();
             const merged = Array.from(new Set([...localTabs, ...cloudData.completedTabs]));
             localStorage.setItem(`progress_${student.code}`, JSON.stringify(merged));
+          }
+          if (cloudData.confidenceMap && typeof cloudData.confidenceMap === 'object') {
+            const localConf = getStudentConfidenceMap();
+            const mergedConf = { ...cloudData.confidenceMap, ...localConf };
+            localStorage.setItem(`confidence_${student.code}`, JSON.stringify(mergedConf));
           }
           if (cloudData.lastLesson) {
             localStorage.setItem(`last_lesson_${student.code}`, JSON.stringify(cloudData.lastLesson));
@@ -2443,7 +2904,13 @@
         }
       }
 
-      checkAndUpdateDailyStreak(); updateProgressDisplay(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); scheduleTextScan();
+      checkAndUpdateDailyStreak();
+      updateProgressDisplay();
+      renderTrafficLightHeatmap();
+      updateChapterConfidenceButtonsUI();
+      updateDynamicWhatsAppLinks();
+      checkLastLessonResume();
+      scheduleTextScan();
       showToast(`Welcome back, ${student.name}!`);
     }
     function studentSignOut() { localStorage.removeItem('portal_student_code'); window.location.reload(); }
@@ -2658,6 +3125,7 @@
       renderChapterNav(); selectHomeView(); checkActiveStudentSession();
       initUnifiedCanvas('drawer'); initUnifiedCanvas('split');
       checkAndUpdateDailyStreak(); loadHomepageGuideVideo();
+      renderTrafficLightHeatmap();
       scanAndBindAllTextNodes(); initUniversalTextObserver();
     }
 
@@ -2672,6 +3140,7 @@
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
       updateProgressDisplay();
+      renderTrafficLightHeatmap();
       if (currentChapterIndex !== null) {
         if (currentChapterIndex >= chapters.length) selectHomeView();
         else {
@@ -2679,7 +3148,7 @@
           if (chTitle) { chTitle.innerHTML = ''; chTitle.textContent = ch.title; }
           if (pTitle) { pTitle.innerHTML = ''; pTitle.textContent = ch.title; }
           if (!ch.tabs.some(t => t.id === activeTabId)) activeTabId = ch.tabs.length > 0 ? ch.tabs[0].id : null;
-          renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI();
+          renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI();
           if (isSplitScreenActive) setupSplitScreenPanes();
         }
       }
@@ -2699,7 +3168,7 @@
       if (homeBtn) homeBtn.className = "w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-mono-code font-bold border-b-2 border-black dark:border-neutral-700 bg-black text-white dark:bg-white dark:text-black transition-colors shrink-0 cursor-pointer";
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      updateProgressDisplay(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter(); scheduleTextScan();
+      updateProgressDisplay(); renderTrafficLightHeatmap(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter(); scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2721,7 +3190,7 @@
       if (chTitle) { chTitle.innerHTML = ''; chTitle.textContent = ch.title; chTitle.contentEditable = isEditingText ? "true" : "false"; }
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateDynamicWhatsAppLinks();
+      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); updateDynamicWhatsAppLinks();
       if (isSplitScreenActive) setupSplitScreenPanes();
       scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2732,17 +3201,21 @@
       if (!container) return;
       container.innerHTML = '';
       const filterLower = filter.trim().toLowerCase();
+      const confMap = getStudentConfidenceMap();
       let visibleCount = 0;
       chapters.forEach((ch, idx) => {
         if (!ch.title.toLowerCase().includes(filterLower) && !ch.id.toLowerCase().includes(filterLower)) return;
         visibleCount++;
         const isCurrent = currentChapterIndex === idx, item = document.createElement('div');
+        const st = confMap[ch.id];
+        const dotHtml = st === 'solid' ? '<span class="text-[10px] shrink-0">🟢</span>' : st === 'shaky' ? '<span class="text-[10px] shrink-0">🟡</span>' : st === 'help' ? '<span class="text-[10px] shrink-0">🔴</span>' : '';
+
         item.setAttribute('data-chapter-idx', idx);
         item.className = `w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-mono-code transition-colors cursor-pointer ${
           isCurrent ? 'bg-black text-white dark:bg-neutral-200 dark:text-black font-bold' : 'text-gray-800 dark:text-neutral-300 hover:bg-gray-100 dark:hover:bg-neutral-800'
         }`;
         item.onclick = () => { if (!isEditingText) selectChapter(idx); };
-        item.innerHTML = `<div class="flex items-center gap-2 truncate min-w-0 flex-1 mr-2"><span class="opacity-70 font-bold shrink-0">${ch.id}</span><span class="truncate" data-chapter-field="title">${ch.title}</span></div><span class="text-xs ${isCurrent ? 'text-white dark:text-black' : 'text-gray-400 dark:text-neutral-500'}">→</span>`;
+        item.innerHTML = `<div class="flex items-center gap-2 truncate min-w-0 flex-1 mr-2"><span class="opacity-70 font-bold shrink-0">${ch.id}</span>${dotHtml}<span class="truncate" data-chapter-field="title">${ch.title}</span></div><span class="text-xs ${isCurrent ? 'text-white dark:text-black' : 'text-gray-400 dark:text-neutral-500'}">→</span>`;
         container.appendChild(item);
       });
       const countEl = document.getElementById('activeChapterCount');
