@@ -33,8 +33,8 @@
       user-select: none;
     }
     input, textarea, [contenteditable="true"] {
-      -webkit-user-select: text;
-      user-select: text;
+      -webkit-user-select: text !important;
+      user-select: text !important;
     }
     body {
       font-family: 'Space Grotesk', sans-serif;
@@ -47,6 +47,25 @@
     }
     .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ================= UNIVERSAL "EDIT EVERY TEXT" VISUAL INDICATORS ================= */
+    body.universal-edit-active [data-editable-text="true"] {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      cursor: text !important;
+      outline: 1.5px dashed rgba(16, 185, 129, 0.85);
+      outline-offset: 2px;
+      border-radius: 2px;
+      transition: outline-color 0.15s ease, background-color 0.15s ease;
+    }
+    body.universal-edit-active [data-editable-text="true"]:hover {
+      outline-color: #f59e0b;
+      background-color: rgba(251, 191, 36, 0.18);
+    }
+    body.universal-edit-active [data-editable-text="true"]:focus {
+      outline: 2px solid #10b981;
+      background-color: rgba(16, 185, 129, 0.22);
     }
 
     [data-netlify-deploy-id],
@@ -167,6 +186,25 @@
   </style>
 </head>
 <body class="bg-gray-100 dark:bg-neutral-950 text-gray-900 dark:text-neutral-100 min-h-screen flex flex-col antialiased transition-colors duration-200 select-none">
+
+  <!-- ================= FLOATING UNIVERSAL TEXT EDIT MODE BAR ================= -->
+  <div id="universalEditBanner" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-50 bg-amber-300 text-black border-b-2 border-black px-4 py-2 flex flex-wrap items-center justify-between gap-2 font-mono-code shadow-md">
+    <div class="flex items-center gap-2">
+      <span class="text-base">✏️</span>
+      <span class="text-xs font-black uppercase tracking-wider">UNIVERSAL TEXT EDIT MODE ON</span>
+      <span class="hidden sm:inline text-[11px] font-bold text-neutral-800">| Click ANY word or letter on the screen to edit &amp; auto-sync!</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="resetAllTextOverrides()"
+        class="text-[10px] font-black bg-white hover:bg-red-100 text-red-700 px-2.5 py-1 border-2 border-black uppercase cursor-pointer">
+        ↺ Reset All Text
+      </button>
+      <button type="button" onclick="toggleEditTextMode()"
+        class="text-[10px] font-black bg-black hover:bg-neutral-800 text-emerald-400 px-3 py-1 border-2 border-black uppercase cursor-pointer">
+        ✓ Done Editing
+      </button>
+    </div>
+  </div>
 
   <!-- ================= 8-DIGIT STUDENT & TEACHER LOGIN GATE ================= -->
   <div id="authGateOverlay" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
@@ -390,7 +428,7 @@
         <span class="hidden lg:inline">LOCKDOWN</span>
       </button>
 
-      <div class="relative">
+      <div class="relative" data-no-text-edit="true">
         <button type="button" id="headerMenuToggleBtn" onclick="toggleHeaderMenu(event)" title="Tools & Settings"
           class="flex items-center gap-1 bg-white dark:bg-neutral-800 text-black dark:text-neutral-100 hover:bg-gray-100 dark:hover:bg-neutral-700 px-2 sm:px-2.5 py-1 sm:py-1.5 border-2 border-black dark:border-neutral-300 font-mono-code text-xs font-bold uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
           <span>⚙️</span>
@@ -433,10 +471,15 @@
             TEACHER LOGIN
           </button>
 
-          <button type="button" id="editTextToggle" onclick="toggleEditTextMode()"
+          <button type="button" id="editTextToggle" onclick="toggleEditTextMode(); closeHeaderMenu();"
             class="hidden w-full items-center justify-between p-2 border border-black bg-amber-100 dark:bg-amber-950/60 font-bold uppercase text-black dark:text-amber-200 cursor-pointer">
-            <span>Rename Titles</span>
+            <span>Edit Every Text</span>
             <span id="editTextStatus" class="text-red-600 font-black">OFF</span>
+          </button>
+
+          <button type="button" id="resetTextHeaderBtn" onclick="resetAllTextOverrides(); closeHeaderMenu();"
+            class="hidden w-full items-center gap-2 p-2 border border-black bg-red-100 dark:bg-red-950/60 font-bold uppercase text-red-700 dark:text-red-300 cursor-pointer">
+            <span>↺</span><span>Reset All Custom Text</span>
           </button>
 
           <button type="button" id="teacherExportBtn" onclick="exportPortalConfiguration(); closeHeaderMenu();"
@@ -476,7 +519,7 @@
           class="w-full bg-white dark:bg-neutral-900 border border-gray-300 dark:border-neutral-600 text-gray-900 dark:text-white px-2 py-1 text-xs sm:text-sm focus:outline-none font-mono-code rounded" />
       </div>
 
-      <div id="teacherAddChapterBar" class="p-2 border-b-2 border-black dark:border-neutral-700 bg-emerald-100 dark:bg-emerald-950 hidden shrink-0">
+      <div id="teacherAddChapterBar" data-no-text-edit="true" class="p-2 border-b-2 border-black dark:border-neutral-700 bg-emerald-100 dark:bg-emerald-950 hidden shrink-0">
         <button type="button" onclick="addNewChapter()"
           class="w-full py-1.5 px-2 border-2 border-black dark:border-neutral-200 bg-emerald-400 text-black font-mono-code text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer flex items-center justify-center gap-1">
           <span>➕</span><span>ADD NEW CHAPTER / TOPIC</span>
@@ -499,12 +542,12 @@
         <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-neutral-700 p-6 sm:p-10 shadow-[6px_6px_0px_0px_rgba(0,0,1)] text-center flex flex-col items-center">
 
           <!-- IMMEDIATE TEACHER LOGIN / STUDIO QUICK-ACCESS BAR -->
-          <div id="homeTeacherQuickBar" class="w-full border-4 border-black dark:border-amber-400 bg-neutral-100 dark:bg-neutral-800 p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_rgba(0,0,1)] font-mono-code mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div id="homeTeacherQuickBar" data-no-text-edit="true" class="w-full border-4 border-black dark:border-amber-400 bg-neutral-100 dark:bg-neutral-800 p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_rgba(0,0,1)] font-mono-code mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 text-left min-w-0">
               <span id="homeTeacherBadgeIcon" class="text-2xl shrink-0">🔐</span>
               <div class="min-w-0">
                 <span id="homeTeacherHeading" class="text-xs font-black uppercase text-black dark:text-white block">TEACHER QUICK LOGIN</span>
-                <span id="homeTeacherSubtext" class="text-[10px] text-gray-600 dark:text-neutral-400 block">Enter Master PIN directly to unlock chapters, tabs, file uploads &amp; title editing</span>
+                <span id="homeTeacherSubtext" class="text-[10px] text-gray-600 dark:text-neutral-400 block">Enter Master PIN directly to unlock chapters, tabs, file uploads &amp; edit every word</span>
               </div>
             </div>
 
@@ -521,7 +564,8 @@
             <div id="homeTeacherUnlockedControls" class="hidden flex-wrap items-center gap-1.5 w-full sm:w-auto justify-end shrink-0">
               <span class="text-[10px] font-black uppercase bg-emerald-400 text-black px-2 py-1 border border-black">🔓 UNLOCKED (CLOUD SYNC ON)</span>
               <button type="button" onclick="addNewChapter()" class="px-2.5 py-1 border-2 border-black bg-emerald-300 hover:bg-emerald-200 text-black text-[10px] font-black uppercase cursor-pointer">➕ Chapter</button>
-              <button type="button" onclick="toggleEditTextMode()" class="px-2.5 py-1 border-2 border-black bg-amber-200 hover:bg-amber-100 text-black text-[10px] font-black uppercase cursor-pointer">Rename: <span id="homeEditTextStatus" class="text-red-600">OFF</span></button>
+              <button type="button" onclick="toggleEditTextMode()" class="px-2.5 py-1 border-2 border-black bg-amber-200 hover:bg-amber-100 text-black text-[10px] font-black uppercase cursor-pointer">Edit Text: <span id="homeEditTextStatus" class="text-red-600">OFF</span></button>
+              <button type="button" onclick="resetAllTextOverrides()" class="px-2.5 py-1 border-2 border-black bg-red-200 hover:bg-red-100 text-red-900 text-[10px] font-black uppercase cursor-pointer">↺ Reset Text</button>
               <button type="button" onclick="exportPortalConfiguration()" class="px-2.5 py-1 border-2 border-black bg-cyan-200 hover:bg-cyan-100 text-black text-[10px] font-black uppercase cursor-pointer">💾 Export</button>
               <button type="button" onclick="lockTeacherMode()" class="px-2.5 py-1 border-2 border-black bg-red-500 hover:bg-red-400 text-white text-[10px] font-black uppercase cursor-pointer">Lock</button>
             </div>
@@ -669,7 +713,7 @@
             <h2 id="currentChapterTitle" class="text-xl sm:text-2xl font-black uppercase tracking-tight text-black dark:text-white" contenteditable="false" onblur="handleChapterTitleEdit(this.innerText)">Quadratic Functions</h2>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
-            <button type="button" id="teacherManageTabsBtn" onclick="openTeacherTabsModal()"
+            <button type="button" id="teacherManageTabsBtn" data-no-text-edit="true" onclick="openTeacherTabsModal()"
               class="hidden px-3 py-1.5 border-2 border-black dark:border-neutral-300 bg-amber-300 text-black font-mono-code text-xs font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_rgba(0,0,1)] hover:bg-amber-200 cursor-pointer flex items-center gap-1.5">
               <span>⚙️</span><span>UPLOAD FILES &amp; EDIT TABS</span>
             </button>
@@ -1023,10 +1067,10 @@
   </div>
 
   <!-- PASSWORD PIN MODAL -->
-  <div id="authModal" class="hidden fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-3 sm:p-4">
+  <div id="authModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-neutral-300 w-full max-w-sm shadow-[8px_8px_0px_0px_rgba(0,0,1)] p-5 flex flex-col font-mono-code">
       <h3 class="font-black text-sm uppercase tracking-tight mb-1 text-black dark:text-white">TEACHER AUTHENTICATION</h3>
-      <p class="text-[11px] text-gray-500 dark:text-neutral-400 mb-4">Enter master PIN to unlock text editing, file uploads &amp; tabs studio.</p>
+      <p class="text-[11px] text-gray-500 dark:text-neutral-400 mb-4">Enter master PIN to unlock universal text editing, file uploads &amp; tabs studio.</p>
       <input type="password" id="passwordInput" placeholder="Enter PIN"
         onkeydown="if(event.key === 'Enter') { event.target.blur(); verifyPassword(); }"
         class="border-2 border-black dark:border-neutral-400 p-2 text-sm bg-gray-50 dark:bg-neutral-800 text-black dark:text-white mb-4 focus:bg-white focus:outline-none" />
@@ -1038,7 +1082,7 @@
   </div>
 
   <!-- TEACHER TAB & RESOURCE MANAGEMENT MODAL -->
-  <div id="teacherTabsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+  <div id="teacherTabsModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-neutral-200 w-full max-w-2xl shadow-[8px_8px_0px_0px_rgba(0,0,1)] p-5 sm:p-6 flex flex-col font-mono-code max-h-[90vh]">
       <div class="flex items-center justify-between pb-3 border-b-2 border-black dark:border-neutral-700">
         <div>
@@ -1067,11 +1111,9 @@
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-4 left-4 bg-black text-white dark:bg-white dark:text-black font-mono-code text-xs px-4 py-2.5 border-2 border-white dark:border-black shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">
+  <div id="toast" data-no-text-edit="true" class="fixed bottom-4 left-4 bg-black text-white dark:bg-white dark:text-black font-mono-code text-xs px-4 py-2.5 border-2 border-white dark:border-black shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">
     Changes saved!
-  </div>
-
-  <!-- ================= FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC ================= -->
+  </div>  <!-- ================= FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
@@ -1130,10 +1172,11 @@
 
     const curriculumDocRef = doc(db, "portal", "curriculum");
 
-    window.syncChaptersToFirebase = async function(chaptersData) {
+    window.syncPortalToFirebase = async function(chaptersData, overridesData) {
       try {
         await setDoc(curriculumDocRef, {
           chapters: chaptersData,
+          textOverrides: overridesData || {},
           updatedAt: new Date().toISOString()
         });
       } catch (err) {
@@ -1148,11 +1191,14 @@
       if (snapshot.metadata && snapshot.metadata.hasPendingWrites) return;
       if (snapshot.exists()) {
         const data = snapshot.data();
-        if (data && Array.isArray(data.chapters) && data.chapters.length > 0) {
+        if (data && data.textOverrides && typeof window.applyRemoteTextOverrides === 'function') {
+          window.applyRemoteTextOverrides(data.textOverrides);
+        }
+        if (data && Array.isArray(data.chapters) && data.chapters.length > 0 && typeof window.applyRemoteChaptersUpdate === 'function') {
           window.applyRemoteChaptersUpdate(data.chapters);
         }
       } else if (typeof chapters !== 'undefined' && chapters.length > 0) {
-        window.syncChaptersToFirebase(chapters);
+        window.syncPortalToFirebase(chapters, typeof textOverrides !== 'undefined' ? textOverrides : {});
       }
     }, (error) => {
       console.error("Firestore listener error:", error);
@@ -1172,6 +1218,249 @@
     const FORMULA_SHEET_IMAGE_SRC = "IMG_00691fac-85d6-44d7-9a1a-2c5e7a45bedb.png";
     let currentStudent = null;
 
+    /* ================= UNIVERSAL "EDIT EVERY TEXT" ENGINE ================= */
+    let textOverrides = {};
+    let isScanningText = false;
+    let textScanTimer = null;
+    let textSyncDebounceTimer = null;
+    let portalMutationObserver = null;
+
+    function loadTextOverridesFromStorage() {
+      try {
+        const raw = localStorage.getItem('portal_text_overrides');
+        textOverrides = raw ? (JSON.parse(raw) || {}) : {};
+      } catch (e) {
+        textOverrides = {};
+      }
+    }
+
+    function saveTextOverridesToStorage(immediateSync = false) {
+      localStorage.setItem('portal_text_overrides', JSON.stringify(textOverrides));
+      clearTimeout(textSyncDebounceTimer);
+      if (immediateSync) {
+        if (typeof window.syncPortalToFirebase === 'function') {
+          window.syncPortalToFirebase(chapters, textOverrides);
+        }
+      } else {
+        textSyncDebounceTimer = setTimeout(() => {
+          if (typeof window.syncPortalToFirebase === 'function') {
+            window.syncPortalToFirebase(chapters, textOverrides);
+          }
+        }, 600);
+      }
+    }
+
+    window.applyRemoteTextOverrides = function(remoteOverrides) {
+      textOverrides = remoteOverrides || {};
+      localStorage.setItem('portal_text_overrides', JSON.stringify(textOverrides));
+      scanAndBindAllTextNodes();
+    };
+
+    function getDomTextKey(parentEl, defaultText) {
+      if (!parentEl) return `root::${defaultText}`;
+      const chapEl = parentEl.closest('[data-chapter-idx]');
+      if (chapEl) return `chapter_${chapEl.getAttribute('data-chapter-idx')}::${defaultText}`;
+      const tabEl = parentEl.closest('[data-tab-id]');
+      if (tabEl) return `tab_${tabEl.getAttribute('data-tab-id')}::${defaultText}`;
+
+      let parts = [];
+      let cur = parentEl;
+      while (cur && cur !== document.body && cur.nodeType === 1) {
+        if (cur.id) {
+          parts.unshift(`#${cur.id}`);
+          break;
+        }
+        let idx = 1;
+        let sib = cur.previousElementSibling;
+        while (sib) {
+          if (sib.tagName === cur.tagName) idx++;
+          sib = sib.previousElementSibling;
+        }
+        parts.unshift(`${cur.tagName.toLowerCase()}:nth-of-type(${idx})`);
+        cur = cur.parentElement;
+      }
+      return `${parts.join('>')}::${defaultText}`;
+    }
+
+    function bindEditableSpanEvents(span) {
+      if (span.dataset.eventsBound === 'true') return;
+      span.dataset.eventsBound = 'true';
+
+      span.addEventListener('keydown', (e) => {
+        if (!isEditingText) return;
+        if (e.key === 'Enter' && !e.shiftKey) {
+          const isBlockParagraph = ['P', 'DIV', 'TEXTAREA'].includes(span.parentElement?.tagName) && span.textContent.length > 60;
+          if (!isBlockParagraph) {
+            e.preventDefault();
+            span.blur();
+          }
+        }
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          span.blur();
+        }
+      });
+
+      span.addEventListener('input', () => {
+        if (!isEditingText) return;
+        const key = span.dataset.textKey;
+        const newVal = span.textContent;
+        if (key) {
+          textOverrides[key] = newVal;
+          syncDynamicEntityFromSpan(span, newVal);
+          saveTextOverridesToStorage(false);
+        }
+      });
+
+      span.addEventListener('blur', () => {
+        if (!isEditingText) return;
+        const key = span.dataset.textKey;
+        const newVal = span.textContent;
+        if (key) {
+          textOverrides[key] = newVal;
+          syncDynamicEntityFromSpan(span, newVal);
+          saveTextOverridesToStorage(true);
+          localStorage.setItem('portal_custom_chapters', JSON.stringify(chapters));
+          showToast('✏️ Text saved & synced to all devices!');
+        }
+      });
+    }
+
+    function syncDynamicEntityFromSpan(span, newVal) {
+      const chapEl = span.closest('[data-chapter-idx]');
+      if (chapEl) {
+        const idx = parseInt(chapEl.getAttribute('data-chapter-idx'), 10);
+        if (!isNaN(idx) && chapters[idx] && span.dataset.chapterField === 'title') {
+          chapters[idx].title = newVal.trim() || chapters[idx].title;
+          if (currentChapterIndex === idx) {
+            const chTitle = document.getElementById('currentChapterTitle');
+            const pTitle = document.getElementById('pinnedChapterTitle');
+            if (chTitle && !chTitle.contains(span)) chTitle.textContent = chapters[idx].title;
+            if (pTitle && !pTitle.contains(span)) pTitle.textContent = chapters[idx].title;
+          }
+        }
+      }
+      if (span.closest('#currentChapterTitle') && currentChapterIndex !== null && chapters[currentChapterIndex]) {
+        chapters[currentChapterIndex].title = newVal.trim() || chapters[currentChapterIndex].title;
+        const pTitle = document.getElementById('pinnedChapterTitle');
+        if (pTitle) pTitle.textContent = chapters[currentChapterIndex].title;
+      }
+      const tabEl = span.closest('[data-tab-id]');
+      if (tabEl && currentChapterIndex !== null && chapters[currentChapterIndex]) {
+        const tId = tabEl.getAttribute('data-tab-id');
+        const tabObj = chapters[currentChapterIndex].tabs.find(t => t.id === tId);
+        if (tabObj && span.dataset.tabField === 'title') {
+          tabObj.title = newVal.trim() || tabObj.title;
+        }
+      }
+    }
+
+    function scanAndBindAllTextNodes() {
+      if (isScanningText) return;
+      isScanningText = true;
+      try {
+        const skipTags = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'IFRAME', 'VIDEO', 'CANVAS', 'IMG', 'SVG']);
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parent = node.parentElement;
+            if (!parent) return NodeFilter.FILTER_REJECT;
+            if (skipTags.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
+            if (parent.closest('[data-no-text-edit="true"]')) return NodeFilter.FILTER_REJECT;
+            if (parent.dataset && parent.dataset.editableText === 'true') return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const nodesToWrap = [];
+        let n;
+        while ((n = walker.nextNode())) {
+          nodesToWrap.push(n);
+        }
+
+        nodesToWrap.forEach(textNode => {
+          const parent = textNode.parentElement;
+          if (!parent) return;
+          const rawText = textNode.nodeValue;
+          const trimmedKeyPart = rawText.trim();
+          const key = getDomTextKey(parent, trimmedKeyPart);
+
+          const span = document.createElement('span');
+          span.dataset.editableText = 'true';
+          span.dataset.defaultText = rawText;
+          span.dataset.textKey = key;
+
+          if (parent.dataset.chapterField) span.dataset.chapterField = parent.dataset.chapterField;
+          if (parent.dataset.tabField) span.dataset.tabField = parent.dataset.tabField;
+
+          if (Object.prototype.hasOwnProperty.call(textOverrides, key)) {
+            span.textContent = textOverrides[key];
+          } else {
+            span.textContent = rawText;
+          }
+
+          span.contentEditable = isEditingText ? 'true' : 'false';
+          bindEditableSpanEvents(span);
+          parent.replaceChild(span, textNode);
+        });
+
+        document.querySelectorAll('[data-editable-text="true"]').forEach(span => {
+          const key = span.dataset.textKey;
+          if (document.activeElement !== span && key && Object.prototype.hasOwnProperty.call(textOverrides, key)) {
+            if (span.textContent !== textOverrides[key]) {
+              span.textContent = textOverrides[key];
+            }
+          }
+          span.contentEditable = isEditingText ? 'true' : 'false';
+          bindEditableSpanEvents(span);
+        });
+      } finally {
+        isScanningText = false;
+      }
+    }
+
+    function scheduleTextScan() {
+      clearTimeout(textScanTimer);
+      textScanTimer = setTimeout(() => scanAndBindAllTextNodes(), 35);
+    }
+
+    function initUniversalTextObserver() {
+      if (portalMutationObserver) portalMutationObserver.disconnect();
+      portalMutationObserver = new MutationObserver(() => {
+        if (!isScanningText) scheduleTextScan();
+      });
+      portalMutationObserver.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+    }
+
+    // Intercept clicks on buttons, links, and sidebar items while Edit Every Text Mode is ON
+    document.addEventListener('click', (e) => {
+      if (!isEditingText) return;
+      if (e.target.closest('[data-no-text-edit="true"]')) return;
+      const editableSpan = e.target.closest('[data-editable-text="true"]');
+      if (editableSpan) {
+        e.preventDefault();
+        e.stopPropagation();
+        editableSpan.focus();
+      }
+    }, true);
+
+    function resetAllTextOverrides() {
+      if (!isTeacherUnlocked) return;
+      if (!confirm("Reset ALL custom edited text across the entire portal back to original defaults?")) return;
+      textOverrides = {};
+      localStorage.removeItem('portal_text_overrides');
+      document.querySelectorAll('[data-editable-text="true"]').forEach(span => {
+        if (span.dataset.defaultText !== undefined) {
+          span.textContent = span.dataset.defaultText;
+        }
+      });
+      saveTextOverridesToStorage(true);
+      showToast('↺ All text restored to original defaults & synced!');
+    }
+
     /* ================= RACE-CONDITION-FREE YOUTUBE IFRAME API CONTROLLER ================= */
     let currentPlaybackSpeed = 1;
     let ytPlayers = { main: null, splitLeft: null, splitRight: null };
@@ -1185,7 +1474,6 @@
       });
     };
 
-    // Load YouTube IFrame API AFTER window.onYouTubeIframeAPIReady is defined
     (function loadYouTubeApiScript() {
       if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
         const tag = document.createElement('script');
@@ -2283,7 +2571,11 @@
 
     function generateNewMotivationQuote() {
       const quoteEl = document.getElementById('dailyMotivationQuote');
-      if (quoteEl) quoteEl.textContent = `"${MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]}"`;
+      if (quoteEl) {
+        quoteEl.innerHTML = '';
+        quoteEl.textContent = `"${MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]}"`;
+        scheduleTextScan();
+      }
       showToast("Mindset Refreshed!");
     }
 
@@ -2303,7 +2595,11 @@
         localStorage.setItem('portal_last_study_date', today);
         localStorage.setItem('portal_streak_count', streakCount.toString());
       }
-      if (streakText) streakText.textContent = `${streakCount} DAY${streakCount > 1 ? 'S' : ''}`;
+      if (streakText) {
+        streakText.innerHTML = '';
+        streakText.textContent = `${streakCount} DAY${streakCount > 1 ? 'S' : ''}`;
+        scheduleTextScan();
+      }
     }
 
     /* ================= DARK MODE & FORMULA DRAWER ================= */
@@ -2438,6 +2734,7 @@
         chip.innerHTML = `<span class="text-white bg-black px-1 py-0.5 rounded text-[10px]">${formatTimestampDisplay(stamp.time)}</span><span>${stamp.label}</span>`;
         container.appendChild(chip);
       });
+      scheduleTextScan();
     }
 
     function updateWorksheetToolbar(tab) {
@@ -2452,10 +2749,14 @@
         const fileUrl = tab.url.trim();
         toolbar.classList.remove('hidden');
         toolbar.classList.add('flex');
-        if (title) title.textContent = `${tab.title} READY TO PRINT / EXPORT`;
+        if (title) {
+          title.innerHTML = '';
+          title.textContent = `${tab.title} READY TO PRINT / EXPORT`;
+        }
         downloadBtn.href = fileUrl;
         downloadBtn.setAttribute('download', decodeURIComponent(fileUrl.split('/').pop().split('?')[0]) || 'worksheet.pdf');
         printBtn.href = fileUrl;
+        scheduleTextScan();
       } else {
         toolbar.classList.add('hidden');
         toolbar.classList.remove('flex');
@@ -2500,6 +2801,7 @@
         if (toggleBtn) toggleBtn.textContent = "🔐 Teacher Login (Master Access)";
         setTimeout(() => document.getElementById('studentPasscodeInput')?.focus(), 50);
       }
+      scheduleTextScan();
     }
 
     function verifyGateTeacherPin() {
@@ -2571,6 +2873,7 @@
       updateProgressDisplay();
       updateDynamicWhatsAppLinks();
       checkLastLessonResume();
+      scheduleTextScan();
       showToast(`Welcome back, ${student.name}!`);
     }
 
@@ -2591,13 +2894,11 @@
       currentPlaybackSpeed = speed;
       const ytSpeed = Math.min(speed, 2);
 
-      // 1. Update HTML5 <video> players
       ['activeMediaVideo', 'splitLeftVideo', 'splitRightVideo'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.playbackRate = speed;
       });
 
-      // 2. Update YouTube players (both YT.Player API & postMessage)
       ['main', 'splitLeft', 'splitRight'].forEach(slot => {
         if (ytPlayers[slot] && typeof ytPlayers[slot].setPlaybackRate === 'function') {
           try { ytPlayers[slot].setPlaybackRate(ytSpeed); } catch (e) {}
@@ -2608,7 +2909,6 @@
         }
       });
 
-      // 3. Highlight active speed button & dropdown
       const isMainYouTube = Boolean(ytCurrentVideoIds.main);
       const uiSpeed = (isMainYouTube && speed > 2) ? 2 : speed;
 
@@ -2664,10 +2964,12 @@
       const completed = isTabCompleted(activeTabId);
       checkbox.checked = completed;
       if (statusTag) {
+        statusTag.innerHTML = '';
         statusTag.textContent = completed ? "COMPLETED ✅" : "NOT COMPLETED";
         statusTag.className = completed
           ? "text-[10px] font-bold px-2 py-0.5 border border-emerald-600 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 uppercase"
           : "text-[10px] font-bold px-2 py-0.5 border border-black dark:border-neutral-600 bg-gray-100 dark:bg-neutral-800 text-gray-600 dark:text-neutral-400 uppercase";
+        scheduleTextScan();
       }
     }
 
@@ -2681,8 +2983,15 @@
       const percentageText = document.getElementById('overallPercentageText');
       const countText = document.getElementById('completedItemsCountText');
       if (progressBar) progressBar.style.width = `${percentage}%`;
-      if (percentageText) percentageText.textContent = `${percentage}% COMPLETE`;
-      if (countText) countText.textContent = `${completedCount} of ${totalTabs} lessons completed`;
+      if (percentageText) {
+        percentageText.innerHTML = '';
+        percentageText.textContent = `${percentage}% COMPLETE`;
+      }
+      if (countText) {
+        countText.innerHTML = '';
+        countText.textContent = `${completedCount} of ${totalTabs} lessons completed`;
+      }
+      scheduleTextScan();
     }
 
     function recordLastLesson(chapIdx, tabId) {
@@ -2700,8 +3009,10 @@
         const record = JSON.parse(raw);
         const ch = chapters[record.chapterIndex];
         if (ch) {
+          resumeLabel.innerHTML = '';
           resumeLabel.textContent = `CHAPTER ${ch.id} - ${ch.title}`;
           resumeCard.classList.remove('hidden');
+          scheduleTextScan();
         }
       } catch (e) { resumeCard.classList.add('hidden'); }
     }
@@ -2845,6 +3156,7 @@
     function initData() {
       initDarkMode();
       initPWA();
+      loadTextOverridesFromStorage();
 
       const storedChapters = localStorage.getItem('portal_custom_chapters');
       if (storedChapters) {
@@ -2860,12 +3172,14 @@
       initUnifiedCanvas('split');
       checkAndUpdateDailyStreak();
       loadHomepageGuideVideo();
+      scanAndBindAllTextNodes();
+      initUniversalTextObserver();
     }
 
     function saveChaptersToStorage() {
       localStorage.setItem('portal_custom_chapters', JSON.stringify(chapters));
-      if (typeof window.syncChaptersToFirebase === 'function') {
-        window.syncChaptersToFirebase(chapters);
+      if (typeof window.syncPortalToFirebase === 'function') {
+        window.syncPortalToFirebase(chapters, textOverrides);
       }
     }
 
@@ -2884,8 +3198,8 @@
           const ch = chapters[currentChapterIndex];
           const chTitle = document.getElementById('currentChapterTitle');
           const pTitle = document.getElementById('pinnedChapterTitle');
-          if (chTitle) chTitle.textContent = ch.title;
-          if (pTitle) pTitle.textContent = ch.title;
+          if (chTitle) { chTitle.innerHTML = ''; chTitle.textContent = ch.title; }
+          if (pTitle) { pTitle.innerHTML = ''; pTitle.textContent = ch.title; }
 
           if (!ch.tabs.some(t => t.id === activeTabId)) {
             activeTabId = ch.tabs.length > 0 ? ch.tabs[0].id : null;
@@ -2896,6 +3210,7 @@
           if (isSplitScreenActive) setupSplitScreenPanes();
         }
       }
+      scheduleTextScan();
     };
 
     function selectHomeView() {
@@ -2911,8 +3226,8 @@
 
       const badge = document.getElementById('pinnedChapterBadge');
       const title = document.getElementById('pinnedChapterTitle');
-      if (badge) badge.textContent = 'HOME';
-      if (title) title.textContent = currentStudent ? `WELCOME ${currentStudent.name.toUpperCase()}` : 'WELCOME';
+      if (badge) { badge.innerHTML = ''; badge.textContent = 'HOME'; }
+      if (title) { title.innerHTML = ''; title.textContent = currentStudent ? `WELCOME ${currentStudent.name.toUpperCase()}` : 'WELCOME'; }
 
       const homeBtn = document.getElementById('sidebarHomeBtn');
       if (homeBtn) {
@@ -2925,6 +3240,7 @@
       updateDynamicWhatsAppLinks();
       checkLastLessonResume();
       loadHomepageGuideVideo();
+      scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2949,10 +3265,11 @@
       const pTitle = document.getElementById('pinnedChapterTitle');
       const chIndex = document.getElementById('currentChapterIndexText');
       const chTitle = document.getElementById('currentChapterTitle');
-      if (badge) badge.textContent = `CH ${ch.id}`;
-      if (pTitle) pTitle.textContent = ch.title;
-      if (chIndex) chIndex.textContent = `CHAPTER ${ch.id}`;
+      if (badge) { badge.innerHTML = ''; badge.textContent = `CH ${ch.id}`; }
+      if (pTitle) { pTitle.innerHTML = ''; pTitle.textContent = ch.title; }
+      if (chIndex) { chIndex.innerHTML = ''; chIndex.textContent = `CHAPTER ${ch.id}`; }
       if (chTitle) {
+        chTitle.innerHTML = '';
         chTitle.textContent = ch.title;
         chTitle.contentEditable = isEditingText ? "true" : "false";
       }
@@ -2964,6 +3281,7 @@
       updateTabCheckboxUI();
       updateDynamicWhatsAppLinks();
       if (isSplitScreenActive) setupSplitScreenPanes();
+      scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2979,14 +3297,18 @@
         visibleCount++;
         const isCurrent = currentChapterIndex === idx;
         const item = document.createElement('div');
+        item.setAttribute('data-chapter-idx', idx);
         item.className = `w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-mono-code transition-colors cursor-pointer ${
           isCurrent ? 'bg-black text-white dark:bg-neutral-200 dark:text-black font-bold' : 'text-gray-800 dark:text-neutral-300 hover:bg-gray-100 dark:hover:bg-neutral-800'
         }`;
-        item.onclick = () => selectChapter(idx);
+        item.onclick = () => {
+          if (isEditingText) return;
+          selectChapter(idx);
+        };
         item.innerHTML = `
           <div class="flex items-center gap-2 truncate min-w-0 flex-1 mr-2">
             <span class="opacity-70 font-bold shrink-0">${ch.id}</span>
-            <span class="truncate">${ch.title}</span>
+            <span class="truncate" data-chapter-field="title">${ch.title}</span>
           </div>
           <span class="text-xs ${isCurrent ? 'text-white dark:text-black' : 'text-gray-400 dark:text-neutral-500'}">→</span>
         `;
@@ -2994,7 +3316,11 @@
       });
 
       const countEl = document.getElementById('activeChapterCount');
-      if (countEl) countEl.textContent = `${visibleCount} TOPICS`;
+      if (countEl) {
+        countEl.innerHTML = '';
+        countEl.textContent = `${visibleCount} TOPICS`;
+      }
+      scheduleTextScan();
     }
 
     function filterChapters(query) { renderChapterNav(query); }
@@ -3012,13 +3338,18 @@
         const isDone = isTabCompleted(tab.id);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.onclick = () => switchTab(tab.id);
+        btn.setAttribute('data-tab-id', tab.id);
+        btn.onclick = () => {
+          if (isEditingText) return;
+          switchTab(tab.id);
+        };
         btn.className = `tab-btn px-3 sm:px-4 py-2 border-2 border-black dark:border-neutral-400 font-mono-code text-xs sm:text-sm font-bold uppercase transition shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex items-center gap-1.5 cursor-pointer ${
           isActive ? 'bg-black text-white dark:bg-white dark:text-black' : 'bg-white dark:bg-neutral-800 text-black dark:text-white hover:bg-gray-200'
         }`;
-        btn.innerHTML = `<span>${tab.title}</span>${isDone ? '<span class="text-emerald-400 font-black">✓</span>' : ''}`;
+        btn.innerHTML = `<span data-tab-field="title">${tab.title}</span>${isDone ? '<span class="text-emerald-400 font-black">✓</span>' : ''}`;
         tabsBar.appendChild(btn);
       });
+      scheduleTextScan();
     }
 
     function switchTab(tabId) {
@@ -3119,6 +3450,7 @@
 
       renderVideoTimestamps();
       updateWorksheetToolbar(tab);
+      scheduleTextScan();
     }
 
     function toggleSidebar() {
@@ -3126,7 +3458,11 @@
       const btnText = document.getElementById('sidebarBtnText');
       if (!sidebar) return;
       const isCollapsed = sidebar.classList.toggle('collapsed');
-      if (btnText) btnText.textContent = isCollapsed ? "MENU" : "HIDE";
+      if (btnText) {
+        btnText.innerHTML = '';
+        btnText.textContent = isCollapsed ? "MENU" : "HIDE";
+        scheduleTextScan();
+      }
     }
 
     async function toggleMediaFullscreen() {
@@ -3212,16 +3548,19 @@
       if (teacherAuthBtn) teacherAuthBtn.textContent = "TEACHER LOGOUT";
       const editTextToggle = document.getElementById('editTextToggle');
       if (editTextToggle) { editTextToggle.classList.remove('hidden'); editTextToggle.classList.add('flex'); }
+      const resetTextHeaderBtn = document.getElementById('resetTextHeaderBtn');
+      if (resetTextHeaderBtn) { resetTextHeaderBtn.classList.remove('hidden'); resetTextHeaderBtn.classList.add('flex'); }
       document.getElementById('teacherAddChapterBar')?.classList.remove('hidden');
       const teacherExportBtn = document.getElementById('teacherExportBtn');
       if (teacherExportBtn) { teacherExportBtn.classList.remove('hidden'); teacherExportBtn.classList.add('flex'); }
       document.getElementById('teacherManageTabsBtn')?.classList.remove('hidden');
       document.getElementById('teacherActiveIndicator')?.classList.remove('hidden');
 
-      showToast('Teacher master mode unlocked! File upload & live cloud sync active.');
+      showToast('Teacher master mode unlocked! Click "Edit Text" to edit any word on screen.');
     }
 
     function lockTeacherMode() {
+      if (isEditingText) toggleEditTextMode();
       isTeacherUnlocked = false;
       isEditingText = false;
 
@@ -3234,11 +3573,12 @@
       const homeSubtext = document.getElementById('homeTeacherSubtext');
       if (homeBadge) homeBadge.textContent = "🔐";
       if (homeHeading) homeHeading.textContent = "TEACHER QUICK LOGIN";
-      if (homeSubtext) homeSubtext.textContent = "Enter Master PIN directly to unlock chapters, tabs, file uploads & title editing";
+      if (homeSubtext) homeSubtext.textContent = "Enter Master PIN directly to unlock chapters, tabs, file uploads & edit every word";
 
       const teacherAuthBtn = document.getElementById('teacherAuthBtn');
       if (teacherAuthBtn) teacherAuthBtn.textContent = "TEACHER LOGIN";
       document.getElementById('editTextToggle')?.classList.add('hidden');
+      document.getElementById('resetTextHeaderBtn')?.classList.add('hidden');
       const editTextStatus = document.getElementById('editTextStatus');
       const homeEditTextStatus = document.getElementById('homeEditTextStatus');
       if (editTextStatus) { editTextStatus.textContent = "OFF"; editTextStatus.className = "text-red-600 font-black"; }
@@ -3258,19 +3598,23 @@
       isEditingText = !isEditingText;
       const status = document.getElementById('editTextStatus');
       const homeStatus = document.getElementById('homeEditTextStatus');
-      const chTitle = document.getElementById('currentChapterTitle');
+      const banner = document.getElementById('universalEditBanner');
+
+      document.body.classList.toggle('universal-edit-active', isEditingText);
+      scanAndBindAllTextNodes();
 
       if (isEditingText) {
-        if (status) { status.textContent = "ON"; status.className = "text-emerald-500 font-black"; }
+        if (banner) { banner.classList.remove('hidden'); banner.classList.add('flex'); }
+        if (status) { status.textContent = "ON"; status.className = "text-emerald-600 font-black"; }
         if (homeStatus) { homeStatus.textContent = "ON"; homeStatus.className = "text-emerald-700 font-black"; }
-        if (chTitle) chTitle.contentEditable = "true";
-        showToast('Text Editing ON: Click chapter titles to rename them!');
+        showToast('✏️ Universal Text Edit ON: Click ANY word or letter on screen to edit!');
       } else {
+        if (banner) { banner.classList.add('hidden'); banner.classList.remove('flex'); }
         if (status) { status.textContent = "OFF"; status.className = "text-red-600 font-black"; }
         if (homeStatus) { homeStatus.textContent = "OFF"; homeStatus.className = "text-red-600"; }
-        if (chTitle) chTitle.contentEditable = "false";
         saveChaptersToStorage();
-        showToast('Text Editing OFF. All title changes synced!');
+        saveTextOverridesToStorage(true);
+        showToast('✓ Text Editing OFF. All edits saved & synced!');
       }
     }
 
@@ -3545,14 +3889,15 @@
     }
 
     function exportPortalConfiguration() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(chapters, null, 2));
+      const payload = { chapters, textOverrides };
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
       const a = document.createElement('a');
       a.setAttribute("href", dataStr);
-      a.setAttribute("download", `ExcelMath_Curriculum_${new Date().toISOString().slice(0,10)}.json`);
+      a.setAttribute("download", `ExcelMath_Portal_${new Date().toISOString().slice(0,10)}.json`);
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast('Curriculum JSON configuration exported!');
+      showToast('Curriculum & custom text JSON exported!');
     }
 
     function showToast(msg) {
