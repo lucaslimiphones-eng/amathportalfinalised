@@ -23,6 +23,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
+  <!-- PDF.js & jsPDF for Direct-on-Worksheet Annotation & Multi-Page PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Desmos Interactive Graphing Calculator API -->
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
   <style>
     * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
     input, textarea, [contenteditable="true"] { -webkit-user-select: text !important; user-select: text !important; }
@@ -66,12 +78,13 @@
       border-right-width: 0px !important; opacity: 0; pointer-events: none;
     }
 
-    #formulaDrawer, #scratchpadDrawer {
+    #formulaDrawer, #scratchpadDrawer, #graphDrawer {
       width: 0px;
       transition: width 0.3s ease, min-width 0.3s ease, border-left-width 0.2s ease;
       overflow: hidden;
     }
     #formulaDrawer.open { width: 440px; min-width: 440px; }
+    #graphDrawer.open { width: 520px; min-width: 520px; max-width: 92vw; }
     #scratchpadDrawer.open.size-standard { width: 550px; min-width: 550px; }
     #scratchpadDrawer.open.size-wide { width: 850px; min-width: 850px; max-width: 90vw; }
     #scratchpadDrawer.open.size-full {
@@ -79,13 +92,13 @@
     }
 
     @media (max-width: 768px) {
-      #formulaDrawer.open, #scratchpadDrawer.open {
+      #formulaDrawer.open, #scratchpadDrawer.open, #graphDrawer.open {
         width: 100vw !important; min-width: 100vw !important;
         position: fixed; right: 0; top: 3.5rem; bottom: 0; z-index: 45;
       }
     }
 
-    #scratchpadCanvas, #splitScratchCanvas { touch-action: none; cursor: crosshair; }
+    #scratchpadCanvas, #splitScratchCanvas, #pdfInkCanvas { touch-action: none; cursor: crosshair; }
 
     .math-grid {
       background-size: 24px 24px !important;
@@ -303,6 +316,12 @@
         <span class="hidden md:inline">CANVAS</span>
       </button>
 
+      <button type="button" id="graphToggleBtn" onclick="toggleGraphDrawer()" title="Interactive Graphing Calculator (Desmos)"
+        class="flex items-center gap-1 bg-purple-300 hover:bg-purple-400 text-black px-2 sm:px-2.5 py-1 sm:py-1.5 border-2 border-black font-mono-code text-xs font-bold uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
+        <span>📈</span>
+        <span class="hidden md:inline">GRAPH</span>
+      </button>
+
       <button type="button" id="formulaToggleBtn" onclick="toggleFormulaDrawer()" title="Official SEAB Formulas"
         class="flex items-center gap-1 bg-amber-300 hover:bg-amber-400 text-black px-2 sm:px-2.5 py-1 sm:py-1.5 border-2 border-black font-mono-code text-xs font-bold uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
         <span>📐</span>
@@ -420,7 +439,7 @@
               <span id="homeTeacherBadgeIcon" class="text-2xl shrink-0">🔐</span>
               <div class="min-w-0">
                 <span id="homeTeacherHeading" class="text-xs font-black uppercase text-black dark:text-white block">TEACHER QUICK LOGIN</span>
-                <span id="homeTeacherSubtext" class="text-[10px] text-gray-600 dark:text-neutral-400 block">Enter Master PIN directly to unlock chapters, tabs, file uploads &amp; edit every word</span>
+                <span id="homeTeacherSubtext" class="text-[10px] text-gray-600 dark:text-neutral-400 block">Enter Master PIN directly to unlock chapters, tabs, file uploads &amp; live student telemetry</span>
               </div>
             </div>
 
@@ -438,6 +457,23 @@
               <button type="button" onclick="exportPortalConfiguration()" class="px-2.5 py-1 border-2 border-black bg-cyan-200 hover:bg-cyan-100 text-black text-[10px] font-black uppercase cursor-pointer">💾 Export</button>
               <button type="button" onclick="lockTeacherMode()" class="px-2.5 py-1 border-2 border-black bg-red-500 hover:bg-red-400 text-white text-[10px] font-black uppercase cursor-pointer">Lock</button>
             </div>
+          </div>
+
+          <!-- FEATURE #4: LIVE CLOUD-SYNCED TEACHER COMMAND CENTER (VISIBLE WHEN TEACHER LOGS IN) -->
+          <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full border-4 border-black dark:border-emerald-400 bg-white dark:bg-neutral-900 p-4 sm:p-5 shadow-[5px_5px_0px_0px_rgba(0,0,1)] font-mono-code mb-6 text-left">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-black dark:border-neutral-700">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">📊</span>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-black uppercase text-black dark:text-white tracking-wider">LIVE STUDENT COMMAND CENTER</h3>
+                  <p class="text-[10px] text-gray-500 dark:text-neutral-400 uppercase font-bold">Real-Time Cloud Telemetry: Progress, Streaks, Lockdown Minutes &amp; Last Active Topic</p>
+                </div>
+              </div>
+              <span class="text-[10px] font-black bg-emerald-400 text-black px-2 py-0.5 border border-black uppercase flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-black animate-ping"></span> LIVE FIRESTORE SYNC
+              </span>
+            </div>
+            <div id="teacherStudentTelemetryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
           </div>
 
           <!-- Installation Banner -->
@@ -590,12 +626,73 @@
               <span class="text-2xl">🖨️</span>
               <div>
                 <span class="text-xs font-black uppercase text-black dark:text-amber-200 block" id="worksheetToolbarTitle">PRACTICE WORKSHEET READY</span>
-                <span class="text-[11px] text-gray-700 dark:text-neutral-300">Download or open in external apps to print and mark up.</span>
+                <span class="text-[11px] text-gray-700 dark:text-neutral-300">Write directly on the PDF on your iPad or download to print.</span>
               </div>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" id="toggleAnnotateWorksheetBtn" onclick="toggleDirectWorksheetAnnotator()"
+                class="px-3 py-1.5 bg-cyan-300 hover:bg-cyan-200 text-black border-2 border-black text-xs font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex items-center gap-1.5 cursor-pointer">
+                <span>🖊️</span><span id="annotateWorksheetBtnLabel">ANNOTATE ON WORKSHEET</span>
+              </button>
               <a id="worksheetDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="px-3 py-1.5 bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black border-2 border-black text-xs font-bold uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex items-center gap-1.5 cursor-pointer"><span>📥</span><span>DOWNLOAD FILE</span></a>
               <a id="worksheetOpenPrintBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-white hover:bg-gray-100 text-black dark:bg-neutral-800 dark:text-white border-2 border-black text-xs font-bold uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex items-center gap-1.5 cursor-pointer"><span>↗️</span><span>OPEN / PRINT</span></a>
+            </div>
+          </div>
+
+          <!-- FEATURE #1: DIRECT-ON-WORKSHEET STYLUS ANNOTATOR & MULTI-PAGE PDF EXPORTER -->
+          <div id="worksheetAnnotatorSection" data-no-text-edit="true" class="hidden border-4 border-black dark:border-cyan-400 bg-neutral-900 text-white shadow-[5px_5px_0px_0px_rgba(0,0,1)] flex-col overflow-hidden font-mono-code">
+            <div class="p-2.5 sm:p-3 bg-cyan-300 text-black border-b-2 border-black flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🖊️</span>
+                <div>
+                  <h4 class="text-xs font-black uppercase">DIRECT-ON-WORKSHEET STYLUS ANNOTATOR</h4>
+                  <span id="pdfPageStatusLabel" class="text-[10px] font-bold uppercase block text-neutral-800">Page 1 of 1 • Write directly underneath each question</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <label class="px-2.5 py-1 bg-white hover:bg-gray-100 text-black border-2 border-black text-[10px] font-black uppercase cursor-pointer">
+                  <span>📂 Load Local PDF/Img</span>
+                  <input type="file" accept="application/pdf,image/*" class="hidden" onchange="loadLocalFileIntoAnnotator(this)" />
+                </label>
+                <button type="button" onclick="exportAnnotatedWorksheetPDF()" class="px-3 py-1 bg-emerald-400 hover:bg-emerald-300 text-black border-2 border-black text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
+                  📄 EXPORT ANNOTATED PDF
+                </button>
+                <button type="button" onclick="toggleDirectWorksheetAnnotator(false)" class="px-2.5 py-1 bg-black text-white text-[10px] font-black uppercase cursor-pointer">✕ Close</button>
+              </div>
+            </div>
+
+            <!-- Annotation Toolbar -->
+            <div class="p-2.5 bg-neutral-800 border-b border-neutral-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" onclick="setPdfAnnotatorTool('pen')" id="pdfToolPenBtn" class="px-2.5 py-1 bg-emerald-500 text-black font-black uppercase rounded text-[11px]">✏️ PEN</button>
+                <button type="button" onclick="setPdfAnnotatorTool('eraser')" id="pdfToolEraserBtn" class="px-2.5 py-1 bg-neutral-700 hover:bg-neutral-600 text-white font-black uppercase rounded text-[11px]">🧹 ERASER</button>
+                <button type="button" onclick="undoPdfAnnotation()" class="px-2 py-1 bg-neutral-700 hover:bg-neutral-600 text-white font-bold uppercase rounded text-[11px]">↩ UNDO</button>
+                <button type="button" onclick="clearCurrentPdfPageInk()" class="px-2 py-1 bg-red-600 hover:bg-red-700 text-white font-bold uppercase rounded text-[11px]">CLEAR PAGE</button>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] text-gray-400 font-bold">INK:</span>
+                <button type="button" onclick="setPdfAnnotatorColor('#2563eb')" class="w-5 h-5 rounded-full bg-blue-600 border-2 border-white"></button>
+                <button type="button" onclick="setPdfAnnotatorColor('#dc2626')" class="w-5 h-5 rounded-full bg-red-600 border-2 border-white"></button>
+                <button type="button" onclick="setPdfAnnotatorColor('#059669')" class="w-5 h-5 rounded-full bg-emerald-600 border-2 border-white"></button>
+                <button type="button" onclick="setPdfAnnotatorColor('#111827')" class="w-5 h-5 rounded-full bg-gray-900 border-2 border-white"></button>
+                <input type="range" id="pdfPenSizeSlider" min="1" max="30" value="3" oninput="pdfAnnotatorState.penSize = parseInt(this.value,10)" class="w-16 accent-emerald-400 ml-1" />
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="changePdfAnnotatorPage(-1)" class="px-2 py-1 bg-neutral-700 hover:bg-neutral-600 text-white font-black rounded text-[11px]">◀ PREV</button>
+                <span id="pdfPageIndicatorBadge" class="px-2 py-1 bg-black border border-neutral-600 text-emerald-400 font-black text-[11px]">1 / 1</span>
+                <button type="button" onclick="changePdfAnnotatorPage(1)" class="px-2 py-1 bg-neutral-700 hover:bg-neutral-600 text-white font-black rounded text-[11px]">NEXT ▶</button>
+                <button type="button" onclick="addBlankAnnotatorPage()" class="px-2 py-1 bg-amber-300 text-black font-black rounded text-[11px]">+ PAGE</button>
+              </div>
+            </div>
+
+            <!-- Interactive Layered Worksheet Canvas -->
+            <div class="bg-neutral-950 p-3 sm:p-5 overflow-auto max-h-[75vh] flex justify-center">
+              <div id="pdfCanvasStack" class="relative bg-white shadow-2xl border-2 border-neutral-600 inline-block">
+                <canvas id="pdfBgCanvas" class="block pointer-events-none"></canvas>
+                <canvas id="pdfInkCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+              </div>
             </div>
           </div>
 
@@ -663,7 +760,6 @@
           </div>
 
           <div id="splitGridWrapper" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- LEFT PANE -->
             <div id="splitLeftPaneContainer" class="bg-white dark:bg-neutral-900 border-2 border-black dark:border-neutral-700 shadow-[3px_3px_0px_0px_rgba(0,0,1)] flex flex-col h-[700px] overflow-hidden transition-all">
               <div class="p-2.5 bg-neutral-800 text-white flex items-center justify-between text-xs font-bold shrink-0">
                 <div class="flex items-center gap-2 min-w-0">
@@ -683,7 +779,6 @@
               </div>
             </div>
 
-            <!-- RIGHT PANE -->
             <div id="splitRightPaneContainer" class="bg-white dark:bg-neutral-900 border-2 border-black dark:border-neutral-700 shadow-[3px_3px_0px_0px_rgba(0,0,1)] flex flex-col h-[700px] overflow-hidden transition-all">
               <div class="p-2.5 bg-neutral-800 text-white flex items-center justify-between text-xs font-bold shrink-0">
                 <div class="flex items-center gap-2 min-w-0">
@@ -830,6 +925,32 @@
       </div>
     </aside>
 
+    <!-- FEATURE #2: INTERACTIVE GRAPHING CALCULATOR DRAWER (DESMOS) -->
+    <aside id="graphDrawer" data-no-text-edit="true" class="bg-neutral-900 border-l-2 border-black dark:border-neutral-700 flex flex-col shrink-0 z-30 sticky top-14 sm:top-16 h-[calc(100vh-3.5rem)] sm:h-[calc(100vh-4rem)] transition-all">
+      <div class="p-3 bg-purple-300 text-black border-b-2 border-black flex items-center justify-between shrink-0 font-mono-code">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-base">📈</span>
+          <div class="truncate">
+            <h3 class="font-black text-xs uppercase tracking-tight truncate">INTERACTIVE GRAPHING CALCULATOR</h3>
+            <span class="text-[9px] font-bold uppercase block text-neutral-800">PLOT CURVES, ROOTS, ASYMPTOTES &amp; INTERSECTIONS</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleGraphDrawer()" class="font-black px-2 py-0.5 bg-black text-white hover:bg-neutral-800 text-xs transition cursor-pointer shrink-0 ml-2">✕ CLOSE</button>
+      </div>
+
+      <!-- Quick A-Math Graph Presets -->
+      <div class="p-2 bg-neutral-800 border-b border-neutral-700 flex flex-wrap items-center gap-1.5 font-mono-code text-[10px] shrink-0">
+        <span class="text-gray-400 font-bold uppercase">PRESETS:</span>
+        <button type="button" onclick="loadGraphPreset('quadratic')" class="px-2 py-0.5 bg-neutral-700 hover:bg-purple-400 hover:text-black text-white font-bold rounded cursor-pointer">Quadratic</button>
+        <button type="button" onclick="loadGraphPreset('modulus')" class="px-2 py-0.5 bg-neutral-700 hover:bg-purple-400 hover:text-black text-white font-bold rounded cursor-pointer">Modulus |x|</button>
+        <button type="button" onclick="loadGraphPreset('trig')" class="px-2 py-0.5 bg-neutral-700 hover:bg-purple-400 hover:text-black text-white font-bold rounded cursor-pointer">Trig Wave</button>
+        <button type="button" onclick="loadGraphPreset('explog')" class="px-2 py-0.5 bg-neutral-700 hover:bg-purple-400 hover:text-black text-white font-bold rounded cursor-pointer">eˣ &amp; ln(x)</button>
+        <button type="button" onclick="loadGraphPreset('clear')" class="px-2 py-0.5 bg-red-700 hover:bg-red-600 text-white font-bold rounded cursor-pointer ml-auto">Clear</button>
+      </div>
+
+      <div id="desmosCalculatorContainer" class="flex-1 w-full bg-white relative"></div>
+    </aside>
+
     <!-- FORMULA SHEET DRAWER -->
     <aside id="formulaDrawer" class="bg-neutral-900 border-l-2 border-black dark:border-neutral-700 flex flex-col shrink-0 z-30 sticky top-14 sm:top-16 h-[calc(100vh-3.5rem)] sm:h-[calc(100vh-4rem)] transition-all">
       <div class="p-3 bg-amber-300 text-black border-b-2 border-black flex items-center justify-between shrink-0 font-mono-code">
@@ -893,12 +1014,11 @@
   </div>
 
   <div id="toast" data-no-text-edit="true" class="fixed bottom-4 left-4 bg-black text-white dark:bg-white dark:text-black font-mono-code text-xs px-4 py-2.5 border-2 border-white dark:border-black shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">Changes saved!</div>
-
-  <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC -->
+    <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
     import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-storage.js";
 
     const firebaseConfig = {
@@ -977,6 +1097,41 @@
         window.syncPortalToFirebase(chapters, typeof textOverrides !== 'undefined' ? textOverrides : {});
       }
     }, (error) => console.error("Firestore listener error:", error));
+
+    /* FEATURE #4: CLOUD-SYNCED STUDENT TELEMETRY & TEACHER COMMAND CENTER */
+    window.syncStudentTelemetryToFirebase = async function(studentCode, payload) {
+      if (!studentCode) return;
+      try {
+        const studentDocRef = doc(db, "students", studentCode);
+        await setDoc(studentDocRef, {
+          ...payload,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (err) {
+        console.error("Student telemetry sync error:", err);
+      }
+    };
+
+    window.fetchStudentTelemetryFromFirebase = async function(studentCode) {
+      if (!studentCode) return null;
+      try {
+        const snap = await getDoc(doc(db, "students", studentCode));
+        return snap.exists() ? snap.data() : null;
+      } catch (err) {
+        return null;
+      }
+    };
+
+    onSnapshot(collection(db, "students"), (querySnapshot) => {
+      const telemetryMap = {};
+      querySnapshot.forEach((docSnap) => {
+        telemetryMap[docSnap.id] = docSnap.data();
+      });
+      window.remoteStudentsTelemetry = telemetryMap;
+      if (typeof renderTeacherCommandCenter === 'function') {
+        renderTeacherCommandCenter();
+      }
+    }, (error) => console.error("Students telemetry listener error:", error));
   </script>
 
   <script>
@@ -989,6 +1144,560 @@
     ];
     const FORMULA_SHEET_IMAGE_SRC = "IMG_00691fac-85d6-44d7-9a1a-2c5e7a45bedb.png";
     let currentStudent = null;
+    window.remoteStudentsTelemetry = {};
+
+    /* ================= FEATURE #4: LIVE TEACHER COMMAND CENTER ================= */
+    function renderTeacherCommandCenter() {
+      const panel = document.getElementById('teacherCommandCenterPanel');
+      const grid = document.getElementById('teacherStudentTelemetryGrid');
+      if (!panel || !grid) return;
+
+      if (!isTeacherUnlocked) {
+        panel.classList.add('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+
+      let totalTabs = 0;
+      chapters.forEach(ch => { totalTabs += (ch.tabs ? ch.tabs.length : 0); });
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      grid.innerHTML = '';
+      AUTHORIZED_STUDENTS.forEach(student => {
+        const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[student.code]) || {};
+        const completedArr = Array.isArray(data.completedTabs) ? data.completedTabs : [];
+        const pct = totalTabs > 0 ? Math.round((completedArr.length / totalTabs) * 100) : 0;
+        const streak = data.streakCount || 0;
+        const lockdownMins = data.lockdownMinutes || 0;
+        const lastDate = data.lastStudyDate || '';
+        const isActiveToday = lastDate === todayStr;
+
+        let lastTopicStr = 'Not started yet';
+        if (data.lastLesson && typeof data.lastLesson.chapterIndex === 'number' && chapters[data.lastLesson.chapterIndex]) {
+          const ch = chapters[data.lastLesson.chapterIndex];
+          lastTopicStr = `CH ${ch.id}: ${ch.title}`;
+        }
+
+        const card = document.createElement('div');
+        card.className = "border-2 border-black dark:border-neutral-600 bg-gray-50 dark:bg-neutral-800 p-3.5 flex flex-col justify-between gap-2.5 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="font-black text-sm uppercase text-black dark:text-white">${student.name}</span>
+              <span class="text-[9px] font-black px-1.5 py-0.5 border border-black ${isActiveToday ? 'bg-emerald-400 text-black' : 'bg-neutral-200 dark:bg-neutral-700 text-gray-700 dark:text-neutral-300'}">
+                ${isActiveToday ? '● ACTIVE TODAY' : (lastDate ? `LAST: ${lastDate}` : 'NO LOGIN YET')}
+              </span>
+            </div>
+            <div class="text-[10px] text-gray-500 dark:text-neutral-400 font-bold mb-2">PIN: ${student.code}</div>
+
+            <div class="flex justify-between text-[10px] font-black mb-1 text-black dark:text-neutral-200">
+              <span>SYLLABUS</span>
+              <span>${pct}% (${completedArr.length}/${totalTabs})</span>
+            </div>
+            <div class="w-full h-2.5 bg-gray-200 dark:bg-neutral-700 border border-black overflow-hidden mb-2.5">
+              <div class="h-full bg-emerald-500" style="width: ${pct}%"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 text-[10px] font-bold mb-2">
+              <div class="p-1.5 bg-white dark:bg-neutral-900 border border-black dark:border-neutral-700">
+                <span class="text-gray-500 block text-[9px]">STREAK</span>
+                <span class="text-orange-600 dark:text-orange-400 font-black">🔥 ${streak} DAY${streak === 1 ? '' : 'S'}</span>
+              </div>
+              <div class="p-1.5 bg-white dark:bg-neutral-900 border border-black dark:border-neutral-700">
+                <span class="text-gray-500 block text-[9px]">LOCKDOWN</span>
+                <span class="text-cyan-700 dark:text-cyan-400 font-black">🔒 ${lockdownMins} MINS</span>
+              </div>
+            </div>
+
+            <div class="text-[10px] bg-amber-100 dark:bg-amber-950/50 border border-black dark:border-amber-700/50 p-1.5 text-black dark:text-amber-200 truncate" title="${escapeHtml(lastTopicStr)}">
+              <span class="font-bold">LAST TOPIC:</span> ${escapeHtml(lastTopicStr)}
+            </div>
+          </div>
+
+          <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your A-Math progress (${pct}% complete, last on ${lastTopicStr}). Keep pushing for A1!`)}" target="_blank"
+            class="w-full py-1.5 bg-black hover:bg-neutral-800 text-white dark:bg-emerald-400 dark:text-black text-[10px] font-black uppercase text-center border border-black cursor-pointer">
+            💬 Send Progress Check-In
+          </a>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function pushCurrentStudentTelemetry() {
+      if (!currentStudent || typeof window.syncStudentTelemetryToFirebase !== 'function') return;
+      const code = currentStudent.code;
+      const completedTabs = getStudentCompletedTabs();
+      const streakCount = parseInt(localStorage.getItem(`portal_streak_count_${code}`) || localStorage.getItem('portal_streak_count') || '1', 10);
+      const lastStudyDate = localStorage.getItem(`portal_last_study_date_${code}`) || localStorage.getItem('portal_last_study_date') || new Date().toISOString().slice(0, 10);
+      const lockdownMinutes = parseInt(localStorage.getItem(`portal_lockdown_mins_${code}`) || '0', 10);
+      let lastLesson = null;
+      try {
+        const rawLesson = localStorage.getItem(`last_lesson_${code}`);
+        if (rawLesson) lastLesson = JSON.parse(rawLesson);
+      } catch (e) {}
+
+      window.syncStudentTelemetryToFirebase(code, {
+        name: currentStudent.name,
+        completedTabs,
+        streakCount,
+        lastStudyDate,
+        lockdownMinutes,
+        lastLesson
+      });
+    }
+
+    /* ================= FEATURE #2: INTERACTIVE GRAPHING CALCULATOR (DESMOS) ================= */
+    let desmosCalculator = null;
+
+    function initDesmosCalculator() {
+      if (desmosCalculator) {
+        try { desmosCalculator.resize(); } catch (e) {}
+        return;
+      }
+      const container = document.getElementById('desmosCalculatorContainer');
+      if (!container) return;
+      if (window.Desmos && typeof window.Desmos.GraphingCalculator === 'function') {
+        desmosCalculator = window.Desmos.GraphingCalculator(container, {
+          expressions: true,
+          settingsMenu: true,
+          zoomButtons: true,
+          keypad: true
+        });
+        desmosCalculator.setExpression({ id: 'init1', latex: 'y = x^2 - 4x + 3' });
+      } else {
+        container.innerHTML = `<div class="p-6 text-center font-mono-code text-xs text-gray-700"><p class="font-black uppercase mb-2">Graphing Engine Offline</p><p>Connect to the internet to load the interactive Desmos graphing calculator.</p></div>`;
+      }
+    }
+
+    function toggleGraphDrawer() {
+      const drawer = document.getElementById('graphDrawer');
+      const scratchpad = document.getElementById('scratchpadDrawer');
+      const formulaDrawer = document.getElementById('formulaDrawer');
+      const btn = document.getElementById('graphToggleBtn');
+      if (!drawer) return;
+
+      if (drawer.classList.contains('open')) {
+        drawer.classList.remove('open');
+        btn?.classList.remove('ring-2', 'ring-black');
+      } else {
+        scratchpad?.classList.remove('open');
+        formulaDrawer?.classList.remove('open');
+        drawer.classList.add('open');
+        btn?.classList.add('ring-2', 'ring-black');
+        setTimeout(() => initDesmosCalculator(), 310);
+      }
+    }
+
+    function loadGraphPreset(presetKey) {
+      initDesmosCalculator();
+      if (!desmosCalculator) return;
+      desmosCalculator.setBlank();
+      if (presetKey === 'quadratic') {
+        desmosCalculator.setExpression({ id: 'q1', latex: 'y = x^2 - 4x + 3', color: '#2563eb' });
+        desmosCalculator.setExpression({ id: 'q2', latex: 'x = 2', lineStyle: Desmos.Styles.DASHED, color: '#dc2626' });
+        showToast("Plotted Quadratic & Line of Symmetry");
+      } else if (presetKey === 'modulus') {
+        desmosCalculator.setExpression({ id: 'm1', latex: 'y = |2x - 3|', color: '#7c3aed' });
+        desmosCalculator.setExpression({ id: 'm2', latex: 'y = x + 1', color: '#059669' });
+        showToast("Plotted Modulus Function & Intersection Line");
+      } else if (presetKey === 'trig') {
+        desmosCalculator.setExpression({ id: 't1', latex: 'y = 2\\sin(2x) + 1', color: '#dc2626' });
+        desmosCalculator.setExpression({ id: 't2', latex: 'y = \\cos(x)', color: '#2563eb' });
+        showToast("Plotted Trigonometric Curves");
+      } else if (presetKey === 'explog') {
+        desmosCalculator.setExpression({ id: 'e1', latex: 'y = e^x', color: '#059669' });
+        desmosCalculator.setExpression({ id: 'e2', latex: 'y = \\ln(x)', color: '#2563eb' });
+        desmosCalculator.setExpression({ id: 'e3', latex: 'y = x', lineStyle: Desmos.Styles.DASHED, color: '#6b7280' });
+        showToast("Plotted eˣ, ln(x) & Reflection Line y = x");
+      } else if (presetKey === 'clear') {
+        showToast("Graph cleared");
+      }
+    }
+
+    /* ================= FEATURE #1: DIRECT-ON-WORKSHEET PDF ANNOTATOR ================= */
+    const pdfAnnotatorState = {
+      isOpen: false,
+      loadedUrl: '',
+      pages: [], // { width, height, bgCanvas, inkCanvas, undoStack }
+      currentPage: 1,
+      tool: 'pen',
+      color: '#2563eb',
+      penSize: 3,
+      eraserSize: 22,
+      isDrawing: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    function createBlankSheetPage(width = 794, height = 1123) {
+      const bgCanvas = document.createElement('canvas');
+      bgCanvas.width = width;
+      bgCanvas.height = height;
+      const bCtx = bgCanvas.getContext('2d');
+      bCtx.fillStyle = '#ffffff';
+      bCtx.fillRect(0, 0, width, height);
+      // Subtle ruled lines for neat working
+      bCtx.strokeStyle = '#e5e7eb';
+      bCtx.lineWidth = 1;
+      for (let y = 60; y < height - 40; y += 32) {
+        bCtx.beginPath();
+        bCtx.moveTo(40, y);
+        bCtx.lineTo(width - 40, y);
+        bCtx.stroke();
+      }
+      const inkCanvas = document.createElement('canvas');
+      inkCanvas.width = width;
+      inkCanvas.height = height;
+      return { width, height, bgCanvas, inkCanvas, undoStack: [] };
+    }
+
+    async function toggleDirectWorksheetAnnotator(forceState) {
+      const section = document.getElementById('worksheetAnnotatorSection');
+      const label = document.getElementById('annotateWorksheetBtnLabel');
+      if (!section) return;
+
+      const nextState = typeof forceState === 'boolean' ? forceState : section.classList.contains('hidden');
+      pdfAnnotatorState.isOpen = nextState;
+
+      if (!nextState) {
+        section.classList.add('hidden');
+        section.classList.remove('flex');
+        if (label) label.textContent = "ANNOTATE ON WORKSHEET";
+        return;
+      }
+
+      section.classList.remove('hidden');
+      section.classList.add('flex');
+      if (label) label.textContent = "HIDE ANNOTATOR";
+
+      if (currentChapterIndex !== null && activeTabId) {
+        const ch = chapters[currentChapterIndex];
+        const tab = ch.tabs.find(t => t.id === activeTabId);
+        const targetUrl = (tab && tab.url) ? tab.url.trim() : '';
+        if (targetUrl !== pdfAnnotatorState.loadedUrl || pdfAnnotatorState.pages.length === 0) {
+          await loadUrlIntoWorksheetAnnotator(targetUrl);
+        } else {
+          renderCurrentAnnotatorPage();
+        }
+      } else if (pdfAnnotatorState.pages.length === 0) {
+        pdfAnnotatorState.pages = [createBlankSheetPage()];
+        pdfAnnotatorState.currentPage = 1;
+        renderCurrentAnnotatorPage();
+      }
+    }
+
+    async function loadUrlIntoWorksheetAnnotator(url) {
+      pdfAnnotatorState.loadedUrl = url;
+      const statusEl = document.getElementById('pdfPageStatusLabel');
+      if (statusEl) statusEl.textContent = "Loading worksheet pages for annotation...";
+
+      if (!url) {
+        pdfAnnotatorState.pages = [createBlankSheetPage()];
+        pdfAnnotatorState.currentPage = 1;
+        renderCurrentAnnotatorPage();
+        return;
+      }
+
+      if (isDirectImageFile(url)) {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const w = Math.min(900, Math.max(600, img.naturalWidth));
+          const scale = w / (img.naturalWidth || 1);
+          const h = Math.round((img.naturalHeight || 800) * scale);
+          const bgCanvas = document.createElement('canvas');
+          bgCanvas.width = w; bgCanvas.height = h;
+          bgCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const inkCanvas = document.createElement('canvas');
+          inkCanvas.width = w; inkCanvas.height = h;
+          pdfAnnotatorState.pages = [{ width: w, height: h, bgCanvas, inkCanvas, undoStack: [] }];
+          pdfAnnotatorState.currentPage = 1;
+          renderCurrentAnnotatorPage();
+          showToast("Worksheet image ready for stylus annotation!");
+        };
+        img.onerror = () => {
+          pdfAnnotatorState.pages = [createBlankSheetPage()];
+          pdfAnnotatorState.currentPage = 1;
+          renderCurrentAnnotatorPage();
+          showToast("Loaded blank ruled sheet (use 'Load Local PDF/Img' for external links)");
+        };
+        img.src = url;
+        return;
+      }
+
+      if (window.pdfjsLib) {
+        try {
+          const loadingTask = window.pdfjsLib.getDocument({ url, withCredentials: false });
+          const pdfDoc = await loadingTask.promise;
+          const loadedPages = [];
+          for (let p = 1; p <= pdfDoc.numPages; p++) {
+            const page = await pdfDoc.getPage(p);
+            const unscaledViewport = page.getViewport({ scale: 1 });
+            const targetWidth = 820;
+            const scale = targetWidth / unscaledViewport.width;
+            const viewport = page.getViewport({ scale });
+
+            const bgCanvas = document.createElement('canvas');
+            bgCanvas.width = Math.round(viewport.width);
+            bgCanvas.height = Math.round(viewport.height);
+            await page.render({ canvasContext: bgCanvas.getContext('2d'), viewport }).promise;
+
+            const inkCanvas = document.createElement('canvas');
+            inkCanvas.width = bgCanvas.width;
+            inkCanvas.height = bgCanvas.height;
+            loadedPages.push({ width: bgCanvas.width, height: bgCanvas.height, bgCanvas, inkCanvas, undoStack: [] });
+          }
+          pdfAnnotatorState.pages = loadedPages;
+          pdfAnnotatorState.currentPage = 1;
+          renderCurrentAnnotatorPage();
+          showToast(`✅ Loaded ${loadedPages.length} PDF page(s) for stylus writing!`);
+          return;
+        } catch (err) {
+          console.warn("Direct PDF fetch blocked by external CORS, providing ruled sheet:", err);
+        }
+      }
+
+      pdfAnnotatorState.pages = [createBlankSheetPage()];
+      pdfAnnotatorState.currentPage = 1;
+      renderCurrentAnnotatorPage();
+      showToast("Ruled working sheet ready (or tap 'Load Local PDF/Img' to import a PDF)");
+    }
+
+    async function loadLocalFileIntoAnnotator(inputEl) {
+      if (!inputEl.files || inputEl.files.length === 0) return;
+      const file = inputEl.files[0];
+      if (file.type === 'application/pdf' && window.pdfjsLib) {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const loadedPages = [];
+        for (let p = 1; p <= pdfDoc.numPages; p++) {
+          const page = await pdfDoc.getPage(p);
+          const unscaledViewport = page.getViewport({ scale: 1 });
+          const scale = 820 / unscaledViewport.width;
+          const viewport = page.getViewport({ scale });
+          const bgCanvas = document.createElement('canvas');
+          bgCanvas.width = Math.round(viewport.width);
+          bgCanvas.height = Math.round(viewport.height);
+          await page.render({ canvasContext: bgCanvas.getContext('2d'), viewport }).promise;
+          const inkCanvas = document.createElement('canvas');
+          inkCanvas.width = bgCanvas.width;
+          inkCanvas.height = bgCanvas.height;
+          loadedPages.push({ width: bgCanvas.width, height: bgCanvas.height, bgCanvas, inkCanvas, undoStack: [] });
+        }
+        pdfAnnotatorState.pages = loadedPages;
+        pdfAnnotatorState.currentPage = 1;
+        renderCurrentAnnotatorPage();
+        showToast(`✅ Imported ${loadedPages.length}-page PDF!`);
+      } else {
+        const blobUrl = URL.createObjectURL(file);
+        await loadUrlIntoWorksheetAnnotator(blobUrl);
+      }
+    }
+
+    function renderCurrentAnnotatorPage() {
+      const bgEl = document.getElementById('pdfBgCanvas');
+      const inkEl = document.getElementById('pdfInkCanvas');
+      const statusEl = document.getElementById('pdfPageStatusLabel');
+      const badgeEl = document.getElementById('pdfPageIndicatorBadge');
+      if (!bgEl || !inkEl || pdfAnnotatorState.pages.length === 0) return;
+
+      const idx = Math.max(0, Math.min(pdfAnnotatorState.pages.length - 1, pdfAnnotatorState.currentPage - 1));
+      pdfAnnotatorState.currentPage = idx + 1;
+      const pageObj = pdfAnnotatorState.pages[idx];
+
+      bgEl.width = pageObj.width;
+      bgEl.height = pageObj.height;
+      bgEl.getContext('2d').drawImage(pageObj.bgCanvas, 0, 0);
+
+      inkEl.width = pageObj.width;
+      inkEl.height = pageObj.height;
+      const iCtx = inkEl.getContext('2d');
+      iCtx.clearRect(0, 0, inkEl.width, inkEl.height);
+      iCtx.drawImage(pageObj.inkCanvas, 0, 0);
+
+      if (statusEl) statusEl.textContent = `Page ${pdfAnnotatorState.currentPage} of ${pdfAnnotatorState.pages.length} • Write directly underneath each question`;
+      if (badgeEl) badgeEl.textContent = `${pdfAnnotatorState.currentPage} / ${pdfAnnotatorState.pages.length}`;
+    }
+
+    function changePdfAnnotatorPage(delta) {
+      if (pdfAnnotatorState.pages.length === 0) return;
+      const next = pdfAnnotatorState.currentPage + delta;
+      if (next < 1 || next > pdfAnnotatorState.pages.length) return;
+      pdfAnnotatorState.currentPage = next;
+      renderCurrentAnnotatorPage();
+    }
+
+    function addBlankAnnotatorPage() {
+      pdfAnnotatorState.pages.push(createBlankSheetPage());
+      pdfAnnotatorState.currentPage = pdfAnnotatorState.pages.length;
+      renderCurrentAnnotatorPage();
+      showToast(`Added working page ${pdfAnnotatorState.currentPage}`);
+    }
+
+    function setPdfAnnotatorTool(tool) {
+      pdfAnnotatorState.tool = tool;
+      const penBtn = document.getElementById('pdfToolPenBtn');
+      const eraserBtn = document.getElementById('pdfToolEraserBtn');
+      if (penBtn) penBtn.className = tool === 'pen' ? "px-2.5 py-1 bg-emerald-500 text-black font-black uppercase rounded text-[11px]" : "px-2.5 py-1 bg-neutral-700 hover:bg-neutral-600 text-white font-black uppercase rounded text-[11px]";
+      if (eraserBtn) eraserBtn.className = tool === 'eraser' ? "px-2.5 py-1 bg-emerald-500 text-black font-black uppercase rounded text-[11px]" : "px-2.5 py-1 bg-neutral-700 hover:bg-neutral-600 text-white font-black uppercase rounded text-[11px]";
+    }
+
+    function setPdfAnnotatorColor(color) {
+      pdfAnnotatorState.color = color;
+      setPdfAnnotatorTool('pen');
+      showToast("Worksheet ink color selected");
+    }
+
+    function undoPdfAnnotation() {
+      const pageObj = pdfAnnotatorState.pages[pdfAnnotatorState.currentPage - 1];
+      if (!pageObj) return;
+      const inkEl = document.getElementById('pdfInkCanvas');
+      if (pageObj.undoStack.length === 0) {
+        pageObj.inkCanvas.getContext('2d').clearRect(0, 0, pageObj.width, pageObj.height);
+      } else {
+        const prev = pageObj.undoStack.pop();
+        const ctx = pageObj.inkCanvas.getContext('2d');
+        ctx.clearRect(0, 0, pageObj.width, pageObj.height);
+        ctx.drawImage(prev, 0, 0);
+      }
+      if (inkEl) {
+        const visCtx = inkEl.getContext('2d');
+        visCtx.clearRect(0, 0, inkEl.width, inkEl.height);
+        visCtx.drawImage(pageObj.inkCanvas, 0, 0);
+      }
+      showToast("Undone!");
+    }
+
+    function clearCurrentPdfPageInk() {
+      const pageObj = pdfAnnotatorState.pages[pdfAnnotatorState.currentPage - 1];
+      if (!pageObj) return;
+      const snap = document.createElement('canvas');
+      snap.width = pageObj.width; snap.height = pageObj.height;
+      snap.getContext('2d').drawImage(pageObj.inkCanvas, 0, 0);
+      pageObj.undoStack.push(snap);
+      pageObj.inkCanvas.getContext('2d').clearRect(0, 0, pageObj.width, pageObj.height);
+      renderCurrentAnnotatorPage();
+      showToast("Page ink cleared!");
+    }
+
+    function initPdfInkCanvasEvents() {
+      const inkEl = document.getElementById('pdfInkCanvas');
+      if (!inkEl) return;
+
+      const getCoords = (e) => {
+        const rect = inkEl.getBoundingClientRect();
+        const scaleX = inkEl.width / (rect.width || 1);
+        const scaleY = inkEl.height / (rect.height || 1);
+        return { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
+      };
+
+      inkEl.addEventListener('pointerdown', (e) => {
+        if (isStylusOnlyMode && e.pointerType !== 'pen') return;
+        const pageObj = pdfAnnotatorState.pages[pdfAnnotatorState.currentPage - 1];
+        if (!pageObj) return;
+        const { x, y } = getCoords(e);
+        pdfAnnotatorState.isDrawing = true;
+        pdfAnnotatorState.lastX = x;
+        pdfAnnotatorState.lastY = y;
+
+        const snap = document.createElement('canvas');
+        snap.width = pageObj.width; snap.height = pageObj.height;
+        snap.getContext('2d').drawImage(pageObj.inkCanvas, 0, 0);
+        pageObj.undoStack.push(snap);
+        if (pageObj.undoStack.length > 20) pageObj.undoStack.shift();
+
+        const ctx = inkEl.getContext('2d');
+        ctx.save();
+        if (pdfAnnotatorState.tool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, pdfAnnotatorState.eraserSize / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = pdfAnnotatorState.color;
+          ctx.beginPath();
+          ctx.arc(x, y, pdfAnnotatorState.penSize / 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        try { inkEl.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      inkEl.addEventListener('pointermove', (e) => {
+        if (!pdfAnnotatorState.isDrawing) return;
+        if (isStylusOnlyMode && e.pointerType !== 'pen') return;
+        const { x, y } = getCoords(e);
+        const ctx = inkEl.getContext('2d');
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (pdfAnnotatorState.tool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = pdfAnnotatorState.eraserSize;
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = pdfAnnotatorState.color;
+          ctx.lineWidth = pdfAnnotatorState.penSize;
+        }
+        ctx.beginPath();
+        ctx.moveTo(pdfAnnotatorState.lastX, pdfAnnotatorState.lastY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.restore();
+        pdfAnnotatorState.lastX = x;
+        pdfAnnotatorState.lastY = y;
+      });
+
+      const endStroke = (e) => {
+        if (!pdfAnnotatorState.isDrawing) return;
+        pdfAnnotatorState.isDrawing = false;
+        const pageObj = pdfAnnotatorState.pages[pdfAnnotatorState.currentPage - 1];
+        if (pageObj) {
+          const pCtx = pageObj.inkCanvas.getContext('2d');
+          pCtx.clearRect(0, 0, pageObj.width, pageObj.height);
+          pCtx.drawImage(inkEl, 0, 0);
+        }
+        try { inkEl.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+
+      inkEl.addEventListener('pointerup', endStroke);
+      inkEl.addEventListener('pointercancel', endStroke);
+    }
+
+    function exportAnnotatedWorksheetPDF() {
+      if (!pdfAnnotatorState.pages.length) return;
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast("⚠️ PDF exporter library still loading. Try again in 2 seconds.");
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const first = pdfAnnotatorState.pages[0];
+      const pdf = new jsPDF({
+        orientation: first.width > first.height ? 'l' : 'p',
+        unit: 'px',
+        format: [first.width, first.height]
+      });
+
+      pdfAnnotatorState.pages.forEach((p, index) => {
+        if (index > 0) {
+          pdf.addPage([p.width, p.height], p.width > p.height ? 'l' : 'p');
+        }
+        const merged = document.createElement('canvas');
+        merged.width = p.width;
+        merged.height = p.height;
+        const mCtx = merged.getContext('2d');
+        mCtx.drawImage(p.bgCanvas, 0, 0);
+        mCtx.drawImage(p.inkCanvas, 0, 0);
+        const imgData = merged.toDataURL('image/jpeg', 0.92);
+        pdf.addImage(imgData, 'JPEG', 0, 0, p.width, p.height);
+      });
+
+      const chLabel = currentChapterIndex !== null ? `Ch${chapters[currentChapterIndex].id}` : 'Worksheet';
+      const studentLabel = currentStudent ? `_${currentStudent.name}` : '';
+      pdf.save(`ExcelMath_${chLabel}${studentLabel}_Annotated.pdf`);
+      showToast("📄 Multi-page annotated PDF downloaded! Ready to WhatsApp Lucas.");
+    }
 
     /* ================= UNIVERSAL "EDIT EVERY TEXT" ENGINE ================= */
     let textOverrides = {};
@@ -1705,11 +2414,12 @@
     }
 
     function toggleScratchpadDrawer() {
-      const drawer = document.getElementById('scratchpadDrawer'), formulaDrawer = document.getElementById('formulaDrawer'), btn = document.getElementById('scratchpadToggleBtn');
+      const drawer = document.getElementById('scratchpadDrawer'), formulaDrawer = document.getElementById('formulaDrawer'), graphDrawer = document.getElementById('graphDrawer'), btn = document.getElementById('scratchpadToggleBtn');
       if (!drawer) return;
       if (drawer.classList.contains('open')) { drawer.classList.remove('open'); btn?.classList.remove('ring-2', 'ring-black'); }
       else {
         formulaDrawer?.classList.remove('open');
+        graphDrawer?.classList.remove('open');
         drawer.classList.add('open');
         btn?.classList.add('ring-2', 'ring-black');
         setTimeout(() => resizeCanvasSmoothly('drawer'), 320);
@@ -1898,8 +2608,8 @@
       if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.add('hidden');
     });
 
-    /* FOCUS LOCKDOWN */
-    let focusTimerInterval = null, focusTimeRemaining = 0;
+    /* FOCUS LOCKDOWN (WITH CLOUD TELEMETRY MINUTE TRACKING) */
+    let focusTimerInterval = null, focusTimeRemaining = 0, focusSprintInitialMinutes = 0;
     function openFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.remove('hidden'); }
     function closeFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.add('hidden'); }
     function selectFocusPreset(minutes) {
@@ -1914,6 +2624,7 @@
     function startFocusLockdown() {
       const customInput = document.getElementById('customFocusInput');
       let minutes = Math.max(1, Math.min(180, parseInt(customInput ? customInput.value : '25', 10) || 25));
+      focusSprintInitialMinutes = minutes;
       focusTimeRemaining = minutes * 60;
       closeFocusSetupModal();
       document.getElementById('focusLockdownBar')?.classList.remove('hidden');
@@ -1943,7 +2654,13 @@
         focusBtn.className = "flex items-center gap-1 bg-red-500 hover:bg-red-400 text-white px-2 sm:px-2.5 py-1 sm:py-1.5 border-2 border-black font-mono-code text-xs font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer";
         focusBtn.innerHTML = '<span>🔒</span><span class="hidden lg:inline">LOCKDOWN</span>';
       }
-      showToast(completedSuccessfully ? "🏆 FOCUS SPRINT COMPLETE! Outstanding discipline!" : "Focus mode ended.");
+      if (completedSuccessfully && currentStudent && focusSprintInitialMinutes > 0) {
+        const key = `portal_lockdown_mins_${currentStudent.code}`;
+        const prevMins = parseInt(localStorage.getItem(key) || '0', 10);
+        localStorage.setItem(key, (prevMins + focusSprintInitialMinutes).toString());
+        pushCurrentStudentTelemetry();
+      }
+      showToast(completedSuccessfully ? "🏆 FOCUS SPRINT COMPLETE! Logged to your study profile!" : "Focus mode ended.");
     }
 
     /* MOTIVATION, STREAK, DARK MODE, FORMULA DRAWER */
@@ -1961,15 +2678,25 @@
       showToast("Mindset Refreshed!");
     }
     function checkAndUpdateDailyStreak() {
-      const streakText = document.getElementById('streakCountText'), today = new Date().toISOString().slice(0, 10), lastStudyDate = localStorage.getItem('portal_last_study_date');
-      let streakCount = parseInt(localStorage.getItem('portal_streak_count') || '1', 10);
-      if (!lastStudyDate) { streakCount = 1; localStorage.setItem('portal_last_study_date', today); localStorage.setItem('portal_streak_count', '1'); }
-      else if (lastStudyDate !== today) {
+      const streakText = document.getElementById('streakCountText');
+      const today = new Date().toISOString().slice(0, 10);
+      const dateKey = currentStudent ? `portal_last_study_date_${currentStudent.code}` : 'portal_last_study_date';
+      const countKey = currentStudent ? `portal_streak_count_${currentStudent.code}` : 'portal_streak_count';
+      const lastStudyDate = localStorage.getItem(dateKey);
+      let streakCount = parseInt(localStorage.getItem(countKey) || '1', 10);
+
+      if (!lastStudyDate) {
+        streakCount = 1;
+        localStorage.setItem(dateKey, today);
+        localStorage.setItem(countKey, '1');
+      } else if (lastStudyDate !== today) {
         const diffDays = Math.ceil(Math.abs(new Date(today) - new Date(lastStudyDate)) / (1000 * 60 * 60 * 24));
         streakCount = diffDays === 1 ? streakCount + 1 : 1;
-        localStorage.setItem('portal_last_study_date', today); localStorage.setItem('portal_streak_count', streakCount.toString());
+        localStorage.setItem(dateKey, today);
+        localStorage.setItem(countKey, streakCount.toString());
       }
       if (streakText) { streakText.innerHTML = ''; streakText.textContent = `${streakCount} DAY${streakCount > 1 ? 'S' : ''}`; scheduleTextScan(); }
+      if (currentStudent) pushCurrentStudentTelemetry();
     }
     function initDarkMode() {
       const savedTheme = localStorage.getItem('portal_theme'), isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -1986,11 +2713,13 @@
       if (text) text.textContent = isDark ? 'DAY' : 'NIGHT';
     }
     function toggleFormulaDrawer() {
-      const drawer = document.getElementById('formulaDrawer'), scratchpad = document.getElementById('scratchpadDrawer'), btn = document.getElementById('formulaToggleBtn');
+      const drawer = document.getElementById('formulaDrawer'), scratchpad = document.getElementById('scratchpadDrawer'), graphDrawer = document.getElementById('graphDrawer'), btn = document.getElementById('formulaToggleBtn');
       if (!drawer) return;
       if (drawer.classList.contains('open')) { drawer.classList.remove('open'); btn?.classList.remove('bg-amber-400', 'ring-2', 'ring-black'); }
       else {
-        scratchpad?.classList.remove('open'); drawer.classList.add('open'); btn?.classList.add('bg-amber-400', 'ring-2', 'ring-black');
+        scratchpad?.classList.remove('open');
+        graphDrawer?.classList.remove('open');
+        drawer.classList.add('open'); btn?.classList.add('bg-amber-400', 'ring-2', 'ring-black');
         const img = document.getElementById('formulaSheetImg'), placeholder = document.getElementById('formulaSheetPlaceholder');
         if (img && FORMULA_SHEET_IMAGE_SRC) { img.src = FORMULA_SHEET_IMAGE_SRC; img.style.display = 'block'; if (placeholder) placeholder.style.display = 'none'; }
       }
@@ -2048,7 +2777,7 @@
       if (tab && tab.type === 'document' && !isYouTube && tab.url && tab.url.trim() !== '') {
         const fileUrl = tab.url.trim();
         toolbar.classList.remove('hidden'); toolbar.classList.add('flex');
-        if (title) { title.innerHTML = ''; title.textContent = `${tab.title} READY TO PRINT / EXPORT`; }
+        if (title) { title.innerHTML = ''; title.textContent = `${tab.title} READY TO ANNOTATE / PRINT`; }
         downloadBtn.href = fileUrl;
         downloadBtn.setAttribute('download', decodeURIComponent(fileUrl.split('/').pop().split('?')[0]) || 'worksheet.pdf');
         printBtn.href = fileUrl;
@@ -2106,7 +2835,7 @@
       else { if (errMsg) errMsg.textContent = "Invalid 8-digit code. Access denied."; errBox?.classList.remove('hidden'); if (input) input.value = ''; }
     }
 
-    function unlockPortalForStudent(student) {
+    async function unlockPortalForStudent(student) {
       currentStudent = student;
       document.getElementById('authGateOverlay')?.classList.add('hidden');
       const chip = document.getElementById('studentChip'), chipName = document.getElementById('studentChipName'), welcomeHeader = document.getElementById('personalizedWelcomeHeader'), progressTitle = document.getElementById('progressStudentTitle');
@@ -2114,6 +2843,26 @@
       if (chipName) chipName.textContent = student.name;
       if (welcomeHeader) welcomeHeader.innerHTML = `${student.greeting.replace('ExcelMathWithLucas', '<span class="text-emerald-700 dark:text-emerald-400">ExcelMathWithLucas</span>')}`;
       if (progressTitle) progressTitle.textContent = `${student.name.toUpperCase()}'S SYLLABUS PROGRESS`;
+
+      // Hydrate from Firestore if student switches between iPad and laptop
+      if (typeof window.fetchStudentTelemetryFromFirebase === 'function') {
+        const cloudData = await window.fetchStudentTelemetryFromFirebase(student.code);
+        if (cloudData) {
+          if (Array.isArray(cloudData.completedTabs)) {
+            const localTabs = getStudentCompletedTabs();
+            const merged = Array.from(new Set([...localTabs, ...cloudData.completedTabs]));
+            localStorage.setItem(`progress_${student.code}`, JSON.stringify(merged));
+          }
+          if (cloudData.lastLesson) {
+            localStorage.setItem(`last_lesson_${student.code}`, JSON.stringify(cloudData.lastLesson));
+          }
+          if (typeof cloudData.lockdownMinutes === 'number') {
+            const localMins = parseInt(localStorage.getItem(`portal_lockdown_mins_${student.code}`) || '0', 10);
+            localStorage.setItem(`portal_lockdown_mins_${student.code}`, Math.max(localMins, cloudData.lockdownMinutes).toString());
+          }
+        }
+      }
+
       checkAndUpdateDailyStreak(); updateProgressDisplay(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); scheduleTextScan();
       showToast(`Welcome back, ${student.name}!`);
     }
@@ -2146,7 +2895,13 @@
     /* PROGRESS & CHAPTER DATA */
     function getStudentProgressKey() { return currentStudent ? `progress_${currentStudent.code}` : null; }
     function getStudentCompletedTabs() { const k = getStudentProgressKey(); if (!k) return []; try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
-    function setStudentCompletedTabs(tabsArray) { const k = getStudentProgressKey(); if (!k) return; localStorage.setItem(k, JSON.stringify(tabsArray)); updateProgressDisplay(); }
+    function setStudentCompletedTabs(tabsArray) {
+      const k = getStudentProgressKey();
+      if (!k) return;
+      localStorage.setItem(k, JSON.stringify(tabsArray));
+      updateProgressDisplay();
+      pushCurrentStudentTelemetry();
+    }
     function isTabCompleted(tabId) { return getStudentCompletedTabs().includes(tabId); }
     function toggleCurrentTabCompletion(checked) {
       if (!activeTabId) return;
@@ -2177,7 +2932,11 @@
       if (countText) { countText.innerHTML = ''; countText.textContent = `${completedCount} of ${totalTabs} lessons completed`; }
       scheduleTextScan();
     }
-    function recordLastLesson(chapIdx, tabId) { if (currentStudent) localStorage.setItem(`last_lesson_${currentStudent.code}`, JSON.stringify({ chapterIndex: chapIdx, tabId })); }
+    function recordLastLesson(chapIdx, tabId) {
+      if (!currentStudent) return;
+      localStorage.setItem(`last_lesson_${currentStudent.code}`, JSON.stringify({ chapterIndex: chapIdx, tabId }));
+      pushCurrentStudentTelemetry();
+    }
     function checkLastLessonResume() {
       if (!currentStudent) return;
       const raw = localStorage.getItem(`last_lesson_${currentStudent.code}`), resumeCard = document.getElementById('resumeLessonCard'), resumeLabel = document.getElementById('resumeLessonLabel');
@@ -2318,6 +3077,7 @@
 
       renderChapterNav(); selectHomeView(); checkActiveStudentSession();
       initUnifiedCanvas('drawer'); initUnifiedCanvas('split');
+      initPdfInkCanvasEvents();
       checkAndUpdateDailyStreak(); loadHomepageGuideVideo();
       scanAndBindAllTextNodes(); initUniversalTextObserver();
     }
@@ -2360,7 +3120,7 @@
       if (homeBtn) homeBtn.className = "w-full text-left p-3.5 flex items-center justify-between text-xs sm:text-sm font-mono-code font-bold border-b-2 border-black dark:border-neutral-700 bg-black text-white dark:bg-white dark:text-black transition-colors shrink-0 cursor-pointer";
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      updateProgressDisplay(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); scheduleTextScan();
+      updateProgressDisplay(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter(); scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2370,6 +3130,7 @@
       document.getElementById('expandMediaBtn')?.classList.remove('hidden');
       activeTabId = (ch.tabs && ch.tabs.length > 0) ? ch.tabs[0].id : null;
       recordLastLesson(index, activeTabId);
+      toggleDirectWorksheetAnnotator(false);
       document.getElementById('homeViewContainer')?.classList.add('hidden');
       const chapterView = document.getElementById('chapterViewContainer');
       if (chapterView) { chapterView.classList.remove('hidden'); chapterView.classList.add('flex'); }
@@ -2434,6 +3195,7 @@
     function switchTab(tabId) {
       activeTabId = tabId;
       if (currentChapterIndex !== null) recordLastLesson(currentChapterIndex, activeTabId);
+      toggleDirectWorksheetAnnotator(false);
       renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateDynamicWhatsAppLinks();
       if (isSplitScreenActive) {
         const leftSelect = document.getElementById('splitLeftTabSelect');
@@ -2527,7 +3289,8 @@
       if (teacherExportBtn) { teacherExportBtn.classList.remove('hidden'); teacherExportBtn.classList.add('flex'); }
       document.getElementById('teacherManageTabsBtn')?.classList.remove('hidden');
       document.getElementById('teacherActiveIndicator')?.classList.remove('hidden');
-      showToast('Teacher master mode unlocked! Click "Edit Text" to edit any word on screen.');
+      renderTeacherCommandCenter();
+      showToast('Teacher master mode unlocked! Live Student Telemetry & Studio active.');
     }
 
     function lockTeacherMode() {
@@ -2539,7 +3302,7 @@
       const homeBadge = document.getElementById('homeTeacherBadgeIcon'), homeHeading = document.getElementById('homeTeacherHeading'), homeSubtext = document.getElementById('homeTeacherSubtext');
       if (homeBadge) homeBadge.textContent = "🔐";
       if (homeHeading) homeHeading.textContent = "TEACHER QUICK LOGIN";
-      if (homeSubtext) homeSubtext.textContent = "Enter Master PIN directly to unlock chapters, tabs, file uploads & edit every word";
+      if (homeSubtext) homeSubtext.textContent = "Enter Master PIN directly to unlock chapters, tabs, file uploads & live student telemetry";
       const teacherAuthBtn = document.getElementById('teacherAuthBtn');
       if (teacherAuthBtn) teacherAuthBtn.textContent = "TEACHER LOGIN";
       document.getElementById('editTextToggle')?.classList.add('hidden');
@@ -2553,6 +3316,7 @@
       const chTitle = document.getElementById('currentChapterTitle');
       if (chTitle) chTitle.contentEditable = "false";
       document.getElementById('teacherActiveIndicator')?.classList.add('hidden');
+      renderTeacherCommandCenter();
       showToast('Teacher mode locked.');
     }
 
@@ -2756,11 +3520,11 @@
     }
 
     function exportPortalConfiguration() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ chapters, textOverrides }, null, 2));
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ chapters, textOverrides, studentsTelemetry: window.remoteStudentsTelemetry }, null, 2));
       const a = document.createElement('a');
       a.setAttribute("href", dataStr); a.setAttribute("download", `ExcelMath_Portal_${new Date().toISOString().slice(0,10)}.json`);
       document.body.appendChild(a); a.click(); a.remove();
-      showToast('Curriculum & custom text JSON exported!');
+      showToast('Curriculum, custom text & telemetry JSON exported!');
     }
 
     function showToast(msg) {
