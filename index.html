@@ -258,7 +258,7 @@
     </div>
   </div>
 
-  <!-- SMART BREAK & 20-20-20 EYE-REST PROMPT MODAL -->
+  <!-- SMART BREAK & EYE-REST PROMPT MODAL -->
   <div id="smartBreakModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-emerald-400 w-full max-w-md p-6 shadow-[8px_8px_0px_0px_rgba(0,0,1)] font-mono-code text-center">
       <div class="w-16 h-16 mx-auto rounded-full border-2 border-black bg-emerald-300 flex items-center justify-center text-3xl mb-3 shadow-[3px_3px_0px_0px_rgba(0,0,1)]">🏆</div>
@@ -674,7 +674,7 @@
           </div>
         </div>
 
-        <!-- FEATURE #3: TOP EXAM TRAP CALLOUT STRIP PER CHAPTER -->
+        <!-- TOP EXAM TRAP CALLOUT STRIP PER CHAPTER -->
         <div id="chapterExamTrapBanner" class="bg-amber-100 dark:bg-amber-950/50 border-2 border-black dark:border-amber-400 px-4 py-3 shadow-[3px_3px_0px_0px_rgba(0,0,1)] flex items-start sm:items-center gap-3 font-mono-code text-xs">
           <span class="text-xl shrink-0">⚠️</span>
           <div class="min-w-0 flex-1">
@@ -693,34 +693,6 @@
             </a>
           </div>
 
-          <!-- FEATURE #2: WHOLE-NUMBER QUESTION BOOKMARK BAR -->
-          <div id="questionBookmarkBar" data-no-text-edit="true" class="bg-purple-50 dark:bg-purple-950/35 border-2 border-black dark:border-neutral-700 p-3 shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex flex-wrap items-center justify-between gap-2.5 font-mono-code text-xs">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-base">🔖</span>
-              <span class="font-black uppercase text-black dark:text-purple-200">QUESTION BOOKMARK:</span>
-              <button type="button" id="savedBookmarkJumpBtn" onclick="jumpToSavedQuestionBookmark()"
-                class="hidden px-2.5 py-1 bg-purple-300 hover:bg-purple-200 text-black border-2 border-black text-[11px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
-                ▶ Jump to Q<span id="savedBookmarkQNum">1</span>
-              </button>
-              <span id="noBookmarkBadge" class="text-[11px] text-gray-500 dark:text-neutral-400 font-bold">None set for this chapter</span>
-            </div>
-
-            <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-black uppercase text-gray-600 dark:text-neutral-300">Q#</span>
-              <input type="number" id="bookmarkQuestionNumInput" min="1" max="999" step="1" placeholder="e.g. 4"
-                onkeydown="if(event.key === 'Enter') saveWholeNumberBookmark()"
-                class="w-20 border-2 border-black dark:border-neutral-500 px-2 py-1 text-xs font-black bg-white dark:bg-neutral-900 text-black dark:text-white focus:outline-none" />
-              <button type="button" onclick="saveWholeNumberBookmark()"
-                class="px-3 py-1 bg-black dark:bg-purple-400 text-white dark:text-black border-2 border-black text-[11px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
-                Save Q#
-              </button>
-              <button type="button" id="clearBookmarkBtn" onclick="clearWholeNumberBookmark()" title="Clear Bookmark"
-                class="hidden px-2 py-1 bg-red-100 hover:bg-red-200 text-red-700 border-2 border-black text-[11px] font-black uppercase cursor-pointer">
-                ✕
-              </button>
-            </div>
-          </div>
-
           <div id="worksheetActionToolbar" class="hidden bg-amber-100 dark:bg-amber-950/40 border-2 border-black dark:border-neutral-700 p-3 shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex-wrap items-center justify-between gap-3 font-mono-code">
             <div class="flex items-center gap-2.5">
               <span class="text-2xl">🖨️</span>
@@ -735,7 +707,7 @@
             </div>
           </div>
 
-          <!-- COMPLETION CHECKBOX + CLEAN SLATE CHAPTER RESET (#6) + TRAFFIC-LIGHT CONFIDENCE (#4) -->
+          <!-- COMPLETION CHECKBOX + CLEAN SLATE CHAPTER RESET + TRAFFIC-LIGHT CONFIDENCE -->
           <div class="bg-white dark:bg-neutral-900 border-2 border-black dark:border-neutral-700 p-3 shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex flex-col lg:flex-row lg:items-center justify-between gap-3 font-mono-code text-xs">
             <div class="flex items-center justify-between sm:justify-start gap-2.5 flex-wrap">
               <div class="flex items-center gap-2">
@@ -744,7 +716,7 @@
               </div>
               <span id="tabCompletionStatusTag" class="text-[10px] font-bold px-2 py-0.5 border border-emerald-600 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 uppercase shrink-0">NOT COMPLETED</span>
 
-              <!-- Feature #6: Clean Slate Chapter Reset Button -->
+              <!-- Clean Slate Chapter Reset Button -->
               <button type="button" data-no-text-edit="true" onclick="resetCurrentChapterCheckmarks()" title="Clear completed checkmarks for this chapter to redo from scratch"
                 class="px-2.5 py-1 border-2 border-black dark:border-neutral-500 bg-neutral-100 dark:bg-neutral-800 hover:bg-red-100 dark:hover:bg-red-950/60 text-red-700 dark:text-red-300 text-[10px] font-black uppercase cursor-pointer">
                 ↺ Clean Slate Chapter
@@ -1086,6 +1058,7 @@
   </div>
 
   <div id="toast" data-no-text-edit="true" class="fixed bottom-4 left-4 bg-black text-white dark:bg-white dark:text-black font-mono-code text-xs px-4 py-2.5 border-2 border-white dark:border-black shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">Changes saved!</div>
+
   <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
@@ -1217,105 +1190,7 @@
     let currentStudent = null;
     window.remoteStudentsTelemetry = {};
 
-    /* ================= FEATURE #2: WHOLE-NUMBER QUESTION BOOKMARKING ================= */
-    function getStudentBookmarksKey() {
-      return currentStudent ? `bookmarks_${currentStudent.code}` : 'bookmarks_guest';
-    }
-
-    function getStudentBookmarksMap() {
-      try {
-        return JSON.parse(localStorage.getItem(getStudentBookmarksKey())) || {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function setStudentBookmarksMap(mapObj) {
-      localStorage.setItem(getStudentBookmarksKey(), JSON.stringify(mapObj));
-      renderCurrentChapterBookmarkUI();
-    }
-
-    function saveWholeNumberBookmark() {
-      if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
-      const input = document.getElementById('bookmarkQuestionNumInput');
-      if (!input) return;
-      const qNum = parseInt(input.value, 10);
-      if (isNaN(qNum) || qNum < 1) {
-        showToast("Enter a whole question number (e.g. 1, 2, 3...)");
-        return;
-      }
-
-      const ch = chapters[currentChapterIndex];
-      let capturedTime = 0;
-      const vid = document.getElementById('activeMediaVideo');
-      if (vid && !vid.classList.contains('hidden') && !isNaN(vid.currentTime)) {
-        capturedTime = Math.floor(vid.currentTime);
-      }
-
-      const map = getStudentBookmarksMap();
-      map[ch.id] = {
-        qNum,
-        tabId: activeTabId,
-        time: capturedTime,
-        updatedAt: new Date().toISOString()
-      };
-      setStudentBookmarksMap(map);
-      showToast(`🔖 Bookmarked Q${qNum} in Chapter ${ch.id}!`);
-    }
-
-    function clearWholeNumberBookmark() {
-      if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
-      const chId = chapters[currentChapterIndex].id;
-      const map = getStudentBookmarksMap();
-      delete map[chId];
-      setStudentBookmarksMap(map);
-      const input = document.getElementById('bookmarkQuestionNumInput');
-      if (input) input.value = '';
-      showToast("Bookmark cleared");
-    }
-
-    function renderCurrentChapterBookmarkUI() {
-      const jumpBtn = document.getElementById('savedBookmarkJumpBtn');
-      const qNumSpan = document.getElementById('savedBookmarkQNum');
-      const noneBadge = document.getElementById('noBookmarkBadge');
-      const clearBtn = document.getElementById('clearBookmarkBtn');
-      const input = document.getElementById('bookmarkQuestionNumInput');
-      if (!jumpBtn || !noneBadge) return;
-
-      const bm = (currentChapterIndex !== null && chapters[currentChapterIndex])
-        ? getStudentBookmarksMap()[chapters[currentChapterIndex].id]
-        : null;
-
-      if (bm && bm.qNum) {
-        if (qNumSpan) qNumSpan.textContent = bm.qNum;
-        jumpBtn.classList.remove('hidden');
-        jumpBtn.classList.add('inline-flex');
-        noneBadge.classList.add('hidden');
-        clearBtn?.classList.remove('hidden');
-        if (input && document.activeElement !== input) input.value = bm.qNum;
-      } else {
-        jumpBtn.classList.add('hidden');
-        jumpBtn.classList.remove('inline-flex');
-        noneBadge.classList.remove('hidden');
-        clearBtn?.classList.add('hidden');
-      }
-    }
-
-    function jumpToSavedQuestionBookmark() {
-      if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
-      const bm = getStudentBookmarksMap()[chapters[currentChapterIndex].id];
-      if (!bm || !bm.qNum) return;
-
-      if (bm.tabId && bm.tabId !== activeTabId) {
-        switchTab(bm.tabId);
-      }
-      if (bm.time && bm.time > 0) {
-        setTimeout(() => jumpVideoTo(bm.time), 250);
-      }
-      showToast(`▶ Jumped to bookmarked Q${bm.qNum}`);
-    }
-
-    /* ================= FEATURE #3: TOP EXAM TRAP CALLOUT STRIP PER CHAPTER ================= */
+    /* ================= TOP EXAM TRAP CALLOUT STRIP PER CHAPTER ================= */
     const DEFAULT_EXAM_TRAPS = {
       '01': "Always complete the square with coefficient of x² equal to 1 first; never drop the negative sign when reading the vertex.",
       '02': "Use a sign diagram/number line for quadratic inequalities—never multiply or divide an inequality by an expression of unknown sign.",
@@ -1348,7 +1223,7 @@
       scheduleTextScan();
     }
 
-    /* ================= FEATURE #6: CLEAN SLATE CHAPTER CHECKMARK RESET ================= */
+    /* ================= CLEAN SLATE CHAPTER CHECKMARK RESET ================= */
     function resetCurrentChapterCheckmarks() {
       if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
       if (!currentStudent) {
@@ -2825,7 +2700,7 @@
       if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.add('hidden');
     });
 
-    /* FOCUS LOCKDOWN (WITH AMBIENT SOUNDSCAPES & SMART BREAK PROMPT) */
+    /* FOCUS LOCKDOWN */
     let focusTimerInterval = null, focusTimeRemaining = 0, focusSprintInitialMinutes = 0;
     function openFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.remove('hidden'); }
     function closeFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.add('hidden'); }
@@ -3094,7 +2969,6 @@
       updateProgressDisplay();
       renderTrafficLightHeatmap();
       updateChapterConfidenceButtonsUI();
-      renderCurrentChapterBookmarkUI();
       updateDynamicWhatsAppLinks();
       checkLastLessonResume();
       scheduleTextScan();
@@ -3335,7 +3209,7 @@
           if (chTitle) { chTitle.innerHTML = ''; chTitle.textContent = ch.title; }
           if (pTitle) { pTitle.innerHTML = ''; pTitle.textContent = ch.title; }
           if (!ch.tabs.some(t => t.id === activeTabId)) activeTabId = ch.tabs.length > 0 ? ch.tabs[0].id : null;
-          renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner(); renderCurrentChapterBookmarkUI();
+          renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner();
           if (isSplitScreenActive) setupSplitScreenPanes();
         }
       }
@@ -3377,7 +3251,7 @@
       if (chTitle) { chTitle.innerHTML = ''; chTitle.textContent = ch.title; chTitle.contentEditable = isEditingText ? "true" : "false"; }
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner(); renderCurrentChapterBookmarkUI(); updateDynamicWhatsAppLinks();
+      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner(); updateDynamicWhatsAppLinks();
       if (isSplitScreenActive) setupSplitScreenPanes();
       scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
