@@ -216,7 +216,7 @@
     </div>
   </div>
 
-  <!-- FOCUS LOCKDOWN SETUP MODAL (WITH AMBIENT SOUNDSCAPE PICKER) -->
+  <!-- FOCUS LOCKDOWN SETUP MODAL -->
   <div id="focusSetupModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-neutral-900 border-4 border-black dark:border-neutral-200 w-full max-w-md p-6 shadow-[8px_8px_0px_0px_rgba(0,0,1)] font-mono-code">
       <div class="flex items-center gap-2 mb-2">
@@ -290,14 +290,13 @@
     </div>
   </div>
 
-  <!-- LOCKDOWN ACTIVE FLOATING TOP BAR (WITH LIVE SOUNDSCAPE SWITCHER & VOLUME) -->
+  <!-- LOCKDOWN ACTIVE FLOATING TOP BAR -->
   <div id="focusLockdownBar" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-40 bg-black text-white border-b-2 border-emerald-400 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 font-mono-code shadow-md">
     <div class="flex items-center gap-2">
       <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
       <span class="text-xs font-black uppercase tracking-wider text-emerald-400">LOCKDOWN SPRINT</span>
     </div>
 
-    <!-- Live Ambient Soundscape Controls -->
     <div class="flex items-center gap-1.5 flex-wrap">
       <span class="hidden md:inline text-[10px] text-neutral-400 font-bold uppercase">AUDIO:</span>
       <button type="button" onclick="setAmbientSoundscape('off')" data-bar-sound="off" class="bar-sound-btn px-2 py-0.5 text-[10px] font-black uppercase border border-neutral-600 bg-emerald-400 text-black rounded cursor-pointer">🔇 Off</button>
@@ -504,7 +503,7 @@
             </div>
           </div>
 
-          <!-- LIVE CLOUD-SYNCED TEACHER COMMAND CENTER (WITH STUDENT TRAFFIC-LIGHT HEATMAPS) -->
+          <!-- LIVE CLOUD-SYNCED TEACHER COMMAND CENTER -->
           <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full border-4 border-black dark:border-emerald-400 bg-white dark:bg-neutral-900 p-4 sm:p-5 shadow-[5px_5px_0px_0px_rgba(0,0,1)] font-mono-code mb-6 text-left">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-black dark:border-neutral-700">
               <div class="flex items-center gap-2">
@@ -621,7 +620,7 @@
             </div>
           </div>
 
-          <!-- FEATURE #4: TRAFFIC-LIGHT SYLLABUS HEATMAP CARD -->
+          <!-- TRAFFIC-LIGHT SYLLABUS HEATMAP CARD -->
           <div id="studentHeatmapCard" data-no-text-edit="true" class="w-full border-2 border-black dark:border-neutral-700 p-5 bg-white dark:bg-neutral-800/80 shadow-[3px_3px_0px_0px_rgba(0,0,1)] mb-5 text-left font-mono-code">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
@@ -675,6 +674,15 @@
           </div>
         </div>
 
+        <!-- FEATURE #3: TOP EXAM TRAP CALLOUT STRIP PER CHAPTER -->
+        <div id="chapterExamTrapBanner" class="bg-amber-100 dark:bg-amber-950/50 border-2 border-black dark:border-amber-400 px-4 py-3 shadow-[3px_3px_0px_0px_rgba(0,0,1)] flex items-start sm:items-center gap-3 font-mono-code text-xs">
+          <span class="text-xl shrink-0">⚠️</span>
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-black uppercase tracking-wider text-amber-900 dark:text-amber-300 block">TOP EXAM TRAP FOR THIS TOPIC</span>
+            <p id="chapterExamTrapText" class="font-bold text-black dark:text-amber-100 leading-snug"></p>
+          </div>
+        </div>
+
         <!-- SINGLE-PANE VIEW CONTROLS -->
         <div id="singlePaneControls" class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -683,6 +691,34 @@
               class="hidden items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-black border-2 border-black font-mono-code font-black text-xs sm:text-sm px-4 py-2 uppercase shadow-[3px_3px_0px_0px_rgba(0,0,1)] transition cursor-pointer">
               <span>📥</span><span>DOWNLOAD WORKSHEET (PDF)</span>
             </a>
+          </div>
+
+          <!-- FEATURE #2: WHOLE-NUMBER QUESTION BOOKMARK BAR -->
+          <div id="questionBookmarkBar" data-no-text-edit="true" class="bg-purple-50 dark:bg-purple-950/35 border-2 border-black dark:border-neutral-700 p-3 shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex flex-wrap items-center justify-between gap-2.5 font-mono-code text-xs">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-base">🔖</span>
+              <span class="font-black uppercase text-black dark:text-purple-200">QUESTION BOOKMARK:</span>
+              <button type="button" id="savedBookmarkJumpBtn" onclick="jumpToSavedQuestionBookmark()"
+                class="hidden px-2.5 py-1 bg-purple-300 hover:bg-purple-200 text-black border-2 border-black text-[11px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
+                ▶ Jump to Q<span id="savedBookmarkQNum">1</span>
+              </button>
+              <span id="noBookmarkBadge" class="text-[11px] text-gray-500 dark:text-neutral-400 font-bold">None set for this chapter</span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black uppercase text-gray-600 dark:text-neutral-300">Q#</span>
+              <input type="number" id="bookmarkQuestionNumInput" min="1" max="999" step="1" placeholder="e.g. 4"
+                onkeydown="if(event.key === 'Enter') saveWholeNumberBookmark()"
+                class="w-20 border-2 border-black dark:border-neutral-500 px-2 py-1 text-xs font-black bg-white dark:bg-neutral-900 text-black dark:text-white focus:outline-none" />
+              <button type="button" onclick="saveWholeNumberBookmark()"
+                class="px-3 py-1 bg-black dark:bg-purple-400 text-white dark:text-black border-2 border-black text-[11px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,1)] cursor-pointer">
+                Save Q#
+              </button>
+              <button type="button" id="clearBookmarkBtn" onclick="clearWholeNumberBookmark()" title="Clear Bookmark"
+                class="hidden px-2 py-1 bg-red-100 hover:bg-red-200 text-red-700 border-2 border-black text-[11px] font-black uppercase cursor-pointer">
+                ✕
+              </button>
+            </div>
           </div>
 
           <div id="worksheetActionToolbar" class="hidden bg-amber-100 dark:bg-amber-950/40 border-2 border-black dark:border-neutral-700 p-3 shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex-wrap items-center justify-between gap-3 font-mono-code">
@@ -699,18 +735,24 @@
             </div>
           </div>
 
-          <!-- COMPLETION CHECKBOX + TRAFFIC-LIGHT TOPIC CONFIDENCE SELECTOR -->
-          <div class="bg-white dark:bg-neutral-900 border-2 border-black dark:border-neutral-700 p-3 shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex flex-col md:flex-row md:items-center justify-between gap-3 font-mono-code text-xs">
-            <div class="flex items-center justify-between md:justify-start gap-2.5">
+          <!-- COMPLETION CHECKBOX + CLEAN SLATE CHAPTER RESET (#6) + TRAFFIC-LIGHT CONFIDENCE (#4) -->
+          <div class="bg-white dark:bg-neutral-900 border-2 border-black dark:border-neutral-700 p-3 shadow-[2px_2px_0px_0px_rgba(0,0,1)] flex flex-col lg:flex-row lg:items-center justify-between gap-3 font-mono-code text-xs">
+            <div class="flex items-center justify-between sm:justify-start gap-2.5 flex-wrap">
               <div class="flex items-center gap-2">
                 <input type="checkbox" id="tabCompletionCheckbox" onchange="toggleCurrentTabCompletion(this.checked)" class="w-4 h-4 text-emerald-600 border-2 border-black cursor-pointer accent-black dark:accent-emerald-500" />
                 <label for="tabCompletionCheckbox" class="font-bold cursor-pointer uppercase select-none text-black dark:text-neutral-200">Mark this lesson / worksheet as completed</label>
               </div>
               <span id="tabCompletionStatusTag" class="text-[10px] font-bold px-2 py-0.5 border border-emerald-600 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 uppercase shrink-0">NOT COMPLETED</span>
+
+              <!-- Feature #6: Clean Slate Chapter Reset Button -->
+              <button type="button" data-no-text-edit="true" onclick="resetCurrentChapterCheckmarks()" title="Clear completed checkmarks for this chapter to redo from scratch"
+                class="px-2.5 py-1 border-2 border-black dark:border-neutral-500 bg-neutral-100 dark:bg-neutral-800 hover:bg-red-100 dark:hover:bg-red-950/60 text-red-700 dark:text-red-300 text-[10px] font-black uppercase cursor-pointer">
+                ↺ Clean Slate Chapter
+              </button>
             </div>
 
             <!-- Traffic-Light Confidence Selector -->
-            <div id="chapterConfidenceGroup" data-no-text-edit="true" class="flex items-center gap-1.5 flex-wrap pt-2 md:pt-0 border-t md:border-t-0 border-gray-200 dark:border-neutral-800">
+            <div id="chapterConfidenceGroup" data-no-text-edit="true" class="flex items-center gap-1.5 flex-wrap pt-2 lg:pt-0 border-t lg:border-t-0 border-gray-200 dark:border-neutral-800">
               <span class="text-[10px] font-black uppercase text-gray-500 dark:text-neutral-400 mr-0.5">TOPIC CONFIDENCE:</span>
               <button type="button" onclick="setCurrentChapterConfidence('solid')" data-conf-btn="solid"
                 class="conf-btn px-2.5 py-1 border-2 border-black dark:border-neutral-500 bg-white dark:bg-neutral-800 text-black dark:text-white text-[10px] font-black uppercase transition cursor-pointer">
@@ -967,7 +1009,6 @@
         </div>
       </div>
 
-      <!-- Quick A-Math Graph Presets -->
       <div class="p-2 bg-neutral-800 border-b border-neutral-700 flex flex-wrap items-center gap-1.5 font-mono-code text-[10px] shrink-0">
         <span class="text-gray-400 font-bold uppercase">PRESETS:</span>
         <button type="button" onclick="loadGraphPreset('quadratic')" class="px-2 py-0.5 bg-neutral-700 hover:bg-purple-400 hover:text-black text-white font-bold rounded cursor-pointer">Quadratic</button>
@@ -977,7 +1018,6 @@
         <button type="button" onclick="loadGraphPreset('clear')" class="px-2 py-0.5 bg-red-700 hover:bg-red-600 text-white font-bold rounded cursor-pointer ml-auto">Clear</button>
       </div>
 
-      <!-- Shifted-up Desmos viewport with bottom clearance buffer -->
       <div class="flex-1 w-full bg-neutral-900 pb-14 sm:pb-16 flex flex-col overflow-hidden">
         <div id="desmosCalculatorContainer" class="flex-1 w-full bg-white relative"></div>
       </div>
@@ -1130,7 +1170,6 @@
       }
     }, (error) => console.error("Firestore listener error:", error));
 
-    /* CLOUD-SYNCED STUDENT TELEMETRY & TEACHER COMMAND CENTER */
     window.syncStudentTelemetryToFirebase = async function(studentCode, payload) {
       if (!studentCode) return;
       try {
@@ -1178,7 +1217,157 @@
     let currentStudent = null;
     window.remoteStudentsTelemetry = {};
 
-    /* ================= FEATURE #4: TRAFFIC-LIGHT SYLLABUS CONFIDENCE HEATMAP ================= */
+    /* ================= FEATURE #2: WHOLE-NUMBER QUESTION BOOKMARKING ================= */
+    function getStudentBookmarksKey() {
+      return currentStudent ? `bookmarks_${currentStudent.code}` : 'bookmarks_guest';
+    }
+
+    function getStudentBookmarksMap() {
+      try {
+        return JSON.parse(localStorage.getItem(getStudentBookmarksKey())) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setStudentBookmarksMap(mapObj) {
+      localStorage.setItem(getStudentBookmarksKey(), JSON.stringify(mapObj));
+      renderCurrentChapterBookmarkUI();
+    }
+
+    function saveWholeNumberBookmark() {
+      if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
+      const input = document.getElementById('bookmarkQuestionNumInput');
+      if (!input) return;
+      const qNum = parseInt(input.value, 10);
+      if (isNaN(qNum) || qNum < 1) {
+        showToast("Enter a whole question number (e.g. 1, 2, 3...)");
+        return;
+      }
+
+      const ch = chapters[currentChapterIndex];
+      let capturedTime = 0;
+      const vid = document.getElementById('activeMediaVideo');
+      if (vid && !vid.classList.contains('hidden') && !isNaN(vid.currentTime)) {
+        capturedTime = Math.floor(vid.currentTime);
+      }
+
+      const map = getStudentBookmarksMap();
+      map[ch.id] = {
+        qNum,
+        tabId: activeTabId,
+        time: capturedTime,
+        updatedAt: new Date().toISOString()
+      };
+      setStudentBookmarksMap(map);
+      showToast(`🔖 Bookmarked Q${qNum} in Chapter ${ch.id}!`);
+    }
+
+    function clearWholeNumberBookmark() {
+      if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
+      const chId = chapters[currentChapterIndex].id;
+      const map = getStudentBookmarksMap();
+      delete map[chId];
+      setStudentBookmarksMap(map);
+      const input = document.getElementById('bookmarkQuestionNumInput');
+      if (input) input.value = '';
+      showToast("Bookmark cleared");
+    }
+
+    function renderCurrentChapterBookmarkUI() {
+      const jumpBtn = document.getElementById('savedBookmarkJumpBtn');
+      const qNumSpan = document.getElementById('savedBookmarkQNum');
+      const noneBadge = document.getElementById('noBookmarkBadge');
+      const clearBtn = document.getElementById('clearBookmarkBtn');
+      const input = document.getElementById('bookmarkQuestionNumInput');
+      if (!jumpBtn || !noneBadge) return;
+
+      const bm = (currentChapterIndex !== null && chapters[currentChapterIndex])
+        ? getStudentBookmarksMap()[chapters[currentChapterIndex].id]
+        : null;
+
+      if (bm && bm.qNum) {
+        if (qNumSpan) qNumSpan.textContent = bm.qNum;
+        jumpBtn.classList.remove('hidden');
+        jumpBtn.classList.add('inline-flex');
+        noneBadge.classList.add('hidden');
+        clearBtn?.classList.remove('hidden');
+        if (input && document.activeElement !== input) input.value = bm.qNum;
+      } else {
+        jumpBtn.classList.add('hidden');
+        jumpBtn.classList.remove('inline-flex');
+        noneBadge.classList.remove('hidden');
+        clearBtn?.classList.add('hidden');
+      }
+    }
+
+    function jumpToSavedQuestionBookmark() {
+      if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
+      const bm = getStudentBookmarksMap()[chapters[currentChapterIndex].id];
+      if (!bm || !bm.qNum) return;
+
+      if (bm.tabId && bm.tabId !== activeTabId) {
+        switchTab(bm.tabId);
+      }
+      if (bm.time && bm.time > 0) {
+        setTimeout(() => jumpVideoTo(bm.time), 250);
+      }
+      showToast(`▶ Jumped to bookmarked Q${bm.qNum}`);
+    }
+
+    /* ================= FEATURE #3: TOP EXAM TRAP CALLOUT STRIP PER CHAPTER ================= */
+    const DEFAULT_EXAM_TRAPS = {
+      '01': "Always complete the square with coefficient of x² equal to 1 first; never drop the negative sign when reading the vertex.",
+      '02': "Use a sign diagram/number line for quadratic inequalities—never multiply or divide an inequality by an expression of unknown sign.",
+      '03': "Rationalise denominators cleanly and always substitute answers back into radical equations to check for extraneous roots.",
+      '04': "Check whether a rational expression is improper first (degree of numerator ≥ denominator) and do polynomial long division before partial fractions.",
+      '05': "Write T_(r+1) carefully, keep negative signs inside brackets, and match the exact power of x required.",
+      '06': "Every logarithmic solution must satisfy f(x) > 0 in the original equation—reject roots that make a log undefined.",
+      '07': "Find the midpoint and negative reciprocal gradient for perpendicular bisectors; use centre-to-line distance for tangency.",
+      '08': "Transform the given equation into Y = mX + c form first before equating gradient m and vertical intercept c.",
+      '09': "Check whether the domain is in radians or degrees, and remember period = 2π/b (or 360°/b) shifts horizontal stretch.",
+      '10': "Identify the quadrant using ASTC before applying reference angle α, and never divide both sides by a trig expression containing a root.",
+      '11': "Apply chain, product, and quotient rules carefully, factorising common brackets early to simplify dy/dx cleanly.",
+      '12': "Write down the exact connected rate chain (e.g. dA/dt = dA/dr × dr/dt) and check units before substituting values.",
+      '13': "Differentiate ln[f(x)] as f'(x)/f(x) and e^[f(x)] as f'(x)e^[f(x)]—never forget the inner derivative.",
+      '14': "Always include +c for indefinite integrals and divide by the coefficient of x when integrating linear brackets.",
+      '15': "Regions below the x-axis give negative definite integrals—take modulus/absolute value when finding total area.",
+      '16': "Check where velocity v = 0 to find turning/reversing points before computing total distance travelled.",
+      '17': "State clear geometric reasons (e.g. angles in same segment, tangent ⊥ radius) for every deduction in formal proofs."
+    };
+
+    function renderChapterExamTrapBanner() {
+      const textEl = document.getElementById('chapterExamTrapText');
+      if (!textEl || currentChapterIndex === null || !chapters[currentChapterIndex]) return;
+      const ch = chapters[currentChapterIndex];
+      const trapMessage = (ch.pitfalls && ch.pitfalls.trim())
+        ? ch.pitfalls.trim()
+        : (DEFAULT_EXAM_TRAPS[ch.id] || "Double-check signs, domain restrictions, and final rounding (3 s.f. unless exact form is requested).");
+      textEl.innerHTML = '';
+      textEl.textContent = trapMessage;
+      scheduleTextScan();
+    }
+
+    /* ================= FEATURE #6: CLEAN SLATE CHAPTER CHECKMARK RESET ================= */
+    function resetCurrentChapterCheckmarks() {
+      if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
+      if (!currentStudent) {
+        showToast("Log in with your 8-digit student code to save progress.");
+        return;
+      }
+      const ch = chapters[currentChapterIndex];
+      if (!confirm(`Clean Slate: Clear all completed checkmarks for Chapter ${ch.id} (${ch.title}) so you can redo it fresh?`)) {
+        return;
+      }
+      const chapterTabIds = new Set((ch.tabs || []).map(t => t.id));
+      const updated = getStudentCompletedTabs().filter(id => !chapterTabIds.has(id));
+      setStudentCompletedTabs(updated);
+      updateTabCheckboxUI();
+      renderChapterTabsBar();
+      showToast(`↺ Clean slate for Chapter ${ch.id}! Ready to redo.`);
+    }
+
+    /* ================= TRAFFIC-LIGHT SYLLABUS CONFIDENCE HEATMAP ================= */
     function getStudentConfidenceKey() {
       return currentStudent ? `confidence_${currentStudent.code}` : 'confidence_guest';
     }
@@ -1203,7 +1392,7 @@
       const chId = chapters[currentChapterIndex].id;
       const map = getStudentConfidenceMap();
       if (map[chId] === level) {
-        delete map[chId]; // Clicking active rating toggles it off
+        delete map[chId];
         showToast(`Cleared confidence rating for Chapter ${chId}`);
       } else {
         map[chId] = level;
@@ -1335,7 +1524,6 @@
           }
         });
 
-        // Mini 17-chapter traffic-light strip for teacher view
         const miniStripHtml = chapters.map(ch => {
           const st = confMap[ch.id];
           const bg = st === 'solid' ? 'bg-emerald-500' : st === 'shaky' ? 'bg-amber-400' : st === 'help' ? 'bg-red-500' : 'bg-gray-300 dark:bg-neutral-600';
@@ -1379,7 +1567,6 @@
               </div>
             </div>
 
-            <!-- Traffic-Light Confidence Summary -->
             <div class="p-1.5 bg-white dark:bg-neutral-900 border border-black dark:border-neutral-700 mb-2">
               <div class="flex justify-between text-[9px] font-black mb-1">
                 <span class="text-emerald-700 dark:text-emerald-400">🟢 ${solidC}</span>
@@ -1428,7 +1615,7 @@
       });
     }
 
-    /* ================= FEATURE #10: AMBIENT FOCUS SOUNDSCAPES (WEB AUDIO API) & SMART BREAKS ================= */
+    /* ================= AMBIENT FOCUS SOUNDSCAPES & SMART BREAKS ================= */
     const ambientAudioState = {
       ctx: null,
       masterGain: null,
@@ -1501,7 +1688,6 @@
       if (!ctx) return;
 
       if (mode === 'rain') {
-        // Pink-filtered rain noise with gentle modulation
         const bufferSize = 2 * ctx.sampleRate;
         const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const output = noiseBuffer.getChannelData(0);
@@ -1530,7 +1716,6 @@
         ambientAudioState.activeNodes.push(source, filter);
         showToast("🌧️ Ambient Soft Rain Audio Active");
       } else if (mode === 'brown') {
-        // Deep brown noise for deep focus
         const bufferSize = 2 * ctx.sampleRate;
         const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const output = noiseBuffer.getChannelData(0);
@@ -1553,7 +1738,6 @@
         ambientAudioState.activeNodes.push(source, lowpass);
         showToast("🌊 Deep Brown Noise Audio Active");
       } else if (mode === 'lofi') {
-        // Warm ambient lo-fi synth chord progression (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
         const chords = [
           [174.61, 220.00, 261.63, 329.63],
           [164.81, 196.00, 246.94, 293.66],
@@ -1636,7 +1820,7 @@
       }, 1000);
     }
 
-    /* ================= INTERACTIVE GRAPHING CALCULATOR (DESMOS - SHIFTED UP & FULL SCREEN) ================= */
+    /* ================= INTERACTIVE GRAPHING CALCULATOR (DESMOS) ================= */
     let desmosCalculator = null;
     let currentGraphDrawerSize = 'standard';
 
@@ -1833,6 +2017,9 @@
         chapters[currentChapterIndex].title = newVal.trim() || chapters[currentChapterIndex].title;
         const pTitle = document.getElementById('pinnedChapterTitle');
         if (pTitle) pTitle.textContent = chapters[currentChapterIndex].title;
+      }
+      if (span.closest('#chapterExamTrapText') && currentChapterIndex !== null && chapters[currentChapterIndex]) {
+        chapters[currentChapterIndex].pitfalls = newVal.trim();
       }
       const tabEl = span.closest('[data-tab-id]');
       if (tabEl && currentChapterIndex !== null && chapters[currentChapterIndex]) {
@@ -2880,7 +3067,6 @@
       if (welcomeHeader) welcomeHeader.innerHTML = `${student.greeting.replace('ExcelMathWithLucas', '<span class="text-emerald-700 dark:text-emerald-400">ExcelMathWithLucas</span>')}`;
       if (progressTitle) progressTitle.textContent = `${student.name.toUpperCase()}'S SYLLABUS PROGRESS`;
 
-      // Hydrate progress & traffic-light confidence map from Firestore across devices
       if (typeof window.fetchStudentTelemetryFromFirebase === 'function') {
         const cloudData = await window.fetchStudentTelemetryFromFirebase(student.code);
         if (cloudData) {
@@ -2908,6 +3094,7 @@
       updateProgressDisplay();
       renderTrafficLightHeatmap();
       updateChapterConfidenceButtonsUI();
+      renderCurrentChapterBookmarkUI();
       updateDynamicWhatsAppLinks();
       checkLastLessonResume();
       scheduleTextScan();
@@ -3148,7 +3335,7 @@
           if (chTitle) { chTitle.innerHTML = ''; chTitle.textContent = ch.title; }
           if (pTitle) { pTitle.innerHTML = ''; pTitle.textContent = ch.title; }
           if (!ch.tabs.some(t => t.id === activeTabId)) activeTabId = ch.tabs.length > 0 ? ch.tabs[0].id : null;
-          renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI();
+          renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner(); renderCurrentChapterBookmarkUI();
           if (isSplitScreenActive) setupSplitScreenPanes();
         }
       }
@@ -3190,7 +3377,7 @@
       if (chTitle) { chTitle.innerHTML = ''; chTitle.textContent = ch.title; chTitle.contentEditable = isEditingText ? "true" : "false"; }
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); updateDynamicWhatsAppLinks();
+      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner(); renderCurrentChapterBookmarkUI(); updateDynamicWhatsAppLinks();
       if (isSplitScreenActive) setupSplitScreenPanes();
       scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
