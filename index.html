@@ -69,12 +69,13 @@
       border-right-width: 0px !important; opacity: 0; pointer-events: none;
     }
 
-    #formulaDrawer, #scratchpadDrawer, #graphDrawer {
+    #formulaDrawer, #scratchpadDrawer, #graphDrawer, #messagesDrawer {
       width: 0px;
       transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-left-width 0.2s ease;
       overflow: hidden;
     }
     #formulaDrawer.open { width: 440px; min-width: 440px; }
+    #messagesDrawer.open { width: 420px; min-width: 420px; max-width: 95vw; }
     #graphDrawer.open.size-standard { width: 520px; min-width: 520px; max-width: 92vw; }
     #graphDrawer.open.size-full,
     #scratchpadDrawer.open.size-full {
@@ -84,7 +85,7 @@
     #scratchpadDrawer.open.size-wide { width: 850px; min-width: 850px; max-width: 90vw; }
 
     @media (max-width: 768px) {
-      #formulaDrawer.open, #scratchpadDrawer.open, #graphDrawer.open {
+      #formulaDrawer.open, #scratchpadDrawer.open, #graphDrawer.open, #messagesDrawer.open {
         width: 100vw !important; min-width: 100vw !important;
         position: fixed; right: 0; top: 3.75rem; bottom: 0; z-index: 45;
       }
@@ -113,6 +114,12 @@
     #floatingVideoPipWindow.pip-large { width: 480px; max-width: 95vw; }
 
     .a4-portrait-sheet { width: 100%; max-width: 380px; aspect-ratio: 210 / 297; }
+
+    #weeklyFocusRingCircle {
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -255,7 +262,7 @@
         <span class="text-xl">🎯</span>
         <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Focus Lockdown Sprint</h3>
       </div>
-      <p class="text-xs text-slate-500 dark:text-neutral-400 mb-5">Set a timed sprint with optional ambient background audio and an automatic eye-rest prompt.</p>
+      <p class="text-xs text-slate-500 dark:text-neutral-400 mb-5">Completed minutes automatically fill your Weekly Focus Goal Ring and track Personal Bests.</p>
 
       <div class="space-y-4">
         <div>
@@ -294,7 +301,10 @@
   <div id="smartBreakModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-neutral-900 border border-slate-200 dark:border-emerald-700 rounded-2xl w-full max-w-md p-6 shadow-2xl text-center">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-3xl mb-3">🏆</div>
-      <span class="text-[10px] font-bold uppercase tracking-widest bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-2.5 py-1 rounded-full inline-block mb-2">Focus Sprint Complete</span>
+      <div class="flex items-center justify-center gap-1.5 flex-wrap mb-2">
+        <span class="text-[10px] font-bold uppercase tracking-widest bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-2.5 py-1 rounded-full">Focus Sprint Complete</span>
+        <span id="smartBreakNewPbBadge" class="hidden text-[10px] font-extrabold uppercase tracking-widest bg-amber-300 text-slate-950 px-2.5 py-1 rounded-full">🌟 New Personal Best!</span>
+      </div>
       <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1" id="smartBreakSummaryHeading">25 Minutes Logged!</h3>
       <p class="text-xs text-slate-600 dark:text-neutral-300 mb-4 leading-relaxed">
         Take a <strong>5-minute eye reset</strong> before your next set of questions: look 20 feet away, stretch your wrists, and grab water.
@@ -318,6 +328,55 @@
           class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-slate-800 dark:text-white text-xs font-bold uppercase cursor-pointer transition">
           Back to Study
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER MODAL: RETURN MARKED SCRIPT TO STUDENT -->
+  <div id="returnScriptModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">📂</span>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-tight">Return Marked Script</h3>
+            <p class="text-[11px] text-slate-500 dark:text-neutral-400">Student: <strong id="returnScriptStudentName" class="text-emerald-600 dark:text-emerald-400">Alex</strong></p>
+          </div>
+        </div>
+        <button type="button" onclick="closeReturnScriptModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-neutral-300 text-xs font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3.5 mt-4 text-xs">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-neutral-300 mb-1">Worksheet / Test Title &amp; Score</label>
+          <input type="text" id="returnScriptTitleInput" placeholder="e.g. Ch 04 Partial Fractions WS — 27/30 (A1)"
+            class="w-full border border-slate-300 dark:border-neutral-700 rounded-xl p-2.5 text-xs font-semibold bg-slate-50 dark:bg-neutral-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-neutral-300 mb-1">Upload Annotated PDF or Photo</label>
+          <label class="w-full p-4 rounded-xl border-2 border-dashed border-emerald-400 dark:border-emerald-700 bg-emerald-50/50 dark:bg-emerald-950/30 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-emerald-50 transition">
+            <span class="text-2xl mb-1">📤</span>
+            <span id="returnScriptFileLabel" class="font-bold text-slate-800 dark:text-neutral-200">Tap to choose marked PDF or image</span>
+            <span class="text-[10px] text-slate-500 mt-0.5">Syncs immediately to the student's dashboard</span>
+            <input type="file" id="returnScriptFileInput" accept="application/pdf,image/*" class="hidden" onchange="handleReturnScriptFileChosen(this)" />
+          </label>
+        </div>
+
+        <div id="returnScriptProgressBox" class="hidden space-y-1">
+          <div class="flex justify-between text-[11px] font-bold">
+            <span id="returnScriptProgressText">Uploading...</span>
+            <span id="returnScriptProgressPct" class="text-emerald-600">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 dark:bg-neutral-700 rounded-full overflow-hidden">
+            <div id="returnScriptProgressBar" class="h-full bg-emerald-500 transition-all duration-150" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-neutral-800">
+          <button type="button" onclick="closeReturnScriptModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-xs font-bold cursor-pointer">Cancel</button>
+          <button type="button" id="submitReturnScriptBtn" onclick="submitReturnedMarkedScript()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer transition">Upload &amp; Send →</button>
+        </div>
       </div>
     </div>
   </div>
@@ -386,15 +445,15 @@
 
     <!-- Right: Status & Actions -->
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <!-- Live Online Students Badge (Teacher Mode) -->
-      <button type="button" id="headerOnlineStudentsBadge" data-no-text-edit="true" onclick="selectHomeView()" title="View Live Student Presence"
+      <!-- Live Online Students & Help Ping Badge (Teacher Mode) -->
+      <button type="button" id="headerOnlineStudentsBadge" data-no-text-edit="true" onclick="selectHomeView()" title="View Live Student Presence & Help Pings"
         class="hidden items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold cursor-pointer transition">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
         <span id="headerOnlineStudentsText">0 ONLINE</span>
       </button>
 
       <!-- Streak Pill -->
-      <div id="streakBadge" title="Your Daily Study Streak" class="flex items-center gap-1 bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 px-2.5 py-1.5 rounded-lg border border-orange-200 dark:border-orange-800/70 text-xs font-bold">
+      <div id="streakBadge" title="Your Daily Study Streak" class="hidden sm:flex items-center gap-1 bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 px-2.5 py-1.5 rounded-lg border border-orange-200 dark:border-orange-800/70 text-xs font-bold">
         <span>🔥</span>
         <span id="streakCountText">1 DAY</span>
       </div>
@@ -406,12 +465,20 @@
         <span class="hidden lg:inline">Focus</span>
       </button>
 
+      <!-- 2-Way Private Text & Voice Messages Drawer Toggle -->
+      <button type="button" id="messagesToggleBtn" data-no-text-edit="true" onclick="toggleMessagesDrawer()" title="Private Text & Voice Chat with Lucas"
+        class="relative flex items-center gap-1.5 bg-indigo-50 dark:bg-indigo-950/70 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-indigo-800 dark:text-indigo-200 px-2.5 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800 text-xs font-bold cursor-pointer transition">
+        <span>🎙️</span>
+        <span class="hidden sm:inline">Messages</span>
+        <span id="unreadMessagesBadge" class="hidden w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-white dark:ring-neutral-900"></span>
+      </button>
+
       <!-- WhatsApp Primary CTA -->
       <a id="topNavWhatsAppBtn" href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20work%20to%20be%20marked%20or%20I%20have%20a%20question." target="_blank"
         title="Submit work or ask doubts directly to Lucas via WhatsApp (81980012)"
-        class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-xs transition cursor-pointer">
+        class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold shadow-xs transition cursor-pointer">
         <span>💬</span>
-        <span class="hidden sm:inline">WhatsApp</span>
+        <span class="hidden xl:inline">WhatsApp</span>
       </a>
 
       <!-- More / Settings Dropdown -->
@@ -541,7 +608,7 @@
             </div>
             <div class="min-w-0">
               <span id="homeTeacherHeading" class="text-xs font-extrabold uppercase tracking-wide text-slate-900 dark:text-white block">Teacher Studio Access</span>
-              <span id="homeTeacherSubtext" class="text-[11px] text-slate-500 dark:text-neutral-400 block truncate">Enter Master PIN to manage chapters, upload files &amp; view live student telemetry</span>
+              <span id="homeTeacherSubtext" class="text-[11px] text-slate-500 dark:text-neutral-400 block truncate">Enter Master PIN to manage chapters, return marked scripts &amp; view live student activity</span>
             </div>
           </div>
 
@@ -568,13 +635,27 @@
               <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-lg">📊</div>
               <div>
                 <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Live Student Command Center</h3>
-                <p class="text-[11px] text-slate-500 dark:text-neutral-400">Real-time student presence, syllabus completion &amp; topic confidence</p>
+                <p class="text-[11px] text-slate-500 dark:text-neutral-400">Online presence, weekly focus rings, help pings, marked scripts &amp; private voice chat</p>
               </div>
             </div>
-            <div id="activeNowSummaryPill" class="text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 px-3 py-1 rounded-full border border-emerald-300 dark:border-emerald-800 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-              <span id="activeNowSummaryText">Checking online students...</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" onclick="toggleMessagesDrawer()" class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-800 text-[11px] font-bold cursor-pointer transition">
+                🎙️ Open Student Messages
+              </button>
+              <div id="activeNowSummaryPill" class="text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 px-3 py-1 rounded-full border border-emerald-300 dark:border-emerald-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span id="activeNowSummaryText">Checking online students...</span>
+              </div>
             </div>
+          </div>
+
+          <!-- Live Raise Hand Alerts Box (Appears immediately when any student raises hand) -->
+          <div id="teacherRaiseHandAlertsBox" class="hidden mb-4 p-3.5 rounded-xl border-2 border-red-400 bg-red-50 dark:bg-red-950/50 space-y-2">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase text-red-700 dark:text-red-300">
+              <span class="animate-bounce text-base">🙋</span>
+              <span>Live Student Help Pings</span>
+            </div>
+            <div id="teacherRaiseHandList" class="space-y-2"></div>
           </div>
 
           <!-- Broadcast Notice Composer -->
@@ -642,25 +723,75 @@
           </div>
         </div>
 
-        <!-- 5. Two-Column Bento Grid: Progress & Confidence (Left) + Walkthrough & Submission (Right) -->
+        <!-- 5. Two-Column Bento Grid: Progress, Weekly Ring & Heatmap (Left) + Returned Scripts, Walkthrough & Submission (Right) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-          <!-- Left Column (7 cols): Syllabus Progress + 17-Chapter Confidence Heatmap -->
+          <!-- Left Column (7 cols): Syllabus Progress + Weekly Focus Ring & PBs + 17-Chapter Confidence Heatmap -->
           <div class="lg:col-span-7 flex flex-col gap-5">
-            <!-- Overall Progress Card -->
-            <div class="rounded-2xl border border-slate-200 dark:border-neutral-800 p-5 bg-white dark:bg-neutral-900 shadow-xs text-left">
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="text-xs font-extrabold uppercase tracking-wide flex items-center gap-1.5 text-slate-900 dark:text-white">
-                  <span>🎯</span> <span id="progressStudentTitle">YOUR SYLLABUS PROGRESS</span>
-                </span>
-                <span id="overallPercentageText" class="text-xs font-mono-code font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 rounded-full">0% COMPLETE</span>
+            <!-- Combined Syllabus Progress + Weekly Focus Goal Ring & Personal Bests Card -->
+            <div class="rounded-2xl border border-slate-200 dark:border-neutral-800 p-5 bg-white dark:bg-neutral-900 shadow-xs text-left space-y-5">
+              <!-- Syllabus Progress Bar -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wide flex items-center gap-1.5 text-slate-900 dark:text-white">
+                    <span>🎯</span> <span id="progressStudentTitle">YOUR SYLLABUS PROGRESS</span>
+                  </span>
+                  <span id="overallPercentageText" class="text-xs font-mono-code font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 rounded-full">0% COMPLETE</span>
+                </div>
+                <div class="w-full bg-slate-100 dark:bg-neutral-800 rounded-full h-3 overflow-hidden mb-2">
+                  <div id="overallProgressBar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between text-xs text-slate-500 dark:text-neutral-400 font-medium">
+                  <span id="completedItemsCountText">0 of 68 lessons completed</span>
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold">Target: Grade A1</span>
+                </div>
               </div>
-              <div class="w-full bg-slate-100 dark:bg-neutral-800 rounded-full h-3 overflow-hidden mb-2">
-                <div id="overallProgressBar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-              </div>
-              <div class="flex justify-between text-xs text-slate-500 dark:text-neutral-400 font-medium">
-                <span id="completedItemsCountText">0 of 68 lessons completed</span>
-                <span class="text-emerald-600 dark:text-emerald-400 font-bold">Target: Grade A1</span>
+
+              <!-- Weekly Focus Goal Ring & Personal Best Tracker -->
+              <div data-no-text-edit="true" class="pt-4 border-t border-slate-100 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+                    <svg class="w-20 h-20" viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="7" fill="transparent" class="text-slate-100 dark:text-neutral-800" />
+                      <circle id="weeklyFocusRingCircle" cx="40" cy="40" r="32" stroke="#10b981" stroke-width="7" stroke-linecap="round" fill="transparent" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                      <span id="weeklyFocusRingPct" class="text-xs font-mono-code font-extrabold text-slate-900 dark:text-white leading-none">0%</span>
+                      <span class="text-[8px] font-bold uppercase text-slate-400 mt-0.5">Week</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center gap-2 mb-0.5">
+                      <span class="text-xs font-extrabold text-slate-900 dark:text-white">Weekly Focus Goal</span>
+                      <span id="weeklyGoalReachedBadge" class="hidden text-[9px] font-extrabold uppercase bg-amber-300 text-slate-950 px-1.5 py-0.5 rounded">Goal Reached!</span>
+                    </div>
+                    <p id="weeklyFocusProgressText" class="text-xs font-mono-code font-bold text-emerald-600 dark:text-emerald-400 mb-1.5">0 / 120 mins this week</p>
+                    <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-neutral-400">
+                      <span>Target:</span>
+                      <select id="weeklyFocusGoalSelect" onchange="updateWeeklyFocusGoalTarget(this.value)" class="bg-slate-50 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 rounded-md px-1.5 py-0.5 text-[11px] font-bold text-slate-800 dark:text-neutral-200 cursor-pointer focus:outline-none">
+                        <option value="60">60m / wk</option>
+                        <option value="90">90m / wk</option>
+                        <option value="120" selected>120m / wk</option>
+                        <option value="180">180m / wk</option>
+                        <option value="240">240m / wk</option>
+                        <option value="300">300m / wk</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Personal Best Milestones -->
+                <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 w-full sm:w-44 shrink-0">
+                  <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-neutral-800/80 border border-slate-200/80 dark:border-neutral-700 flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase text-slate-500 dark:text-neutral-400">🏆 Best Sprint</span>
+                    <span id="pbLongestSprintText" class="text-xs font-mono-code font-extrabold text-slate-900 dark:text-white">0m</span>
+                  </div>
+                  <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-neutral-800/80 border border-slate-200/80 dark:border-neutral-700 flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase text-slate-500 dark:text-neutral-400">🔥 Best Week</span>
+                    <span id="pbBestWeekText" class="text-xs font-mono-code font-extrabold text-slate-900 dark:text-white">0m</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -683,8 +814,28 @@
             </div>
           </div>
 
-          <!-- Right Column (5 cols): Portal Walkthrough Video + Homework Submission + App Install -->
+          <!-- Right Column (5 cols): Returned Marked Scripts Vault + Walkthrough Video + Homework Submission + Install -->
           <div class="lg:col-span-5 flex flex-col gap-5">
+
+            <!-- Graded Work & Marked Script Return Vault -->
+            <div id="returnedScriptsCard" data-no-text-edit="true" class="rounded-2xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 shadow-xs text-left">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-base">📂</span>
+                  <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-900 dark:text-white">Returned Marked Work</h3>
+                    <p class="text-[10px] text-slate-500 dark:text-neutral-400">Graded worksheets &amp; feedback from Lucas</p>
+                  </div>
+                </div>
+                <span id="returnedScriptsCountBadge" class="text-[10px] font-mono-code font-bold bg-slate-100 dark:bg-neutral-800 text-slate-700 dark:text-neutral-300 px-2 py-0.5 rounded-full">0 FILES</span>
+              </div>
+              <div id="returnedScriptsListContainer" class="space-y-2 max-h-56 overflow-y-auto">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-neutral-800/60 border border-slate-100 dark:border-neutral-800 text-xs text-slate-500 dark:text-neutral-400 text-center">
+                  No marked scripts returned yet. Submit completed worksheets to Lucas!
+                </div>
+              </div>
+            </div>
+
             <!-- Walkthrough Video Card -->
             <div class="rounded-2xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs text-left overflow-hidden">
               <div class="px-4 py-3 border-b border-slate-100 dark:border-neutral-800 flex items-center justify-between gap-2">
@@ -715,11 +866,17 @@
                 <span class="text-lg">⚡</span>
                 <h3 class="text-xs font-extrabold uppercase tracking-wide text-amber-950 dark:text-amber-300">Homework Submission &amp; Q&amp;A</h3>
               </div>
-              <p class="text-xs text-slate-700 dark:text-neutral-300 mb-3.5 leading-relaxed">Finished a worksheet or stuck on a question? Snap a photo and WhatsApp it to Lucas right away.</p>
-              <a href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20worksheet%20to%20be%20marked." target="_blank"
-                class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-amber-400 hover:bg-slate-800 dark:hover:bg-amber-300 text-white dark:text-slate-950 text-xs font-bold flex items-center justify-center gap-2 transition">
-                <span>📲 WhatsApp Lucas (81980012)</span><span>→</span>
-              </a>
+              <p class="text-xs text-slate-700 dark:text-neutral-300 mb-3.5 leading-relaxed">Finished a worksheet or stuck on a question? Send a private voice message inside the portal or WhatsApp Lucas directly.</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="toggleMessagesDrawer()"
+                  class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition">
+                  <span>🎙️ Voice / Chat</span>
+                </button>
+                <a href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20worksheet%20to%20be%20marked." target="_blank"
+                  class="py-2.5 px-3 rounded-xl bg-slate-900 dark:bg-amber-400 hover:bg-slate-800 dark:hover:bg-amber-300 text-white dark:text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  <span>📲 WhatsApp</span>
+                </a>
+              </div>
             </div>
 
             <!-- Compact Install App Card -->
@@ -750,6 +907,12 @@
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
+              <!-- Live Raise Hand / Need Help Ping Button -->
+              <button type="button" id="raiseHandToggleBtn" data-no-text-edit="true" onclick="toggleStudentRaiseHand()"
+                class="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-800 dark:text-neutral-200 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition">
+                <span>🙋</span><span id="raiseHandBtnText">Raise Hand</span>
+              </button>
+
               <button type="button" id="teacherManageTabsBtn" data-no-text-edit="true" onclick="openTeacherTabsModal()"
                 class="hidden px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer flex items-center gap-1.5 transition">
                 <span>⚙️</span><span>Manage Tabs &amp; Files</span>
@@ -762,7 +925,7 @@
             </div>
           </div>
 
-          <!-- Top Exam Trap Callout (Subtle Left-Border Alert) -->
+          <!-- Top Exam Trap Callout -->
           <div id="chapterExamTrapBanner" class="rounded-xl border border-amber-200 dark:border-amber-800/60 border-l-4 border-l-amber-500 bg-amber-50/70 dark:bg-amber-950/30 px-3.5 py-2.5 flex items-start sm:items-center gap-2.5 text-xs">
             <span class="text-base shrink-0">⚠️</span>
             <div class="min-w-0 flex-1">
@@ -774,7 +937,6 @@
 
         <!-- SINGLE-PANE VIEW CONTROLS -->
         <div id="singlePaneControls" class="space-y-4">
-          <!-- Tabs Bar + Quick Worksheet Download -->
           <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-1.5" id="tabsBar"></div>
             <a id="quickWorksheetDownloadBtn" href="#" download target="_blank"
@@ -975,6 +1137,53 @@
         </div>
       </section>
     </main>
+
+    <!-- 2-WAY PRIVATE TEXT & VOICE MESSAGES DRAWER (STUDENT <-> LUCAS) -->
+    <aside id="messagesDrawer" data-no-text-edit="true" class="bg-white dark:bg-neutral-900 border-l border-slate-200 dark:border-neutral-800 flex flex-col shrink-0 z-30 sticky top-[60px] h-[calc(100vh-60px)] transition-all shadow-xl">
+      <div class="px-4 py-3 bg-slate-900 text-white border-b border-neutral-800 flex items-center justify-between shrink-0 gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-base">🎙️</span>
+          <div class="truncate">
+            <h3 class="font-bold text-xs uppercase tracking-wide truncate">Private Chat &amp; Voice Notes</h3>
+            <span id="messagesThreadSubtitle" class="text-[10px] text-emerald-400 block truncate">Direct 1-on-1 with Lucas</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleMessagesDrawer()" class="font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <!-- Teacher Student Thread Switcher (Only visible in Teacher Mode) -->
+      <div id="messagesTeacherStudentTabs" class="hidden p-2 bg-slate-100 dark:bg-neutral-800 border-b border-slate-200 dark:border-neutral-700 grid grid-cols-3 gap-1.5 shrink-0 text-xs font-bold"></div>
+
+      <!-- Message Bubbles Feed -->
+      <div id="messagesThreadContainer" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50 dark:bg-neutral-950"></div>
+
+      <!-- Active Voice Recording Indicator Bar -->
+      <div id="voiceRecordingBar" class="hidden px-3.5 py-2.5 bg-red-50 dark:bg-red-950/70 border-t border-red-200 dark:border-red-800 flex items-center justify-between gap-2 text-xs shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+          <span class="font-bold text-red-700 dark:text-red-300">Recording Voice Note...</span>
+          <span id="voiceRecordTimerText" class="font-mono-code font-extrabold text-red-900 dark:text-red-200">0:00 / 0:30</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="cancelVoiceRecording()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-800 text-slate-700 dark:text-neutral-200 border border-slate-300 dark:border-neutral-700 text-[11px] font-bold cursor-pointer">Cancel</button>
+          <button type="button" onclick="stopAndSendVoiceNote()" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-extrabold cursor-pointer">Send ⬆</button>
+        </div>
+      </div>
+
+      <!-- Message & Voice Composer -->
+      <div class="p-3 bg-white dark:bg-neutral-900 border-t border-slate-200 dark:border-neutral-800 flex items-center gap-2 shrink-0">
+        <button type="button" id="voiceRecordBtn" onclick="startVoiceRecording()" title="Record a voice note (up to 30 seconds)"
+          class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950 hover:bg-indigo-100 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-base shrink-0 cursor-pointer transition">
+          🎙️
+        </button>
+        <input type="text" id="privateMessageInput" placeholder="Write a message to Lucas..." onkeydown="if(event.key === 'Enter') sendPrivateTextMessage()"
+          class="flex-1 bg-slate-50 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button type="button" onclick="sendPrivateTextMessage()"
+          class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-emerald-500 hover:bg-slate-800 dark:hover:bg-emerald-400 text-white dark:text-slate-950 text-xs font-extrabold cursor-pointer transition shrink-0">
+          Send
+        </button>
+      </div>
+    </aside>
 
     <!-- DIGITAL WORKING SCRATCHPAD DRAWER -->
     <aside id="scratchpadDrawer" class="bg-neutral-900 border-l border-slate-200 dark:border-neutral-800 flex flex-col shrink-0 z-30 sticky top-[60px] h-[calc(100vh-60px)] transition-all size-standard shadow-xl">
@@ -1199,6 +1408,36 @@
       );
     };
 
+    /* General Storage Uploader for Marked Scripts & Voice Notes */
+    window.uploadStorageFileToFirebase = function(fileOrBlob, folderPath, fileName, onProgress, onComplete, onError) {
+      if (!fileOrBlob) return;
+      const safeFileName = `${Date.now()}_${fileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const storageRef = ref(storage, `${folderPath}/${safeFileName}`);
+      const uploadTask = uploadBytesResumable(storageRef, fileOrBlob, {
+        contentType: fileOrBlob.type || 'application/octet-stream'
+      });
+
+      uploadTask.on(
+        'state_changed',
+        (snapshot) => {
+          const percent = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+          if (onProgress) onProgress(percent);
+        },
+        (error) => {
+          console.error("Storage upload failed:", error);
+          if (onError) onError(error);
+        },
+        async () => {
+          try {
+            const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+            if (onComplete) onComplete(downloadURL);
+          } catch (err) {
+            if (onError) onError(err);
+          }
+        }
+      );
+    };
+
     const curriculumDocRef = doc(db, "portal", "curriculum");
 
     window.syncPortalToFirebase = async function(chaptersData, overridesData, noticeData) {
@@ -1269,8 +1508,22 @@
         telemetryMap[docSnap.id] = docSnap.data();
       });
       window.remoteStudentsTelemetry = telemetryMap;
+
+      if (currentStudent && telemetryMap[currentStudent.code]) {
+        const myCloud = telemetryMap[currentStudent.code];
+        if (typeof window.applyRemoteStudentUpdates === 'function') {
+          window.applyRemoteStudentUpdates(myCloud);
+        }
+      }
+
       if (typeof renderTeacherCommandCenter === 'function') {
         renderTeacherCommandCenter();
+      }
+      if (typeof renderMessagesDrawer === 'function') {
+        renderMessagesDrawer();
+      }
+      if (typeof updateUnreadMessagesIndicator === 'function') {
+        updateUnreadMessagesIndicator();
       }
     }, (error) => console.error("Students telemetry listener error:", error));
   </script>
@@ -1286,6 +1539,629 @@
     const FORMULA_SHEET_IMAGE_SRC = "IMG_00691fac-85d6-44d7-9a1a-2c5e7a45bedb.png";
     let currentStudent = null;
     window.remoteStudentsTelemetry = {};
+
+    /* ================= WEEKLY FOCUS GOAL RING & PERSONAL BEST TRACKER ================= */
+    function getCurrentWeekStartIso() {
+      const now = new Date();
+      const day = now.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+      const diffToMonday = day === 0 ? -6 : 1 - day;
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+      return `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, '0')}-${String(monday.getDate()).padStart(2, '0')}`;
+    }
+
+    function getStudentFocusStatsKey() {
+      return currentStudent ? `focus_stats_${currentStudent.code}` : 'focus_stats_guest';
+    }
+
+    function getStudentFocusStats() {
+      const currentWeekKey = getCurrentWeekStartIso();
+      let stats = {
+        weeklyGoalMins: 120,
+        weekStartIso: currentWeekKey,
+        weeklyMinutes: 0,
+        longestSprintMins: 0,
+        bestWeekMins: 0
+      };
+      try {
+        const raw = JSON.parse(localStorage.getItem(getStudentFocusStatsKey()));
+        if (raw && typeof raw === 'object') {
+          stats = { ...stats, ...raw };
+        }
+      } catch (e) {}
+
+      if (stats.weekStartIso !== currentWeekKey) {
+        stats.weekStartIso = currentWeekKey;
+        stats.weeklyMinutes = 0;
+        localStorage.setItem(getStudentFocusStatsKey(), JSON.stringify(stats));
+      }
+      return stats;
+    }
+
+    function saveStudentFocusStats(statsObj) {
+      localStorage.setItem(getStudentFocusStatsKey(), JSON.stringify(statsObj));
+      renderWeeklyFocusGoalRing();
+      if (currentStudent) pushCurrentStudentTelemetry(true);
+    }
+
+    function updateWeeklyFocusGoalTarget(newGoalVal) {
+      const parsed = Math.max(30, Math.min(600, parseInt(newGoalVal, 10) || 120));
+      const stats = getStudentFocusStats();
+      stats.weeklyGoalMins = parsed;
+      saveStudentFocusStats(stats);
+      showToast(`Weekly focus goal set to ${parsed} mins!`);
+    }
+
+    function recordCompletedFocusSprintStats(sprintMinutes) {
+      const stats = getStudentFocusStats();
+      let isNewPb = false;
+
+      stats.weeklyMinutes = (stats.weeklyMinutes || 0) + sprintMinutes;
+      if (sprintMinutes > (stats.longestSprintMins || 0)) {
+        stats.longestSprintMins = sprintMinutes;
+        isNewPb = true;
+      }
+      if (stats.weeklyMinutes > (stats.bestWeekMins || 0)) {
+        stats.bestWeekMins = stats.weeklyMinutes;
+        isNewPb = true;
+      }
+
+      saveStudentFocusStats(stats);
+      return isNewPb;
+    }
+
+    function renderWeeklyFocusGoalRing() {
+      const stats = getStudentFocusStats();
+      const goal = stats.weeklyGoalMins || 120;
+      const done = stats.weeklyMinutes || 0;
+      const pct = Math.min(100, Math.round((done / goal) * 100));
+      const circumference = 201.06;
+      const offset = circumference - (pct / 100) * circumference;
+
+      const circleEl = document.getElementById('weeklyFocusRingCircle');
+      const pctEl = document.getElementById('weeklyFocusRingPct');
+      const textEl = document.getElementById('weeklyFocusProgressText');
+      const reachedBadge = document.getElementById('weeklyGoalReachedBadge');
+      const goalSelect = document.getElementById('weeklyFocusGoalSelect');
+      const pbSprintEl = document.getElementById('pbLongestSprintText');
+      const pbWeekEl = document.getElementById('pbBestWeekText');
+
+      if (circleEl) {
+        circleEl.style.strokeDashoffset = offset;
+        circleEl.setAttribute('stroke', done >= goal ? '#f59e0b' : '#10b981');
+      }
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (textEl) textEl.textContent = `${done} / ${goal} mins this week`;
+      if (reachedBadge) reachedBadge.classList.toggle('hidden', done < goal);
+      if (goalSelect) goalSelect.value = goal.toString();
+      if (pbSprintEl) pbSprintEl.textContent = `${stats.longestSprintMins || 0}m`;
+      if (pbWeekEl) pbWeekEl.textContent = `${stats.bestWeekMins || 0}m`;
+    }
+
+    /* ================= LIVE "RAISE HAND / NEED HELP PING" ALERT ================= */
+    let isStudentHandRaised = false;
+
+    function toggleStudentRaiseHand() {
+      if (!currentStudent) {
+        showToast("Log in with your 8-digit student code to ping Lucas.");
+        return;
+      }
+      isStudentHandRaised = !isStudentHandRaised;
+      updateRaiseHandButtonUI();
+      pushCurrentStudentTelemetry(true);
+      if (isStudentHandRaised) {
+        showToast("🙋 Help ping sent to Lucas! He can see which chapter you're on.");
+      } else {
+        showToast("Help ping lowered.");
+      }
+    }
+
+    function updateRaiseHandButtonUI() {
+      const btn = document.getElementById('raiseHandToggleBtn');
+      const textEl = document.getElementById('raiseHandBtnText');
+      if (!btn || !textEl) return;
+
+      if (isStudentHandRaised) {
+        btn.className = "px-3.5 py-1.5 rounded-xl border border-red-500 bg-red-600 text-white text-xs font-extrabold cursor-pointer flex items-center gap-1.5 transition animate-pulse";
+        textEl.textContent = "Hand Raised (Cancel)";
+      } else {
+        btn.className = "px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-800 dark:text-neutral-200 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition";
+        textEl.textContent = "Raise Hand";
+      }
+    }
+
+    function resolveStudentRaiseHand(studentCode) {
+      if (!isTeacherUnlocked || !studentCode) return;
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(studentCode, {
+          raiseHand: { active: false, resolvedAt: new Date().toISOString() }
+        });
+      }
+      showToast("✓ Help ping marked as resolved.");
+    }
+
+    /* ================= GRADED WORK & MARKED SCRIPT RETURN VAULT ================= */
+    let activeReturnScriptStudentCode = null;
+    let selectedReturnScriptFile = null;
+
+    function openReturnScriptModal(studentCode, studentName) {
+      if (!isTeacherUnlocked) return;
+      activeReturnScriptStudentCode = studentCode;
+      selectedReturnScriptFile = null;
+      const nameEl = document.getElementById('returnScriptStudentName');
+      const titleInput = document.getElementById('returnScriptTitleInput');
+      const fileLabel = document.getElementById('returnScriptFileLabel');
+      const fileInput = document.getElementById('returnScriptFileInput');
+      const progBox = document.getElementById('returnScriptProgressBox');
+
+      if (nameEl) nameEl.textContent = studentName;
+      if (titleInput) titleInput.value = '';
+      if (fileLabel) fileLabel.textContent = 'Tap to choose marked PDF or image';
+      if (fileInput) fileInput.value = '';
+      progBox?.classList.add('hidden');
+      document.getElementById('returnScriptModal')?.classList.remove('hidden');
+    }
+
+    function closeReturnScriptModal() {
+      document.getElementById('returnScriptModal')?.classList.add('hidden');
+      activeReturnScriptStudentCode = null;
+      selectedReturnScriptFile = null;
+    }
+
+    function handleReturnScriptFileChosen(inputEl) {
+      if (!inputEl.files || inputEl.files.length === 0) return;
+      selectedReturnScriptFile = inputEl.files[0];
+      const fileLabel = document.getElementById('returnScriptFileLabel');
+      const titleInput = document.getElementById('returnScriptTitleInput');
+      if (fileLabel) fileLabel.textContent = `Selected: ${selectedReturnScriptFile.name}`;
+      if (titleInput && !titleInput.value.trim()) {
+        titleInput.value = selectedReturnScriptFile.name.replace(/\.[^/.]+$/, '');
+      }
+    }
+
+    function submitReturnedMarkedScript() {
+      if (!isTeacherUnlocked || !activeReturnScriptStudentCode) return;
+      if (!selectedReturnScriptFile) {
+        showToast("Please choose a marked PDF or image file first.");
+        return;
+      }
+      const titleInput = document.getElementById('returnScriptTitleInput');
+      const scriptTitle = (titleInput && titleInput.value.trim()) ? titleInput.value.trim() : selectedReturnScriptFile.name;
+      const progBox = document.getElementById('returnScriptProgressBox');
+      const progText = document.getElementById('returnScriptProgressText');
+      const progPct = document.getElementById('returnScriptProgressPct');
+      const progBar = document.getElementById('returnScriptProgressBar');
+      const submitBtn = document.getElementById('submitReturnScriptBtn');
+
+      progBox?.classList.remove('hidden');
+      if (progText) progText.textContent = `Uploading ${selectedReturnScriptFile.name}...`;
+      if (progPct) progPct.textContent = '0%';
+      if (progBar) progBar.style.width = '0%';
+      if (submitBtn) submitBtn.disabled = true;
+
+      const targetCode = activeReturnScriptStudentCode;
+      if (typeof window.uploadStorageFileToFirebase === 'function') {
+        window.uploadStorageFileToFirebase(
+          selectedReturnScriptFile,
+          `returned_scripts/${targetCode}`,
+          selectedReturnScriptFile.name,
+          (pct) => {
+            if (progPct) progPct.textContent = `${pct}%`;
+            if (progBar) progBar.style.width = `${pct}%`;
+          },
+          (downloadURL) => {
+            const existingData = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[targetCode]) || {};
+            const existingScripts = Array.isArray(existingData.returnedScripts) ? existingData.returnedScripts : [];
+            const newEntry = {
+              id: `script_${Date.now()}`,
+              title: scriptTitle,
+              url: downloadURL,
+              fileName: selectedReturnScriptFile.name,
+              returnedAt: new Date().toISOString()
+            };
+            const updatedScripts = [newEntry, ...existingScripts];
+
+            if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+              window.syncStudentTelemetryToFirebase(targetCode, {
+                returnedScripts: updatedScripts
+              });
+            }
+            if (submitBtn) submitBtn.disabled = false;
+            closeReturnScriptModal();
+            showToast(`✅ Returned marked script "${scriptTitle}"!`);
+          },
+          (err) => {
+            if (submitBtn) submitBtn.disabled = false;
+            showToast("⚠️ Upload failed. Check Firebase Storage rules.");
+          }
+        );
+      }
+    }
+
+    function renderReturnedScriptsVault(scriptsArray) {
+      const container = document.getElementById('returnedScriptsListContainer');
+      const badge = document.getElementById('returnedScriptsCountBadge');
+      if (!container) return;
+
+      const list = Array.isArray(scriptsArray) ? scriptsArray : [];
+      if (badge) badge.textContent = `${list.length} FILE${list.length === 1 ? '' : 'S'}`;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-neutral-800/60 border border-slate-100 dark:border-neutral-800 text-xs text-slate-500 dark:text-neutral-400 text-center">
+            No marked scripts returned yet. Submit completed worksheets to Lucas!
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      list.forEach(item => {
+        const dateLabel = item.returnedAt
+          ? new Date(item.returnedAt).toLocaleDateString([], { month: 'short', day: 'numeric' })
+          : 'Recent';
+        const row = document.createElement('div');
+        row.className = "p-2.5 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50/80 dark:bg-neutral-800/60 flex items-center justify-between gap-2.5";
+        row.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <span class="text-xs font-bold text-slate-900 dark:text-white block truncate" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
+            <span class="text-[10px] text-slate-500 dark:text-neutral-400">Returned ${dateLabel}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-[10px] font-bold uppercase">
+              View ↗
+            </a>
+            <a href="${escapeHtml(item.url)}" download="${escapeHtml(item.fileName || 'marked_script.pdf')}" target="_blank"
+              class="px-2 py-1 rounded-lg bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 text-slate-700 dark:text-neutral-200 text-[10px] font-bold">
+              📥
+            </a>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    /* ================= 2-WAY PRIVATE TEXT & VOICE MESSAGING (STUDENT <-> LUCAS) ================= */
+    let activeTeacherChatStudentCode = AUTHORIZED_STUDENTS[0].code;
+    let mediaRecorderInstance = null;
+    let recordedAudioChunks = [];
+    let voiceRecordInterval = null;
+    let voiceRecordSeconds = 0;
+
+    function getActiveChatTargetStudentCode() {
+      if (isTeacherUnlocked) return activeTeacherChatStudentCode;
+      return currentStudent ? currentStudent.code : null;
+    }
+
+    function toggleMessagesDrawer(specificStudentCode = null) {
+      const drawer = document.getElementById('messagesDrawer');
+      const scratchpad = document.getElementById('scratchpadDrawer');
+      const graphDrawer = document.getElementById('graphDrawer');
+      const formulaDrawer = document.getElementById('formulaDrawer');
+      const btn = document.getElementById('messagesToggleBtn');
+      if (!drawer) return;
+
+      if (specificStudentCode && isTeacherUnlocked) {
+        activeTeacherChatStudentCode = specificStudentCode;
+      }
+
+      const willOpen = specificStudentCode ? true : !drawer.classList.contains('open');
+      if (!willOpen) {
+        drawer.classList.remove('open');
+        btn?.classList.remove('ring-2', 'ring-indigo-500');
+      } else {
+        scratchpad?.classList.remove('open');
+        graphDrawer?.classList.remove('open');
+        formulaDrawer?.classList.remove('open');
+        drawer.classList.add('open');
+        btn?.classList.add('ring-2', 'ring-indigo-500');
+        renderMessagesDrawer();
+        markActiveChatThreadAsRead();
+      }
+    }
+
+    function selectTeacherChatStudent(studentCode) {
+      activeTeacherChatStudentCode = studentCode;
+      renderMessagesDrawer();
+      markActiveChatThreadAsRead();
+    }
+
+    function markActiveChatThreadAsRead() {
+      const targetCode = getActiveChatTargetStudentCode();
+      if (!targetCode) return;
+      const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[targetCode]) || {};
+      const msgs = Array.isArray(data.privateMessages) ? data.privateMessages : [];
+      if (msgs.length === 0) return;
+
+      const latestTs = msgs[msgs.length - 1].sentAt;
+      const readKey = isTeacherUnlocked ? `chat_read_teacher_${targetCode}` : `chat_read_student_${targetCode}`;
+      localStorage.setItem(readKey, latestTs);
+      updateUnreadMessagesIndicator();
+    }
+
+    function updateUnreadMessagesIndicator() {
+      const badge = document.getElementById('unreadMessagesBadge');
+      if (!badge) return;
+      let hasUnread = false;
+
+      if (isTeacherUnlocked) {
+        AUTHORIZED_STUDENTS.forEach(st => {
+          const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[st.code]) || {};
+          const msgs = Array.isArray(data.privateMessages) ? data.privateMessages : [];
+          const lastStudentMsg = [...msgs].reverse().find(m => m.sender === 'student');
+          if (lastStudentMsg) {
+            const seenTs = localStorage.getItem(`chat_read_teacher_${st.code}`) || '';
+            if (lastStudentMsg.sentAt > seenTs) hasUnread = true;
+          }
+        });
+      } else if (currentStudent) {
+        const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[currentStudent.code]) || {};
+        const msgs = Array.isArray(data.privateMessages) ? data.privateMessages : [];
+        const lastTeacherMsg = [...msgs].reverse().find(m => m.sender === 'teacher');
+        if (lastTeacherMsg) {
+          const seenTs = localStorage.getItem(`chat_read_student_${currentStudent.code}`) || '';
+          if (lastTeacherMsg.sentAt > seenTs) hasUnread = true;
+        }
+      }
+
+      badge.classList.toggle('hidden', !hasUnread);
+    }
+
+    function renderMessagesDrawer() {
+      const tabsContainer = document.getElementById('messagesTeacherStudentTabs');
+      const threadContainer = document.getElementById('messagesThreadContainer');
+      const subtitle = document.getElementById('messagesThreadSubtitle');
+      const inputEl = document.getElementById('privateMessageInput');
+      if (!threadContainer) return;
+
+      if (isTeacherUnlocked) {
+        tabsContainer?.classList.remove('hidden');
+        if (tabsContainer) {
+          tabsContainer.innerHTML = '';
+          AUTHORIZED_STUDENTS.forEach(st => {
+            const isSelected = st.code === activeTeacherChatStudentCode;
+            const stData = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[st.code]) || {};
+            const msgs = Array.isArray(stData.privateMessages) ? stData.privateMessages : [];
+            const lastStudentMsg = [...msgs].reverse().find(m => m.sender === 'student');
+            const seenTs = localStorage.getItem(`chat_read_teacher_${st.code}`) || '';
+            const unread = lastStudentMsg && lastStudentMsg.sentAt > seenTs;
+
+            const tabBtn = document.createElement('button');
+            tabBtn.type = 'button';
+            tabBtn.onclick = () => selectTeacherChatStudent(st.code);
+            tabBtn.className = isSelected
+              ? "py-1.5 px-2 rounded-lg bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 font-extrabold flex items-center justify-center gap-1 cursor-pointer"
+              : "py-1.5 px-2 rounded-lg bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-300 hover:bg-slate-200 flex items-center justify-center gap-1 cursor-pointer";
+            tabBtn.innerHTML = `<span>${st.name}</span>${unread ? '<span class="w-2 h-2 rounded-full bg-red-500"></span>' : ''}`;
+            tabsContainer.appendChild(tabBtn);
+          });
+        }
+        const activeStudentObj = AUTHORIZED_STUDENTS.find(s => s.code === activeTeacherChatStudentCode);
+        if (subtitle) subtitle.textContent = `Private Chat with ${activeStudentObj ? activeStudentObj.name : 'Student'}`;
+        if (inputEl) inputEl.placeholder = `Reply privately to ${activeStudentObj ? activeStudentObj.name : 'student'}...`;
+      } else {
+        tabsContainer?.classList.add('hidden');
+        if (subtitle) subtitle.textContent = "Direct 1-on-1 with Lucas";
+        if (inputEl) inputEl.placeholder = "Write a private message to Lucas...";
+      }
+
+      const targetCode = getActiveChatTargetStudentCode();
+      if (!targetCode) {
+        threadContainer.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Log in with your 8-digit code to message Lucas.</p>`;
+        return;
+      }
+
+      const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[targetCode]) || {};
+      const messages = Array.isArray(data.privateMessages) ? data.privateMessages : [];
+
+      if (messages.length === 0) {
+        threadContainer.innerHTML = `
+          <div class="text-center py-10 px-4 space-y-2">
+            <span class="text-3xl block">💬</span>
+            <p class="text-xs font-bold text-slate-700 dark:text-neutral-300">No messages yet</p>
+            <p class="text-[11px] text-slate-500 dark:text-neutral-400">Send a private text or tap 🎙️ to record a quick 30-second voice note.</p>
+          </div>`;
+        return;
+      }
+
+      const myRole = isTeacherUnlocked ? 'teacher' : 'student';
+      threadContainer.innerHTML = '';
+
+      messages.forEach(msg => {
+        const isMine = msg.sender === myRole;
+        const senderLabel = msg.sender === 'teacher' ? 'Lucas (Teacher)' : (msg.senderName || 'Student');
+        const timeStr = msg.sentAt
+          ? new Date(msg.sentAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          : '';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = `flex flex-col ${isMine ? 'items-end' : 'items-start'}`;
+
+        const bubbleClass = isMine
+          ? 'bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 rounded-2xl rounded-br-sm'
+          : 'bg-white dark:bg-neutral-800 text-slate-900 dark:text-white border border-slate-200 dark:border-neutral-700 rounded-2xl rounded-bl-sm';
+
+        let bodyHtml = '';
+        if (msg.type === 'voice' && msg.audioUrl) {
+          bodyHtml = `
+            <div class="space-y-1.5 min-w-[210px]">
+              <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase opacity-80">
+                <span>🎙️</span><span>Voice Note (${msg.durationSec || 0}s)</span>
+              </div>
+              <audio controls preload="metadata" src="${escapeHtml(msg.audioUrl)}" class="w-full h-8"></audio>
+            </div>`;
+        } else {
+          bodyHtml = `<p class="text-xs leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(msg.text || '')}</p>`;
+        }
+
+        wrapper.innerHTML = `
+          <span class="text-[10px] font-semibold text-slate-400 mb-1 px-1">${escapeHtml(senderLabel)} • ${timeStr}</span>
+          <div class="max-w-[85%] px-3.5 py-2.5 shadow-xs ${bubbleClass}">
+            ${bodyHtml}
+          </div>
+        `;
+        threadContainer.appendChild(wrapper);
+      });
+
+      threadContainer.scrollTop = threadContainer.scrollHeight;
+    }
+
+    function sendPrivateTextMessage() {
+      const inputEl = document.getElementById('privateMessageInput');
+      const text = inputEl ? inputEl.value.trim() : '';
+      if (!text) return;
+
+      const targetCode = getActiveChatTargetStudentCode();
+      if (!targetCode) {
+        showToast("Log in first to send messages.");
+        return;
+      }
+
+      const senderRole = isTeacherUnlocked ? 'teacher' : 'student';
+      const senderName = isTeacherUnlocked ? 'Lucas' : (currentStudent ? currentStudent.name : 'Student');
+      const existingData = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[targetCode]) || {};
+      const existingMsgs = Array.isArray(existingData.privateMessages) ? existingData.privateMessages : [];
+
+      const newMsg = {
+        id: `msg_${Date.now()}`,
+        sender: senderRole,
+        senderName,
+        type: 'text',
+        text,
+        sentAt: new Date().toISOString()
+      };
+
+      const updatedMsgs = [...existingMsgs, newMsg];
+      if (!window.remoteStudentsTelemetry[targetCode]) window.remoteStudentsTelemetry[targetCode] = {};
+      window.remoteStudentsTelemetry[targetCode].privateMessages = updatedMsgs;
+
+      if (inputEl) inputEl.value = '';
+      renderMessagesDrawer();
+      markActiveChatThreadAsRead();
+
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(targetCode, {
+          privateMessages: updatedMsgs
+        });
+      }
+    }
+
+    async function startVoiceRecording() {
+      const targetCode = getActiveChatTargetStudentCode();
+      if (!targetCode) {
+        showToast("Log in first to record a voice note.");
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("Microphone recording is not supported in this browser.");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedAudioChunks = [];
+        voiceRecordSeconds = 0;
+
+        mediaRecorderInstance = new MediaRecorder(stream);
+        mediaRecorderInstance.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedAudioChunks.push(e.data);
+        };
+
+        mediaRecorderInstance.onstop = () => {
+          stream.getTracks().forEach(track => track.stop());
+        };
+
+        mediaRecorderInstance.start();
+        document.getElementById('voiceRecordingBar')?.classList.remove('hidden');
+        const timerEl = document.getElementById('voiceRecordTimerText');
+        if (timerEl) timerEl.textContent = "0:00 / 0:30";
+
+        clearInterval(voiceRecordInterval);
+        voiceRecordInterval = setInterval(() => {
+          voiceRecordSeconds++;
+          if (timerEl) {
+            const s = voiceRecordSeconds < 10 ? `0${voiceRecordSeconds}` : `${voiceRecordSeconds}`;
+            timerEl.textContent = `0:${s} / 0:30`;
+          }
+          if (voiceRecordSeconds >= 30) {
+            stopAndSendVoiceNote();
+          }
+        }, 1000);
+      } catch (err) {
+        showToast("⚠️ Microphone permission denied or unavailable.");
+      }
+    }
+
+    function cancelVoiceRecording() {
+      clearInterval(voiceRecordInterval);
+      if (mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive') {
+        mediaRecorderInstance.onstop = () => {};
+        mediaRecorderInstance.stop();
+      }
+      recordedAudioChunks = [];
+      document.getElementById('voiceRecordingBar')?.classList.add('hidden');
+      showToast("Voice recording cancelled.");
+    }
+
+    function stopAndSendVoiceNote() {
+      clearInterval(voiceRecordInterval);
+      document.getElementById('voiceRecordingBar')?.classList.add('hidden');
+
+      if (!mediaRecorderInstance || mediaRecorderInstance.state === 'inactive') return;
+      const targetCode = getActiveChatTargetStudentCode();
+      const durationCaptured = Math.max(1, voiceRecordSeconds);
+      const senderRole = isTeacherUnlocked ? 'teacher' : 'student';
+      const senderName = isTeacherUnlocked ? 'Lucas' : (currentStudent ? currentStudent.name : 'Student');
+
+      mediaRecorderInstance.onstop = () => {
+        try {
+          mediaRecorderInstance.stream.getTracks().forEach(t => t.stop());
+        } catch (e) {}
+
+        const audioBlob = new Blob(recordedAudioChunks, { type: 'audio/webm' });
+        recordedAudioChunks = [];
+        showToast("Uploading voice note...");
+
+        if (typeof window.uploadStorageFileToFirebase === 'function') {
+          window.uploadStorageFileToFirebase(
+            audioBlob,
+            `voice_notes/${targetCode}`,
+            `voice_${senderRole}.webm`,
+            null,
+            (downloadURL) => {
+              const existingData = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[targetCode]) || {};
+              const existingMsgs = Array.isArray(existingData.privateMessages) ? existingData.privateMessages : [];
+              const newMsg = {
+                id: `voice_${Date.now()}`,
+                sender: senderRole,
+                senderName,
+                type: 'voice',
+                audioUrl: downloadURL,
+                durationSec: durationCaptured,
+                sentAt: new Date().toISOString()
+              };
+              const updatedMsgs = [...existingMsgs, newMsg];
+              if (!window.remoteStudentsTelemetry[targetCode]) window.remoteStudentsTelemetry[targetCode] = {};
+              window.remoteStudentsTelemetry[targetCode].privateMessages = updatedMsgs;
+
+              renderMessagesDrawer();
+              markActiveChatThreadAsRead();
+
+              if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+                window.syncStudentTelemetryToFirebase(targetCode, {
+                  privateMessages: updatedMsgs
+                });
+              }
+              showToast("🎙️ Voice note sent!");
+            },
+            () => {
+              showToast("⚠️ Voice note upload failed. Check Firebase Storage rules.");
+            }
+          );
+        }
+      };
+
+      mediaRecorderInstance.stop();
+    }
 
     /* ================= TEACHER BROADCAST NOTICE BOARD ================= */
     let currentBroadcastNotice = null;
@@ -1763,6 +2639,8 @@
       const headerBadge = document.getElementById('headerOnlineStudentsBadge');
       const headerBadgeText = document.getElementById('headerOnlineStudentsText');
       const summaryText = document.getElementById('activeNowSummaryText');
+      const raiseHandBox = document.getElementById('teacherRaiseHandAlertsBox');
+      const raiseHandList = document.getElementById('teacherRaiseHandList');
 
       if (!isTeacherUnlocked) {
         panel?.classList.add('hidden');
@@ -1780,6 +2658,7 @@
       let totalTabs = 0;
       chapters.forEach(ch => { totalTabs += (ch.tabs ? ch.tabs.length : 0); });
       const onlineNames = [];
+      const activeHands = [];
 
       if (grid) grid.innerHTML = '';
 
@@ -1788,10 +2667,24 @@
         const onlineNow = isStudentCurrentlyOnline(data);
         if (onlineNow) onlineNames.push(student.name);
 
+        if (data.raiseHand && data.raiseHand.active) {
+          activeHands.push({
+            code: student.code,
+            name: student.name,
+            location: data.raiseHand.location || data.currentActivity || 'Portal',
+            raisedAt: data.raiseHand.raisedAt
+          });
+        }
+
         const completedArr = Array.isArray(data.completedTabs) ? data.completedTabs : [];
         const pct = totalTabs > 0 ? Math.round((completedArr.length / totalTabs) * 100) : 0;
         const streak = data.streakCount || 0;
-        const lockdownMins = data.lockdownMinutes || 0;
+        const fStats = data.focusStats || {};
+        const currentWeekKey = getCurrentWeekStartIso();
+        const weeklyMins = fStats.weekStartIso === currentWeekKey ? (fStats.weeklyMinutes || 0) : 0;
+        const weeklyGoal = fStats.weeklyGoalMins || 120;
+        const longestPb = fStats.longestSprintMins || 0;
+        const returnedCount = Array.isArray(data.returnedScripts) ? data.returnedScripts.length : 0;
         const confMap = data.confidenceMap || {};
 
         let solidC = 0, shakyC = 0, helpC = 0;
@@ -1849,12 +2742,12 @@
 
               <div class="grid grid-cols-2 gap-2 text-xs mb-3">
                 <div class="p-2 rounded-lg bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700">
-                  <span class="text-slate-400 block text-[10px] font-semibold">Streak</span>
-                  <span class="text-orange-600 dark:text-orange-400 font-extrabold">🔥 ${streak} day${streak === 1 ? '' : 's'}</span>
+                  <span class="text-slate-400 block text-[10px] font-semibold">Weekly Goal</span>
+                  <span class="text-emerald-600 dark:text-emerald-400 font-extrabold font-mono-code">${weeklyMins}/${weeklyGoal}m</span>
                 </div>
                 <div class="p-2 rounded-lg bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700">
-                  <span class="text-slate-400 block text-[10px] font-semibold">Focus Time</span>
-                  <span class="text-cyan-700 dark:text-cyan-400 font-extrabold">🎯 ${lockdownMins} mins</span>
+                  <span class="text-slate-400 block text-[10px] font-semibold">Best Sprint • Streak</span>
+                  <span class="text-slate-800 dark:text-white font-extrabold font-mono-code">🏆${longestPb}m • 🔥${streak}d</span>
                 </div>
               </div>
 
@@ -1868,27 +2761,71 @@
               </div>
             </div>
 
-            <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your A-Math progress (${pct}% complete${helpTopics.length ? ', saw you flagged ' + helpTopics.join(', ') + ' for help' : ''}). Let's review together!`)}" target="_blank"
-              class="w-full py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-emerald-500 dark:text-slate-950 text-[11px] font-bold text-center cursor-pointer transition">
-              💬 Send Check-In
-            </a>
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+              <button type="button" onclick="openReturnScriptModal('${student.code}', '${student.name}')"
+                class="py-2 px-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] font-extrabold text-center cursor-pointer transition">
+                📂 Return Work (${returnedCount})
+              </button>
+              <button type="button" onclick="toggleMessagesDrawer('${student.code}')"
+                class="py-2 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-extrabold text-center cursor-pointer transition">
+                🎙️ Voice / Chat
+              </button>
+            </div>
           `;
           grid.appendChild(card);
         }
       });
 
-      const onlineLabel = onlineNames.length > 0
-        ? `${onlineNames.length} Online (${onlineNames.join(', ')})`
-        : '0 Students Online';
+      if (raiseHandBox && raiseHandList) {
+        if (activeHands.length > 0) {
+          raiseHandBox.classList.remove('hidden');
+          raiseHandList.innerHTML = '';
+          activeHands.forEach(item => {
+            const row = document.createElement('div');
+            row.className = "p-2.5 rounded-lg bg-white dark:bg-neutral-900 border border-red-200 dark:border-red-800 flex flex-wrap items-center justify-between gap-2 text-xs";
+            row.innerHTML = `
+              <div>
+                <span class="font-extrabold text-red-700 dark:text-red-300">${escapeHtml(item.name)}</span>
+                <span class="text-slate-600 dark:text-neutral-300"> needs help on <strong>${escapeHtml(item.location)}</strong></span>
+                <span class="text-[10px] text-slate-400 ml-1">(${formatRelativeSeenTime(item.raisedAt)})</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleMessagesDrawer('${item.code}')" class="px-2.5 py-1 rounded-md bg-indigo-600 text-white text-[10px] font-bold cursor-pointer">Reply</button>
+                <button type="button" onclick="resolveStudentRaiseHand('${item.code}')" class="px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 text-[10px] font-extrabold cursor-pointer">✓ Resolved</button>
+              </div>
+            `;
+            raiseHandList.appendChild(row);
+          });
+        } else {
+          raiseHandBox.classList.add('hidden');
+          raiseHandList.innerHTML = '';
+        }
+      }
+
+      const onlineLabel = activeHands.length > 0
+        ? `🙋 ${activeHands.length} HELP PING • ${onlineNames.length} ONLINE`
+        : (onlineNames.length > 0 ? `${onlineNames.length} Online (${onlineNames.join(', ')})` : '0 Students Online');
       if (headerBadgeText) headerBadgeText.textContent = onlineLabel;
       if (summaryText) summaryText.textContent = onlineLabel;
     }
+
+    window.applyRemoteStudentUpdates = function(cloudData) {
+      if (!cloudData) return;
+      if (Array.isArray(cloudData.returnedScripts)) {
+        renderReturnedScriptsVault(cloudData.returnedScripts);
+      }
+      if (cloudData.raiseHand && typeof cloudData.raiseHand.active === 'boolean') {
+        isStudentHandRaised = cloudData.raiseHand.active;
+        updateRaiseHandButtonUI();
+      }
+    };
 
     function pushCurrentStudentTelemetry(isOnlineFlag = true) {
       if (!currentStudent || typeof window.syncStudentTelemetryToFirebase !== 'function') return;
       const code = currentStudent.code;
       const completedTabs = getStudentCompletedTabs();
       const confidenceMap = getStudentConfidenceMap();
+      const focusStats = getStudentFocusStats();
       const streakCount = parseInt(localStorage.getItem(`portal_streak_count_${code}`) || localStorage.getItem('portal_streak_count') || '1', 10);
       const lastStudyDate = localStorage.getItem(`portal_last_study_date_${code}`) || localStorage.getItem('portal_last_study_date') || new Date().toISOString().slice(0, 10);
       const lockdownMinutes = parseInt(localStorage.getItem(`portal_lockdown_mins_${code}`) || '0', 10);
@@ -1905,6 +2842,12 @@
         currentActivity: getCurrentStudentActivityLabel(),
         completedTabs,
         confidenceMap,
+        focusStats,
+        raiseHand: {
+          active: isStudentHandRaised,
+          location: getCurrentStudentActivityLabel(),
+          raisedAt: isStudentHandRaised ? new Date().toISOString() : null
+        },
         streakCount,
         lastStudyDate,
         lockdownMinutes,
@@ -2071,11 +3014,13 @@
       }
     }
 
-    function openSmartBreakModal(completedMinutes) {
+    function openSmartBreakModal(completedMinutes, isNewPb = false) {
       const heading = document.getElementById('smartBreakSummaryHeading');
       const display = document.getElementById('smartBreakTimerDisplay');
       const startBtn = document.getElementById('startSmartBreakBtn');
+      const pbBadge = document.getElementById('smartBreakNewPbBadge');
       if (heading) heading.textContent = `${completedMinutes} Minute${completedMinutes > 1 ? 's' : ''} Logged!`;
+      if (pbBadge) pbBadge.classList.toggle('hidden', !isNewPb);
       clearInterval(smartBreakInterval);
       smartBreakSecondsLeft = 300;
       if (display) display.textContent = "05:00";
@@ -2169,6 +3114,7 @@
       const drawer = document.getElementById('graphDrawer');
       const scratchpad = document.getElementById('scratchpadDrawer');
       const formulaDrawer = document.getElementById('formulaDrawer');
+      const messagesDrawer = document.getElementById('messagesDrawer');
       const btn = document.getElementById('graphToggleBtn');
       if (!drawer) return;
 
@@ -2178,6 +3124,7 @@
       } else {
         scratchpad?.classList.remove('open');
         formulaDrawer?.classList.remove('open');
+        messagesDrawer?.classList.remove('open');
         drawer.classList.add('open');
         btn?.classList.add('bg-white', 'dark:bg-neutral-700', 'shadow-xs');
         setTimeout(() => initDesmosCalculator(), 310);
@@ -2935,12 +3882,13 @@
     }
 
     function toggleScratchpadDrawer() {
-      const drawer = document.getElementById('scratchpadDrawer'), formulaDrawer = document.getElementById('formulaDrawer'), graphDrawer = document.getElementById('graphDrawer'), btn = document.getElementById('scratchpadToggleBtn');
+      const drawer = document.getElementById('scratchpadDrawer'), formulaDrawer = document.getElementById('formulaDrawer'), graphDrawer = document.getElementById('graphDrawer'), messagesDrawer = document.getElementById('messagesDrawer'), btn = document.getElementById('scratchpadToggleBtn');
       if (!drawer) return;
       if (drawer.classList.contains('open')) { drawer.classList.remove('open'); btn?.classList.remove('bg-white', 'dark:bg-neutral-700', 'shadow-xs'); }
       else {
         formulaDrawer?.classList.remove('open');
         graphDrawer?.classList.remove('open');
+        messagesDrawer?.classList.remove('open');
         drawer.classList.add('open');
         btn?.classList.add('bg-white', 'dark:bg-neutral-700', 'shadow-xs');
         setTimeout(() => resizeCanvasSmoothly('drawer'), 320);
@@ -3178,13 +4126,17 @@
         focusBtn.innerHTML = '<span>🎯</span><span class="hidden lg:inline">Focus</span>';
       }
       if (completedSuccessfully) {
-        if (currentStudent && focusSprintInitialMinutes > 0) {
-          const key = `portal_lockdown_mins_${currentStudent.code}`;
-          const prevMins = parseInt(localStorage.getItem(key) || '0', 10);
-          localStorage.setItem(key, (prevMins + focusSprintInitialMinutes).toString());
-          pushCurrentStudentTelemetry(true);
+        let isNewPb = false;
+        if (focusSprintInitialMinutes > 0) {
+          isNewPb = recordCompletedFocusSprintStats(focusSprintInitialMinutes);
+          if (currentStudent) {
+            const key = `portal_lockdown_mins_${currentStudent.code}`;
+            const prevMins = parseInt(localStorage.getItem(key) || '0', 10);
+            localStorage.setItem(key, (prevMins + focusSprintInitialMinutes).toString());
+            pushCurrentStudentTelemetry(true);
+          }
         }
-        openSmartBreakModal(focusSprintInitialMinutes);
+        openSmartBreakModal(focusSprintInitialMinutes, isNewPb);
       } else {
         showToast("Focus sprint ended.");
       }
@@ -3240,12 +4192,13 @@
       if (text) text.textContent = isDark ? 'DAY' : 'NIGHT';
     }
     function toggleFormulaDrawer() {
-      const drawer = document.getElementById('formulaDrawer'), scratchpad = document.getElementById('scratchpadDrawer'), graphDrawer = document.getElementById('graphDrawer'), btn = document.getElementById('formulaToggleBtn');
+      const drawer = document.getElementById('formulaDrawer'), scratchpad = document.getElementById('scratchpadDrawer'), graphDrawer = document.getElementById('graphDrawer'), messagesDrawer = document.getElementById('messagesDrawer'), btn = document.getElementById('formulaToggleBtn');
       if (!drawer) return;
       if (drawer.classList.contains('open')) { drawer.classList.remove('open'); btn?.classList.remove('bg-white', 'dark:bg-neutral-700', 'shadow-xs'); }
       else {
         scratchpad?.classList.remove('open');
         graphDrawer?.classList.remove('open');
+        messagesDrawer?.classList.remove('open');
         drawer.classList.add('open'); btn?.classList.add('bg-white', 'dark:bg-neutral-700', 'shadow-xs');
         const img = document.getElementById('formulaSheetImg'), placeholder = document.getElementById('formulaSheetPlaceholder');
         if (img && FORMULA_SHEET_IMAGE_SRC) { img.src = FORMULA_SHEET_IMAGE_SRC; img.style.display = 'block'; if (placeholder) placeholder.style.display = 'none'; }
@@ -3384,6 +4337,19 @@
             const mergedConf = { ...cloudData.confidenceMap, ...localConf };
             localStorage.setItem(`confidence_${student.code}`, JSON.stringify(mergedConf));
           }
+          if (cloudData.focusStats && typeof cloudData.focusStats === 'object') {
+            const localStats = getStudentFocusStats();
+            const mergedStats = {
+              ...localStats,
+              weeklyGoalMins: cloudData.focusStats.weeklyGoalMins || localStats.weeklyGoalMins,
+              weeklyMinutes: cloudData.focusStats.weekStartIso === getCurrentWeekStartIso()
+                ? Math.max(localStats.weeklyMinutes || 0, cloudData.focusStats.weeklyMinutes || 0)
+                : localStats.weeklyMinutes,
+              longestSprintMins: Math.max(localStats.longestSprintMins || 0, cloudData.focusStats.longestSprintMins || 0),
+              bestWeekMins: Math.max(localStats.bestWeekMins || 0, cloudData.focusStats.bestWeekMins || 0)
+            };
+            localStorage.setItem(`focus_stats_${student.code}`, JSON.stringify(mergedStats));
+          }
           if (cloudData.lastLesson) {
             localStorage.setItem(`last_lesson_${student.code}`, JSON.stringify(cloudData.lastLesson));
           }
@@ -3391,16 +4357,26 @@
             const localMins = parseInt(localStorage.getItem(`portal_lockdown_mins_${student.code}`) || '0', 10);
             localStorage.setItem(`portal_lockdown_mins_${student.code}`, Math.max(localMins, cloudData.lockdownMinutes).toString());
           }
+          if (Array.isArray(cloudData.returnedScripts)) {
+            renderReturnedScriptsVault(cloudData.returnedScripts);
+          }
+          if (cloudData.raiseHand && typeof cloudData.raiseHand.active === 'boolean') {
+            isStudentHandRaised = cloudData.raiseHand.active;
+            updateRaiseHandButtonUI();
+          }
         }
       }
 
       checkAndUpdateDailyStreak();
       updateProgressDisplay();
+      renderWeeklyFocusGoalRing();
       renderTrafficLightHeatmap();
       updateChapterConfidenceButtonsUI();
       updateDynamicWhatsAppLinks();
       checkLastLessonResume();
       startStudentPresenceHeartbeat();
+      renderMessagesDrawer();
+      updateUnreadMessagesIndicator();
       scheduleTextScan();
       showToast(`Welcome back, ${student.name}!`);
     }
@@ -3622,6 +4598,7 @@
       initUnifiedCanvas('drawer'); initUnifiedCanvas('split');
       initDraggablePipWindow();
       checkAndUpdateDailyStreak(); loadHomepageGuideVideo();
+      renderWeeklyFocusGoalRing();
       renderTrafficLightHeatmap();
       scanAndBindAllTextNodes(); initUniversalTextObserver();
     }
@@ -3665,7 +4642,7 @@
       if (homeBtn) homeBtn.className = "w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-bold bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 transition cursor-pointer";
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      updateProgressDisplay(); renderTrafficLightHeatmap(); renderBroadcastNoticeBanner(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter();
+      updateProgressDisplay(); renderWeeklyFocusGoalRing(); renderTrafficLightHeatmap(); renderBroadcastNoticeBanner(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter();
       if (currentStudent) pushCurrentStudentTelemetry(true);
       scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3843,6 +4820,8 @@
       document.getElementById('teacherActiveIndicator')?.classList.remove('hidden');
       renderBroadcastNoticeBanner();
       renderTeacherCommandCenter();
+      renderMessagesDrawer();
+      updateUnreadMessagesIndicator();
       showToast('Teacher Studio unlocked!');
     }
 
@@ -3855,7 +4834,7 @@
       const homeBadge = document.getElementById('homeTeacherBadgeIcon'), homeHeading = document.getElementById('homeTeacherHeading'), homeSubtext = document.getElementById('homeTeacherSubtext');
       if (homeBadge) homeBadge.textContent = "🔐";
       if (homeHeading) homeHeading.textContent = "Teacher Studio Access";
-      if (homeSubtext) homeSubtext.textContent = "Enter Master PIN to manage chapters, upload files & view live student telemetry";
+      if (homeSubtext) homeSubtext.textContent = "Enter Master PIN to manage chapters, return marked scripts & view live student activity";
       const teacherAuthBtn = document.getElementById('teacherAuthBtn');
       if (teacherAuthBtn) teacherAuthBtn.textContent = "TEACHER LOGIN";
       document.getElementById('editTextToggle')?.classList.add('hidden');
@@ -3870,6 +4849,7 @@
       if (chTitle) chTitle.contentEditable = "false";
       document.getElementById('teacherActiveIndicator')?.classList.add('hidden');
       renderTeacherCommandCenter();
+      renderMessagesDrawer();
       showToast('Teacher Studio locked.');
     }
 
