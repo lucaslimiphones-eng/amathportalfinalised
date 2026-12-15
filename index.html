@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ExcelMathWithLucas — O-Level Additional Mathematics Studio</title>
+  <title>ExcelMathWithLucas — SEC G3 Additional Mathematics Studio</title>
 
   <meta name="application-name" content="ExcelMathWithLucas" />
   <meta name="apple-mobile-web-app-title" content="ExcelMath" />
@@ -32,7 +32,7 @@
             'sturdy': '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
             'ember': '0 8px 28px -4px rgba(249, 115, 22, 0.38)',
             'emerald-glow': '0 8px 28px -4px rgba(16, 185, 129, 0.34)',
-            'gold-glow': '0 10px 34px -4px rgba(245, 158, 11, 0.45)',
+            'gold-glow': '0 10px 36px -4px rgba(245, 158, 11, 0.48)',
           }
         }
       }
@@ -48,18 +48,15 @@
   <style>
     :root {
       --sanctuary-accent: #f97316;
-      --sanctuary-accent-soft: rgba(249, 115, 22, 0.14);
-      --sanctuary-glow: rgba(249, 115, 22, 0.35);
+      --sanctuary-accent-soft: rgba(249, 115, 22, 0.13);
     }
     body.theme-blueprint {
       --sanctuary-accent: #3b82f6;
-      --sanctuary-accent-soft: rgba(59, 130, 246, 0.14);
-      --sanctuary-glow: rgba(59, 130, 246, 0.35);
+      --sanctuary-accent-soft: rgba(59, 130, 246, 0.13);
     }
     body.theme-emerald {
       --sanctuary-accent: #10b981;
-      --sanctuary-accent-soft: rgba(16, 185, 129, 0.14);
-      --sanctuary-glow: rgba(16, 185, 129, 0.35);
+      --sanctuary-accent-soft: rgba(16, 185, 129, 0.13);
     }
 
     * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
@@ -85,18 +82,18 @@
     /* Architectural Math Grid Backdrop */
     .studio-blueprint-bg {
       background-image:
-        radial-gradient(circle at 15% 0%, var(--sanctuary-accent-soft) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.05) 0%, transparent 45%),
-        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+        radial-gradient(circle at 12% 0%, var(--sanctuary-accent-soft) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.05) 0%, transparent 45%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
     }
     .dark .studio-blueprint-bg {
       background-image:
-        radial-gradient(circle at 15% 0%, var(--sanctuary-accent-soft) 0%, transparent 48%),
-        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.07) 0%, transparent 45%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        radial-gradient(circle at 12% 0%, var(--sanctuary-accent-soft) 0%, transparent 48%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
     }
 
@@ -125,9 +122,9 @@
 
     /* Collapsible Syllabus Sidebar */
     #sidebar {
-      width: 292px;
-      min-width: 292px;
-      max-width: 292px;
+      width: 284px;
+      min-width: 284px;
+      max-width: 284px;
       transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.25s cubic-bezier(0.4, 0, 0.2, 1), max-width 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
       overflow: hidden;
     }
@@ -172,7 +169,7 @@
     #graphDrawer.size-standard { width: 530px; max-width: 100vw; }
     #graphDrawer.size-full,
     #scratchpadDrawer.size-full { width: 100vw; max-width: 100vw; z-index: 45; }
-    #scratchpadDrawer.size-standard { width: 570px; max-width: 100vw; }
+    #scratchpadDrawer.size-standard { width: 580px; max-width: 100vw; }
     #scratchpadDrawer.size-wide { width: 860px; max-width: 100vw; }
 
     #scratchpadCanvas, #splitScratchCanvas { touch-action: none; cursor: crosshair; }
@@ -205,7 +202,7 @@
       transform-origin: 50% 50%;
     }
 
-    /* Celebration & Ignition Animations */
+    /* Celebration, Standing Ovation & Ignition Animations */
     @keyframes emberPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45); }
       50% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
@@ -213,13 +210,23 @@
     .ember-pulse-ring { animation: emberPulse 2.2s infinite; }
 
     @keyframes lockInZoom {
-      0% { opacity: 0; transform: scale(0.72) translateY(16px); }
-      20% { opacity: 1; transform: scale(1.04) translateY(0); }
+      0% { opacity: 0; transform: scale(0.75) translateY(14px); }
+      18% { opacity: 1; transform: scale(1.03) translateY(0); }
       82% { opacity: 1; transform: scale(1) translateY(0); }
-      100% { opacity: 0; transform: scale(1.08) translateY(-10px); }
+      100% { opacity: 0; transform: scale(1.06) translateY(-8px); }
     }
     .animate-lock-in-banner {
       animation: lockInZoom 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes ovationSpotlight {
+      0% { opacity: 0; transform: scale(0.84) translateY(20px); }
+      15% { opacity: 1; transform: scale(1.02) translateY(0); }
+      85% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.96) translateY(-12px); }
+    }
+    .animate-ovation-takeover {
+      animation: ovationSpotlight 4.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes shieldPop {
@@ -242,7 +249,7 @@
 
     @keyframes trophyChargeWave {
       0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.75); border-color: #f97316; }
-      50% { transform: scale(1.035); box-shadow: 0 0 28px 6px rgba(245, 158, 11, 0.55); border-color: #fbbf24; }
+      50% { transform: scale(1.03); box-shadow: 0 0 28px 6px rgba(245, 158, 11, 0.55); border-color: #fbbf24; }
       100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
     }
     .trophy-charging {
@@ -287,12 +294,25 @@
     </div>
   </div>
 
+  <!-- LIVE "STANDING OVATION" SCREEN TAKEOVER FROM LUCAS -->
+  <div id="standingOvationOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[82] bg-[#07080B]/92 backdrop-blur-xl flex items-center justify-center p-4 pointer-events-none">
+    <div id="standingOvationCard" class="max-w-xl w-full rounded-3xl border-2 border-amber-400 bg-gradient-to-b from-amber-950/60 via-zinc-950 to-black p-8 sm:p-10 text-center shadow-gold-glow relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(251,191,36,0.32),transparent_70%)] pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col items-center">
+        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-300 text-zinc-950 flex items-center justify-center text-4xl font-extrabold shadow-gold-glow mb-4">👏</div>
+        <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-[0.28em] text-amber-300 mb-2">STANDING OVATION FROM LUCAS</span>
+        <h2 id="standingOvationHeadline" class="font-display-heading text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight mb-2">Phenomenal Work!</h2>
+        <p id="standingOvationSubtext" class="text-xs sm:text-sm font-semibold text-amber-100/90 max-w-md leading-relaxed">Lucas just sent a Standing Ovation for your SEC G3 A-Math effort and precision!</p>
+      </div>
+    </div>
+  </div>
+
   <!-- LIVE "SEND HYPE SPARK" FLOATING CHEER BANNER FROM LUCAS -->
   <div id="liveHypeSparkBanner" data-no-text-edit="true" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[75] w-[92vw] max-w-md rounded-2xl border-2 border-orange-400 bg-zinc-950/95 text-white px-5 py-3.5 shadow-ember flex items-center gap-3.5">
     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 text-zinc-950 flex items-center justify-center text-xl shrink-0">🔥</div>
     <div class="min-w-0 flex-1">
       <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-400 block">LIVE CHEER FROM LUCAS</span>
-      <p id="liveHypeSparkMessage" class="text-xs sm:text-sm font-bold text-white leading-snug">Lucas is cheering you on — keep crushing your A-Math!</p>
+      <p id="liveHypeSparkMessage" class="text-xs sm:text-sm font-bold text-white leading-snug">Lucas is cheering you on — keep crushing your SEC G3 A-Math!</p>
     </div>
   </div>
 
@@ -302,11 +322,10 @@
     <div class="relative z-10 bg-[#0E1117] border-2 border-amber-400/70 rounded-3xl w-full max-w-md p-7 sm:p-8 shadow-gold-glow text-center text-white flex flex-col items-center">
       <span id="celebrationCategoryTag" class="text-[10px] font-mono-code font-extrabold uppercase tracking-[0.24em] text-amber-300 bg-amber-500/15 border border-amber-400/40 px-3 py-1 rounded-full mb-4">ACHIEVEMENT UNLOCKED</span>
 
-      <!-- Animated Shield / Wax Seal / Trophy Emblem -->
       <div id="celebrationEmblemBox" class="w-24 h-24 rounded-3xl bg-gradient-to-br from-orange-500 via-amber-500 to-emerald-500 p-0.5 shadow-gold-glow mb-5 animate-shield-pop">
         <div class="w-full h-full rounded-[22px] bg-zinc-950 flex flex-col items-center justify-center p-2">
           <span id="celebrationEmblemIcon" class="text-4xl leading-none mb-1">🏆</span>
-          <span id="celebrationEmblemCode" class="text-[9px] font-mono-code font-extrabold uppercase tracking-widest text-amber-300">A1 HONOR</span>
+          <span id="celebrationEmblemCode" class="text-[9px] font-mono-code font-extrabold uppercase tracking-widest text-amber-300">G3 HONOR</span>
         </div>
       </div>
 
@@ -330,7 +349,7 @@
       <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
         <div>
           <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-400">PRE-EXAM CONFIDENCE REEL</span>
-          <h3 id="victoryLapHeading" class="font-display-heading text-2xl font-bold text-white">Your A1 Victory Lap</h3>
+          <h3 id="victoryLapHeading" class="font-display-heading text-2xl font-bold text-white">Your SEC G3 Victory Lap</h3>
         </div>
         <button type="button" onclick="closeVictoryLapModal()" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-extrabold cursor-pointer">✕ Close</button>
       </div>
@@ -351,13 +370,13 @@
     </div>
   </div>
 
-  <!-- EXECUTIVE A1 MILESTONE REPORT MODAL (PRINTABLE) -->
+  <!-- EXECUTIVE SEC G3 MILESTONE REPORT MODAL (PRINTABLE) -->
   <div id="milestoneReportModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white text-slate-900 border-2 border-slate-300 rounded-3xl w-full max-w-2xl p-6 sm:p-8 shadow-2xl flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 border-b-2 border-slate-200 pb-4">
         <div>
-          <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600">EXCELMATHWITHLUCAS · SEAB 4049</span>
-          <h3 id="reportStudentTitle" class="font-display-heading text-2xl font-bold text-slate-950">Executive A1 Milestone Report</h3>
+          <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600">EXCELMATHWITHLUCAS · SEC G3 A-MATH</span>
+          <h3 id="reportStudentTitle" class="font-display-heading text-2xl font-bold text-slate-950">Executive SEC G3 Milestone Report</h3>
           <p id="reportGeneratedDate" class="text-xs text-slate-500 font-mono-code mt-0.5"></p>
         </div>
         <div class="flex items-center gap-2 no-print">
@@ -425,8 +444,8 @@
         <svg id="gateIconBadge" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg>
       </div>
       <span class="text-[11px] font-mono-code uppercase tracking-[0.24em] text-orange-400 font-extrabold mb-1.5">ExcelMathWithLucas</span>
-      <h2 id="gateTitleText" class="font-display-heading text-2xl font-bold tracking-tight mb-2 text-white">Student Study Studio</h2>
-      <p id="gateSubtitleText" class="text-xs text-zinc-400 mb-7 leading-relaxed">Enter your personal 8-digit access code to ignite your O-Level Additional Mathematics workspace.</p>
+      <h2 id="gateTitleText" class="font-display-heading text-2xl font-bold tracking-tight mb-2 text-white">SEC G3 A-Math Studio</h2>
+      <p id="gateSubtitleText" class="text-xs text-zinc-400 mb-7 leading-relaxed">Enter your personal 8-digit access code to ignite your SEC G3 Additional Mathematics workspace.</p>
 
       <div id="gateStudentForm" class="space-y-4 text-left">
         <div>
@@ -546,7 +565,7 @@
     </div>
   </div>
 
-  <!-- SMART BREAK & EYE-REST PROMPT MODAL -->
+  <!-- SMART BREAK & UNSTOPPABLE FLOW OVERTIME MODAL -->
   <div id="smartBreakModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-zinc-900 border-2 border-slate-200 dark:border-zinc-800 rounded-3xl w-full max-w-md p-7 shadow-2xl text-center">
       <div class="flex items-center justify-center gap-1.5 flex-wrap mb-3">
@@ -554,29 +573,35 @@
         <span id="smartBreakNewPbBadge" class="hidden text-[10px] font-mono-code font-extrabold uppercase tracking-widest bg-orange-500 text-zinc-950 px-3 py-1 rounded-full">New Personal Best!</span>
       </div>
       <h3 class="font-display-heading text-2xl font-bold text-slate-900 dark:text-white mb-2" id="smartBreakSummaryHeading">25 Minutes Logged</h3>
-      <p class="text-xs text-slate-600 dark:text-zinc-400 mb-5 leading-relaxed">
-        Recover sharp focus for <strong>5 minutes</strong> before the next set: look 20 feet away, stretch your wrists, and hydrate.
+      <p class="text-xs text-slate-600 dark:text-zinc-400 mb-4 leading-relaxed">
+        In the zone? Push into <strong>Unstoppable Flow Overtime</strong> to earn the <em>Overtime Beast</em> badge—or take a 5-minute eye rest.
       </p>
 
-      <div class="p-4 rounded-2xl border-2 border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 mb-5">
+      <!-- Unstoppable Flow Overtime Bonus Buttons -->
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <button type="button" onclick="startOvertimeSprint(10)"
+          class="py-3 px-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-zinc-950 text-xs font-extrabold shadow-ember cursor-pointer transition active:scale-95">
+          🔥 +10m Overtime
+        </button>
+        <button type="button" onclick="startOvertimeSprint(15)"
+          class="py-3 px-3 rounded-2xl bg-zinc-950 dark:bg-zinc-800 hover:bg-zinc-800 border-2 border-orange-500/60 text-orange-300 text-xs font-extrabold cursor-pointer transition active:scale-95">
+          ⚡ +15m Overtime
+        </button>
+      </div>
+
+      <div class="p-4 rounded-2xl border-2 border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 mb-4">
         <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-slate-400 block mb-1">5-Minute Recovery Timer</span>
-        <div id="smartBreakTimerDisplay" class="text-4xl font-mono-code font-extrabold tracking-widest text-slate-900 dark:text-white mb-3">05:00</div>
+        <div id="smartBreakTimerDisplay" class="text-3xl font-mono-code font-extrabold tracking-widest text-slate-900 dark:text-white mb-2.5">05:00</div>
         <button type="button" id="startSmartBreakBtn" onclick="startFiveMinuteBreakTimer()"
           class="px-4 py-2 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-900 text-xs font-extrabold cursor-pointer transition">
           Start 5-Min Rest Countdown
         </button>
       </div>
 
-      <div class="flex flex-col sm:flex-row gap-2 justify-center">
-        <button type="button" onclick="closeSmartBreakModal(); openFocusSetupModal();"
-          class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-zinc-950 text-xs font-extrabold cursor-pointer transition">
-          Start Next Sprint →
-        </button>
-        <button type="button" onclick="closeSmartBreakModal()"
-          class="px-5 py-2.5 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-white text-xs font-bold cursor-pointer transition">
-          Return to Study
-        </button>
-      </div>
+      <button type="button" onclick="closeSmartBreakModal()"
+        class="w-full py-2.5 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-white text-xs font-bold cursor-pointer transition">
+        Return to Study
+      </button>
     </div>
   </div>
 
@@ -584,7 +609,7 @@
   <div id="focusLockdownBar" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-40 bg-zinc-950 text-white border-b-2 border-orange-500/70 px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow-lg">
     <div class="flex items-center gap-2">
       <span class="inline-block w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping"></span>
-      <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Locked In · Deep Focus Active</span>
+      <span id="focusLockdownStatusLabel" class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Locked In · Deep Focus Active</span>
     </div>
 
     <div class="flex items-center gap-1.5 flex-wrap">
@@ -612,25 +637,23 @@
       </button>
 
       <div class="flex items-center gap-2.5 min-w-0 cursor-pointer select-none group" onclick="if(!isEditingText) selectHomeView()" title="Return to Overview">
-        <div class="relative shrink-0">
-          <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMath Logo" class="w-8 h-8 rounded-xl border-2 border-orange-500/60 object-cover shadow-xs" onerror="this.style.display='none'" />
-        </div>
+        <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMath Logo" class="w-8 h-8 rounded-xl border-2 border-orange-500/60 object-cover shadow-xs shrink-0" onerror="this.style.display='none'" />
         <span class="font-display-heading font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white shrink-0">
           ExcelMath<span class="text-orange-600 dark:text-orange-400">WithLucas</span>
         </span>
         <span class="hidden xl:inline text-slate-300 dark:text-zinc-700 font-bold">/</span>
         <span id="pinnedChapterBadge" class="hidden xl:inline text-[10px] font-mono-code font-extrabold bg-zinc-900 dark:bg-zinc-800 border border-zinc-700 text-orange-400 px-2.5 py-0.5 rounded-md shrink-0">HOME</span>
-        <span id="pinnedChapterTitle" class="hidden 2xl:inline text-xs font-bold text-slate-500 dark:text-zinc-400 truncate max-w-[160px]">Overview</span>
+        <span id="pinnedChapterTitle" class="hidden 2xl:inline text-xs font-bold text-slate-500 dark:text-zinc-400 truncate max-w-[150px]">Overview</span>
       </div>
     </div>
 
-    <!-- Center: Sturdy Segmented Workspace Tool Dock (Preserving Whiteboard, Graph, Formulas names) -->
+    <!-- Center: Sturdy Segmented Workspace Tool Dock (Exact names: Whiteboard, Graph, Formulas) -->
     <div class="hidden md:flex items-center bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl border-2 border-slate-200/80 dark:border-zinc-800 gap-1 shrink-0">
       <button type="button" onclick="if(!isEditingText) selectHomeView()"
         class="px-3.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
         Overview
       </button>
-      <button type="button" id="scratchpadToggleBtn" onclick="toggleScratchpadDrawer()" title="Open Whiteboard Working Canvas (Shortcut: W)"
+      <button type="button" id="scratchpadToggleBtn" onclick="toggleScratchpadDrawer()" title="Open Multi-Page Whiteboard (Shortcut: W)"
         class="px-3.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
         Whiteboard
       </button>
@@ -638,7 +661,7 @@
         class="px-3.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
         Graph
       </button>
-      <button type="button" id="formulaToggleBtn" onclick="toggleFormulaDrawer()" title="Official SEAB Formula Sheet (Shortcut: F)"
+      <button type="button" id="formulaToggleBtn" onclick="toggleFormulaDrawer()" title="Official SEC G3 Formula Sheet (Shortcut: F)"
         class="px-3.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
         Formulas
       </button>
@@ -653,7 +676,7 @@
       </button>
 
       <!-- Live Mastery Tier Pill -->
-      <div id="headerMasteryTierPill" data-no-text-edit="true" onclick="selectHomeView()" title="Your Current A1 Mastery Tier"
+      <div id="headerMasteryTierPill" data-no-text-edit="true" onclick="selectHomeView(); switchDashboardTab('vault');" title="Your Current SEC G3 Mastery Tier"
         class="hidden xl:flex items-center gap-1.5 bg-zinc-900 text-amber-300 px-2.5 py-1.5 rounded-xl border border-amber-400/40 text-[11px] font-mono-code font-extrabold cursor-pointer">
         <span id="headerMasteryTierIcon">⚔️</span>
         <span id="headerMasteryTierLabel">INITIATE</span>
@@ -728,7 +751,7 @@
           </button>
 
           <button type="button" onclick="closeHeaderMenu(); openMilestoneReportModal();" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-left font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer">
-            <span>📄 A1 Milestone Report</span>
+            <span>📄 SEC G3 Milestone Report</span>
             <span class="text-[10px] font-mono-code font-extrabold">PRINT</span>
           </button>
 
@@ -778,7 +801,7 @@
         </button>
 
         <div class="relative">
-          <input type="text" id="chapterSearchInput" oninput="filterChapters(this.value)" placeholder="Filter 17 syllabus topics..."
+          <input type="text" id="chapterSearchInput" oninput="filterChapters(this.value)" placeholder="Filter 17 SEC G3 topics..."
             class="w-full bg-slate-50 dark:bg-zinc-950 border-2 border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white px-3 py-2 text-xs font-medium rounded-xl focus:outline-none focus:border-orange-500 transition" />
         </div>
       </div>
@@ -792,7 +815,7 @@
       <nav id="chapterList" class="flex-1 overflow-y-auto p-2.5 space-y-1"></nav>
 
       <div class="p-3.5 border-t-2 border-slate-100 dark:border-zinc-800/90 bg-slate-50/80 dark:bg-zinc-950/80 shrink-0 flex justify-between items-center text-[10px] font-mono-code font-bold text-slate-500">
-        <span>SEAB 4049 SYLLABUS</span>
+        <span>SEC G3 A-MATH</span>
         <span class="text-orange-600 dark:text-orange-400 font-extrabold" id="activeChapterCount">17 TOPICS</span>
       </div>
     </aside>
@@ -800,14 +823,14 @@
     <!-- MAIN CONTENT VIEWPORT -->
     <main id="mainContainer" class="flex-1 flex flex-col min-w-0 overflow-y-auto">
 
-      <!-- ================= VIEW 1: HIGH-ENERGY IGNITION DASHBOARD ================= -->
+      <!-- ================= VIEW 1: CLEAN 3-ZONE DASHBOARD OVERVIEW ================= -->
       <section id="homeViewContainer" class="w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-6 pb-32">
 
         <!-- Class Announcement Banner -->
-        <div id="broadcastNoticeBanner" data-no-text-edit="true" class="hidden w-full rounded-2xl border-2 border-orange-300/90 dark:border-orange-700/70 border-l-[6px] border-l-orange-500 bg-white dark:bg-[#0D1017] px-5 py-4 shadow-sturdy">
+        <div id="broadcastNoticeBanner" data-no-text-edit="true" class="hidden w-full rounded-2xl border-2 border-orange-300/90 dark:border-orange-700/70 border-l-[6px] border-l-orange-500 bg-white dark:bg-[#0D1017] px-5 py-3.5 shadow-sturdy">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 flex-wrap mb-1">
+              <div class="flex items-center gap-2 flex-wrap mb-0.5">
                 <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">Instructor Directive</span>
                 <span id="broadcastNoticeTimestamp" class="text-[11px] font-mono-code text-slate-400"></span>
               </div>
@@ -832,12 +855,12 @@
           </div>
         </div>
 
-        <!-- Live Cloud-Synced Teacher Command Center -->
+        <!-- Live Cloud-Synced Teacher Command Center (HIDDEN for students) -->
         <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-3xl border-2 border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-6 shadow-sturdy text-left">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-slate-100 dark:border-zinc-800">
             <div>
               <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white">Live Student Command Center</h3>
-              <p class="text-xs text-slate-500 dark:text-zinc-400">Real-time presence, live hype cheers, wax-seal awards, inquiry honors &amp; homework status</p>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Standing Ovations, Hype Sparks, Wax-Seal Awards, Personal Coaching Notes &amp; Student Telemetry</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <button type="button" onclick="toggleMessagesDrawer()" class="px-3.5 py-1.5 rounded-xl bg-zinc-950 dark:bg-zinc-800 text-white text-xs font-bold cursor-pointer transition">
@@ -850,73 +873,35 @@
             </div>
           </div>
 
-          <!-- TEACHER WAX SEAL & TROPHY AWARD LAUNCHER -->
+          <!-- TEACHER WAX SEAL & STANDING OVATION LAUNCHER -->
           <div class="p-4 mb-4 rounded-2xl border-2 border-amber-400/70 dark:border-amber-700/70 bg-gradient-to-r from-amber-50/80 via-orange-50/70 to-amber-50/80 dark:from-amber-950/30 dark:via-orange-950/20 dark:to-amber-950/30 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="text-xs font-extrabold text-amber-950 dark:text-amber-200 block">🏅 Bestow Wax Seal &amp; Recognition Award</span>
-                <span class="text-[11px] text-amber-800 dark:text-amber-300/80">Triggers an instant full-screen celebration pop-up on the student's device &amp; pins to their Champions' Vault</span>
-              </div>
+              <span class="text-xs font-extrabold text-amber-950 dark:text-amber-200">🏅 Bestow Wax Seal Award or Live Standing Ovation</span>
+              <span class="text-[11px] font-mono-code text-amber-800 dark:text-amber-300/80">Fires live celebration on student's screen</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-              <select id="awardTargetStudentSelect" class="sm:col-span-3 border-2 border-amber-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs font-extrabold bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+              <select id="awardTargetStudentSelect" class="sm:col-span-2 border-2 border-amber-300 dark:border-zinc-700 rounded-xl px-2.5 py-2 text-xs font-extrabold bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
                 <option value="10293847">Alex</option>
                 <option value="88234190">Jaris</option>
                 <option value="90412853">Evette</option>
               </select>
-              <select id="awardSealPresetSelect" class="sm:col-span-4 border-2 border-amber-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs font-extrabold bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
-                <option value="Lucas Approved · A1 Standard|🏆">🏆 Lucas Approved · A1 Standard</option>
+              <select id="awardSealPresetSelect" class="sm:col-span-4 border-2 border-amber-300 dark:border-zinc-700 rounded-xl px-2.5 py-2 text-xs font-extrabold bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+                <option value="Lucas Approved · G3 Distinction|🏆">🏆 Lucas Approved · G3 Distinction</option>
                 <option value="Cleanest Algebra Working|✒️">✒️ Cleanest Algebra Working</option>
                 <option value="Method Marks Secured|💎">💎 Method Marks Secured</option>
                 <option value="Relentless Questioner|⚡">⚡ Relentless Questioner</option>
                 <option value="Comeback Determination|🔥">🔥 Comeback Determination</option>
               </select>
-              <input type="text" id="awardPersonalNoteInput" placeholder="Personal note (e.g. Q14 quotient rule was textbook A1!)"
+              <input type="text" id="awardPersonalNoteInput" placeholder="Personal note or ovation headline..."
                 class="sm:col-span-3 border-2 border-amber-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white focus:outline-none focus:border-orange-500" />
               <button type="button" onclick="teacherBestowAward()"
-                class="sm:col-span-2 py-2 px-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider shadow-xs cursor-pointer transition active:scale-95">
-                Bestow ✨
+                class="sm:col-span-1 py-2 px-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold cursor-pointer transition active:scale-95" title="Bestow Wax Seal">
+                Seal 🏅
               </button>
-            </div>
-          </div>
-
-          <!-- Portal Walkthrough Video Uploader -->
-          <div class="p-4 mb-4 rounded-2xl border-2 border-dashed border-slate-300 dark:border-zinc-700 bg-slate-50/70 dark:bg-zinc-950/60 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="text-xs font-extrabold text-slate-900 dark:text-white block">Portal Walkthrough Video</span>
-                <span class="text-[11px] text-slate-500 dark:text-zinc-400 block">Upload an MP4/WebM video file or paste a YouTube / video URL for all students</span>
-              </div>
-              <label class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5 transition">
-                <span>Upload Video File</span>
-                <input type="file" id="walkthroughVideoFileInput" accept="video/*" class="hidden" onchange="handleWalkthroughVideoFileUpload(this)" />
-              </label>
-            </div>
-
-            <div id="walkthroughUploadProgressBox" class="hidden space-y-1">
-              <div class="flex justify-between text-[11px] font-bold">
-                <span id="walkthroughUploadFilename" class="truncate max-w-[75%]">Uploading...</span>
-                <span id="walkthroughUploadPercent" class="text-orange-600 dark:text-orange-400 font-extrabold">0%</span>
-              </div>
-              <div class="w-full h-2 bg-slate-200 dark:bg-zinc-700 rounded-full overflow-hidden">
-                <div id="walkthroughUploadBar" class="h-full bg-orange-500 transition-all duration-150" style="width: 0%"></div>
-              </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="text" id="teacherWalkthroughUrlInput" placeholder="Walkthrough video URL or YouTube link..."
-                onkeydown="if(event.key === 'Enter') saveWalkthroughVideoUrl()"
-                class="flex-1 border-2 border-slate-200 dark:border-zinc-700 rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white focus:outline-none focus:border-orange-500" />
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="saveWalkthroughVideoUrl()"
-                  class="px-3.5 py-1.5 rounded-xl bg-zinc-950 dark:bg-orange-500 text-white dark:text-zinc-950 text-xs font-extrabold cursor-pointer transition">
-                  Save Link
-                </button>
-                <button type="button" onclick="clearWalkthroughVideo()"
-                  class="px-3.5 py-1.5 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-red-600 dark:text-red-400 text-xs font-bold cursor-pointer transition">
-                  Clear
-                </button>
-              </div>
+              <button type="button" onclick="teacherSendStandingOvation()"
+                class="sm:col-span-2 py-2 px-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-amber-400 text-amber-300 text-xs font-extrabold cursor-pointer transition active:scale-95" title="Trigger Full-Screen Standing Ovation Takeover">
+                👏 Ovation
+              </button>
             </div>
           </div>
 
@@ -926,270 +911,306 @@
             <div id="teacherRaiseHandList" class="space-y-2"></div>
           </div>
 
-          <!-- Broadcast Notice Composer -->
-          <div class="p-4 mb-5 rounded-2xl border-2 border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-slate-800 dark:text-zinc-200">Class Announcement Banner</span>
-              <span class="text-[10px] font-mono-code font-bold text-orange-600 dark:text-orange-400">Syncs to all students</span>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="text" id="teacherBroadcastInput" placeholder="e.g. Complete Ch 06 Practice Worksheet before Thursday's lesson."
-                onkeydown="if(event.key === 'Enter') publishTeacherBroadcastNotice()"
-                class="flex-1 border-2 border-slate-200 dark:border-zinc-700 rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white focus:outline-none focus:border-orange-500" />
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="publishTeacherBroadcastNotice()"
-                  class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-extrabold cursor-pointer transition">
-                  Post Notice
-                </button>
-                <button type="button" onclick="clearTeacherBroadcastNotice()"
-                  class="px-3.5 py-1.5 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-red-600 dark:text-red-400 text-xs font-bold cursor-pointer transition">
-                  Clear
-                </button>
+          <!-- Student Telemetry Cards (Includes Lucas's Personal Coaching Spotlight Editor per Student) -->
+          <div id="teacherStudentTelemetryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5"></div>
+
+          <!-- Broadcast & Walkthrough Settings Accordion -->
+          <details class="rounded-2xl border-2 border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4">
+            <summary class="text-xs font-extrabold text-slate-800 dark:text-zinc-200 cursor-pointer select-none">Class Announcement Banner &amp; Portal Walkthrough Video Settings</summary>
+            <div class="mt-4 space-y-4">
+              <div class="space-y-2">
+                <span class="text-xs font-bold text-slate-700 dark:text-zinc-300 block">Class Announcement Banner (All Students)</span>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="teacherBroadcastInput" placeholder="e.g. Complete Ch 06 Practice Worksheet before Thursday's lesson."
+                    onkeydown="if(event.key === 'Enter') publishTeacherBroadcastNotice()"
+                    class="flex-1 border-2 border-slate-200 dark:border-zinc-700 rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white focus:outline-none focus:border-orange-500" />
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="publishTeacherBroadcastNotice()" class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-extrabold cursor-pointer">Post Notice</button>
+                    <button type="button" onclick="clearTeacherBroadcastNotice()" class="px-3.5 py-1.5 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-red-600 text-xs font-bold cursor-pointer">Clear</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-3 border-t border-slate-200 dark:border-zinc-800">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-700 dark:text-zinc-300">Portal Walkthrough Video</span>
+                  <label class="px-3 py-1 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5">
+                    <span>Upload Video File</span>
+                    <input type="file" id="walkthroughVideoFileInput" accept="video/*" class="hidden" onchange="handleWalkthroughVideoFileUpload(this)" />
+                  </label>
+                </div>
+                <div id="walkthroughUploadProgressBox" class="hidden space-y-1">
+                  <div class="flex justify-between text-[11px] font-bold">
+                    <span id="walkthroughUploadFilename" class="truncate max-w-[75%]">Uploading...</span>
+                    <span id="walkthroughUploadPercent" class="text-orange-600 font-extrabold">0%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+                    <div id="walkthroughUploadBar" class="h-full bg-orange-500 transition-all duration-150" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="teacherWalkthroughUrlInput" placeholder="Walkthrough video URL or YouTube link..."
+                    onkeydown="if(event.key === 'Enter') saveWalkthroughVideoUrl()"
+                    class="flex-1 border-2 border-slate-200 dark:border-zinc-700 rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white" />
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="saveWalkthroughVideoUrl()" class="px-3.5 py-1.5 rounded-xl bg-zinc-950 dark:bg-orange-500 text-white dark:text-zinc-950 text-xs font-extrabold cursor-pointer">Save Link</button>
+                    <button type="button" onclick="clearWalkthroughVideo()" class="px-3.5 py-1.5 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-red-600 text-xs font-bold cursor-pointer">Clear</button>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div id="teacherStudentTelemetryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          </details>
         </div>
 
-        <!-- 1. HERO IGNITION ARENA -->
-        <div class="relative rounded-3xl bg-[#0B0E14] text-white p-7 sm:p-10 shadow-xl border-2 border-zinc-800 overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-7">
-          <svg class="absolute right-0 top-0 h-full w-2/3 opacity-[0.14] pointer-events-none" viewBox="0 0 600 320" fill="none">
-            <path d="M40 280 Q300 -60 560 280" stroke="#F97316" stroke-width="3"/>
-            <line x1="120" y1="240" x2="480" y2="40" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 6"/>
-            <circle cx="300" cy="110" r="6" fill="#F97316"/>
-            <path d="M0 160 H600 M300 0 V320" stroke="#94A3B8" stroke-width="1"/>
-          </svg>
-          <div class="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-orange-500/15 blur-3xl pointer-events-none"></div>
+        <!-- ZONE 1: COMMAND HERO (8 COLS) + LUCAS'S PERSONAL COACHING SPOTLIGHT (4 COLS) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
-          <div class="relative z-10 flex items-start gap-5 flex-1 min-w-0">
-            <img id="portalLogoImage" src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Crest" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-orange-500/50 object-cover shrink-0 bg-zinc-950 p-0.5 hidden sm:block shadow-ember" onerror="this.style.display='none';" />
-            <div id="logoPlaceholderBox" class="hidden"></div>
+          <!-- Hero Arena (8 Cols) -->
+          <div class="lg:col-span-8 relative rounded-3xl bg-[#0B0E14] text-white p-6 sm:p-8 shadow-xl border-2 border-zinc-800 overflow-hidden flex flex-col justify-between gap-5">
+            <svg class="absolute right-0 top-0 h-full w-2/3 opacity-[0.13] pointer-events-none" viewBox="0 0 600 320" fill="none">
+              <path d="M40 280 Q300 -60 560 280" stroke="#F97316" stroke-width="3"/>
+              <line x1="120" y1="240" x2="480" y2="40" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <circle cx="300" cy="110" r="6" fill="#F97316"/>
+            </svg>
 
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 flex-wrap mb-3.5">
+            <div class="relative z-10">
+              <div class="flex items-center gap-2 flex-wrap mb-3">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/35">
                   <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
-                  <span class="text-[10px] font-mono-code uppercase tracking-[0.2em] text-orange-300 font-extrabold">SEAB 4049 · High-Performance Math Dojo</span>
+                  <span class="text-[10px] font-mono-code uppercase tracking-[0.2em] text-orange-300 font-extrabold">SEC G3 Additional Mathematics</span>
                 </div>
-                <!-- Live Homework Marking Status Badge -->
-                <div id="heroHomeworkStatusBadge" data-no-text-edit="true" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-mono-code font-extrabold text-emerald-300">
+                <div id="heroHomeworkStatusBadge" data-no-text-edit="true" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono-code font-extrabold text-zinc-300">
                   <span id="heroHomeworkStatusText">WORK: READY TO SUBMIT</span>
                 </div>
               </div>
 
-              <h1 id="personalizedWelcomeHeader" class="font-display-heading text-2xl sm:text-4xl font-bold tracking-tight text-white mb-3 leading-tight">Welcome <span class="text-emerald-400">to ExcelMathWithLucas</span></h1>
-              <div class="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 max-w-2xl bg-white/[0.04] border border-white/10 rounded-2xl px-4 py-3">
+              <h1 id="personalizedWelcomeHeader" class="font-display-heading text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2.5 leading-tight">Welcome <span class="text-emerald-400">to ExcelMathWithLucas</span></h1>
+
+              <div class="flex items-start gap-2.5 text-xs text-zinc-300 bg-white/[0.04] border border-white/10 rounded-2xl px-3.5 py-2.5">
                 <span class="text-orange-400 font-extrabold text-sm leading-none mt-0.5">⚡</span>
-                <p id="dailyMotivationQuote" class="leading-relaxed text-zinc-200 font-medium flex-1">"Speed in A-Math is a byproduct of precision. Master every algebraic foundation, and speed follows."</p>
+                <p id="dailyMotivationQuote" class="leading-relaxed text-zinc-200 font-medium flex-1">"Speed in SEC G3 A-Math is a byproduct of precision. Master every algebraic foundation, and speed follows."</p>
                 <button type="button" onclick="generateNewMotivationQuote()" title="Refresh Spark Quote" class="text-zinc-400 hover:text-orange-400 shrink-0 cursor-pointer p-1 rounded-lg hover:bg-white/10 transition">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pre-Session Energy Check-In + Primary Action Buttons -->
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/10">
+              <div data-no-text-edit="true" class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-mono-code uppercase font-bold text-zinc-400 mr-1">Check-In:</span>
+                <button type="button" onclick="selectDailyEnergyCheckIn('fired')" data-energy-btn="fired"
+                  class="energy-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-orange-500/25 border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer transition">
+                  🔥 Fired Up
+                </button>
+                <button type="button" onclick="selectDailyEnergyCheckIn('grind')" data-energy-btn="grind"
+                  class="energy-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-emerald-500/25 border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer transition">
+                  🧠 Ready to Grind
+                </button>
+                <button type="button" onclick="selectDailyEnergyCheckIn('tired')" data-energy-btn="tired"
+                  class="energy-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-500/25 border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer transition">
+                  😴 Tired but Showing Up
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <div id="resumeLessonCard" class="hidden">
+                  <button type="button" onclick="resumeLastLesson()" class="py-2.5 px-3.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold cursor-pointer transition">
+                    Resume <span id="resumeLessonLabel">CH 01</span> →
+                  </button>
+                </div>
+                <button type="button" onclick="if(!isEditingText) selectChapter(0)" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition shadow-ember active:scale-95">
+                  Start CH 01 →
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="relative z-10 flex flex-col sm:flex-row lg:flex-col gap-2.5 w-full lg:w-64 shrink-0">
-            <button type="button" onclick="if(!isEditingText) selectChapter(0)" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition text-center shadow-ember active:scale-[0.98]">
-              Start Chapter 01 →
-            </button>
-            <button type="button" onclick="openFocusSetupModal()" class="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold tracking-wide cursor-pointer transition text-center active:scale-[0.98]">
-              Ignite Focus Sprint
-            </button>
-            <div id="resumeLessonCard" class="hidden w-full">
-              <button type="button" onclick="resumeLastLesson()" class="w-full py-2.5 px-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-bold cursor-pointer transition text-left flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <span class="text-[9px] font-mono-code uppercase tracking-wider text-emerald-400 font-extrabold block">Resume Last Mission</span>
-                  <span id="resumeLessonLabel" class="text-[11px] font-extrabold truncate block">CHAPTER 01</span>
-                </div>
-                <span class="font-extrabold">→</span>
+          <!-- Lucas's Personal Coaching Spotlight Card (4 Cols) -->
+          <div data-no-text-edit="true" class="lg:col-span-4 rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 border-t-[5px] border-t-orange-500 bg-white dark:bg-[#0D1017] p-6 shadow-sturdy text-left flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">LUCAS'S COACHING SPOTLIGHT</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              </div>
+              <h3 class="font-display-heading text-base font-bold text-slate-900 dark:text-white mb-2">Personal Note &amp; Work Submission</h3>
+              <div class="p-3.5 rounded-2xl bg-orange-50/70 dark:bg-orange-950/25 border border-orange-200/80 dark:border-orange-800/60">
+                <p id="lucasPersonalSpotlightNote" class="text-xs font-semibold text-slate-800 dark:text-zinc-200 leading-relaxed">
+                  "Ask me lots of questions in Chat or WhatsApp whenever you're stuck, and submit all completed worksheets so I can mark your steps!"
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="toggleMessagesDrawer()"
+                class="py-2.5 px-3 rounded-xl bg-zinc-950 dark:bg-zinc-800 hover:bg-zinc-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
+                <span>In-App Chat</span>
               </button>
+              <a href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20work%20to%20be%20marked%20and%20have%20some%20questions." target="_blank"
+                class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-xs active:scale-95">
+                <span>WhatsApp Lucas</span>
+              </a>
             </div>
           </div>
         </div>
 
-        <!-- 2. THE A1 CHAMPIONS' VAULT & TOP-3 PEDESTAL -->
-        <div id="championsVaultCard" data-no-text-edit="true" class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-6 sm:p-7 bg-white dark:bg-[#0D1017] shadow-sturdy text-left flex flex-col gap-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-100 dark:border-zinc-800">
+        <!-- ZONE 2: UNIFIED 3-CARD TELEMETRY STRIP -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+
+          <!-- Card 1: Syllabus Mastery -->
+          <div class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-5 sm:p-6 bg-white dark:bg-[#0D1017] shadow-sturdy text-left flex flex-col justify-between gap-4">
             <div>
-              <div class="flex items-center gap-2">
-                <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">TROPHIES · SHIELDS · WAX SEALS</span>
-                <span id="inquiryHonorsPill" class="text-[10px] font-mono-code font-extrabold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-md">0 INQUIRIES</span>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400" id="progressStudentTitle">SYLLABUS MASTERY</span>
+                <span id="overallPercentageText" class="text-[11px] font-mono-code font-extrabold text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/80 border border-orange-200 dark:border-orange-800 px-2.5 py-0.5 rounded-lg">0% COMPLETE</span>
               </div>
-              <h3 class="font-display-heading text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">The A1 Champions' Vault</h3>
-            </div>
-
-            <div class="flex items-center gap-2 flex-wrap">
-              <button type="button" onclick="triggerTrophyChargeRitual()"
-                class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold cursor-pointer transition active:scale-95 shadow-xs">
-                ⚡ Charge Up
-              </button>
-              <button type="button" onclick="openVictoryLapModal()"
-                class="px-3.5 py-2 rounded-xl bg-zinc-950 dark:bg-zinc-800 hover:bg-zinc-800 text-white text-xs font-extrabold cursor-pointer transition active:scale-95">
-                🎬 Victory Lap
-              </button>
-              <button type="button" onclick="openMilestoneReportModal()"
-                class="px-3.5 py-2 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-900 hover:border-orange-500 text-slate-800 dark:text-zinc-200 text-xs font-extrabold cursor-pointer transition">
-                📄 A1 Report
-              </button>
-            </div>
-          </div>
-
-          <!-- Interactive Champions' Pedestal (Top 3 Spotlight) -->
-          <div>
-            <div class="flex items-center justify-between mb-2.5">
-              <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Champions' Pedestal (Top 3 Pinned Honors)</span>
-              <span class="text-[11px] text-slate-400">Tap any earned badge below to pin</span>
-            </div>
-            <div id="championsPedestalGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-          </div>
-
-          <!-- Full Earned Trophy, Shield & Wax Seal Shelf -->
-          <div>
-            <div class="flex items-center justify-between mb-2.5">
-              <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Earned Shields, Comebacks &amp; Teacher Stamps</span>
-              <span id="totalVaultBadgesCount" class="text-[11px] font-mono-code font-extrabold text-orange-600 dark:text-orange-400">0 UNLOCKED</span>
-            </div>
-            <div id="championsVaultShelf" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
-          </div>
-        </div>
-
-        <!-- 3. STURDY TELEMETRY BENTO ROW: SYLLABUS MASTERY & WEEKLY FOCUS FORGE -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-
-          <!-- Syllabus Mastery Card -->
-          <div class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-6 sm:p-7 bg-white dark:bg-[#0D1017] shadow-sturdy text-left flex flex-col justify-between gap-5">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="text-xs font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400" id="progressStudentTitle">SYLLABUS MASTERY</span>
-                <span id="overallPercentageText" class="text-xs font-mono-code font-extrabold text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/80 border-2 border-orange-200 dark:border-orange-800/80 px-3 py-1 rounded-xl">0% COMPLETE</span>
-              </div>
-              <div class="w-full bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-full h-4 p-0.5 overflow-hidden mb-3.5">
+              <div class="w-full bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-full h-3.5 p-0.5 overflow-hidden mb-2.5">
                 <div id="overallProgressBar" class="bg-gradient-to-r from-orange-500 via-amber-500 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
               <div class="flex justify-between text-xs text-slate-600 dark:text-zinc-400 font-medium">
-                <span id="completedItemsCountText">0 of 68 modules completed</span>
-                <span class="font-extrabold text-emerald-700 dark:text-emerald-400 font-mono-code">TARGET: GRADE A1</span>
+                <span id="completedItemsCountText">0 of 68 modules</span>
+                <span class="font-extrabold text-emerald-700 dark:text-emerald-400 font-mono-code">TARGET: G3 A1</span>
               </div>
             </div>
-
-            <div class="pt-4 border-t-2 border-slate-100 dark:border-zinc-800/90 flex items-center justify-between text-xs">
-              <span class="font-semibold text-slate-500 dark:text-zinc-400">Worksheet → Content &amp; 5 Qs → 15 Qs → Solutions</span>
-              <button type="button" onclick="if(!isEditingText) selectChapter(0)" class="text-orange-600 dark:text-orange-400 font-extrabold hover:underline shrink-0 cursor-pointer">Launch Topics →</button>
+            <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[11px]">
+              <span class="text-slate-400 font-semibold">17 SEC G3 A-Math Topics</span>
+              <button type="button" onclick="switchDashboardTab('matrix')" class="text-orange-600 dark:text-orange-400 font-extrabold hover:underline cursor-pointer">View Matrix →</button>
             </div>
           </div>
 
-          <!-- Weekly Focus Forge Card -->
-          <div data-no-text-edit="true" class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-6 sm:p-7 bg-white dark:bg-[#0D1017] shadow-sturdy text-left flex flex-col justify-between gap-4">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="flex items-center gap-4">
-                <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
-                  <svg class="w-20 h-20" viewBox="0 0 80 80">
-                    <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="7" fill="transparent" class="text-slate-100 dark:text-zinc-800" />
-                    <circle id="weeklyFocusRingCircle" cx="40" cy="40" r="32" stroke="#059669" stroke-width="7" stroke-linecap="round" fill="transparent" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
-                  </svg>
-                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span id="weeklyFocusRingPct" class="text-xs font-mono-code font-extrabold text-slate-900 dark:text-white leading-none">0%</span>
-                    <span class="text-[9px] font-mono-code font-bold uppercase tracking-wider text-slate-400 mt-0.5">Week</span>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex items-center gap-2 mb-1">
-                    <span class="text-xs font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Weekly Focus Target</span>
-                    <span id="weeklyGoalReachedBadge" class="hidden text-[10px] font-extrabold bg-orange-500 text-zinc-950 px-2 py-0.5 rounded-md">Goal Crushed!</span>
-                  </div>
-                  <p id="weeklyFocusProgressText" class="text-base font-mono-code font-extrabold text-slate-900 dark:text-white mb-2">0 / 120 mins this week</p>
-
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <label for="weeklyFocusGoalInput" class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">My target:</label>
-                    <input type="number" id="weeklyFocusGoalInput" min="15" max="1200" step="15" value="120"
-                      onkeydown="if(event.key === 'Enter') saveCustomWeeklyFocusGoal()"
-                      class="w-16 bg-slate-50 dark:bg-zinc-950 border-2 border-slate-200 dark:border-zinc-700 rounded-lg px-2 py-1 text-xs font-mono-code font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-orange-500" />
-                    <span class="text-[11px] font-semibold text-slate-400">mins</span>
-                    <button type="button" onclick="saveCustomWeeklyFocusGoal()"
-                      class="px-2.5 py-1 rounded-lg bg-zinc-950 dark:bg-orange-500 hover:opacity-90 text-white dark:text-zinc-950 text-[10px] font-extrabold cursor-pointer transition">
-                      Save
-                    </button>
-                  </div>
+          <!-- Card 2: Weekly Focus Forge -->
+          <div data-no-text-edit="true" class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-5 sm:p-6 bg-white dark:bg-[#0D1017] shadow-sturdy text-left flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                <svg class="w-16 h-16" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="7" fill="transparent" class="text-slate-100 dark:text-zinc-800" />
+                  <circle id="weeklyFocusRingCircle" cx="40" cy="40" r="32" stroke="#059669" stroke-width="7" stroke-linecap="round" fill="transparent" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span id="weeklyFocusRingPct" class="text-[11px] font-mono-code font-extrabold text-slate-900 dark:text-white leading-none">0%</span>
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 w-full sm:w-36 shrink-0">
-                <div class="px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-zinc-950 border-2 border-slate-200/80 dark:border-zinc-800 flex items-center justify-between gap-2">
-                  <span class="text-[10px] font-bold text-slate-500">Best Sprint</span>
-                  <span id="pbLongestSprintText" class="text-xs font-mono-code font-extrabold text-orange-600 dark:text-orange-400">0m</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Weekly Focus</span>
+                  <span id="weeklyGoalReachedBadge" class="hidden text-[9px] font-extrabold bg-orange-500 text-zinc-950 px-1.5 py-0.5 rounded">Goal Met!</span>
                 </div>
-                <div class="px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-zinc-950 border-2 border-slate-200/80 dark:border-zinc-800 flex items-center justify-between gap-2">
-                  <span class="text-[10px] font-bold text-slate-500">Best Week</span>
-                  <span id="pbBestWeekText" class="text-xs font-mono-code font-extrabold text-emerald-600 dark:text-emerald-400">0m</span>
+                <p id="weeklyFocusProgressText" class="text-sm font-mono-code font-extrabold text-slate-900 dark:text-white mb-1.5 truncate">0 / 120 mins</p>
+                <div class="flex items-center gap-1">
+                  <input type="number" id="weeklyFocusGoalInput" min="15" max="1200" step="15" value="120"
+                    onkeydown="if(event.key === 'Enter') saveCustomWeeklyFocusGoal()"
+                    class="w-14 bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 rounded-lg px-1.5 py-0.5 text-[11px] font-mono-code font-extrabold text-slate-900 dark:text-white" />
+                  <button type="button" onclick="saveCustomWeeklyFocusGoal()" class="px-2 py-0.5 rounded-lg bg-zinc-950 dark:bg-orange-500 text-white dark:text-zinc-950 text-[10px] font-extrabold cursor-pointer">Set</button>
+                  <span class="text-[10px] font-mono-code text-slate-400 ml-auto">PB: <strong id="pbLongestSprintText" class="text-orange-600 dark:text-orange-400">0m</strong></span>
                 </div>
               </div>
             </div>
 
-            <div class="pt-4 border-t-2 border-slate-100 dark:border-zinc-800/90 flex items-center justify-between gap-2 flex-wrap text-[11px]">
-              <span class="font-bold text-slate-400">Quick targets:</span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="updateWeeklyFocusGoalTarget(60)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-900 hover:bg-orange-100 dark:hover:bg-orange-950 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 font-mono-code font-bold cursor-pointer transition">60m</button>
-                <button type="button" onclick="updateWeeklyFocusGoalTarget(120)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-900 hover:bg-orange-100 dark:hover:bg-orange-950 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 font-mono-code font-bold cursor-pointer transition">120m</button>
-                <button type="button" onclick="updateWeeklyFocusGoalTarget(180)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-900 hover:bg-orange-100 dark:hover:bg-orange-950 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 font-mono-code font-bold cursor-pointer transition">180m</button>
-                <button type="button" onclick="updateWeeklyFocusGoalTarget(240)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-900 hover:bg-orange-100 dark:hover:bg-orange-950 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 font-mono-code font-bold cursor-pointer transition">240m</button>
-                <button type="button" onclick="updateWeeklyFocusGoalTarget(300)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-900 hover:bg-orange-100 dark:hover:bg-orange-950 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 font-mono-code font-bold cursor-pointer transition">300m</button>
+            <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[11px]">
+              <span class="text-slate-400 font-semibold">Best Week: <strong id="pbBestWeekText" class="text-emerald-600 dark:text-emerald-400 font-mono-code">0m</strong></span>
+              <button type="button" onclick="openFocusSetupModal()" class="text-orange-600 dark:text-orange-400 font-extrabold hover:underline cursor-pointer">Ignite Sprint →</button>
+            </div>
+          </div>
+
+          <!-- Card 3: Champions' Pedestal Compact Spotlight -->
+          <div data-no-text-edit="true" class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-5 sm:p-6 bg-white dark:bg-[#0D1017] shadow-sturdy text-left flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Champions' Pedestal</span>
+                <span id="totalVaultBadgesCount" class="text-[11px] font-mono-code font-extrabold text-orange-600 dark:text-orange-400">0 UNLOCKED</span>
               </div>
+              <div id="compactPedestalPreview" class="flex items-center gap-2"></div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[11px]">
+              <button type="button" onclick="triggerTrophyChargeRitual()" class="font-extrabold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer">⚡ Charge Up</button>
+              <button type="button" onclick="switchDashboardTab('vault')" class="text-orange-600 dark:text-orange-400 font-extrabold hover:underline cursor-pointer">Open Vault →</button>
             </div>
           </div>
         </div>
 
-        <!-- 4. CURRICULUM MATRIX (7 COLS) + COACHING & WALKTHROUGH (5 COLS) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-          <div id="studentHeatmapCard" data-no-text-edit="true" class="lg:col-span-7 rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-6 sm:p-7 bg-white dark:bg-[#0D1017] shadow-sturdy text-left">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b-2 border-slate-100 dark:border-zinc-800">
-              <div>
-                <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white">Syllabus &amp; Confidence Matrix</h3>
-                <p class="text-xs text-slate-500 dark:text-zinc-400">Select any topic to forge shields, solve worksheets &amp; watch lessons</p>
-              </div>
-              <div id="heatmapLegendCounts" class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
-                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">0 Solid</span>
-                <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">0 Shaky</span>
-                <span class="px-2.5 py-0.5 rounded-lg bg-red-50 text-red-700 border border-red-200">0 Help</span>
-              </div>
+        <!-- ZONE 3: CLEAN 3-TAB DASHBOARD WORKSPACE SWITCHER -->
+        <div data-no-text-edit="true" class="flex flex-col gap-5">
+          <div class="rounded-2xl bg-white dark:bg-[#0D1017] border-2 border-slate-200/90 dark:border-zinc-800 p-1.5 flex flex-wrap items-center justify-between gap-2 shadow-sturdy">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="dashTabBtn_matrix" onclick="switchDashboardTab('matrix')"
+                class="px-4 py-2 rounded-xl bg-zinc-950 text-white dark:bg-orange-500 dark:text-zinc-950 text-xs font-extrabold cursor-pointer transition">
+                📚 Syllabus &amp; Confidence Matrix (17)
+              </button>
+              <button type="button" id="dashTabBtn_vault" onclick="switchDashboardTab('vault')"
+                class="px-4 py-2 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-extrabold cursor-pointer transition">
+                🏆 A1 Champions' Vault &amp; Trophies
+              </button>
+              <button type="button" id="dashTabBtn_guide" onclick="switchDashboardTab('guide')"
+                class="px-4 py-2 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-extrabold cursor-pointer transition">
+                🎬 Portal Walkthrough &amp; App
+              </button>
             </div>
 
-            <div id="studentTrafficHeatmapGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div id="heatmapLegendCounts" class="flex items-center gap-1.5 text-[11px] font-extrabold px-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">0 Solid</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">0 Shaky</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-red-50 text-red-700 border border-red-200">0 Help</span>
+            </div>
           </div>
 
-          <div class="lg:col-span-5 flex flex-col gap-6">
+          <!-- TAB 1: 17-CHAPTER SYLLABUS & CONFIDENCE MATRIX -->
+          <div id="dashTabPanel_matrix" class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-6 bg-white dark:bg-[#0D1017] shadow-sturdy text-left">
+            <div id="studentTrafficHeatmapGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
 
-            <!-- 1-on-1 Coaching Card -->
-            <div class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 border-t-[5px] border-t-orange-500 bg-white dark:bg-[#0D1017] p-6 sm:p-7 shadow-sturdy text-left">
-              <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400 block mb-1.5">Direct Coaching Line</span>
-              <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white mb-2">Ask Questions &amp; Submit All Work</h3>
-              <p class="text-xs text-slate-600 dark:text-zinc-300 mb-5 leading-relaxed">
-                Text me anytime on <strong>WhatsApp</strong> or use the <strong>in-app Chat</strong> to communicate—ask me lots of questions whenever you're stuck, and most importantly, <strong>submit all your completed work to be marked.</strong>
-              </p>
-              <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="toggleMessagesDrawer()"
-                  class="py-3 px-3 rounded-xl bg-zinc-950 dark:bg-zinc-800 hover:bg-zinc-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
-                  <span>In-App Chat</span>
+          <!-- TAB 2: THE A1 CHAMPIONS' VAULT & PEDESTAL -->
+          <div id="dashTabPanel_vault" class="hidden rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-6 sm:p-7 bg-white dark:bg-[#0D1017] shadow-sturdy text-left flex-col gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-100 dark:border-zinc-800">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">TROPHIES · SHIELDS · WAX SEALS</span>
+                  <span id="inquiryHonorsPill" class="text-[10px] font-mono-code font-extrabold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-md">0 INQUIRIES</span>
+                </div>
+                <h3 class="font-display-heading text-xl font-bold text-slate-900 dark:text-white mt-0.5">The A1 Champions' Vault</h3>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="triggerTrophyChargeRitual()"
+                  class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold cursor-pointer transition active:scale-95">
+                  ⚡ Charge Up
                 </button>
-                <a href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20work%20to%20be%20marked%20and%20have%20some%20questions." target="_blank"
-                  class="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-xs active:scale-95">
-                  <span>WhatsApp Lucas</span>
-                </a>
+                <button type="button" onclick="openVictoryLapModal()"
+                  class="px-3.5 py-2 rounded-xl bg-zinc-950 dark:bg-zinc-800 hover:bg-zinc-800 text-white text-xs font-extrabold cursor-pointer transition active:scale-95">
+                  🎬 Victory Lap
+                </button>
+                <button type="button" onclick="openMilestoneReportModal()"
+                  class="px-3.5 py-2 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-900 hover:border-orange-500 text-slate-800 dark:text-zinc-200 text-xs font-extrabold cursor-pointer transition">
+                  📄 SEC G3 Report
+                </button>
               </div>
             </div>
 
-            <!-- Portal Walkthrough Video Card -->
-            <div class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0D1017] shadow-sturdy text-left overflow-hidden">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Champions' Pedestal (Top 3 Pinned Honors)</span>
+                <span class="text-[11px] text-slate-400">Tap any earned badge below to pin</span>
+              </div>
+              <div id="championsPedestalGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <div>
+              <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-2.5">Earned Shields, Comebacks &amp; Teacher Wax Seals</span>
+              <div id="championsVaultShelf" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: PORTAL WALKTHROUGH & APP INSTALL -->
+          <div id="dashTabPanel_guide" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0D1017] shadow-sturdy text-left overflow-hidden">
               <div class="px-6 py-4 border-b-2 border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2">
                 <div>
-                  <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">Portal Walkthrough</h3>
-                  <p class="text-[11px] text-slate-500 dark:text-zinc-400">How to use split screen, whiteboard &amp; worksheets</p>
+                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Portal Walkthrough Video</h3>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400">How to use Split Screen, Multi-Page Whiteboard &amp; Practice Worksheets</p>
                 </div>
                 <span class="text-[10px] font-mono-code font-extrabold bg-orange-50 dark:bg-orange-950/70 text-orange-600 dark:text-orange-400 border border-orange-200 dark:border-orange-800 px-2.5 py-1 rounded-lg">GUIDE</span>
               </div>
-
               <div class="bg-black relative w-full aspect-video flex items-center justify-center overflow-hidden">
                 <video id="portalGuideVideo" class="w-full h-full object-contain hidden" controls playsinline preload="metadata"></video>
                 <iframe id="portalGuideIframe" class="hidden w-full h-full border-0" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -1200,20 +1221,17 @@
               </div>
             </div>
 
-            <!-- Install App Card -->
-            <div class="rounded-2xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-4 shadow-sturdy flex items-center justify-between gap-3 text-left">
-              <div class="min-w-0">
-                <span class="text-xs font-extrabold text-slate-900 dark:text-white block">Install Desktop &amp; Tablet App</span>
-                <span class="text-[11px] text-slate-500 dark:text-zinc-400 block truncate">Distraction-free full-screen study</span>
-              </div>
-              <button type="button" onclick="triggerUniversalInstall()" class="px-4 py-2 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-900 hover:border-orange-500 text-slate-900 dark:text-white text-xs font-extrabold cursor-pointer shrink-0 transition">Install</button>
+            <div class="lg:col-span-4 rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-6 shadow-sturdy text-left flex flex-col gap-4">
+              <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">FULL-SCREEN STUDY APP</span>
+              <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white">Install on iPad, Phone or Laptop</h3>
+              <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">Add ExcelMathWithLucas to your Home Screen or Desktop Dock for distraction-free, full-screen problem solving.</p>
+              <button type="button" onclick="triggerUniversalInstall()" class="w-full py-3 rounded-xl bg-zinc-950 dark:bg-orange-500 text-white dark:text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition">Install Studio App →</button>
             </div>
           </div>
-
         </div>
       </section>
 
-      <!-- ================= VIEW 2: STURDY CHAPTER LESSON STUDIO ================= -->
+      <!-- ================= VIEW 2: CLEAN CHAPTER LESSON STUDIO ================= -->
       <section id="chapterViewContainer" class="hidden w-full max-w-6xl mx-auto p-3 sm:p-6 lg:p-8 flex-col gap-5 pb-32">
 
         <!-- Chapter Header Card -->
@@ -1234,7 +1252,6 @@
                 <span id="raiseHandBtnText">Raise Hand</span>
               </button>
 
-              <!-- Teacher Student-Gate Preview Toggle -->
               <button type="button" id="teacherPreviewGateBtn" data-no-text-edit="true" onclick="toggleTeacherPreviewStudentGate()"
                 class="hidden px-3.5 py-2 rounded-xl border-2 border-slate-300 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 text-xs font-extrabold cursor-pointer flex items-center gap-1.5 transition">
                 <span>Student Lock Preview:</span><span id="teacherPreviewGateStatus" class="text-red-600">OFF</span>
@@ -1253,7 +1270,7 @@
           </div>
 
           <div id="chapterExamTrapBanner" class="rounded-2xl border-2 border-amber-300/80 dark:border-amber-800/70 border-l-[5px] border-l-amber-500 bg-amber-50/70 dark:bg-amber-950/25 px-4 py-3 text-xs">
-            <span class="font-mono-code text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400 mr-2">Exam Caution:</span>
+            <span class="font-mono-code text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400 mr-2">SEC G3 Exam Caution:</span>
             <span id="chapterExamTrapText" class="text-slate-800 dark:text-amber-100/95 font-medium leading-relaxed"></span>
           </div>
         </div>
@@ -1429,16 +1446,22 @@
             </div>
 
             <div id="splitRightPaneContainer" class="rounded-3xl bg-white dark:bg-[#0D1017] border-2 border-slate-200 dark:border-zinc-800 shadow-sturdy flex flex-col h-[700px] overflow-hidden transition-all">
-              <div class="px-4 py-2.5 bg-zinc-950 text-white flex items-center justify-between text-xs font-bold shrink-0">
+              <div class="px-4 py-2.5 bg-zinc-950 text-white flex items-center justify-between text-xs font-bold shrink-0 gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="shrink-0 text-zinc-400">Right:</span>
-                  <select id="splitRightTabSelect" onchange="switchSplitRightTab(this.value)" class="bg-zinc-800 text-white border border-zinc-700 px-2.5 py-1 text-xs font-semibold rounded-lg truncate max-w-[220px] sm:max-w-none">
-                    <option value="notepad">Whiteboard Working Canvas</option>
+                  <select id="splitRightTabSelect" onchange="switchSplitRightTab(this.value)" class="bg-zinc-800 text-white border border-zinc-700 px-2.5 py-1 text-xs font-semibold rounded-lg truncate max-w-[180px] sm:max-w-none">
+                    <option value="notepad">Whiteboard</option>
                   </select>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" id="splitCanvasUndoBtn" onclick="undoCanvas('split')" title="Undo Step" class="text-[11px] bg-zinc-800 hover:bg-zinc-700 px-2.5 py-1 text-white font-bold rounded-lg cursor-pointer">Undo</button>
-                  <button type="button" id="splitCanvasClearBtn" onclick="clearCanvas('split')" class="text-[11px] bg-red-600 hover:bg-red-500 px-2.5 py-1 text-white font-bold rounded-lg cursor-pointer">Clear</button>
+                <!-- Multi-Page Foolscap Booklet Switcher (Split) -->
+                <div id="splitPageTabsGroup" class="flex items-center bg-zinc-800 rounded-lg p-0.5 border border-zinc-700 text-[10px] font-extrabold">
+                  <button type="button" onclick="switchCanvasPage('split', 0)" data-page-btn="split_0" class="px-2 py-0.5 bg-orange-500 text-zinc-950 rounded-md">P1</button>
+                  <button type="button" onclick="switchCanvasPage('split', 1)" data-page-btn="split_1" class="px-2 py-0.5 text-zinc-300 hover:text-white rounded-md">P2</button>
+                  <button type="button" onclick="switchCanvasPage('split', 2)" data-page-btn="split_2" class="px-2 py-0.5 text-zinc-300 hover:text-white rounded-md">P3</button>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" id="splitCanvasUndoBtn" onclick="undoCanvas('split')" title="Undo Step" class="text-[11px] bg-zinc-800 hover:bg-zinc-700 px-2 py-1 text-white font-bold rounded-lg cursor-pointer">Undo</button>
+                  <button type="button" id="splitCanvasClearBtn" onclick="clearCanvas('split')" class="text-[11px] bg-red-600 hover:bg-red-500 px-2 py-1 text-white font-bold rounded-lg cursor-pointer">Clear</button>
                 </div>
               </div>
 
@@ -1519,17 +1542,17 @@
       </div>
     </aside>
 
-    <!-- FIXED SLIDE-OVER DRAWER 2: WHITEBOARD WORKING CANVAS -->
+    <!-- FIXED SLIDE-OVER DRAWER 2: MULTI-PAGE WHITEBOARD WORKING CANVAS -->
     <aside id="scratchpadDrawer" class="studio-drawer size-standard bg-slate-100 dark:bg-[#0D1017] border-l-2 border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
       <div class="px-3.5 py-2.5 bg-zinc-950 text-white border-b border-zinc-800 flex items-center justify-between shrink-0 gap-2">
         <div class="truncate">
-          <h3 class="font-extrabold text-xs tracking-wide truncate">Whiteboard Working Canvas</h3>
-          <span class="text-[10px] text-zinc-400 block truncate">Whiteboard · Apple Pencil Double-Tap · Auto-Shape</span>
+          <h3 class="font-extrabold text-xs tracking-wide truncate">Whiteboard</h3>
+          <span class="text-[10px] text-zinc-400 block truncate">Multi-Page Foolscap · Apple Pencil Double-Tap · Auto-Shape</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <div class="flex items-center bg-zinc-800 rounded-lg p-0.5 border border-zinc-700 text-[10px] font-extrabold">
-            <button type="button" onclick="setDrawerWorkspaceWidth('standard')" id="drawerSizeStdBtn" class="px-2 py-0.5 bg-orange-500 text-zinc-950 rounded-md transition">560px</button>
-            <button type="button" onclick="setDrawerWorkspaceWidth('wide')" id="drawerSizeWideBtn" class="px-2 py-0.5 text-zinc-300 hover:text-white rounded-md transition">840px</button>
+            <button type="button" onclick="setDrawerWorkspaceWidth('standard')" id="drawerSizeStdBtn" class="px-2 py-0.5 bg-orange-500 text-zinc-950 rounded-md transition">580px</button>
+            <button type="button" onclick="setDrawerWorkspaceWidth('wide')" id="drawerSizeWideBtn" class="px-2 py-0.5 text-zinc-300 hover:text-white rounded-md transition">860px</button>
             <button type="button" onclick="setDrawerWorkspaceWidth('full')" id="drawerSizeFullBtn" class="px-2 py-0.5 text-zinc-300 hover:text-white rounded-md transition">Full</button>
           </div>
           <button type="button" onclick="toggleScratchpadDrawer()" class="font-extrabold px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs transition cursor-pointer shrink-0">✕</button>
@@ -1553,13 +1576,19 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 pt-2">
+          <!-- Multi-Page Foolscap Booklet Switcher -->
+          <div class="flex items-center bg-zinc-950 rounded-lg p-0.5 border border-zinc-700 text-[10px] font-extrabold gap-0.5">
+            <button type="button" onclick="switchCanvasPage('drawer', 0)" data-page-btn="drawer_0" class="px-2.5 py-0.5 bg-orange-500 text-zinc-950 rounded-md transition">Page 1</button>
+            <button type="button" onclick="switchCanvasPage('drawer', 1)" data-page-btn="drawer_1" class="px-2.5 py-0.5 text-zinc-300 hover:text-white rounded-md transition">Page 2</button>
+            <button type="button" onclick="switchCanvasPage('drawer', 2)" data-page-btn="drawer_2" class="px-2.5 py-0.5 text-zinc-300 hover:text-white rounded-md transition">Page 3</button>
+          </div>
+
           <div class="flex items-center gap-1.5">
-            <span class="text-[10px] text-zinc-400 font-bold uppercase">Ink:</span>
-            <button type="button" onclick="setCanvasColor('drawer', '#0f172a')" title="Black Ink" class="w-5 h-5 rounded-full bg-zinc-950 border-2 border-white hover:scale-110 transition"></button>
-            <button type="button" onclick="setCanvasColor('drawer', '#2563eb')" title="Blue Ink" class="w-5 h-5 rounded-full bg-blue-600 border border-white hover:scale-110 transition"></button>
-            <button type="button" onclick="setCanvasColor('drawer', '#dc2626')" title="Red Ink" class="w-5 h-5 rounded-full bg-red-600 border border-white hover:scale-110 transition"></button>
-            <button type="button" onclick="setCanvasColor('drawer', '#059669')" title="Green Ink" class="w-5 h-5 rounded-full bg-emerald-600 border border-white hover:scale-110 transition"></button>
-            <button type="button" onclick="setCanvasColor('drawer', '#7c3aed')" title="Purple Ink" class="w-5 h-5 rounded-full bg-purple-600 border border-white hover:scale-110 transition"></button>
+            <button type="button" onclick="setCanvasColor('drawer', '#0f172a')" title="Black Ink" class="w-4 h-4 rounded-full bg-zinc-950 border-2 border-white hover:scale-110 transition"></button>
+            <button type="button" onclick="setCanvasColor('drawer', '#2563eb')" title="Blue Ink" class="w-4 h-4 rounded-full bg-blue-600 border border-white hover:scale-110 transition"></button>
+            <button type="button" onclick="setCanvasColor('drawer', '#dc2626')" title="Red Ink" class="w-4 h-4 rounded-full bg-red-600 border border-white hover:scale-110 transition"></button>
+            <button type="button" onclick="setCanvasColor('drawer', '#059669')" title="Green Ink" class="w-4 h-4 rounded-full bg-emerald-600 border border-white hover:scale-110 transition"></button>
+            <button type="button" onclick="setCanvasColor('drawer', '#7c3aed')" title="Purple Ink" class="w-4 h-4 rounded-full bg-purple-600 border border-white hover:scale-110 transition"></button>
           </div>
 
           <div class="flex items-center gap-1.5 flex-wrap">
@@ -1569,8 +1598,8 @@
             <button type="button" id="stylusOnlyToggleBtn" onclick="toggleStylusOnlyMode()" class="px-2 py-0.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-[10px] rounded-md flex items-center gap-1 transition" title="Blocks palm touches. Only stylus draws.">
               <span>Stylus:</span><span id="stylusOnlyStatusText" class="text-zinc-400 font-extrabold">OFF</span>
             </button>
-            <div class="flex items-center gap-1.5 bg-zinc-950 px-2 py-0.5 rounded-md border border-zinc-800 text-[10px]">
-              <input type="range" id="drawerSizeSlider" min="1" max="50" value="3" oninput="updateThickness('drawer', this.value)" class="w-16 accent-orange-500 cursor-pointer" />
+            <div class="flex items-center gap-1 bg-zinc-950 px-2 py-0.5 rounded-md border border-zinc-800 text-[10px]">
+              <input type="range" id="drawerSizeSlider" min="1" max="50" value="3" oninput="updateThickness('drawer', this.value)" class="w-14 accent-orange-500 cursor-pointer" />
               <span id="drawerSizeValueLabel" class="w-6 text-right font-mono-code font-extrabold text-orange-400">3px</span>
             </div>
           </div>
@@ -1583,9 +1612,12 @@
         </div>
       </div>
 
-      <div class="px-3.5 py-2.5 border-t-2 border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0D1017] flex items-center justify-between text-xs shrink-0">
-        <button type="button" onclick="downloadScratchpadPNG()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 text-slate-900 dark:text-white font-extrabold text-[11px] cursor-pointer transition">Save PNG</button>
-        <button type="button" onclick="sendScratchpadToLucas()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] cursor-pointer transition">Submit Work to Lucas</button>
+      <div class="px-3.5 py-2.5 border-t-2 border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0D1017] flex items-center justify-between gap-2 text-xs shrink-0">
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="downloadScratchpadPNG()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 text-slate-900 dark:text-white font-extrabold text-[11px] cursor-pointer transition">Save Page PNG</button>
+          <button type="button" onclick="exportAllWhiteboardPagesPNG()" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-orange-300 font-extrabold text-[11px] cursor-pointer transition">Export All 3 Pages</button>
+        </div>
+        <button type="button" onclick="sendScratchpadToLucas()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] cursor-pointer transition">Submit Work to Lucas</button>
       </div>
     </aside>
 
@@ -1593,7 +1625,7 @@
     <aside id="graphDrawer" data-no-text-edit="true" class="studio-drawer size-standard bg-zinc-950 border-l-2 border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
       <div class="px-3.5 py-2.5 bg-zinc-950 text-white border-b border-zinc-800 flex items-center justify-between shrink-0 gap-2">
         <div class="truncate">
-          <h3 class="font-extrabold text-xs tracking-wide truncate">Graphing Calculator</h3>
+          <h3 class="font-extrabold text-xs tracking-wide truncate">Graph</h3>
           <span class="text-[10px] text-zinc-400 block truncate">Plot curves, roots &amp; intersections</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -1619,19 +1651,19 @@
       </div>
     </aside>
 
-    <!-- FIXED SLIDE-OVER DRAWER 4: SEAB FORMULA SHEET -->
+    <!-- FIXED SLIDE-OVER DRAWER 4: SEC G3 FORMULA SHEET -->
     <aside id="formulaDrawer" class="studio-drawer bg-zinc-950 border-l-2 border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
       <div class="px-3.5 py-2.5 bg-zinc-950 text-white border-b border-zinc-800 flex items-center justify-between shrink-0">
         <div class="truncate">
-          <h3 class="font-extrabold text-xs tracking-wide truncate">SEAB A-Math Formula Sheet</h3>
-          <span class="text-[10px] text-zinc-400 block">Official Examination Reference</span>
+          <h3 class="font-extrabold text-xs tracking-wide truncate">Formulas</h3>
+          <span class="text-[10px] text-zinc-400 block">Official SEC G3 A-Math Formula Reference</span>
         </div>
         <button type="button" onclick="toggleFormulaDrawer()" class="font-extrabold px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs transition cursor-pointer shrink-0 ml-2">✕</button>
       </div>
 
       <div class="p-4 overflow-y-auto flex-1 bg-zinc-950 flex flex-col items-center justify-start">
         <div class="a4-portrait-sheet bg-white rounded-2xl border-2 border-zinc-700 shadow-2xl overflow-hidden relative flex flex-col items-center justify-center shrink-0">
-          <img id="formulaSheetImg" src="IMG_00691fac-85d6-44d7-9a1a-2c5e7a45bedb.png" alt="Official SEAB A-Math Formula Sheet A4 Vertical" class="w-full h-full object-contain block select-none" onerror="this.style.display='none'; document.getElementById('formulaSheetPlaceholder').style.display='flex';" />
+          <img id="formulaSheetImg" src="IMG_00691fac-85d6-44d7-9a1a-2c5e7a45bedb.png" alt="Official SEC G3 A-Math Formula Sheet A4 Vertical" class="w-full h-full object-contain block select-none" onerror="this.style.display='none'; document.getElementById('formulaSheetPlaceholder').style.display='flex';" />
           <div id="formulaSheetPlaceholder" class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center text-zinc-500 bg-white">
             <h4 class="font-bold text-xs text-zinc-900 uppercase mb-1">Formula Sheet Reference</h4>
             <p class="text-[11px] text-zinc-600">Ensure <code class="text-orange-600 font-mono-code font-bold">IMG_00691fac-85d6-44d7-9a1a-2c5e7a45bedb.png</code> is in your portal directory.</p>
@@ -1872,6 +1904,97 @@
     let isPreviewingStudentLock = false;
     window.remoteStudentsTelemetry = {};
 
+    /* ================= CLEAN 3-TAB DASHBOARD SWITCHER & ENERGY CHECK-IN ================= */
+    let activeDashboardTab = 'matrix';
+
+    function switchDashboardTab(tabKey) {
+      activeDashboardTab = tabKey;
+      ['matrix', 'vault', 'guide'].forEach(key => {
+        const btn = document.getElementById(`dashTabBtn_${key}`);
+        const panel = document.getElementById(`dashTabPanel_${key}`);
+        const isActive = key === tabKey;
+
+        if (btn) {
+          btn.className = isActive
+            ? "px-4 py-2 rounded-xl bg-zinc-950 text-white dark:bg-orange-500 dark:text-zinc-950 text-xs font-extrabold cursor-pointer transition"
+            : "px-4 py-2 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-extrabold cursor-pointer transition";
+        }
+        if (panel) {
+          if (isActive) {
+            panel.classList.remove('hidden');
+            if (key === 'vault') panel.classList.add('flex');
+            if (key === 'guide') panel.classList.add('grid');
+          } else {
+            panel.classList.add('hidden');
+            panel.classList.remove('flex', 'grid');
+          }
+        }
+      });
+
+      const legend = document.getElementById('heatmapLegendCounts');
+      if (legend) legend.classList.toggle('hidden', tabKey !== 'matrix');
+    }
+
+    function selectDailyEnergyCheckIn(energyKey) {
+      const today = new Date().toISOString().slice(0, 10);
+      const storageKey = currentStudent ? `energy_checkin_${currentStudent.code}` : 'energy_checkin_guest';
+      localStorage.setItem(storageKey, JSON.stringify({ date: today, mood: energyKey }));
+      updateEnergyCheckInUI(energyKey);
+
+      if (energyKey === 'tired') {
+        grantVaultBadgeIfNew({
+          id: `badge_discipline_over_mood_${today}`,
+          title: 'Discipline Over Mood',
+          subtitle: 'Showed up to train SEC G3 A-Math even on a tired day. Consistency beats motivation!',
+          icon: '🛡️',
+          code: 'GRIT CHECK-IN',
+          category: 'SHOWING UP HONOR'
+        }, true);
+        showToast("Respect for showing up! Even 15 focused minutes today moves the needle.");
+      } else if (energyKey === 'fired') {
+        showToast("🔥 Fired Up! Let's channel that energy into a Deep Focus Sprint.");
+      } else {
+        showToast("🧠 Locked into Grind Mode — steady precision wins SEC G3 A-Math.");
+      }
+
+      if (currentStudent) pushCurrentStudentTelemetry(true);
+    }
+
+    function loadDailyEnergyCheckIn() {
+      const today = new Date().toISOString().slice(0, 10);
+      const storageKey = currentStudent ? `energy_checkin_${currentStudent.code}` : 'energy_checkin_guest';
+      try {
+        const raw = JSON.parse(localStorage.getItem(storageKey));
+        if (raw && raw.date === today && raw.mood) {
+          updateEnergyCheckInUI(raw.mood);
+          return;
+        }
+      } catch (e) {}
+      updateEnergyCheckInUI(null);
+    }
+
+    function updateEnergyCheckInUI(selectedMood) {
+      document.querySelectorAll('.energy-btn').forEach(btn => {
+        const mood = btn.getAttribute('data-energy-btn');
+        const isMatch = mood === selectedMood;
+        if (isMatch) {
+          btn.className = "energy-btn px-2.5 py-1.5 rounded-xl bg-orange-500 border border-orange-400 text-[11px] font-extrabold text-zinc-950 cursor-pointer transition shadow-xs";
+        } else {
+          btn.className = "energy-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer transition";
+        }
+      });
+    }
+
+    function renderLucasCoachingSpotlight() {
+      const noteEl = document.getElementById('lucasPersonalSpotlightNote');
+      if (!noteEl) return;
+      const vault = getStudentVaultState();
+      const customNote = (vault.spotlightNote || '').trim();
+      noteEl.textContent = customNote
+        ? `"${customNote}"`
+        : `"Ask me lots of questions in Chat or WhatsApp whenever you're stuck, and submit all completed worksheets so I can mark your steps!"`;
+    }
+
     /* ================= A1 CHAMPIONS' VAULT, FORGED SHIELDS, WAX SEALS & CELEBRATIONS ================= */
     const CHAPTER_SHIELD_CATALOG = {
       '01': { title: 'Parabolic Architect', icon: '📐' },
@@ -1903,13 +2026,14 @@
 
     function getStudentVaultState() {
       let state = {
-        forgedShields: {},      // { '01': { forgedAt, disciplined: true } }
-        earnedBadges: {},       // { badgeId: { id, title, subtitle, icon, category, earnedAt, note } }
-        teacherAwards: [],      // [{ id, title, icon, note, awardedAt }]
-        pedestalPins: [],       // [itemId1, itemId2, itemId3]
+        forgedShields: {},
+        earnedBadges: {},
+        teacherAwards: [],
+        pedestalPins: [],
         inquiryCount: 0,
-        homeworkStatus: 'ready', // 'ready' | 'submitted' | 'marking' | 'marked'
+        homeworkStatus: 'ready',
         momentumCount: 0,
+        spotlightNote: '',
         lastTierKey: 'initiate',
         allClearCelebrated: false
       };
@@ -1925,6 +2049,7 @@
     function saveStudentVaultState(stateObj, skipRemoteSync = false) {
       localStorage.setItem(getStudentVaultKey(), JSON.stringify(stateObj));
       renderChampionsVault();
+      renderLucasCoachingSpotlight();
       updateMasteryTierUI(false);
       updateHomeworkStatusUI();
       if (currentStudent && !skipRemoteSync) {
@@ -2033,7 +2158,7 @@
 
       if (catEl) catEl.textContent = item.category || 'ACHIEVEMENT UNLOCKED';
       if (iconEl) iconEl.textContent = item.icon || '🏆';
-      if (codeEl) codeEl.textContent = item.code || 'A1 HONOR';
+      if (codeEl) codeEl.textContent = item.code || 'G3 HONOR';
       if (titleEl) titleEl.textContent = item.title || 'Milestone Conquered!';
       if (subEl) subEl.textContent = item.subtitle || '';
 
@@ -2065,6 +2190,27 @@
       if (celebrationQueue.length > 0) {
         setTimeout(() => showNextCelebration(), 220);
       }
+    }
+
+    function triggerStandingOvation(headline, subtext) {
+      const overlay = document.getElementById('standingOvationOverlay');
+      const card = document.getElementById('standingOvationCard');
+      const headEl = document.getElementById('standingOvationHeadline');
+      const subEl = document.getElementById('standingOvationSubtext');
+      if (!overlay || !card) return;
+
+      if (headEl) headEl.textContent = headline || 'Phenomenal Work!';
+      if (subEl) subEl.textContent = subtext || 'Lucas just sent a Standing Ovation for your SEC G3 A-Math effort and precision!';
+      overlay.classList.remove('hidden');
+      card.classList.remove('animate-ovation-takeover');
+      void card.offsetWidth;
+      card.classList.add('animate-ovation-takeover');
+      playCelebrationFanfare('charge');
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        card.classList.remove('animate-ovation-takeover');
+      }, 4550);
     }
 
     function grantVaultBadgeIfNew(badgeObj, celebrate = true) {
@@ -2134,18 +2280,18 @@
 
       if (isAll17Clear) {
         queueCelebration({
-          category: 'ALL 17 SEAB 4049 TOPICS CONQUERED',
+          category: 'ALL 17 SEC G3 TOPICS CONQUERED',
           icon: '👑',
-          code: 'A1 LEGEND',
+          code: 'G3 A1 LEGEND',
           title: '17-Chapter All-Clear Finale!',
-          subtitle: 'Every single chapter of the O-Level Additional Mathematics syllabus is forged in your Champions\' Vault. You are exam-ready!'
+          subtitle: 'Every single chapter of the SEC G3 Additional Mathematics syllabus is forged in your Champions\' Vault!'
         });
       }
     }
 
     function checkSprintDedicationEmblems(sprintMinutes) {
       const now = new Date();
-      const day = now.getDay(); // 0 = Sun, 6 = Sat
+      const day = now.getDay();
       const hour = now.getHours();
 
       if (day === 0 || day === 6) {
@@ -2174,7 +2320,6 @@
       const vault = getStudentVaultState();
       const items = [];
 
-      // 1. Forged Chapter Shields
       Object.keys(vault.forgedShields || {}).sort().forEach(chId => {
         const info = vault.forgedShields[chId];
         const chObj = chapters.find(c => c.id === chId);
@@ -2190,7 +2335,6 @@
         });
       });
 
-      // 2. Teacher Wax Seals & Awards
       (vault.teacherAwards || []).forEach(aw => {
         items.push({
           id: aw.id,
@@ -2203,7 +2347,6 @@
         });
       });
 
-      // 3. Earned Comeback, Dedication & Inquiry Badges
       Object.values(vault.earnedBadges || {}).forEach(b => {
         items.push({
           id: b.id,
@@ -2237,10 +2380,10 @@
 
     function renderChampionsVault() {
       const pedestalGrid = document.getElementById('championsPedestalGrid');
+      const compactPreview = document.getElementById('compactPedestalPreview');
       const shelfGrid = document.getElementById('championsVaultShelf');
       const countEl = document.getElementById('totalVaultBadgesCount');
       const inquiryPill = document.getElementById('inquiryHonorsPill');
-      if (!pedestalGrid || !shelfGrid) return;
 
       const vault = getStudentVaultState();
       const allItems = getAllCollectibleVaultItems();
@@ -2250,7 +2393,28 @@
       if (countEl) countEl.textContent = `${allItems.length} UNLOCKED`;
       if (inquiryPill) inquiryPill.textContent = `${vault.inquiryCount || 0} INQUIRIES`;
 
-      // Render 3 Pedestal Slots
+      // Render Compact 3-Slot Pedestal Preview in Zone 2
+      if (compactPreview) {
+        compactPreview.innerHTML = '';
+        for (let i = 0; i < 3; i++) {
+          const pinnedId = vault.pedestalPins[i];
+          const item = pinnedId ? itemMap[pinnedId] : null;
+          const badge = document.createElement('div');
+          if (item) {
+            badge.title = `${item.title}: ${item.subtitle}`;
+            badge.className = "flex-1 min-w-0 rounded-xl border border-amber-400/70 bg-amber-50/70 dark:bg-amber-950/30 px-2 py-2 flex flex-col items-center text-center";
+            badge.innerHTML = `<span class="text-lg leading-none mb-1">${item.icon}</span><span class="text-[10px] font-extrabold text-slate-900 dark:text-white truncate w-full">${escapeHtml(item.title)}</span>`;
+          } else {
+            badge.className = "flex-1 min-w-0 rounded-xl border border-dashed border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-950/40 px-2 py-2 flex flex-col items-center text-center text-slate-400";
+            badge.innerHTML = `<span class="text-xs font-mono-code font-bold leading-none mb-1">0${i + 1}</span><span class="text-[9px] font-semibold truncate w-full">Empty</span>`;
+          }
+          compactPreview.appendChild(badge);
+        }
+      }
+
+      if (!pedestalGrid || !shelfGrid) return;
+
+      // Render Full 3 Pedestal Slots in Tab 2
       pedestalGrid.innerHTML = '';
       for (let slotIdx = 0; slotIdx < 3; slotIdx++) {
         const pinnedId = vault.pedestalPins[slotIdx];
@@ -2311,16 +2475,17 @@
     }
 
     function triggerTrophyChargeRitual() {
+      const compact = document.getElementById('compactPedestalPreview');
       const pedestal = document.getElementById('championsPedestalGrid');
       const shelf = document.getElementById('championsVaultShelf');
       playCelebrationFanfare('charge');
-      [pedestal, shelf].forEach(el => {
+      [compact, pedestal, shelf].forEach(el => {
         if (!el) return;
         el.classList.remove('trophy-charging');
         void el.offsetWidth;
         el.classList.add('trophy-charging');
       });
-      showToast("⚡ Trophies Charged! Walk into your study session with full A1 confidence.");
+      showToast("⚡ Trophies Charged! Walk into your study session with full SEC G3 confidence.");
     }
 
     function calculateMasteryTier() {
@@ -2331,7 +2496,7 @@
       const focusHours = Math.floor(((fStats.longestSprintMins || 0) + (fStats.bestWeekMins || 0)) / 60);
       const score = (shieldsCount * 10) + (awardsCount * 5) + (focusHours * 3) + (vault.inquiryCount || 0);
 
-      if (shieldsCount >= 17 || score >= 180) return { key: 'legend', label: 'A1 LEGEND', icon: '👑', cls: 'bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-950 border-amber-300' };
+      if (shieldsCount >= 17 || score >= 180) return { key: 'legend', label: 'G3 LEGEND', icon: '👑', cls: 'bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-950 border-amber-300' };
       if (score >= 110) return { key: 'vanguard', label: 'VANGUARD', icon: '🔥', cls: 'bg-zinc-900 text-orange-400 border-orange-500/60' };
       if (score >= 60) return { key: 'strategist', label: 'STRATEGIST', icon: '🔱', cls: 'bg-zinc-900 text-emerald-400 border-emerald-500/60' };
       if (score >= 20) return { key: 'contender', label: 'CONTENDER', icon: '⚔️', cls: 'bg-zinc-900 text-amber-300 border-amber-400/50' };
@@ -2358,7 +2523,7 @@
           icon: tier.icon,
           code: tier.label,
           title: `Promoted to ${tier.label}!`,
-          subtitle: 'Your forged shields, focus sprints, and coaching honors have elevated your A1 studio rank.'
+          subtitle: 'Your forged shields, focus sprints, and coaching honors have elevated your SEC G3 studio rank.'
         });
       } else if (vault.lastTierKey !== tier.key) {
         vault.lastTierKey = tier.key;
@@ -2394,7 +2559,7 @@
       const banner = document.getElementById('liveHypeSparkBanner');
       const textEl = document.getElementById('liveHypeSparkMessage');
       if (!banner || !textEl) return;
-      textEl.textContent = msgText || "Lucas is cheering you on — keep crushing your A-Math!";
+      textEl.textContent = msgText || "Lucas is cheering you on — keep crushing your SEC G3 A-Math!";
       banner.classList.remove('hidden', 'animate-hype-toast');
       void banner.offsetWidth;
       banner.classList.add('animate-hype-toast');
@@ -2418,7 +2583,7 @@
       const streak = parseInt(localStorage.getItem(currentStudent ? `portal_streak_count_${currentStudent.code}` : 'portal_streak_count') || '1', 10);
       const tier = calculateMasteryTier();
 
-      if (heading) heading.textContent = `${currentStudent ? currentStudent.name + "'s" : 'Your'} A1 Victory Lap`;
+      if (heading) heading.textContent = `${currentStudent ? currentStudent.name + "'s" : 'Your'} SEC G3 Victory Lap`;
 
       grid.innerHTML = `
         <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-4 text-center">
@@ -2466,7 +2631,7 @@
       const tier = calculateMasteryTier();
       const items = getAllCollectibleVaultItems();
 
-      if (titleEl) titleEl.textContent = `${studentName} — Executive A1 Milestone Report`;
+      if (titleEl) titleEl.textContent = `${studentName} — Executive SEC G3 Milestone Report`;
       if (dateEl) dateEl.textContent = `Generated ${new Date().toLocaleDateString([], { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} · Rank: ${tier.label}`;
 
       let solidList = [], shakyList = [], helpList = [];
@@ -2519,11 +2684,11 @@
       window.print();
     }
 
-    /* ================= TEACHER AWARD, HYPE SPARK, INQUIRY & HOMEWORK CONTROLS ================= */
+    /* ================= TEACHER AWARD, STANDING OVATION, HYPE SPARK & SPOTLIGHT CONTROLS ================= */
     function teacherBestowAward() {
       if (!isTeacherUnlocked) return;
       const targetCode = document.getElementById('awardTargetStudentSelect')?.value;
-      const presetRaw = document.getElementById('awardSealPresetSelect')?.value || 'Lucas Approved · A1 Standard|🏆';
+      const presetRaw = document.getElementById('awardSealPresetSelect')?.value || 'Lucas Approved · G3 Distinction|🏆';
       const noteInput = document.getElementById('awardPersonalNoteInput');
       const note = noteInput ? noteInput.value.trim() : '';
       if (!targetCode) return;
@@ -2565,13 +2730,62 @@
       showToast(`🏅 "${title}" wax seal bestowed to ${studentObj ? studentObj.name : 'student'}!`);
     }
 
+    function teacherSendStandingOvation() {
+      if (!isTeacherUnlocked) return;
+      const targetCode = document.getElementById('awardTargetStudentSelect')?.value;
+      const noteInput = document.getElementById('awardPersonalNoteInput');
+      const customHeadline = noteInput ? noteInput.value.trim() : '';
+      if (!targetCode) return;
+
+      const st = AUTHORIZED_STUDENTS.find(s => s.code === targetCode);
+      const ovationPayload = {
+        id: `ovation_${Date.now()}`,
+        headline: customHeadline || `Standing Ovation, ${st ? st.name : 'Champion'}!`,
+        subtext: "Lucas just triggered a live Standing Ovation for your SEC G3 A-Math grit and precision!",
+        sentAt: new Date().toISOString()
+      };
+
+      if (noteInput) noteInput.value = '';
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(targetCode, {
+          standingOvation: ovationPayload
+        });
+      }
+      showToast(`👏 Standing Ovation sent to ${st ? st.name : 'student'}!`);
+    }
+
+    function teacherSaveStudentSpotlight(studentCode) {
+      if (!isTeacherUnlocked || !studentCode) return;
+      const inputEl = document.getElementById(`teacherSpotlightInput_${studentCode}`);
+      const noteVal = inputEl ? inputEl.value.trim() : '';
+      const st = AUTHORIZED_STUDENTS.find(s => s.code === studentCode);
+
+      const existingData = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[studentCode]) || {};
+      const existingVault = existingData.vaultState || { forgedShields: {}, earnedBadges: {}, teacherAwards: [], pedestalPins: [], inquiryCount: 0, homeworkStatus: 'ready', momentumCount: 0 };
+
+      const updatedVault = {
+        ...existingVault,
+        spotlightNote: noteVal
+      };
+
+      if (!window.remoteStudentsTelemetry[studentCode]) window.remoteStudentsTelemetry[studentCode] = {};
+      window.remoteStudentsTelemetry[studentCode].vaultState = updatedVault;
+
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(studentCode, {
+          vaultState: updatedVault
+        });
+      }
+      showToast(`Spotlight note saved for ${st ? st.name : 'student'}.`);
+    }
+
     function teacherSendHypeSpark(studentCode) {
       if (!isTeacherUnlocked || !studentCode) return;
       const st = AUTHORIZED_STUDENTS.find(s => s.code === studentCode);
       const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[studentCode]) || {};
       const activity = data.currentActivity && data.currentActivity !== 'Dashboard Overview'
         ? `on ${data.currentActivity}`
-        : 'with your A-Math revision';
+        : 'with your SEC G3 A-Math revision';
 
       const hypePayload = {
         id: `hype_${Date.now()}`,
@@ -2600,7 +2814,7 @@
       const milestones = [
         { count: 3, id: 'badge_inquirer_3', title: 'Curious Mind (3 Qs)', icon: '💡', code: '3 INQUIRIES', subtitle: 'Asked 3 sharp questions to clarify concepts early.' },
         { count: 10, id: 'badge_inquirer_10', title: 'Bold Questioner (10 Qs)', icon: '⚡', code: '10 INQUIRIES', subtitle: 'Asked 10 thoughtful questions — zero fear of tough problems.' },
-        { count: 20, id: 'badge_inquirer_20', title: 'A1 Socratic Scholar (20 Qs)', icon: '🏛️', code: '20 INQUIRIES', subtitle: '20 deep mathematical inquiries mastered with Lucas.' }
+        { count: 20, id: 'badge_inquirer_20', title: 'SEC G3 Socratic Scholar (20 Qs)', icon: '🏛️', code: '20 INQUIRIES', subtitle: '20 deep mathematical inquiries mastered with Lucas.' }
       ];
 
       milestones.forEach(m => {
@@ -3293,7 +3507,7 @@
         circleEl.setAttribute('stroke', done >= goal ? '#f97316' : '#059669');
       }
       if (pctEl) pctEl.textContent = `${pct}%`;
-      if (textEl) textEl.textContent = `${done} / ${goal} mins this week`;
+      if (textEl) textEl.textContent = `${done} / ${goal} mins`;
       if (reachedBadge) reachedBadge.classList.toggle('hidden', done < goal);
       if (goalInput && document.activeElement !== goalInput) goalInput.value = goal;
       if (pbSprintEl) pbSprintEl.textContent = `${stats.longestSprintMins || 0}m`;
@@ -3479,7 +3693,7 @@
         threadContainer.innerHTML = `
           <div class="text-center py-12 px-5 space-y-2">
             <p class="text-xs font-extrabold text-slate-700 dark:text-zinc-300">No messages yet</p>
-            <p class="text-[11px] text-slate-500 dark:text-zinc-400 leading-relaxed">Ask Lucas any A-Math question here, or text on WhatsApp to submit all your completed work to be marked.</p>
+            <p class="text-[11px] text-slate-500 dark:text-zinc-400 leading-relaxed">Ask Lucas any SEC G3 A-Math question here, or text on WhatsApp to submit all your completed work to be marked.</p>
           </div>`;
         return;
       }
@@ -3896,7 +4110,6 @@
         const labels = { solid: 'Solid', shaky: 'Shaky', help: 'Need Help' };
         showToast(`Chapter ${chId} marked as ${labels[level]}`);
 
-        // Breakthrough Phoenix: upgrading from 'help' or 'shaky' to 'solid'
         if (level === 'solid' && (prevLevel === 'help' || prevLevel === 'shaky')) {
           grantVaultBadgeIfNew({
             id: `badge_phoenix_ch_${chId}`,
@@ -4115,6 +4328,7 @@
         const shieldsCount = Object.keys(stVault.forgedShields || {}).length;
         const inquiryCount = stVault.inquiryCount || 0;
         const hwStatus = stVault.homeworkStatus || 'ready';
+        const spotlightVal = stVault.spotlightNote || '';
 
         let solidC = 0, shakyC = 0, helpC = 0;
         const helpTopics = [];
@@ -4176,6 +4390,17 @@
                 </button>
               </div>
 
+              <!-- Personal Coaching Spotlight Editor -->
+              <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 mb-2.5 space-y-1.5">
+                <span class="text-[9px] font-mono-code font-extrabold uppercase text-orange-600 dark:text-orange-400 block">Lucas's Coaching Spotlight Note</span>
+                <div class="flex items-center gap-1">
+                  <input type="text" id="teacherSpotlightInput_${student.code}" value="${escapeHtml(spotlightVal)}" placeholder="Personal focus note for ${student.name}..."
+                    onkeydown="if(event.key === 'Enter') teacherSaveStudentSpotlight('${student.code}')"
+                    class="flex-1 min-w-0 bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 rounded-lg px-2 py-1 text-[10px] text-slate-900 dark:text-white" />
+                  <button type="button" onclick="teacherSaveStudentSpotlight('${student.code}')" class="px-2 py-1 rounded-lg bg-zinc-950 dark:bg-orange-500 text-white dark:text-zinc-950 text-[10px] font-extrabold cursor-pointer shrink-0">Save</button>
+                </div>
+              </div>
+
               <!-- Live Homework Marking Status Selector -->
               <div class="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 mb-2.5 text-[10px]">
                 <span class="font-extrabold text-slate-500">Homework:</span>
@@ -4221,7 +4446,7 @@
                 class="py-2 px-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-[11px] font-extrabold text-center cursor-pointer transition">
                 In-App Chat
               </button>
-              <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your A-Math progress (${pct}% complete${helpTopics.length ? ', saw you flagged ' + helpTopics.join(', ') + ' for help' : ''}). Remember to send your work over to be marked!`)}" target="_blank"
+              <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your SEC G3 A-Math progress (${pct}% complete${helpTopics.length ? ', saw you flagged ' + helpTopics.join(', ') + ' for help' : ''}). Remember to send your work over to be marked!`)}" target="_blank"
                 class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold text-center cursor-pointer transition">
                 WhatsApp
               </a>
@@ -4271,7 +4496,6 @@
         updateRaiseHandButtonUI();
       }
 
-      // Check for newly bestowed Teacher Awards / Wax Seals
       if (cloudData.vaultState && typeof cloudData.vaultState === 'object') {
         const localVault = getStudentVaultState();
         const remoteAwards = Array.isArray(cloudData.vaultState.teacherAwards) ? cloudData.vaultState.teacherAwards : [];
@@ -4302,7 +4526,6 @@
         });
         localStorage.setItem(seenAwardKey, JSON.stringify(seenAwards));
 
-        // Sync inquiry count, badges & homework status
         if (typeof cloudData.vaultState.inquiryCount === 'number') {
           localVault.inquiryCount = Math.max(localVault.inquiryCount || 0, cloudData.vaultState.inquiryCount);
         }
@@ -4312,13 +4535,15 @@
         if (typeof cloudData.vaultState.momentumCount === 'number') {
           localVault.momentumCount = Math.max(localVault.momentumCount || 0, cloudData.vaultState.momentumCount);
         }
+        if (typeof cloudData.vaultState.spotlightNote === 'string') {
+          localVault.spotlightNote = cloudData.vaultState.spotlightNote;
+        }
         if (cloudData.vaultState.earnedBadges) {
           localVault.earnedBadges = { ...localVault.earnedBadges, ...cloudData.vaultState.earnedBadges };
         }
         saveStudentVaultState(localVault, true);
       }
 
-      // Check for Live Hype Spark cheer from Lucas
       if (cloudData.hypeSpark && cloudData.hypeSpark.id) {
         const lastHypeKey = `last_seen_hype_${currentStudent.code}`;
         const lastSeenId = localStorage.getItem(lastHypeKey);
@@ -4327,6 +4552,18 @@
           const ageMs = Date.now() - new Date(cloudData.hypeSpark.sentAt).getTime();
           if (ageMs < 120000) {
             showLiveHypeSparkBanner(cloudData.hypeSpark.message);
+          }
+        }
+      }
+
+      if (cloudData.standingOvation && cloudData.standingOvation.id) {
+        const lastOvationKey = `last_seen_ovation_${currentStudent.code}`;
+        const lastSeenOv = localStorage.getItem(lastOvationKey);
+        if (lastSeenOv !== cloudData.standingOvation.id) {
+          localStorage.setItem(lastOvationKey, cloudData.standingOvation.id);
+          const ageMs = Date.now() - new Date(cloudData.standingOvation.sentAt).getTime();
+          if (ageMs < 120000) {
+            triggerStandingOvation(cloudData.standingOvation.headline, cloudData.standingOvation.subtext);
           }
         }
       }
@@ -5180,7 +5417,7 @@
       showToast(isStylusOnlyMode ? "Stylus Only Enabled: Palm touches blocked." : "Stylus Only Disabled: Finger & Stylus active.");
     }
 
-    /* ================= AUTO-SHAPE RECOGNITION & DUAL WHITEBOARD CANVAS ENGINE ================= */
+    /* ================= AUTO-SHAPE RECOGNITION & MULTI-PAGE FOOLSCAP WHITEBOARD ENGINE ================= */
     function smoothPoints(pts, iterations = 2) {
       if (!pts || pts.length <= 4) return pts;
       let cur = pts.map(p => ({ x: p.x, y: p.y }));
@@ -5293,9 +5530,44 @@
     }
 
     const canvasEngines = {
-      drawer: { canvasId: 'scratchpadCanvas', canvas: null, ctx: null, undoStack: [], currentTool: 'pen', currentColor: '#0f172a', penThickness: 3, eraserThickness: 24, isAutoShapeOn: true, isDrawing: false, startX: 0, startY: 0, lastX: 0, lastY: 0, holdAnchorX: 0, holdAnchorY: 0, holdTimer: null, strokePoints: [], preStrokeSnapshot: null, snappedShape: null },
-      split: { canvasId: 'splitScratchCanvas', canvas: null, ctx: null, undoStack: [], currentTool: 'pen', currentColor: '#0f172a', penThickness: 3, eraserThickness: 24, isAutoShapeOn: true, isDrawing: false, startX: 0, startY: 0, lastX: 0, lastY: 0, holdAnchorX: 0, holdAnchorY: 0, holdTimer: null, strokePoints: [], preStrokeSnapshot: null, snappedShape: null }
+      drawer: { canvasId: 'scratchpadCanvas', canvas: null, ctx: null, activePage: 0, pages: [null, null, null], undoStacks: [[], [], []], currentTool: 'pen', currentColor: '#0f172a', penThickness: 3, eraserThickness: 24, isAutoShapeOn: true, isDrawing: false, startX: 0, startY: 0, lastX: 0, lastY: 0, holdAnchorX: 0, holdAnchorY: 0, holdTimer: null, strokePoints: [], preStrokeSnapshot: null, snappedShape: null },
+      split: { canvasId: 'splitScratchCanvas', canvas: null, ctx: null, activePage: 0, pages: [null, null, null], undoStacks: [[], [], []], currentTool: 'pen', currentColor: '#0f172a', penThickness: 3, eraserThickness: 24, isAutoShapeOn: true, isDrawing: false, startX: 0, startY: 0, lastX: 0, lastY: 0, holdAnchorX: 0, holdAnchorY: 0, holdTimer: null, strokePoints: [], preStrokeSnapshot: null, snappedShape: null }
     };
+
+    function snapshotCurrentCanvasPage(targetKey) {
+      const eng = canvasEngines[targetKey];
+      if (!eng.canvas || eng.canvas.width === 0 || eng.canvas.height === 0) return;
+      const copy = document.createElement('canvas');
+      copy.width = eng.canvas.width;
+      copy.height = eng.canvas.height;
+      copy.getContext('2d').drawImage(eng.canvas, 0, 0);
+      eng.pages[eng.activePage] = copy;
+    }
+
+    function switchCanvasPage(targetKey, pageIdx) {
+      const eng = canvasEngines[targetKey];
+      if (!eng || !eng.canvas || !eng.ctx || pageIdx < 0 || pageIdx > 2) return;
+      if (eng.activePage === pageIdx) return;
+
+      snapshotCurrentCanvasPage(targetKey);
+      eng.activePage = pageIdx;
+      eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height);
+
+      const savedPage = eng.pages[pageIdx];
+      if (savedPage && savedPage.width > 0 && savedPage.height > 0) {
+        eng.ctx.drawImage(savedPage, 0, 0);
+      }
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.querySelector(`[data-page-btn="${targetKey}_${i}"]`);
+        if (btn) {
+          btn.className = i === pageIdx
+            ? (targetKey === 'drawer' ? "px-2.5 py-0.5 bg-orange-500 text-zinc-950 rounded-md transition" : "px-2 py-0.5 bg-orange-500 text-zinc-950 rounded-md")
+            : (targetKey === 'drawer' ? "px-2.5 py-0.5 text-zinc-300 hover:text-white rounded-md transition" : "px-2 py-0.5 text-zinc-300 hover:text-white rounded-md");
+        }
+      }
+      showToast(`Whiteboard: Foolscap Page ${pageIdx + 1}`);
+    }
 
     function saveCanvasState(targetKey) {
       const eng = canvasEngines[targetKey];
@@ -5303,17 +5575,25 @@
       const copy = document.createElement('canvas');
       copy.width = eng.canvas.width; copy.height = eng.canvas.height;
       copy.getContext('2d').drawImage(eng.canvas, 0, 0);
-      eng.undoStack.push(copy);
-      if (eng.undoStack.length > 25) eng.undoStack.shift();
+      const stack = eng.undoStacks[eng.activePage];
+      stack.push(copy);
+      if (stack.length > 25) stack.shift();
     }
 
     function undoCanvas(targetKey) {
       const eng = canvasEngines[targetKey];
       if (!eng.canvas || !eng.ctx) return;
-      if (eng.undoStack.length === 0) { eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height); showToast("Whiteboard clear."); return; }
-      const prev = eng.undoStack.pop();
+      const stack = eng.undoStacks[eng.activePage];
+      if (stack.length === 0) {
+        eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height);
+        snapshotCurrentCanvasPage(targetKey);
+        showToast(`Page ${eng.activePage + 1} clear.`);
+        return;
+      }
+      const prev = stack.pop();
       eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height);
       eng.ctx.drawImage(prev, 0, 0);
+      snapshotCurrentCanvasPage(targetKey);
       showToast("Undone.");
     }
 
@@ -5322,7 +5602,8 @@
       if (!eng.canvas || !eng.ctx) return;
       saveCanvasState(targetKey);
       eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height);
-      showToast("Whiteboard cleared.");
+      snapshotCurrentCanvasPage(targetKey);
+      showToast(`Page ${eng.activePage + 1} cleared.`);
     }
 
     function setCanvasColor(targetKey, color) {
@@ -5389,6 +5670,7 @@
       if (temp.width > 0 && temp.height > 0) temp.getContext('2d').drawImage(eng.canvas, 0, 0);
       eng.canvas.width = newW; eng.canvas.height = newH;
       if (temp.width > 0 && temp.height > 0) eng.ctx.drawImage(temp, 0, 0);
+      snapshotCurrentCanvasPage(targetKey);
     }
 
     function initUnifiedCanvas(targetKey) {
@@ -5504,7 +5786,11 @@
       const eng = canvasEngines[targetKey];
       if (!eng.isDrawing) return;
       eng.isDrawing = false; clearTimeout(eng.holdTimer);
-      if (eng.currentTool === 'eraser') { try { eng.canvas.releasePointerCapture(e.pointerId); } catch (err) {} return; }
+      if (eng.currentTool === 'eraser') {
+        snapshotCurrentCanvasPage(targetKey);
+        try { eng.canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        return;
+      }
 
       if (eng.snappedShape) {
         eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height);
@@ -5537,6 +5823,7 @@
         if (finalShape) renderShape(eng.ctx, finalShape, eng.currentColor, eng.penThickness);
       }
       eng.strokePoints = [];
+      snapshotCurrentCanvasPage(targetKey);
       try { eng.canvas.releasePointerCapture(e.pointerId); } catch (err) {}
     }
 
@@ -5562,8 +5849,10 @@
     }
 
     function downloadScratchpadPNG() {
-      const c = canvasEngines.drawer.canvas;
+      const eng = canvasEngines.drawer;
+      const c = eng.canvas;
       if (!c) return;
+      snapshotCurrentCanvasPage('drawer');
       const exportCanvas = document.createElement('canvas');
       exportCanvas.width = c.width;
       exportCanvas.height = c.height;
@@ -5573,15 +5862,55 @@
       eCtx.drawImage(c, 0, 0);
 
       const link = document.createElement('a');
-      link.download = `A-Math_Working_${Date.now()}.png`;
+      link.download = `SEC_G3_AMath_Page${eng.activePage + 1}_${Date.now()}.png`;
       link.href = exportCanvas.toDataURL('image/png');
       link.click();
-      showToast("Saved working as PNG.");
+      showToast(`Saved Page ${eng.activePage + 1} as PNG.`);
+    }
+
+    function exportAllWhiteboardPagesPNG() {
+      const eng = canvasEngines.drawer;
+      if (!eng.canvas) return;
+      snapshotCurrentCanvasPage('drawer');
+
+      const w = eng.canvas.width || 560;
+      const h = eng.canvas.height || 640;
+      const headerHeight = 36;
+      const stitched = document.createElement('canvas');
+      stitched.width = w;
+      stitched.height = (h + headerHeight) * 3;
+      const sCtx = stitched.getContext('2d');
+
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillRect(0, 0, stitched.width, stitched.height);
+
+      const studentLabel = currentStudent ? currentStudent.name : 'Student';
+      const chapterLabel = currentChapterIndex !== null && chapters[currentChapterIndex] ? `CH ${chapters[currentChapterIndex].id}` : 'SEC G3 A-Math';
+
+      for (let i = 0; i < 3; i++) {
+        const yOffset = i * (h + headerHeight);
+        sCtx.fillStyle = '#09090b';
+        sCtx.fillRect(0, yOffset, w, headerHeight);
+        sCtx.fillStyle = '#fb923c';
+        sCtx.font = 'bold 13px sans-serif';
+        sCtx.fillText(`ExcelMathWithLucas · ${studentLabel} · ${chapterLabel} — FOOLSCAP PAGE ${i + 1} OF 3`, 14, yOffset + 23);
+
+        const pageCanvas = eng.pages[i];
+        if (pageCanvas && pageCanvas.width > 0 && pageCanvas.height > 0) {
+          sCtx.drawImage(pageCanvas, 0, yOffset + headerHeight);
+        }
+      }
+
+      const link = document.createElement('a');
+      link.download = `SEC_G3_AMath_Full_Working_${studentLabel}_${Date.now()}.png`;
+      link.href = stitched.toDataURL('image/png');
+      link.click();
+      showToast("All 3 Foolscap pages stitched & downloaded!");
     }
 
     function sendScratchpadToLucas() {
       const studentName = currentStudent ? currentStudent.name : 'Student';
-      window.open(`https://wa.me/6581980012?text=${encodeURIComponent(`Hi Lucas, I am ${studentName}! I'm submitting my working to be marked and have some questions to ask.`)}`, '_blank');
+      window.open(`https://wa.me/6581980012?text=${encodeURIComponent(`Hi Lucas, I am ${studentName}! I'm submitting my SEC G3 A-Math working to be marked and have some questions to ask.`)}`, '_blank');
     }
 
     /* ================= PWA, SPLIT SCREEN & PORTAL FEATURES ================= */
@@ -5662,7 +5991,7 @@
       const ch = chapters[currentChapterIndex], leftSelect = document.getElementById('splitLeftTabSelect'), rightSelect = document.getElementById('splitRightTabSelect');
       if (!leftSelect || !rightSelect) return;
       leftSelect.innerHTML = '';
-      rightSelect.innerHTML = `<option value="notepad">Whiteboard Working Canvas</option>`;
+      rightSelect.innerHTML = `<option value="notepad">Whiteboard</option>`;
       ch.tabs.forEach(t => {
         const gateEval = evaluateTabGateState(ch, t);
         const lockSuffix = gateEval.isLocked ? ' (Locked)' : '';
@@ -5738,13 +6067,13 @@
 
     function switchSplitRightTab(selectedKey) {
       splitRightSelectedValue = selectedKey;
-      const canvasView = document.getElementById('splitRightCanvasView'), contentView = document.getElementById('splitRightContentView'), undoBtn = document.getElementById('splitCanvasUndoBtn'), clearBtn = document.getElementById('splitCanvasClearBtn');
+      const canvasView = document.getElementById('splitRightCanvasView'), contentView = document.getElementById('splitRightContentView'), undoBtn = document.getElementById('splitCanvasUndoBtn'), clearBtn = document.getElementById('splitCanvasClearBtn'), pageTabs = document.getElementById('splitPageTabsGroup');
       if (selectedKey === 'notepad') {
         hideYouTubeInSlot('splitRight');
-        contentView?.classList.add('hidden'); canvasView?.classList.remove('hidden'); undoBtn?.classList.remove('hidden'); clearBtn?.classList.remove('hidden');
+        contentView?.classList.add('hidden'); canvasView?.classList.remove('hidden'); undoBtn?.classList.remove('hidden'); clearBtn?.classList.remove('hidden'); pageTabs?.classList.remove('hidden');
         setTimeout(() => resizeCanvasSmoothly('split'), 100);
       } else {
-        canvasView?.classList.add('hidden'); undoBtn?.classList.add('hidden'); clearBtn?.classList.add('hidden'); contentView?.classList.remove('hidden');
+        canvasView?.classList.add('hidden'); undoBtn?.classList.add('hidden'); clearBtn?.classList.add('hidden'); pageTabs?.classList.add('hidden'); contentView?.classList.remove('hidden');
         if (currentChapterIndex !== null) {
           const tab = chapters[currentChapterIndex].tabs.find(t => t.id === selectedKey);
           renderMediaIntoPane(tab, 'splitRight', document.getElementById('splitRightIframe'), document.getElementById('splitRightVideo'), document.getElementById('splitRightImage'), document.getElementById('splitRightPlaceholder'));
@@ -5793,8 +6122,8 @@
       if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.add('hidden');
     });
 
-    /* ================= FOCUS LOCKDOWN WITH "YOU CAN DO IT! LOCK IN!" IGNITION ================= */
-    let focusTimerInterval = null, focusTimeRemaining = 0, focusSprintInitialMinutes = 0;
+    /* ================= FOCUS LOCKDOWN WITH "YOU CAN DO IT! LOCK IN!" & UNSTOPPABLE OVERTIME ================= */
+    let focusTimerInterval = null, focusTimeRemaining = 0, focusSprintInitialMinutes = 0, isCurrentSprintOvertime = false;
     function openFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.remove('hidden'); }
     function closeFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.add('hidden'); }
     function selectFocusPreset(minutes) {
@@ -5807,13 +6136,17 @@
       });
     }
 
-    function triggerLockInIgnitionAnimation(minutes) {
+    function triggerLockInIgnitionAnimation(minutes, isOvertime = false) {
       const overlay = document.getElementById('lockInIgnitionOverlay');
       const card = document.getElementById('lockInIgnitionCard');
       const sub = document.getElementById('lockInSubtitleText');
       if (!overlay || !card) return;
 
-      if (sub) sub.textContent = `${minutes}-Minute High-Precision Sprint · Zero Distractions`;
+      if (sub) {
+        sub.textContent = isOvertime
+          ? `Unstoppable Flow! +${minutes}-Minute Overtime Bonus · Lock In!`
+          : `${minutes}-Minute High-Precision Sprint · Zero Distractions`;
+      }
       overlay.classList.remove('hidden');
       card.classList.remove('animate-lock-in-banner');
       void card.offsetWidth;
@@ -5826,24 +6159,49 @@
       }, 2550);
     }
 
-    function startFocusLockdown() {
-      const customInput = document.getElementById('customFocusInput');
-      let minutes = Math.max(1, Math.min(180, parseInt(customInput ? customInput.value : '25', 10) || 25));
+    function startFocusLockdown(overtimeMins = null) {
+      isCurrentSprintOvertime = Boolean(overtimeMins);
+      let minutes;
+      if (isCurrentSprintOvertime) {
+        minutes = overtimeMins;
+      } else {
+        const customInput = document.getElementById('customFocusInput');
+        minutes = Math.max(1, Math.min(180, parseInt(customInput ? customInput.value : '25', 10) || 25));
+      }
+
       focusSprintInitialMinutes = minutes;
       focusTimeRemaining = minutes * 60;
       closeFocusSetupModal();
-      triggerLockInIgnitionAnimation(minutes);
+      triggerLockInIgnitionAnimation(minutes, isCurrentSprintOvertime);
 
-      document.getElementById('focusLockdownBar')?.classList.remove('hidden');
+      const bar = document.getElementById('focusLockdownBar');
+      const statusLabel = document.getElementById('focusLockdownStatusLabel');
+      if (bar) {
+        bar.classList.remove('hidden');
+        bar.className = isCurrentSprintOvertime
+          ? "sticky top-0 inset-x-0 z-40 bg-gradient-to-r from-amber-950 via-zinc-950 to-amber-950 text-white border-b-2 border-amber-400 px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow-lg"
+          : "sticky top-0 inset-x-0 z-40 bg-zinc-950 text-white border-b-2 border-orange-500/70 px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow-lg";
+      }
+      if (statusLabel) {
+        statusLabel.textContent = isCurrentSprintOvertime
+          ? `🔥 Unstoppable Flow · +${minutes}m Overtime`
+          : "Locked In · Deep Focus Active";
+      }
+
       const focusBtn = document.getElementById('focusLockdownBtn');
       if (focusBtn) {
         focusBtn.className = "flex items-center gap-1.5 bg-orange-500 border-2 border-orange-400 text-zinc-950 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition ember-pulse-ring";
-        focusBtn.innerHTML = '<span>Locked In</span>';
+        focusBtn.innerHTML = `<span>${isCurrentSprintOvertime ? 'Overtime' : 'Locked In'}</span>`;
       }
       setAmbientSoundscape(selectedSetupSound);
       updateFocusTimerUI();
       clearInterval(focusTimerInterval);
       focusTimerInterval = setInterval(() => { focusTimeRemaining--; updateFocusTimerUI(); if (focusTimeRemaining <= 0) endFocusLockdown(true); }, 1000);
+    }
+
+    function startOvertimeSprint(extraMinutes) {
+      closeSmartBreakModal();
+      startFocusLockdown(extraMinutes);
     }
 
     function updateFocusTimerUI() {
@@ -5872,21 +6230,33 @@
             localStorage.setItem(key, (prevMins + focusSprintInitialMinutes).toString());
             pushCurrentStudentTelemetry(true);
           }
+          if (isCurrentSprintOvertime) {
+            grantVaultBadgeIfNew({
+              id: 'badge_overtime_beast',
+              title: 'Overtime Beast',
+              subtitle: `Pushed past the buzzer into +${focusSprintInitialMinutes}m Unstoppable Flow Overtime!`,
+              icon: '🔥',
+              code: 'OVERTIME',
+              category: 'UNSTOPPABLE FLOW HONOR'
+            }, true);
+          }
         }
+        isCurrentSprintOvertime = false;
         openSmartBreakModal(focusSprintInitialMinutes, isNewPb);
       } else {
+        isCurrentSprintOvertime = false;
         showToast("Focus sprint ended.");
       }
     }
 
     /* ================= EVOLVING STREAK FLAMES, PHOENIX RISE COMEBACK & MOTIVATION ================= */
     const MOTIVATIONAL_QUOTES = [
-      "Speed in A-Math is a byproduct of precision. Master every algebraic foundation, and speed follows.",
-      "An A1 isn't won on the day of O-Levels; it's earned right now in your working steps and sign checks.",
+      "Speed in SEC G3 A-Math is a byproduct of precision. Master every algebraic foundation, and speed follows.",
+      "An A1 isn't won on exam day; it's earned right now in your working steps and sign checks.",
       "Never look at a question and say 'I don't know'. Write down the first equation, substitute what's given, and let the algebra guide you.",
-      "Careless mistakes are just habits in disguise. Discipline on your brackets today means an A1 on your result slip tomorrow.",
+      "Careless mistakes are just habits in disguise. Discipline on your brackets today means distinction on your result slip tomorrow.",
       "Calculus is 90% algebra and 10% calculus rules. Solidify your expansions, factorisations, and indices.",
-      "Every mock question you get wrong now is an exam trap you will avoid during O-Levels. Correct it immediately."
+      "Every mock question you get wrong now is an exam trap you will avoid during SEC G3 exams. Correct it immediately."
     ];
     function generateNewMotivationQuote() {
       const quoteEl = document.getElementById('dailyMotivationQuote');
@@ -5936,12 +6306,11 @@
           streakCount += 1;
         } else {
           streakCount = 1;
-          // Phoenix Rise Comeback Commendation when returning after missed days
           if (currentStudent && diffDays >= 2) {
             grantVaultBadgeIfNew({
               id: `badge_phoenix_rise_${today}`,
               title: 'Phoenix Rise Comeback',
-              subtitle: 'Bounced straight back into focused A-Math practice after a busy stretch!',
+              subtitle: 'Bounced straight back into focused SEC G3 A-Math practice after a busy stretch!',
               icon: '🔥',
               code: 'COMEBACK',
               category: 'PHOENIX RISE COMMENDATION'
@@ -5951,12 +6320,11 @@
         localStorage.setItem(dateKey, today);
         localStorage.setItem(countKey, streakCount.toString());
 
-        // Evolving Streak Milestone Celebrations (7, 14, 30, 60 days)
         if ([7, 14, 30, 60].includes(streakCount)) {
           grantVaultBadgeIfNew({
             id: `badge_streak_${streakCount}`,
             title: `${streakCount}-Day Iron Streak`,
-            subtitle: `Maintained ${streakCount} consecutive days of A-Math discipline.`,
+            subtitle: `Maintained ${streakCount} consecutive days of SEC G3 A-Math discipline.`,
             icon: streakCount >= 30 ? '👑' : '🔥',
             code: `${streakCount}D STREAK`,
             category: 'STREAK MILESTONE'
@@ -6078,8 +6446,8 @@
         setTimeout(() => document.getElementById('gateTeacherPasscodeInput')?.focus(), 50);
       } else {
         teacherForm?.classList.add('hidden'); studentForm?.classList.remove('hidden');
-        if (titleText) titleText.textContent = "Student Study Studio";
-        if (subtitleText) subtitleText.textContent = "Enter your personal 8-digit access code to ignite your O-Level Additional Mathematics workspace.";
+        if (titleText) titleText.textContent = "SEC G3 A-Math Studio";
+        if (subtitleText) subtitleText.textContent = "Enter your personal 8-digit access code to ignite your SEC G3 Additional Mathematics workspace.";
         if (toggleBtn) toggleBtn.textContent = "Teacher Login (Master Access)";
         setTimeout(() => document.getElementById('studentPasscodeInput')?.focus(), 50);
       }
@@ -6161,7 +6529,8 @@
               teacherAwards: Array.isArray(cloudData.vaultState.teacherAwards) ? cloudData.vaultState.teacherAwards : localVault.teacherAwards,
               inquiryCount: Math.max(localVault.inquiryCount || 0, cloudData.vaultState.inquiryCount || 0),
               homeworkStatus: cloudData.vaultState.homeworkStatus || localVault.homeworkStatus,
-              momentumCount: Math.max(localVault.momentumCount || 0, cloudData.vaultState.momentumCount || 0)
+              momentumCount: Math.max(localVault.momentumCount || 0, cloudData.vaultState.momentumCount || 0),
+              spotlightNote: typeof cloudData.vaultState.spotlightNote === 'string' ? cloudData.vaultState.spotlightNote : localVault.spotlightNote
             };
             localStorage.setItem(getStudentVaultKey(), JSON.stringify(mergedVault));
           }
@@ -6179,9 +6548,11 @@
         }
       }
 
+      loadDailyEnergyCheckIn();
       checkAndUpdateDailyStreak();
       updateProgressDisplay();
       renderChampionsVault();
+      renderLucasCoachingSpotlight();
       updateMasteryTierUI(false);
       updateHomeworkStatusUI();
       renderWeeklyFocusGoalRing();
@@ -6277,7 +6648,7 @@
       const progressBar = document.getElementById('overallProgressBar'), percentageText = document.getElementById('overallPercentageText'), countText = document.getElementById('completedItemsCountText');
       if (progressBar) progressBar.style.width = `${percentage}%`;
       if (percentageText) { percentageText.innerHTML = ''; percentageText.textContent = `${percentage}% COMPLETE`; }
-      if (countText) { countText.innerHTML = ''; countText.textContent = `${completedCount} of ${totalTabs} modules completed`; }
+      if (countText) { countText.innerHTML = ''; countText.textContent = `${completedCount} of ${totalTabs} modules`; }
       scheduleTextScan();
     }
     function recordLastLesson(chapIdx, tabId) {
@@ -6291,7 +6662,7 @@
       if (!raw || !resumeCard) return;
       try {
         const record = JSON.parse(raw), ch = chapters[record.chapterIndex];
-        if (ch) { resumeLabel.innerHTML = ''; resumeLabel.textContent = `CH ${ch.id}: ${ch.title}`; resumeCard.classList.remove('hidden'); scheduleTextScan(); }
+        if (ch) { resumeLabel.innerHTML = ''; resumeLabel.textContent = `CH ${ch.id}`; resumeCard.classList.remove('hidden'); scheduleTextScan(); }
       } catch (e) { resumeCard.classList.add('hidden'); }
     }
     function resumeLastLesson() {
@@ -6307,7 +6678,7 @@
         const ch = chapters[currentChapterIndex], tab = ch.tabs.find(t => t.id === activeTabId);
         currentContext = `Chapter ${ch.id} (${ch.title})${tab ? ' - ' + tab.title : ''}`;
       }
-      if (topNavWaBtn) topNavWaBtn.href = `https://wa.me/6581980012?text=${encodeURIComponent(`Hi Lucas, I am ${studentName}! I'm submitting my work to be marked and have questions regarding: ${currentContext}.`)}`;
+      if (topNavWaBtn) topNavWaBtn.href = `https://wa.me/6581980012?text=${encodeURIComponent(`Hi Lucas, I am ${studentName}! I'm submitting my SEC G3 A-Math work to be marked and have questions regarding: ${currentContext}.`)}`;
     }
 
     const CHECKLIST_CHAPTERS = [
@@ -6434,12 +6805,14 @@
         document.getElementById('sidebar')?.classList.add('collapsed');
       }
 
-      renderChapterNav(); selectHomeView(); checkActiveStudentSession();
+      renderChapterNav(); switchDashboardTab('matrix'); selectHomeView(); checkActiveStudentSession();
       initUnifiedCanvas('drawer'); initUnifiedCanvas('split');
       initDraggablePipWindow();
       initKeyboardAndPencilShortcuts();
+      loadDailyEnergyCheckIn();
       checkAndUpdateDailyStreak(); loadHomepageGuideVideo();
       renderChampionsVault();
+      renderLucasCoachingSpotlight();
       updateMasteryTierUI(false);
       updateHomeworkStatusUI();
       renderWeeklyFocusGoalRing();
@@ -6493,7 +6866,7 @@
       if (homeBtn) homeBtn.className = "w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-extrabold bg-zinc-950 text-white dark:bg-gradient-to-r dark:from-orange-500 dark:to-amber-500 dark:text-zinc-950 transition cursor-pointer shadow-xs";
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      updateProgressDisplay(); renderChampionsVault(); updateMasteryTierUI(false); updateHomeworkStatusUI(); renderWeeklyFocusGoalRing(); renderTrafficLightHeatmap(); renderBroadcastNoticeBanner(); syncWalkthroughInputUI(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter();
+      updateProgressDisplay(); renderChampionsVault(); renderLucasCoachingSpotlight(); updateMasteryTierUI(false); updateHomeworkStatusUI(); renderWeeklyFocusGoalRing(); renderTrafficLightHeatmap(); renderBroadcastNoticeBanner(); syncWalkthroughInputUI(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter();
       if (currentStudent) pushCurrentStudentTelemetry(true);
       scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -6950,7 +7323,7 @@
     function exportPortalConfiguration() {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ chapters, textOverrides, broadcastNotice: currentBroadcastNotice, walkthroughVideoUrl: currentWalkthroughVideoUrl, studentsTelemetry: window.remoteStudentsTelemetry }, null, 2));
       const a = document.createElement('a');
-      a.setAttribute("href", dataStr); a.setAttribute("download", `ExcelMath_Portal_${new Date().toISOString().slice(0,10)}.json`);
+      a.setAttribute("href", dataStr); a.setAttribute("download", `ExcelMath_SEC_G3_Portal_${new Date().toISOString().slice(0,10)}.json`);
       document.body.appendChild(a); a.click(); a.remove();
       showToast('Portal data & telemetry JSON exported.');
     }
