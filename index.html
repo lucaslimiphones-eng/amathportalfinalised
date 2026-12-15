@@ -30,8 +30,9 @@
           },
           boxShadow: {
             'sturdy': '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
-            'ember': '0 8px 28px -4px rgba(249, 115, 22, 0.35)',
-            'emerald-glow': '0 8px 28px -4px rgba(16, 185, 129, 0.32)',
+            'ember': '0 8px 28px -4px rgba(249, 115, 22, 0.38)',
+            'emerald-glow': '0 8px 28px -4px rgba(16, 185, 129, 0.34)',
+            'gold-glow': '0 10px 34px -4px rgba(245, 158, 11, 0.45)',
           }
         }
       }
@@ -45,6 +46,22 @@
   <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
 
   <style>
+    :root {
+      --sanctuary-accent: #f97316;
+      --sanctuary-accent-soft: rgba(249, 115, 22, 0.14);
+      --sanctuary-glow: rgba(249, 115, 22, 0.35);
+    }
+    body.theme-blueprint {
+      --sanctuary-accent: #3b82f6;
+      --sanctuary-accent-soft: rgba(59, 130, 246, 0.14);
+      --sanctuary-glow: rgba(59, 130, 246, 0.35);
+    }
+    body.theme-emerald {
+      --sanctuary-accent: #10b981;
+      --sanctuary-accent-soft: rgba(16, 185, 129, 0.14);
+      --sanctuary-glow: rgba(16, 185, 129, 0.35);
+    }
+
     * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
     input, textarea, [contenteditable="true"] { -webkit-user-select: text !important; user-select: text !important; }
 
@@ -65,10 +82,10 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Subtle Architectural Math Grid Backdrop */
+    /* Architectural Math Grid Backdrop */
     .studio-blueprint-bg {
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(249, 115, 22, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 15% 0%, var(--sanctuary-accent-soft) 0%, transparent 45%),
         radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.05) 0%, transparent 45%),
         linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
@@ -76,7 +93,7 @@
     }
     .dark .studio-blueprint-bg {
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(249, 115, 22, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 15% 0%, var(--sanctuary-accent-soft) 0%, transparent 48%),
         radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.07) 0%, transparent 45%),
         linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
@@ -106,7 +123,7 @@
       display: none !important; visibility: hidden !important; pointer-events: none !important; opacity: 0 !important; width: 0 !important; height: 0 !important;
     }
 
-    /* Sturdy Collapsible Syllabus Sidebar */
+    /* Collapsible Syllabus Sidebar */
     #sidebar {
       width: 292px;
       min-width: 292px;
@@ -188,12 +205,65 @@
       transform-origin: 50% 50%;
     }
 
+    /* Celebration & Ignition Animations */
     @keyframes emberPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.35); }
-      50% { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
     }
-    .ember-pulse-ring {
-      animation: emberPulse 2.4s infinite;
+    .ember-pulse-ring { animation: emberPulse 2.2s infinite; }
+
+    @keyframes lockInZoom {
+      0% { opacity: 0; transform: scale(0.72) translateY(16px); }
+      20% { opacity: 1; transform: scale(1.04) translateY(0); }
+      82% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(1.08) translateY(-10px); }
+    }
+    .animate-lock-in-banner {
+      animation: lockInZoom 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shieldPop {
+      0% { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+      65% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .animate-shield-pop {
+      animation: shieldPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes waxStampSlam {
+      0% { opacity: 0; transform: scale(2.4) rotate(-14deg); }
+      60% { opacity: 1; transform: scale(0.92) rotate(3deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .animate-wax-slam {
+      animation: waxStampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes trophyChargeWave {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.75); border-color: #f97316; }
+      50% { transform: scale(1.035); box-shadow: 0 0 28px 6px rgba(245, 158, 11, 0.55); border-color: #fbbf24; }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+    }
+    .trophy-charging {
+      animation: trophyChargeWave 1.1s ease-in-out 3;
+    }
+
+    @keyframes hypeSlideDown {
+      0% { opacity: 0; transform: translate(-50%, -28px) scale(0.92); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1.02); }
+      85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -20px) scale(0.95); }
+    }
+    .animate-hype-toast {
+      animation: hypeSlideDown 5.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #milestoneReportModal, #milestoneReportModal * { visibility: visible !important; }
+      #milestoneReportModal { position: fixed !important; inset: 0 !important; background: #fff !important; padding: 0 !important; }
+      .no-print { display: none !important; }
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -203,6 +273,102 @@
   </style>
 </head>
 <body class="bg-[#F6F5F1] dark:bg-[#07080B] text-slate-900 dark:text-zinc-100 min-h-screen flex flex-col antialiased transition-colors duration-200 select-none">
+
+  <!-- "YOU CAN DO IT! LOCK IN!" SPRINT IGNITION OVERLAY -->
+  <div id="lockInIgnitionOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[80] bg-[#07080B]/92 backdrop-blur-xl flex items-center justify-center p-4 pointer-events-none">
+    <div id="lockInIgnitionCard" class="max-w-lg w-full rounded-3xl border-2 border-orange-500/80 bg-gradient-to-b from-zinc-900 via-zinc-950 to-black p-8 sm:p-10 text-center shadow-ember relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.28),transparent_68%)] pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col items-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-zinc-950 flex items-center justify-center text-3xl font-extrabold shadow-ember mb-4">🔥</div>
+        <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-[0.26em] text-orange-400 mb-2">DEEP FOCUS IGNITION</span>
+        <h2 class="font-display-heading text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-2">You can do it!<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400">Lock In!</span></h2>
+        <p id="lockInSubtitleText" class="text-xs sm:text-sm font-semibold text-zinc-300 mt-1">25-Minute High-Precision Sprint · Zero Distractions</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE "SEND HYPE SPARK" FLOATING CHEER BANNER FROM LUCAS -->
+  <div id="liveHypeSparkBanner" data-no-text-edit="true" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[75] w-[92vw] max-w-md rounded-2xl border-2 border-orange-400 bg-zinc-950/95 text-white px-5 py-3.5 shadow-ember flex items-center gap-3.5">
+    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 text-zinc-950 flex items-center justify-center text-xl shrink-0">🔥</div>
+    <div class="min-w-0 flex-1">
+      <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-400 block">LIVE CHEER FROM LUCAS</span>
+      <p id="liveHypeSparkMessage" class="text-xs sm:text-sm font-bold text-white leading-snug">Lucas is cheering you on — keep crushing your A-Math!</p>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN CELEBRATION & TROPHY / SHIELD UNVEIL MODAL -->
+  <div id="celebrationModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[70] bg-[#07080B]/90 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+    <canvas id="celebrationParticlesCanvas" class="fixed inset-0 w-full h-full pointer-events-none"></canvas>
+    <div class="relative z-10 bg-[#0E1117] border-2 border-amber-400/70 rounded-3xl w-full max-w-md p-7 sm:p-8 shadow-gold-glow text-center text-white flex flex-col items-center">
+      <span id="celebrationCategoryTag" class="text-[10px] font-mono-code font-extrabold uppercase tracking-[0.24em] text-amber-300 bg-amber-500/15 border border-amber-400/40 px-3 py-1 rounded-full mb-4">ACHIEVEMENT UNLOCKED</span>
+
+      <!-- Animated Shield / Wax Seal / Trophy Emblem -->
+      <div id="celebrationEmblemBox" class="w-24 h-24 rounded-3xl bg-gradient-to-br from-orange-500 via-amber-500 to-emerald-500 p-0.5 shadow-gold-glow mb-5 animate-shield-pop">
+        <div class="w-full h-full rounded-[22px] bg-zinc-950 flex flex-col items-center justify-center p-2">
+          <span id="celebrationEmblemIcon" class="text-4xl leading-none mb-1">🏆</span>
+          <span id="celebrationEmblemCode" class="text-[9px] font-mono-code font-extrabold uppercase tracking-widest text-amber-300">A1 HONOR</span>
+        </div>
+      </div>
+
+      <h3 id="celebrationTitle" class="font-display-heading text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">Chapter Shield Forged!</h3>
+      <p id="celebrationSubtitle" class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4">You conquered every module in this chapter.</p>
+
+      <div id="celebrationTeacherNoteBox" class="hidden w-full rounded-2xl border border-amber-400/40 bg-amber-500/10 p-3.5 mb-5 text-left">
+        <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-wider text-amber-300 block mb-1">Personal Note from Lucas</span>
+        <p id="celebrationTeacherNoteText" class="text-xs font-semibold text-amber-100 leading-relaxed"></p>
+      </div>
+
+      <button type="button" onclick="closeCelebrationOverlay()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400 hover:opacity-95 text-zinc-950 text-xs font-extrabold uppercase tracking-wider shadow-ember cursor-pointer transition active:scale-95">
+        Claim Into Champions' Vault →
+      </button>
+    </div>
+  </div>
+
+  <!-- "VICTORY LAP" PRE-EXAM HIGHLIGHT REEL MODAL -->
+  <div id="victoryLapModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[70] bg-[#07080B]/92 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#0E1117] border-2 border-orange-500/60 rounded-3xl w-full max-w-2xl p-6 sm:p-8 shadow-2xl text-white flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
+        <div>
+          <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-400">PRE-EXAM CONFIDENCE REEL</span>
+          <h3 id="victoryLapHeading" class="font-display-heading text-2xl font-bold text-white">Your A1 Victory Lap</h3>
+        </div>
+        <button type="button" onclick="closeVictoryLapModal()" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-extrabold cursor-pointer">✕ Close</button>
+      </div>
+
+      <div id="victoryLapContent" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
+        <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-wider text-emerald-400 block mb-2.5">Forged Shields &amp; Honors Earned</span>
+        <div id="victoryLapBadgesStrip" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <p class="text-xs text-zinc-400">Every shield here was earned through real problem solving.</p>
+        <button type="button" onclick="closeVictoryLapModal(); openFocusSetupModal();" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition shrink-0">
+          Lock In Now →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE A1 MILESTONE REPORT MODAL (PRINTABLE) -->
+  <div id="milestoneReportModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-slate-900 border-2 border-slate-300 rounded-3xl w-full max-w-2xl p-6 sm:p-8 shadow-2xl flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 border-b-2 border-slate-200 pb-4">
+        <div>
+          <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600">EXCELMATHWITHLUCAS · SEAB 4049</span>
+          <h3 id="reportStudentTitle" class="font-display-heading text-2xl font-bold text-slate-950">Executive A1 Milestone Report</h3>
+          <p id="reportGeneratedDate" class="text-xs text-slate-500 font-mono-code mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <button type="button" onclick="printMilestoneReport()" class="px-3.5 py-2 rounded-xl bg-zinc-950 text-white text-xs font-extrabold cursor-pointer">Print / Save PDF</button>
+          <button type="button" onclick="closeMilestoneReportModal()" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div id="milestoneReportBody" class="space-y-4 text-xs"></div>
+    </div>
+  </div>
 
   <!-- UNIVERSAL TEXT EDIT MODE BAR -->
   <div id="universalEditBanner" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-50 bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 text-zinc-950 border-b-2 border-zinc-950 px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow-md">
@@ -247,7 +413,6 @@
 
   <!-- 8-DIGIT STUDENT & TEACHER FORGE LOGIN GATE -->
   <div id="authGateOverlay" class="fixed inset-0 z-50 bg-[#07080B]/95 backdrop-blur-2xl flex items-center justify-center p-4 overflow-hidden">
-    <!-- Subtle Mathematical Curve Background Art -->
     <svg class="absolute inset-0 w-full h-full opacity-[0.07] pointer-events-none" viewBox="0 0 1200 800" fill="none">
       <path d="M0 400 H1200 M600 0 V800" stroke="#F97316" stroke-width="1.5"/>
       <path d="M150 750 Q600 -100 1050 750" stroke="#F97316" stroke-width="2.5"/>
@@ -346,7 +511,7 @@
         <span class="text-[10px] font-mono-code uppercase tracking-widest text-orange-600 dark:text-orange-400 font-extrabold">High-Intensity Study Block</span>
         <h3 class="font-display-heading text-2xl font-bold text-slate-900 dark:text-white">Ignite Focus Sprint</h3>
       </div>
-      <p class="text-xs text-slate-500 dark:text-zinc-400 mb-5 leading-relaxed">Lock into zero-distraction problem solving. Every completed sprint fuels your Weekly Focus Ring and Personal Bests.</p>
+      <p class="text-xs text-slate-500 dark:text-zinc-400 mb-5 leading-relaxed">Lock into zero-distraction problem solving. Every completed sprint fuels your Weekly Focus Ring, Mastery Tier, and Personal Bests.</p>
 
       <div class="space-y-4">
         <div>
@@ -375,7 +540,7 @@
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-zinc-800">
           <button type="button" onclick="closeFocusSetupModal()" class="px-4 py-2.5 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-bold cursor-pointer transition">Cancel</button>
-          <button type="button" onclick="startFocusLockdown()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider shadow-ember cursor-pointer transition active:scale-95">Ignite Session →</button>
+          <button type="button" onclick="startFocusLockdown()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider shadow-ember cursor-pointer transition active:scale-95">Lock In →</button>
         </div>
       </div>
     </div>
@@ -419,7 +584,7 @@
   <div id="focusLockdownBar" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-40 bg-zinc-950 text-white border-b-2 border-orange-500/70 px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow-lg">
     <div class="flex items-center gap-2">
       <span class="inline-block w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping"></span>
-      <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Deep Focus Locked In</span>
+      <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Locked In · Deep Focus Active</span>
     </div>
 
     <div class="flex items-center gap-1.5 flex-wrap">
@@ -455,31 +620,31 @@
         </span>
         <span class="hidden xl:inline text-slate-300 dark:text-zinc-700 font-bold">/</span>
         <span id="pinnedChapterBadge" class="hidden xl:inline text-[10px] font-mono-code font-extrabold bg-zinc-900 dark:bg-zinc-800 border border-zinc-700 text-orange-400 px-2.5 py-0.5 rounded-md shrink-0">HOME</span>
-        <span id="pinnedChapterTitle" class="hidden 2xl:inline text-xs font-bold text-slate-500 dark:text-zinc-400 truncate max-w-[180px]">Overview</span>
+        <span id="pinnedChapterTitle" class="hidden 2xl:inline text-xs font-bold text-slate-500 dark:text-zinc-400 truncate max-w-[160px]">Overview</span>
       </div>
     </div>
 
-    <!-- Center: Sturdy Segmented Workspace Tool Dock -->
+    <!-- Center: Sturdy Segmented Workspace Tool Dock (Preserving Whiteboard, Graph, Formulas names) -->
     <div class="hidden md:flex items-center bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl border-2 border-slate-200/80 dark:border-zinc-800 gap-1 shrink-0">
       <button type="button" onclick="if(!isEditingText) selectHomeView()"
         class="px-3.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
         Overview
       </button>
-      <button type="button" id="scratchpadToggleBtn" onclick="toggleScratchpadDrawer()" title="Open Whiteboard Working Canvas"
+      <button type="button" id="scratchpadToggleBtn" onclick="toggleScratchpadDrawer()" title="Open Whiteboard Working Canvas (Shortcut: W)"
         class="px-3.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
         Whiteboard
       </button>
-      <button type="button" id="graphToggleBtn" onclick="toggleGraphDrawer()" title="Interactive Graphing Calculator (Desmos)"
+      <button type="button" id="graphToggleBtn" onclick="toggleGraphDrawer()" title="Interactive Graphing Calculator (Shortcut: G)"
         class="px-3.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
         Graph
       </button>
-      <button type="button" id="formulaToggleBtn" onclick="toggleFormulaDrawer()" title="Official SEAB Formula Sheet"
+      <button type="button" id="formulaToggleBtn" onclick="toggleFormulaDrawer()" title="Official SEAB Formula Sheet (Shortcut: F)"
         class="px-3.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
         Formulas
       </button>
     </div>
 
-    <!-- Right: Streak, Ignite Focus, Chat, Submit Work & Settings -->
+    <!-- Right: Mastery Tier, Evolving Streak Flame, Ignite Focus, Chat, Submit Work & Settings -->
     <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
       <button type="button" id="headerOnlineStudentsBadge" data-no-text-edit="true" onclick="selectHomeView()" title="View Live Student Presence & Help Pings"
         class="hidden items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/90 text-emerald-700 dark:text-emerald-300 px-2.5 py-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 text-[11px] font-mono-code font-extrabold cursor-pointer transition">
@@ -487,8 +652,16 @@
         <span id="headerOnlineStudentsText">0 ONLINE</span>
       </button>
 
+      <!-- Live Mastery Tier Pill -->
+      <div id="headerMasteryTierPill" data-no-text-edit="true" onclick="selectHomeView()" title="Your Current A1 Mastery Tier"
+        class="hidden xl:flex items-center gap-1.5 bg-zinc-900 text-amber-300 px-2.5 py-1.5 rounded-xl border border-amber-400/40 text-[11px] font-mono-code font-extrabold cursor-pointer">
+        <span id="headerMasteryTierIcon">⚔️</span>
+        <span id="headerMasteryTierLabel">INITIATE</span>
+      </div>
+
+      <!-- Evolving Streak Flame Pill -->
       <div id="streakBadge" title="Daily Study Streak" class="hidden sm:flex items-center gap-1.5 bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 px-2.5 py-1.5 rounded-xl border-2 border-orange-200 dark:border-orange-800/70 text-xs font-mono-code font-extrabold">
-        <span class="text-xs leading-none">🔥</span>
+        <span id="streakFlameIcon" class="text-xs leading-none">🔥</span>
         <span id="streakCountText">1 DAY</span>
       </div>
 
@@ -513,13 +686,13 @@
       </a>
 
       <div class="relative" data-no-text-edit="true">
-        <button type="button" id="headerMenuToggleBtn" onclick="toggleHeaderMenu(event)" title="Preferences & Teacher Access"
+        <button type="button" id="headerMenuToggleBtn" onclick="toggleHeaderMenu(event)" title="Preferences, Sanctuary Themes & Teacher Access"
           class="p-2 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-orange-500/60 rounded-xl border-2 border-slate-200 dark:border-zinc-800 text-xs font-bold cursor-pointer transition flex items-center gap-1">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
           <span id="teacherActiveIndicator" class="hidden w-2 h-2 rounded-full bg-orange-500"></span>
         </button>
 
-        <div id="headerMenuDropdown" class="hidden absolute right-0 top-full mt-2 w-60 bg-white dark:bg-zinc-900 border-2 border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1 text-xs">
+        <div id="headerMenuDropdown" class="hidden absolute right-0 top-full mt-2 w-64 bg-white dark:bg-zinc-900 border-2 border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1 text-xs">
           <div id="studentChip" class="hidden items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 mb-1">
             <div class="flex items-center gap-2 min-w-0">
               <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
@@ -529,19 +702,39 @@
           </div>
 
           <div class="md:hidden grid grid-cols-3 gap-1 pb-1.5 mb-1 border-b border-slate-100 dark:border-zinc-800">
-            <button type="button" onclick="closeHeaderMenu(); toggleScratchpadDrawer();" class="p-2 rounded-lg bg-slate-100 dark:bg-zinc-800 font-bold text-center">Board</button>
+            <button type="button" onclick="closeHeaderMenu(); toggleScratchpadDrawer();" class="p-2 rounded-lg bg-slate-100 dark:bg-zinc-800 font-bold text-center">Whiteboard</button>
             <button type="button" onclick="closeHeaderMenu(); toggleGraphDrawer();" class="p-2 rounded-lg bg-slate-100 dark:bg-zinc-800 font-bold text-center">Graph</button>
-            <button type="button" onclick="closeHeaderMenu(); toggleFormulaDrawer();" class="p-2 rounded-lg bg-slate-100 dark:bg-zinc-800 font-bold text-center">Sheet</button>
+            <button type="button" onclick="closeHeaderMenu(); toggleFormulaDrawer();" class="p-2 rounded-lg bg-slate-100 dark:bg-zinc-800 font-bold text-center">Formulas</button>
           </div>
+
+          <!-- Atmospheric Sanctuary Theme Picker -->
+          <div class="px-2 py-1">
+            <span class="text-[10px] font-mono-code font-extrabold text-slate-400 uppercase block mb-1.5">Sanctuary Mood</span>
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" onclick="setSanctuaryTheme('ember')" id="sanctuaryEmberBtn" class="py-1.5 px-1.5 rounded-lg bg-orange-500 text-zinc-950 font-extrabold text-[10px] cursor-pointer">Ember</button>
+              <button type="button" onclick="setSanctuaryTheme('blueprint')" id="sanctuaryBlueprintBtn" class="py-1.5 px-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-[10px] cursor-pointer">Blueprint</button>
+              <button type="button" onclick="setSanctuaryTheme('emerald')" id="sanctuaryEmeraldBtn" class="py-1.5 px-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-[10px] cursor-pointer">Dojo</button>
+            </div>
+          </div>
+
+          <button type="button" id="darkModeToggleBtn" onclick="toggleDarkMode(); closeHeaderMenu();" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-left font-bold text-slate-800 dark:text-zinc-200 cursor-pointer">
+            <span class="flex items-center gap-1.5"><span id="darkModeIcon">🌙</span><span>Theme Mode</span></span>
+            <span id="darkModeText" class="text-[10px] font-mono-code font-extrabold text-slate-500">NIGHT</span>
+          </button>
+
+          <button type="button" onclick="closeHeaderMenu(); openVictoryLapModal();" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-orange-50 dark:hover:bg-orange-950/50 text-left font-bold text-orange-700 dark:text-orange-300 cursor-pointer">
+            <span>🎬 Victory Lap Reel</span>
+            <span class="text-[10px] font-mono-code font-extrabold">RECAP</span>
+          </button>
+
+          <button type="button" onclick="closeHeaderMenu(); openMilestoneReportModal();" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-left font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer">
+            <span>📄 A1 Milestone Report</span>
+            <span class="text-[10px] font-mono-code font-extrabold">PRINT</span>
+          </button>
 
           <button type="button" id="topNavInstallBtn" onclick="closeHeaderMenu(); triggerUniversalInstall();" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-left font-bold text-slate-800 dark:text-zinc-200 cursor-pointer">
             <span id="topNavInstallText">Install Web App</span>
             <span class="text-[10px] font-mono-code font-extrabold text-orange-600 dark:text-orange-400">PWA</span>
-          </button>
-
-          <button type="button" id="darkModeToggleBtn" onclick="toggleDarkMode(); closeHeaderMenu();" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-left font-bold text-slate-800 dark:text-zinc-200 cursor-pointer">
-            <span class="flex items-center gap-1.5"><span id="darkModeIcon">🌙</span><span>Theme</span></span>
-            <span id="darkModeText" class="text-[10px] font-mono-code font-extrabold text-slate-500">NIGHT</span>
           </button>
 
           <button type="button" id="expandMediaBtn" onclick="toggleMediaFullscreen(); closeHeaderMenu();" class="hidden w-full items-center gap-2 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 font-bold cursor-pointer">
@@ -549,7 +742,10 @@
           </button>
 
           <div class="border-t border-slate-100 dark:border-zinc-800 my-1"></div>
-          <div class="px-2 py-0.5 text-[10px] font-mono-code font-extrabold text-slate-400 uppercase tracking-wider">Instructor</div>
+          <div class="px-2 py-0.5 text-[10px] font-mono-code font-extrabold text-slate-400 uppercase tracking-wider">Instructor &amp; Shortcuts</div>
+          <div class="px-2 py-1 text-[10px] font-mono-code text-slate-400 leading-relaxed">
+            Keys: <strong class="text-slate-600 dark:text-zinc-300">W</strong> Whiteboard · <strong class="text-slate-600 dark:text-zinc-300">G</strong> Graph · <strong class="text-slate-600 dark:text-zinc-300">F</strong> Formulas · <strong class="text-slate-600 dark:text-zinc-300">1–4</strong> Tabs
+          </div>
 
           <button type="button" id="teacherAuthBtn" onclick="closeHeaderMenu(); handleTeacherAuthClick();" class="w-full text-left p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 font-extrabold text-slate-800 dark:text-zinc-200 cursor-pointer">TEACHER LOGIN</button>
 
@@ -641,7 +837,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-slate-100 dark:border-zinc-800">
             <div>
               <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white">Live Student Command Center</h3>
-              <p class="text-xs text-slate-500 dark:text-zinc-400">Real-time presence, sequence gate progress, weekly focus &amp; private chat</p>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Real-time presence, live hype cheers, wax-seal awards, inquiry honors &amp; homework status</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <button type="button" onclick="toggleMessagesDrawer()" class="px-3.5 py-1.5 rounded-xl bg-zinc-950 dark:bg-zinc-800 text-white text-xs font-bold cursor-pointer transition">
@@ -651,6 +847,36 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                 <span id="activeNowSummaryText">Checking online students...</span>
               </div>
+            </div>
+          </div>
+
+          <!-- TEACHER WAX SEAL & TROPHY AWARD LAUNCHER -->
+          <div class="p-4 mb-4 rounded-2xl border-2 border-amber-400/70 dark:border-amber-700/70 bg-gradient-to-r from-amber-50/80 via-orange-50/70 to-amber-50/80 dark:from-amber-950/30 dark:via-orange-950/20 dark:to-amber-950/30 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold text-amber-950 dark:text-amber-200 block">🏅 Bestow Wax Seal &amp; Recognition Award</span>
+                <span class="text-[11px] text-amber-800 dark:text-amber-300/80">Triggers an instant full-screen celebration pop-up on the student's device &amp; pins to their Champions' Vault</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <select id="awardTargetStudentSelect" class="sm:col-span-3 border-2 border-amber-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs font-extrabold bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+                <option value="10293847">Alex</option>
+                <option value="88234190">Jaris</option>
+                <option value="90412853">Evette</option>
+              </select>
+              <select id="awardSealPresetSelect" class="sm:col-span-4 border-2 border-amber-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs font-extrabold bg-white dark:bg-zinc-900 text-slate-900 dark:text-white">
+                <option value="Lucas Approved · A1 Standard|🏆">🏆 Lucas Approved · A1 Standard</option>
+                <option value="Cleanest Algebra Working|✒️">✒️ Cleanest Algebra Working</option>
+                <option value="Method Marks Secured|💎">💎 Method Marks Secured</option>
+                <option value="Relentless Questioner|⚡">⚡ Relentless Questioner</option>
+                <option value="Comeback Determination|🔥">🔥 Comeback Determination</option>
+              </select>
+              <input type="text" id="awardPersonalNoteInput" placeholder="Personal note (e.g. Q14 quotient rule was textbook A1!)"
+                class="sm:col-span-3 border-2 border-amber-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white focus:outline-none focus:border-orange-500" />
+              <button type="button" onclick="teacherBestowAward()"
+                class="sm:col-span-2 py-2 px-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider shadow-xs cursor-pointer transition active:scale-95">
+                Bestow ✨
+              </button>
             </div>
           </div>
 
@@ -728,7 +954,6 @@
 
         <!-- 1. HERO IGNITION ARENA -->
         <div class="relative rounded-3xl bg-[#0B0E14] text-white p-7 sm:p-10 shadow-xl border-2 border-zinc-800 overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-7">
-          <!-- Architectural Parabolic & Calculus SVG Backdrop -->
           <svg class="absolute right-0 top-0 h-full w-2/3 opacity-[0.14] pointer-events-none" viewBox="0 0 600 320" fill="none">
             <path d="M40 280 Q300 -60 560 280" stroke="#F97316" stroke-width="3"/>
             <line x1="120" y1="240" x2="480" y2="40" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 6"/>
@@ -742,10 +967,17 @@
             <div id="logoPlaceholderBox" class="hidden"></div>
 
             <div class="min-w-0 flex-1">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/35 mb-3.5">
-                <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
-                <span class="text-[10px] font-mono-code uppercase tracking-[0.2em] text-orange-300 font-extrabold">SEAB 4049 · High-Performance Math Dojo</span>
+              <div class="flex items-center gap-2 flex-wrap mb-3.5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/35">
+                  <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+                  <span class="text-[10px] font-mono-code uppercase tracking-[0.2em] text-orange-300 font-extrabold">SEAB 4049 · High-Performance Math Dojo</span>
+                </div>
+                <!-- Live Homework Marking Status Badge -->
+                <div id="heroHomeworkStatusBadge" data-no-text-edit="true" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-mono-code font-extrabold text-emerald-300">
+                  <span id="heroHomeworkStatusText">WORK: READY TO SUBMIT</span>
+                </div>
               </div>
+
               <h1 id="personalizedWelcomeHeader" class="font-display-heading text-2xl sm:text-4xl font-bold tracking-tight text-white mb-3 leading-tight">Welcome <span class="text-emerald-400">to ExcelMathWithLucas</span></h1>
               <div class="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 max-w-2xl bg-white/[0.04] border border-white/10 rounded-2xl px-4 py-3">
                 <span class="text-orange-400 font-extrabold text-sm leading-none mt-0.5">⚡</span>
@@ -776,7 +1008,53 @@
           </div>
         </div>
 
-        <!-- 2. STURDY TELEMETRY BENTO ROW: SYLLABUS MASTERY & WEEKLY FOCUS FORGE -->
+        <!-- 2. THE A1 CHAMPIONS' VAULT & TOP-3 PEDESTAL -->
+        <div id="championsVaultCard" data-no-text-edit="true" class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-6 sm:p-7 bg-white dark:bg-[#0D1017] shadow-sturdy text-left flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-100 dark:border-zinc-800">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">TROPHIES · SHIELDS · WAX SEALS</span>
+                <span id="inquiryHonorsPill" class="text-[10px] font-mono-code font-extrabold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-md">0 INQUIRIES</span>
+              </div>
+              <h3 class="font-display-heading text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">The A1 Champions' Vault</h3>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" onclick="triggerTrophyChargeRitual()"
+                class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold cursor-pointer transition active:scale-95 shadow-xs">
+                ⚡ Charge Up
+              </button>
+              <button type="button" onclick="openVictoryLapModal()"
+                class="px-3.5 py-2 rounded-xl bg-zinc-950 dark:bg-zinc-800 hover:bg-zinc-800 text-white text-xs font-extrabold cursor-pointer transition active:scale-95">
+                🎬 Victory Lap
+              </button>
+              <button type="button" onclick="openMilestoneReportModal()"
+                class="px-3.5 py-2 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-900 hover:border-orange-500 text-slate-800 dark:text-zinc-200 text-xs font-extrabold cursor-pointer transition">
+                📄 A1 Report
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Champions' Pedestal (Top 3 Spotlight) -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Champions' Pedestal (Top 3 Pinned Honors)</span>
+              <span class="text-[11px] text-slate-400">Tap any earned badge below to pin</span>
+            </div>
+            <div id="championsPedestalGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Full Earned Trophy, Shield & Wax Seal Shelf -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Earned Shields, Comebacks &amp; Teacher Stamps</span>
+              <span id="totalVaultBadgesCount" class="text-[11px] font-mono-code font-extrabold text-orange-600 dark:text-orange-400">0 UNLOCKED</span>
+            </div>
+            <div id="championsVaultShelf" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- 3. STURDY TELEMETRY BENTO ROW: SYLLABUS MASTERY & WEEKLY FOCUS FORGE -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
 
           <!-- Syllabus Mastery Card -->
@@ -862,14 +1140,14 @@
           </div>
         </div>
 
-        <!-- 3. CURRICULUM MATRIX (7 COLS) + COACHING & WALKTHROUGH (5 COLS) -->
+        <!-- 4. CURRICULUM MATRIX (7 COLS) + COACHING & WALKTHROUGH (5 COLS) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
           <div id="studentHeatmapCard" data-no-text-edit="true" class="lg:col-span-7 rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-6 sm:p-7 bg-white dark:bg-[#0D1017] shadow-sturdy text-left">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b-2 border-slate-100 dark:border-zinc-800">
               <div>
                 <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white">Syllabus &amp; Confidence Matrix</h3>
-                <p class="text-xs text-slate-500 dark:text-zinc-400">Select any topic to launch worksheets, video lessons &amp; solutions</p>
+                <p class="text-xs text-slate-500 dark:text-zinc-400">Select any topic to forge shields, solve worksheets &amp; watch lessons</p>
               </div>
               <div id="heatmapLegendCounts" class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
                 <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">0 Solid</span>
@@ -982,7 +1260,6 @@
 
         <!-- SINGLE-PANE VIEW CONTROLS -->
         <div id="singlePaneControls" class="space-y-4">
-          <!-- Sturdy Pill Stepper Navigation -->
           <div class="rounded-2xl bg-white dark:bg-[#0D1017] border-2 border-slate-200/90 dark:border-zinc-800 p-2 flex flex-wrap items-center justify-between gap-2 shadow-sturdy">
             <div class="flex flex-wrap items-center gap-1.5" id="tabsBar"></div>
             <a id="quickWorksheetDownloadBtn" href="#" download target="_blank"
@@ -1247,7 +1524,7 @@
       <div class="px-3.5 py-2.5 bg-zinc-950 text-white border-b border-zinc-800 flex items-center justify-between shrink-0 gap-2">
         <div class="truncate">
           <h3 class="font-extrabold text-xs tracking-wide truncate">Whiteboard Working Canvas</h3>
-          <span class="text-[10px] text-zinc-400 block truncate">Whiteboard · Precision Ink · Auto-Shape Snap</span>
+          <span class="text-[10px] text-zinc-400 block truncate">Whiteboard · Apple Pencil Double-Tap · Auto-Shape</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <div class="flex items-center bg-zinc-800 rounded-lg p-0.5 border border-zinc-700 text-[10px] font-extrabold">
@@ -1594,6 +1871,808 @@
     let currentStudent = null;
     let isPreviewingStudentLock = false;
     window.remoteStudentsTelemetry = {};
+
+    /* ================= A1 CHAMPIONS' VAULT, FORGED SHIELDS, WAX SEALS & CELEBRATIONS ================= */
+    const CHAPTER_SHIELD_CATALOG = {
+      '01': { title: 'Parabolic Architect', icon: '📐' },
+      '02': { title: 'Inequality Tactician', icon: '⚖️' },
+      '03': { title: 'Radical Surgeon', icon: '💎' },
+      '04': { title: 'Polynomial Forger', icon: '🛡️' },
+      '05': { title: 'Binomial Strategist', icon: '🔢' },
+      '06': { title: 'Logarithm Alchemist', icon: '⚗️' },
+      '07': { title: 'Coordinate Navigator', icon: '🧭' },
+      '08': { title: 'Linear Transformer', icon: '📈' },
+      '09': { title: 'Wave Sculptor', icon: '🌊' },
+      '10': { title: 'Identity Master', icon: '🔱' },
+      '11': { title: 'Calculus Engine', icon: '⚙️' },
+      '12': { title: 'Rate Optimizer', icon: '⏱️' },
+      '13': { title: 'Transcendental Ace', icon: '⚡' },
+      '14': { title: 'Integral Architect', icon: '🏛️' },
+      '15': { title: 'Area Conqueror', icon: '🗺️' },
+      '16': { title: 'Kinematics Pilot', icon: '🚀' },
+      '17': { title: 'Geometry Sentinel', icon: '📐' }
+    };
+
+    let celebrationQueue = [];
+    let isCelebrationOpen = false;
+    let celebrationParticleRaf = null;
+
+    function getStudentVaultKey() {
+      return currentStudent ? `champions_vault_${currentStudent.code}` : 'champions_vault_guest';
+    }
+
+    function getStudentVaultState() {
+      let state = {
+        forgedShields: {},      // { '01': { forgedAt, disciplined: true } }
+        earnedBadges: {},       // { badgeId: { id, title, subtitle, icon, category, earnedAt, note } }
+        teacherAwards: [],      // [{ id, title, icon, note, awardedAt }]
+        pedestalPins: [],       // [itemId1, itemId2, itemId3]
+        inquiryCount: 0,
+        homeworkStatus: 'ready', // 'ready' | 'submitted' | 'marking' | 'marked'
+        momentumCount: 0,
+        lastTierKey: 'initiate',
+        allClearCelebrated: false
+      };
+      try {
+        const raw = JSON.parse(localStorage.getItem(getStudentVaultKey()));
+        if (raw && typeof raw === 'object') {
+          state = { ...state, ...raw };
+        }
+      } catch (e) {}
+      return state;
+    }
+
+    function saveStudentVaultState(stateObj, skipRemoteSync = false) {
+      localStorage.setItem(getStudentVaultKey(), JSON.stringify(stateObj));
+      renderChampionsVault();
+      updateMasteryTierUI(false);
+      updateHomeworkStatusUI();
+      if (currentStudent && !skipRemoteSync) {
+        pushCurrentStudentTelemetry(true);
+      }
+    }
+
+    function playCelebrationFanfare(style = 'victory') {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = style === 'charge'
+          ? [392.00, 493.88, 587.33, 783.99, 987.77]
+          : (style === 'hype' ? [523.25, 659.25, 783.99] : [440.00, 554.37, 659.25, 880.00]);
+
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = style === 'charge' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+          gain.gain.linearRampToValueAtTime(0.075, now + idx * 0.09 + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.09 + 0.85);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.9);
+        });
+      } catch (e) {}
+    }
+
+    function startCelebrationParticles() {
+      const canvas = document.getElementById('celebrationParticlesCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ['#f97316', '#fbbf24', '#10b981', '#34d399', '#fb923c', '#ffffff'];
+      const particles = Array.from({ length: 85 }, () => ({
+        x: canvas.width * (0.2 + Math.random() * 0.6),
+        y: canvas.height * (0.45 + Math.random() * 0.2),
+        vx: (Math.random() - 0.5) * 11,
+        vy: -4 - Math.random() * 9,
+        size: 4 + Math.random() * 6,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.2,
+        alpha: 1
+      }));
+
+      cancelAnimationFrame(celebrationParticleRaf);
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.24;
+          p.rot += p.vRot;
+          p.alpha -= 0.008;
+          if (p.alpha > 0) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        });
+        if (alive) {
+          celebrationParticleRaf = requestAnimationFrame(tick);
+        }
+      }
+      tick();
+    }
+
+    function queueCelebration(payload) {
+      celebrationQueue.push(payload);
+      if (!isCelebrationOpen) {
+        showNextCelebration();
+      }
+    }
+
+    function showNextCelebration() {
+      if (celebrationQueue.length === 0) {
+        isCelebrationOpen = false;
+        return;
+      }
+      isCelebrationOpen = true;
+      const item = celebrationQueue.shift();
+
+      const modal = document.getElementById('celebrationModal');
+      const catEl = document.getElementById('celebrationCategoryTag');
+      const emblemBox = document.getElementById('celebrationEmblemBox');
+      const iconEl = document.getElementById('celebrationEmblemIcon');
+      const codeEl = document.getElementById('celebrationEmblemCode');
+      const titleEl = document.getElementById('celebrationTitle');
+      const subEl = document.getElementById('celebrationSubtitle');
+      const noteBox = document.getElementById('celebrationTeacherNoteBox');
+      const noteText = document.getElementById('celebrationTeacherNoteText');
+
+      if (catEl) catEl.textContent = item.category || 'ACHIEVEMENT UNLOCKED';
+      if (iconEl) iconEl.textContent = item.icon || '🏆';
+      if (codeEl) codeEl.textContent = item.code || 'A1 HONOR';
+      if (titleEl) titleEl.textContent = item.title || 'Milestone Conquered!';
+      if (subEl) subEl.textContent = item.subtitle || '';
+
+      if (emblemBox) {
+        emblemBox.classList.remove('animate-shield-pop', 'animate-wax-slam');
+        void emblemBox.offsetWidth;
+        emblemBox.classList.add(item.isWaxSeal ? 'animate-wax-slam' : 'animate-shield-pop');
+      }
+
+      if (noteBox && noteText) {
+        if (item.teacherNote && item.teacherNote.trim()) {
+          noteText.textContent = `"${item.teacherNote.trim()}"`;
+          noteBox.classList.remove('hidden');
+        } else {
+          noteBox.classList.add('hidden');
+          noteText.textContent = '';
+        }
+      }
+
+      modal?.classList.remove('hidden');
+      playCelebrationFanfare('victory');
+      startCelebrationParticles();
+    }
+
+    function closeCelebrationOverlay() {
+      cancelAnimationFrame(celebrationParticleRaf);
+      document.getElementById('celebrationModal')?.classList.add('hidden');
+      isCelebrationOpen = false;
+      if (celebrationQueue.length > 0) {
+        setTimeout(() => showNextCelebration(), 220);
+      }
+    }
+
+    function grantVaultBadgeIfNew(badgeObj, celebrate = true) {
+      const vault = getStudentVaultState();
+      if (vault.earnedBadges[badgeObj.id]) return false;
+      vault.earnedBadges[badgeObj.id] = {
+        ...badgeObj,
+        earnedAt: new Date().toISOString()
+      };
+      if (vault.pedestalPins.length < 3 && !vault.pedestalPins.includes(badgeObj.id)) {
+        vault.pedestalPins.push(badgeObj.id);
+      }
+      saveStudentVaultState(vault);
+      if (celebrate) {
+        queueCelebration({
+          category: badgeObj.category || 'HONOR UNLOCKED',
+          icon: badgeObj.icon,
+          code: badgeObj.code || 'EMBLEM',
+          title: badgeObj.title,
+          subtitle: badgeObj.subtitle,
+          teacherNote: badgeObj.note || ''
+        });
+      }
+      return true;
+    }
+
+    function checkAndForgeChapterShield(ch) {
+      if (!ch || !Array.isArray(ch.tabs) || ch.tabs.length === 0) return;
+      const completed = getStudentCompletedTabs();
+      const allDone = ch.tabs.every(t => completed.includes(t.id));
+      if (!allDone) return;
+
+      const vault = getStudentVaultState();
+      if (vault.forgedShields[ch.id]) return;
+
+      const unlocks = getStudentSequenceUnlocks();
+      const isDisciplined = Boolean(unlocks[`ws_${ch.id}`]);
+      const meta = CHAPTER_SHIELD_CATALOG[ch.id] || { title: `${ch.title} Shield`, icon: '🛡️' };
+
+      vault.forgedShields[ch.id] = {
+        forgedAt: new Date().toISOString(),
+        disciplined: isDisciplined
+      };
+
+      const shieldKey = `shield_${ch.id}`;
+      if (vault.pedestalPins.length < 3 && !vault.pedestalPins.includes(shieldKey)) {
+        vault.pedestalPins.push(shieldKey);
+      }
+
+      const forgedCount = Object.keys(vault.forgedShields).length;
+      const isAll17Clear = forgedCount >= chapters.length && !vault.allClearCelebrated;
+      if (isAll17Clear) {
+        vault.allClearCelebrated = true;
+      }
+
+      saveStudentVaultState(vault);
+
+      queueCelebration({
+        category: isDisciplined ? 'DISCIPLINED RUN · CHAPTER SHIELD FORGED' : 'CHAPTER SHIELD FORGED',
+        icon: meta.icon,
+        code: `CH ${ch.id} SHIELD`,
+        title: meta.title,
+        subtitle: isDisciplined
+          ? `You completed Chapter ${ch.id} (${ch.title}) following the Disciplined Worksheet-First sequence!`
+          : `You conquered every module in Chapter ${ch.id}: ${ch.title}!`
+      });
+
+      if (isAll17Clear) {
+        queueCelebration({
+          category: 'ALL 17 SEAB 4049 TOPICS CONQUERED',
+          icon: '👑',
+          code: 'A1 LEGEND',
+          title: '17-Chapter All-Clear Finale!',
+          subtitle: 'Every single chapter of the O-Level Additional Mathematics syllabus is forged in your Champions\' Vault. You are exam-ready!'
+        });
+      }
+    }
+
+    function checkSprintDedicationEmblems(sprintMinutes) {
+      const now = new Date();
+      const day = now.getDay(); // 0 = Sun, 6 = Sat
+      const hour = now.getHours();
+
+      if (day === 0 || day === 6) {
+        grantVaultBadgeIfNew({
+          id: 'badge_weekend_warrior',
+          title: 'Weekend Warrior',
+          subtitle: `Locked in a ${sprintMinutes}-minute Deep Focus sprint over the weekend while others rested.`,
+          icon: '⚔️',
+          code: 'DEDICATION',
+          category: 'DEDICATION EMBLEM'
+        }, true);
+      }
+      if (hour >= 19 || hour < 5) {
+        grantVaultBadgeIfNew({
+          id: 'badge_evening_tactician',
+          title: 'Evening Tactician',
+          subtitle: 'Completed an evening Deep Focus sprint with razor-sharp discipline.',
+          icon: '🌙',
+          code: 'NIGHT GRIND',
+          category: 'DEDICATION EMBLEM'
+        }, true);
+      }
+    }
+
+    function getAllCollectibleVaultItems() {
+      const vault = getStudentVaultState();
+      const items = [];
+
+      // 1. Forged Chapter Shields
+      Object.keys(vault.forgedShields || {}).sort().forEach(chId => {
+        const info = vault.forgedShields[chId];
+        const chObj = chapters.find(c => c.id === chId);
+        const meta = CHAPTER_SHIELD_CATALOG[chId] || { title: `CH ${chId} Shield`, icon: '🛡️' };
+        items.push({
+          id: `shield_${chId}`,
+          title: meta.title,
+          subtitle: `CH ${chId}${chObj ? ': ' + chObj.title : ''}${info.disciplined ? ' · Disciplined Run' : ''}`,
+          icon: meta.icon,
+          tag: info.disciplined ? 'DISCIPLINED SHIELD' : `CH ${chId} SHIELD`,
+          isWaxSeal: false,
+          earnedAt: info.forgedAt
+        });
+      });
+
+      // 2. Teacher Wax Seals & Awards
+      (vault.teacherAwards || []).forEach(aw => {
+        items.push({
+          id: aw.id,
+          title: aw.title,
+          subtitle: aw.note ? `"${aw.note}"` : 'Bestowed by Lucas',
+          icon: aw.icon || '🏆',
+          tag: 'LUCAS WAX SEAL',
+          isWaxSeal: true,
+          earnedAt: aw.awardedAt
+        });
+      });
+
+      // 3. Earned Comeback, Dedication & Inquiry Badges
+      Object.values(vault.earnedBadges || {}).forEach(b => {
+        items.push({
+          id: b.id,
+          title: b.title,
+          subtitle: b.subtitle,
+          icon: b.icon || '⭐',
+          tag: b.code || 'HONOR',
+          isWaxSeal: false,
+          earnedAt: b.earnedAt
+        });
+      });
+
+      return items;
+    }
+
+    function togglePinOnPedestal(itemId) {
+      const vault = getStudentVaultState();
+      const idx = vault.pedestalPins.indexOf(itemId);
+      if (idx >= 0) {
+        vault.pedestalPins.splice(idx, 1);
+        showToast("Unpinned from Champions' Pedestal.");
+      } else {
+        if (vault.pedestalPins.length >= 3) {
+          vault.pedestalPins.shift();
+        }
+        vault.pedestalPins.push(itemId);
+        showToast("Pinned to Champions' Pedestal!");
+      }
+      saveStudentVaultState(vault);
+    }
+
+    function renderChampionsVault() {
+      const pedestalGrid = document.getElementById('championsPedestalGrid');
+      const shelfGrid = document.getElementById('championsVaultShelf');
+      const countEl = document.getElementById('totalVaultBadgesCount');
+      const inquiryPill = document.getElementById('inquiryHonorsPill');
+      if (!pedestalGrid || !shelfGrid) return;
+
+      const vault = getStudentVaultState();
+      const allItems = getAllCollectibleVaultItems();
+      const itemMap = {};
+      allItems.forEach(it => { itemMap[it.id] = it; });
+
+      if (countEl) countEl.textContent = `${allItems.length} UNLOCKED`;
+      if (inquiryPill) inquiryPill.textContent = `${vault.inquiryCount || 0} INQUIRIES`;
+
+      // Render 3 Pedestal Slots
+      pedestalGrid.innerHTML = '';
+      for (let slotIdx = 0; slotIdx < 3; slotIdx++) {
+        const pinnedId = vault.pedestalPins[slotIdx];
+        const item = pinnedId ? itemMap[pinnedId] : null;
+        const slotEl = document.createElement('div');
+        if (item) {
+          slotEl.onclick = () => togglePinOnPedestal(item.id);
+          slotEl.title = "Click to unpin from Pedestal";
+          slotEl.className = "rounded-2xl border-2 border-amber-400/80 dark:border-amber-600/80 bg-gradient-to-br from-amber-50/90 via-orange-50/60 to-white dark:from-amber-950/35 dark:via-zinc-900 dark:to-zinc-950 p-3.5 flex items-center gap-3 cursor-pointer hover:scale-[1.01] transition shadow-xs";
+          slotEl.innerHTML = `
+            <div class="w-11 h-11 rounded-xl bg-zinc-950 border border-amber-400/60 flex items-center justify-center text-2xl shrink-0 shadow-xs">${item.icon}</div>
+            <div class="min-w-0 flex-1">
+              <span class="text-[9px] font-mono-code font-extrabold uppercase tracking-wider text-orange-600 dark:text-amber-400 block">${escapeHtml(item.tag)}</span>
+              <span class="text-xs font-extrabold text-slate-900 dark:text-white truncate block">${escapeHtml(item.title)}</span>
+              <span class="text-[11px] text-slate-500 dark:text-zinc-400 truncate block">${escapeHtml(item.subtitle)}</span>
+            </div>
+          `;
+        } else {
+          slotEl.className = "rounded-2xl border-2 border-dashed border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-950/50 p-3.5 flex items-center gap-3 text-slate-400";
+          slotEl.innerHTML = `
+            <div class="w-11 h-11 rounded-xl border border-dashed border-slate-300 dark:border-zinc-700 flex items-center justify-center text-sm font-mono-code font-bold shrink-0">0${slotIdx + 1}</div>
+            <div class="min-w-0">
+              <span class="text-[10px] font-mono-code font-bold uppercase block">Pedestal Slot 0${slotIdx + 1}</span>
+              <span class="text-[11px] block">Complete a chapter or earn an award to pin here</span>
+            </div>
+          `;
+        }
+        pedestalGrid.appendChild(slotEl);
+      }
+
+      // Render Full Shelf
+      shelfGrid.innerHTML = '';
+      if (allItems.length === 0) {
+        shelfGrid.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-slate-200 dark:border-zinc-800 p-5 text-center text-xs text-slate-500 dark:text-zinc-400">
+            Your Champions' Vault is ready. Complete all 4 modules of Chapter 01 to forge your first shield, or ask Lucas a question to earn Inquiry Honors!
+          </div>`;
+        return;
+      }
+
+      allItems.forEach(item => {
+        const isPinned = vault.pedestalPins.includes(item.id);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => togglePinOnPedestal(item.id);
+        card.title = `${item.title} — ${item.subtitle} (Click to pin/unpin)`;
+        card.className = `rounded-2xl border-2 ${isPinned ? 'border-orange-500 bg-orange-50/60 dark:bg-orange-950/30' : 'border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-950/70'} p-3 text-center flex flex-col items-center justify-between gap-1.5 hover:border-orange-500 transition cursor-pointer`;
+        card.innerHTML = `
+          <div class="w-10 h-10 rounded-xl ${item.isWaxSeal ? 'bg-gradient-to-br from-amber-500 to-orange-600 text-white' : 'bg-zinc-900 text-white'} flex items-center justify-center text-xl shadow-2xs">${item.icon}</div>
+          <div class="w-full min-w-0">
+            <span class="text-[9px] font-mono-code font-extrabold uppercase text-orange-600 dark:text-orange-400 block truncate">${escapeHtml(item.tag)}</span>
+            <span class="text-[11px] font-extrabold text-slate-900 dark:text-white block truncate">${escapeHtml(item.title)}</span>
+          </div>
+          <span class="text-[9px] font-mono-code font-bold ${isPinned ? 'text-orange-600 dark:text-orange-300' : 'text-slate-400'}">${isPinned ? '★ PINNED' : 'PIN'}</span>
+        `;
+        shelfGrid.appendChild(card);
+      });
+    }
+
+    function triggerTrophyChargeRitual() {
+      const pedestal = document.getElementById('championsPedestalGrid');
+      const shelf = document.getElementById('championsVaultShelf');
+      playCelebrationFanfare('charge');
+      [pedestal, shelf].forEach(el => {
+        if (!el) return;
+        el.classList.remove('trophy-charging');
+        void el.offsetWidth;
+        el.classList.add('trophy-charging');
+      });
+      showToast("⚡ Trophies Charged! Walk into your study session with full A1 confidence.");
+    }
+
+    function calculateMasteryTier() {
+      const vault = getStudentVaultState();
+      const shieldsCount = Object.keys(vault.forgedShields || {}).length;
+      const awardsCount = (vault.teacherAwards || []).length + Object.keys(vault.earnedBadges || {}).length;
+      const fStats = getStudentFocusStats();
+      const focusHours = Math.floor(((fStats.longestSprintMins || 0) + (fStats.bestWeekMins || 0)) / 60);
+      const score = (shieldsCount * 10) + (awardsCount * 5) + (focusHours * 3) + (vault.inquiryCount || 0);
+
+      if (shieldsCount >= 17 || score >= 180) return { key: 'legend', label: 'A1 LEGEND', icon: '👑', cls: 'bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-950 border-amber-300' };
+      if (score >= 110) return { key: 'vanguard', label: 'VANGUARD', icon: '🔥', cls: 'bg-zinc-900 text-orange-400 border-orange-500/60' };
+      if (score >= 60) return { key: 'strategist', label: 'STRATEGIST', icon: '🔱', cls: 'bg-zinc-900 text-emerald-400 border-emerald-500/60' };
+      if (score >= 20) return { key: 'contender', label: 'CONTENDER', icon: '⚔️', cls: 'bg-zinc-900 text-amber-300 border-amber-400/50' };
+      return { key: 'initiate', label: 'INITIATE', icon: '🛡️', cls: 'bg-zinc-900 text-zinc-300 border-zinc-700' };
+    }
+
+    function updateMasteryTierUI(allowCelebrate = true) {
+      const pill = document.getElementById('headerMasteryTierPill');
+      const iconEl = document.getElementById('headerMasteryTierIcon');
+      const labelEl = document.getElementById('headerMasteryTierLabel');
+      if (!pill) return;
+
+      const tier = calculateMasteryTier();
+      pill.className = `hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-mono-code font-extrabold cursor-pointer ${tier.cls}`;
+      if (iconEl) iconEl.textContent = tier.icon;
+      if (labelEl) labelEl.textContent = tier.label;
+
+      const vault = getStudentVaultState();
+      if (allowCelebrate && vault.lastTierKey && vault.lastTierKey !== tier.key && tier.key !== 'initiate') {
+        vault.lastTierKey = tier.key;
+        saveStudentVaultState(vault, true);
+        queueCelebration({
+          category: 'MASTERY TIER PROMOTION',
+          icon: tier.icon,
+          code: tier.label,
+          title: `Promoted to ${tier.label}!`,
+          subtitle: 'Your forged shields, focus sprints, and coaching honors have elevated your A1 studio rank.'
+        });
+      } else if (vault.lastTierKey !== tier.key) {
+        vault.lastTierKey = tier.key;
+        localStorage.setItem(getStudentVaultKey(), JSON.stringify(vault));
+      }
+    }
+
+    function updateHomeworkStatusUI() {
+      const badge = document.getElementById('heroHomeworkStatusBadge');
+      const textEl = document.getElementById('heroHomeworkStatusText');
+      if (!badge || !textEl) return;
+
+      const vault = getStudentVaultState();
+      const status = vault.homeworkStatus || 'ready';
+      const momentumSuffix = (vault.momentumCount || 0) > 0 ? ` · ⚡ ${vault.momentumCount}x MOMENTUM` : '';
+
+      if (status === 'submitted') {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-[10px] font-mono-code font-extrabold text-amber-200";
+        textEl.textContent = `WORK: SUBMITTED TO LUCAS${momentumSuffix}`;
+      } else if (status === 'marking') {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/25 border border-orange-400/60 text-[10px] font-mono-code font-extrabold text-orange-200 animate-pulse";
+        textEl.textContent = `WORK: LUCAS IS MARKING${momentumSuffix}`;
+      } else if (status === 'marked') {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/60 text-[10px] font-mono-code font-extrabold text-emerald-200";
+        textEl.textContent = `WORK: MARKED & REVIEWED ✓${momentumSuffix}`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono-code font-extrabold text-zinc-300";
+        textEl.textContent = `WORK: READY TO SUBMIT${momentumSuffix}`;
+      }
+    }
+
+    function showLiveHypeSparkBanner(msgText) {
+      const banner = document.getElementById('liveHypeSparkBanner');
+      const textEl = document.getElementById('liveHypeSparkMessage');
+      if (!banner || !textEl) return;
+      textEl.textContent = msgText || "Lucas is cheering you on — keep crushing your A-Math!";
+      banner.classList.remove('hidden', 'animate-hype-toast');
+      void banner.offsetWidth;
+      banner.classList.add('animate-hype-toast');
+      playCelebrationFanfare('hype');
+      setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('animate-hype-toast');
+      }, 5600);
+    }
+
+    function openVictoryLapModal() {
+      const modal = document.getElementById('victoryLapModal');
+      const heading = document.getElementById('victoryLapHeading');
+      const grid = document.getElementById('victoryLapContent');
+      const strip = document.getElementById('victoryLapBadgesStrip');
+      if (!modal || !grid || !strip) return;
+
+      const vault = getStudentVaultState();
+      const shieldsCount = Object.keys(vault.forgedShields || {}).length;
+      const stats = getStudentFocusStats();
+      const streak = parseInt(localStorage.getItem(currentStudent ? `portal_streak_count_${currentStudent.code}` : 'portal_streak_count') || '1', 10);
+      const tier = calculateMasteryTier();
+
+      if (heading) heading.textContent = `${currentStudent ? currentStudent.name + "'s" : 'Your'} A1 Victory Lap`;
+
+      grid.innerHTML = `
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-4 text-center">
+          <span class="text-2xl font-mono-code font-extrabold text-orange-400 block">${shieldsCount}/17</span>
+          <span class="text-[10px] font-mono-code uppercase text-zinc-400">Chapter Shields</span>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-4 text-center">
+          <span class="text-2xl font-mono-code font-extrabold text-emerald-400 block">${stats.longestSprintMins || 0}m</span>
+          <span class="text-[10px] font-mono-code uppercase text-zinc-400">Best Focus Sprint</span>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-4 text-center">
+          <span class="text-2xl font-mono-code font-extrabold text-amber-300 block">${streak}d</span>
+          <span class="text-[10px] font-mono-code uppercase text-zinc-400">Study Streak</span>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-4 text-center">
+          <span class="text-lg font-mono-code font-extrabold text-white block mt-1">${tier.icon} ${tier.label}</span>
+          <span class="text-[10px] font-mono-code uppercase text-zinc-400">Mastery Tier</span>
+        </div>
+      `;
+
+      const items = getAllCollectibleVaultItems();
+      strip.innerHTML = items.length === 0
+        ? `<span class="text-xs text-zinc-500">Complete your first chapter to fill your highlight reel!</span>`
+        : items.map(it => `<span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-amber-400/40 text-xs font-bold text-amber-200">${it.icon} ${escapeHtml(it.title)}</span>`).join('');
+
+      modal.classList.remove('hidden');
+      playCelebrationFanfare('hype');
+    }
+
+    function closeVictoryLapModal() {
+      document.getElementById('victoryLapModal')?.classList.add('hidden');
+    }
+
+    function openMilestoneReportModal() {
+      const modal = document.getElementById('milestoneReportModal');
+      const titleEl = document.getElementById('reportStudentTitle');
+      const dateEl = document.getElementById('reportGeneratedDate');
+      const bodyEl = document.getElementById('milestoneReportBody');
+      if (!modal || !bodyEl) return;
+
+      const studentName = currentStudent ? currentStudent.name : 'Student';
+      const vault = getStudentVaultState();
+      const confMap = getStudentConfidenceMap();
+      const stats = getStudentFocusStats();
+      const tier = calculateMasteryTier();
+      const items = getAllCollectibleVaultItems();
+
+      if (titleEl) titleEl.textContent = `${studentName} — Executive A1 Milestone Report`;
+      if (dateEl) dateEl.textContent = `Generated ${new Date().toLocaleDateString([], { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} · Rank: ${tier.label}`;
+
+      let solidList = [], shakyList = [], helpList = [];
+      chapters.forEach(ch => {
+        const st = confMap[ch.id];
+        if (st === 'solid') solidList.push(`CH ${ch.id} ${ch.title}`);
+        else if (st === 'shaky') shakyList.push(`CH ${ch.id} ${ch.title}`);
+        else if (st === 'help') helpList.push(`CH ${ch.id} ${ch.title}`);
+      });
+
+      bodyEl.innerHTML = `
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50">
+            <span class="text-[10px] font-mono-code font-bold text-slate-500 uppercase block">Chapter Shields</span>
+            <span class="text-xl font-mono-code font-extrabold text-slate-950">${Object.keys(vault.forgedShields || {}).length} / 17</span>
+          </div>
+          <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50">
+            <span class="text-[10px] font-mono-code font-bold text-slate-500 uppercase block">Best Focus Week</span>
+            <span class="text-xl font-mono-code font-extrabold text-emerald-700">${stats.bestWeekMins || 0} mins</span>
+          </div>
+          <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50">
+            <span class="text-[10px] font-mono-code font-bold text-slate-500 uppercase block">Questions &amp; Honors</span>
+            <span class="text-xl font-mono-code font-extrabold text-orange-600">${vault.inquiryCount || 0} Qs · ${items.length} Awards</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border-2 border-slate-200 space-y-2">
+          <h4 class="font-extrabold text-sm text-slate-900">Earned Shields, Teacher Wax Seals &amp; Honors</h4>
+          <div class="flex flex-wrap gap-1.5">
+            ${items.length ? items.map(it => `<span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 font-bold">${it.icon} ${escapeHtml(it.title)}</span>`).join('') : '<span class="text-slate-500">In progress — first chapter shield pending.</span>'}
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl border-2 border-slate-200 space-y-2">
+          <h4 class="font-extrabold text-sm text-slate-900">Topic Confidence Breakdown</h4>
+          <p><strong class="text-emerald-700">Solid (${solidList.length}):</strong> ${solidList.length ? solidList.join(', ') : 'None rated yet'}</p>
+          <p><strong class="text-amber-700">Shaky (${shakyList.length}):</strong> ${shakyList.length ? shakyList.join(', ') : 'None'}</p>
+          <p><strong class="text-red-700">Priority Focus (${helpList.length}):</strong> ${helpList.length ? helpList.join(', ') : 'None'}</p>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeMilestoneReportModal() {
+      document.getElementById('milestoneReportModal')?.classList.add('hidden');
+    }
+
+    function printMilestoneReport() {
+      window.print();
+    }
+
+    /* ================= TEACHER AWARD, HYPE SPARK, INQUIRY & HOMEWORK CONTROLS ================= */
+    function teacherBestowAward() {
+      if (!isTeacherUnlocked) return;
+      const targetCode = document.getElementById('awardTargetStudentSelect')?.value;
+      const presetRaw = document.getElementById('awardSealPresetSelect')?.value || 'Lucas Approved · A1 Standard|🏆';
+      const noteInput = document.getElementById('awardPersonalNoteInput');
+      const note = noteInput ? noteInput.value.trim() : '';
+      if (!targetCode) return;
+
+      const [title, icon] = presetRaw.split('|');
+      const studentObj = AUTHORIZED_STUDENTS.find(s => s.code === targetCode);
+      const existingData = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[targetCode]) || {};
+      const existingVault = existingData.vaultState || { forgedShields: {}, earnedBadges: {}, teacherAwards: [], pedestalPins: [], inquiryCount: 0, homeworkStatus: 'ready', momentumCount: 0 };
+
+      const newAward = {
+        id: `award_${Date.now()}`,
+        title: title.trim(),
+        icon: icon || '🏆',
+        note,
+        awardedAt: new Date().toISOString()
+      };
+
+      const updatedAwards = [...(existingVault.teacherAwards || []), newAward];
+      const updatedPins = existingVault.pedestalPins ? [...existingVault.pedestalPins] : [];
+      if (updatedPins.length < 3) updatedPins.push(newAward.id);
+
+      const updatedVault = {
+        ...existingVault,
+        teacherAwards: updatedAwards,
+        pedestalPins: updatedPins
+      };
+
+      if (!window.remoteStudentsTelemetry[targetCode]) window.remoteStudentsTelemetry[targetCode] = {};
+      window.remoteStudentsTelemetry[targetCode].vaultState = updatedVault;
+
+      if (noteInput) noteInput.value = '';
+      renderTeacherCommandCenter();
+
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(targetCode, {
+          vaultState: updatedVault
+        });
+      }
+      showToast(`🏅 "${title}" wax seal bestowed to ${studentObj ? studentObj.name : 'student'}!`);
+    }
+
+    function teacherSendHypeSpark(studentCode) {
+      if (!isTeacherUnlocked || !studentCode) return;
+      const st = AUTHORIZED_STUDENTS.find(s => s.code === studentCode);
+      const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[studentCode]) || {};
+      const activity = data.currentActivity && data.currentActivity !== 'Dashboard Overview'
+        ? `on ${data.currentActivity}`
+        : 'with your A-Math revision';
+
+      const hypePayload = {
+        id: `hype_${Date.now()}`,
+        message: `Lucas is cheering you on ${activity} — keep up the sharp focus!`,
+        sentAt: new Date().toISOString()
+      };
+
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(studentCode, {
+          hypeSpark: hypePayload
+        });
+      }
+      showToast(`🔥 Live Hype Spark sent to ${st ? st.name : 'student'}!`);
+    }
+
+    function teacherIncrementInquiry(studentCode) {
+      if (!isTeacherUnlocked || !studentCode) return;
+      const st = AUTHORIZED_STUDENTS.find(s => s.code === studentCode);
+      const existingData = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[studentCode]) || {};
+      const existingVault = existingData.vaultState || { forgedShields: {}, earnedBadges: {}, teacherAwards: [], pedestalPins: [], inquiryCount: 0, homeworkStatus: 'ready', momentumCount: 0 };
+
+      const nextCount = (existingVault.inquiryCount || 0) + 1;
+      const earnedBadges = { ...(existingVault.earnedBadges || {}) };
+      const pedestalPins = [...(existingVault.pedestalPins || [])];
+
+      const milestones = [
+        { count: 3, id: 'badge_inquirer_3', title: 'Curious Mind (3 Qs)', icon: '💡', code: '3 INQUIRIES', subtitle: 'Asked 3 sharp questions to clarify concepts early.' },
+        { count: 10, id: 'badge_inquirer_10', title: 'Bold Questioner (10 Qs)', icon: '⚡', code: '10 INQUIRIES', subtitle: 'Asked 10 thoughtful questions — zero fear of tough problems.' },
+        { count: 20, id: 'badge_inquirer_20', title: 'A1 Socratic Scholar (20 Qs)', icon: '🏛️', code: '20 INQUIRIES', subtitle: '20 deep mathematical inquiries mastered with Lucas.' }
+      ];
+
+      milestones.forEach(m => {
+        if (nextCount >= m.count && !earnedBadges[m.id]) {
+          earnedBadges[m.id] = { ...m, category: 'BOLD QUESTIONER HONOR', earnedAt: new Date().toISOString() };
+          if (pedestalPins.length < 3) pedestalPins.push(m.id);
+        }
+      });
+
+      const updatedVault = {
+        ...existingVault,
+        inquiryCount: nextCount,
+        earnedBadges,
+        pedestalPins
+      };
+
+      if (!window.remoteStudentsTelemetry[studentCode]) window.remoteStudentsTelemetry[studentCode] = {};
+      window.remoteStudentsTelemetry[studentCode].vaultState = updatedVault;
+      renderTeacherCommandCenter();
+
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(studentCode, {
+          vaultState: updatedVault
+        });
+      }
+      showToast(`+1 Inquiry logged for ${st ? st.name : 'student'} (${nextCount} total).`);
+    }
+
+    function teacherSetHomeworkStatus(studentCode, newStatus) {
+      if (!isTeacherUnlocked || !studentCode) return;
+      const st = AUTHORIZED_STUDENTS.find(s => s.code === studentCode);
+      const existingData = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[studentCode]) || {};
+      const existingVault = existingData.vaultState || { forgedShields: {}, earnedBadges: {}, teacherAwards: [], pedestalPins: [], inquiryCount: 0, homeworkStatus: 'ready', momentumCount: 0 };
+
+      let nextMomentum = existingVault.momentumCount || 0;
+      const earnedBadges = { ...(existingVault.earnedBadges || {}) };
+      const pedestalPins = [...(existingVault.pedestalPins || [])];
+
+      if (newStatus === 'marked' && existingVault.homeworkStatus !== 'marked') {
+        nextMomentum += 1;
+        const ribbonId = `badge_momentum_${nextMomentum}`;
+        earnedBadges[ribbonId] = {
+          id: ribbonId,
+          title: `48-Hr Momentum #${nextMomentum}`,
+          subtitle: 'Submitted completed homework and got it marked by Lucas.',
+          icon: '🚀',
+          code: 'MOMENTUM',
+          category: 'HOMEWORK MOMENTUM RIBBON',
+          earnedAt: new Date().toISOString()
+        };
+        if (pedestalPins.length < 3) pedestalPins.push(ribbonId);
+      }
+
+      const updatedVault = {
+        ...existingVault,
+        homeworkStatus: newStatus,
+        momentumCount: nextMomentum,
+        earnedBadges,
+        pedestalPins
+      };
+
+      if (!window.remoteStudentsTelemetry[studentCode]) window.remoteStudentsTelemetry[studentCode] = {};
+      window.remoteStudentsTelemetry[studentCode].vaultState = updatedVault;
+      renderTeacherCommandCenter();
+
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(studentCode, {
+          vaultState: updatedVault
+        });
+      }
+      showToast(`${st ? st.name : 'Student'} work status set to: ${newStatus.toUpperCase()}`);
+    }
 
     /* ================= AUTOMATIC 4-TAB MIGRATION (PRESERVES ALL UPLOADED LINKS) ================= */
     function migrateChaptersToFourTabLayout(rawChapters, forceRebuild = false) {
@@ -1951,6 +3030,7 @@
           completed.push(ctx.worksheetTab.id);
           setStudentCompletedTabs(completed);
         }
+        checkAndForgeChapterShield(ch);
         renderChapterTabsBar();
         loadActiveMedia();
         updateTabCheckboxUI();
@@ -1962,6 +3042,7 @@
           if (!completed.includes(vt.id)) completed.push(vt.id);
         });
         setStudentCompletedTabs(completed);
+        checkAndForgeChapterShield(ch);
         renderChapterTabsBar();
         loadActiveMedia();
         updateTabCheckboxUI();
@@ -2149,6 +3230,7 @@
     function saveStudentFocusStats(statsObj) {
       localStorage.setItem(getStudentFocusStatsKey(), JSON.stringify(statsObj));
       renderWeeklyFocusGoalRing();
+      updateMasteryTierUI(true);
       if (currentStudent) pushCurrentStudentTelemetry(true);
     }
 
@@ -2186,6 +3268,7 @@
       }
 
       saveStudentFocusStats(stats);
+      checkSprintDedicationEmblems(sprintMinutes);
       return isNewPb;
     }
 
@@ -2778,7 +3861,7 @@
       showToast(`Chapter ${ch.id} reset to Worksheet-First sequence.`);
     }
 
-    /* ================= UNIFIED 17-CHAPTER CONFIDENCE MATRIX ================= */
+    /* ================= UNIFIED 17-CHAPTER CONFIDENCE MATRIX + BREAKTHROUGH PHOENIX ================= */
     function getStudentConfidenceKey() {
       return currentStudent ? `confidence_${currentStudent.code}` : 'confidence_guest';
     }
@@ -2800,15 +3883,30 @@
 
     function setCurrentChapterConfidence(level) {
       if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
-      const chId = chapters[currentChapterIndex].id;
+      const ch = chapters[currentChapterIndex];
+      const chId = ch.id;
       const map = getStudentConfidenceMap();
-      if (map[chId] === level) {
+      const prevLevel = map[chId];
+
+      if (prevLevel === level) {
         delete map[chId];
         showToast(`Cleared confidence rating for Chapter ${chId}`);
       } else {
         map[chId] = level;
         const labels = { solid: 'Solid', shaky: 'Shaky', help: 'Need Help' };
         showToast(`Chapter ${chId} marked as ${labels[level]}`);
+
+        // Breakthrough Phoenix: upgrading from 'help' or 'shaky' to 'solid'
+        if (level === 'solid' && (prevLevel === 'help' || prevLevel === 'shaky')) {
+          grantVaultBadgeIfNew({
+            id: `badge_phoenix_ch_${chId}`,
+            title: `Breakthrough Phoenix (CH ${chId})`,
+            subtitle: `Turned Chapter ${chId} (${ch.title}) from ${prevLevel === 'help' ? 'Need Help' : 'Shaky'} into Solid mastery!`,
+            icon: '🦅',
+            code: `CH ${chId} PHOENIX`,
+            category: 'BREAKTHROUGH PHOENIX'
+          }, true);
+        }
       }
       setStudentConfidenceMap(map);
     }
@@ -2845,11 +3943,13 @@
       if (!grid) return;
 
       const map = getStudentConfidenceMap();
+      const vault = getStudentVaultState();
       let solidCount = 0, shakyCount = 0, helpCount = 0;
 
       grid.innerHTML = '';
       chapters.forEach((ch, idx) => {
         const status = map[ch.id] || 'unrated';
+        const isForged = Boolean(vault.forgedShields && vault.forgedShields[ch.id]);
         if (status === 'solid') solidCount++;
         else if (status === 'shaky') shakyCount++;
         else if (status === 'help') helpCount++;
@@ -2886,6 +3986,7 @@
             <div class="flex items-center gap-2 mb-1">
               <span class="font-mono-code font-extrabold text-[10px] text-orange-600 dark:text-orange-400">CH ${ch.id}</span>
               <span class="text-[10px] font-extrabold ${badgeClass}">${badgeText}</span>
+              ${isForged ? '<span class="text-[10px]" title="Chapter Shield Forged">🛡️</span>' : ''}
             </div>
             <span class="text-xs font-bold text-slate-900 dark:text-zinc-100 leading-snug line-clamp-2 block">${escapeHtml(ch.title)}</span>
           </div>
@@ -3010,6 +4111,10 @@
         const weeklyGoal = fStats.weeklyGoalMins || 120;
         const longestPb = fStats.longestSprintMins || 0;
         const confMap = data.confidenceMap || {};
+        const stVault = data.vaultState || {};
+        const shieldsCount = Object.keys(stVault.forgedShields || {}).length;
+        const inquiryCount = stVault.inquiryCount || 0;
+        const hwStatus = stVault.homeworkStatus || 'ready';
 
         let solidC = 0, shakyC = 0, helpC = 0;
         const helpTopics = [];
@@ -3050,32 +4155,58 @@
                   ${onlineNow ? 'ONLINE' : formatRelativeSeenTime(data.lastActiveAt || data.updatedAt)}
                 </span>
               </div>
-              <div class="text-[11px] font-mono-code text-slate-400 mb-2.5">PIN: ${student.code}</div>
+              <div class="flex items-center justify-between text-[11px] font-mono-code text-slate-400 mb-2.5">
+                <span>PIN: ${student.code}</span>
+                <span class="text-orange-600 dark:text-orange-400 font-extrabold">🛡️ ${shieldsCount}/17 · 💡 ${inquiryCount} Qs</span>
+              </div>
 
-              <div class="text-[11px] ${onlineNow ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300'} rounded-xl border px-3 py-1.5 mb-3 truncate" title="${escapeHtml(activityLabel)}">
+              <div class="text-[11px] ${onlineNow ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300'} rounded-xl border px-3 py-1.5 mb-2.5 truncate" title="${escapeHtml(activityLabel)}">
                 <span class="font-bold">${onlineNow ? 'Viewing:' : 'Last on:'}</span> ${escapeHtml(activityLabel)}
+              </div>
+
+              <!-- Live Hype Spark & Inquiry Quick Controls -->
+              <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+                <button type="button" onclick="teacherSendHypeSpark('${student.code}')"
+                  class="py-1.5 px-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-[10px] font-extrabold cursor-pointer transition active:scale-95">
+                  🔥 Send Hype Spark
+                </button>
+                <button type="button" onclick="teacherIncrementInquiry('${student.code}')"
+                  class="py-1.5 px-2 rounded-xl bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 text-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-800 text-[10px] font-extrabold cursor-pointer transition active:scale-95">
+                  +1 Inquiry (${inquiryCount})
+                </button>
+              </div>
+
+              <!-- Live Homework Marking Status Selector -->
+              <div class="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 mb-2.5 text-[10px]">
+                <span class="font-extrabold text-slate-500">Homework:</span>
+                <select onchange="teacherSetHomeworkStatus('${student.code}', this.value)" class="bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 rounded-lg px-2 py-0.5 font-extrabold text-slate-900 dark:text-white cursor-pointer">
+                  <option value="ready" ${hwStatus === 'ready' ? 'selected' : ''}>Ready to Submit</option>
+                  <option value="submitted" ${hwStatus === 'submitted' ? 'selected' : ''}>Submitted</option>
+                  <option value="marking" ${hwStatus === 'marking' ? 'selected' : ''}>Lucas Marking...</option>
+                  <option value="marked" ${hwStatus === 'marked' ? 'selected' : ''}>Marked ✓ (+Momentum)</option>
+                </select>
               </div>
 
               <div class="flex justify-between text-[11px] font-bold mb-1 text-slate-700 dark:text-zinc-200">
                 <span>Syllabus Mastery</span>
                 <span class="font-mono-code">${pct}% (${completedArr.length}/${totalTabs})</span>
               </div>
-              <div class="w-full h-2 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden mb-3">
+              <div class="w-full h-2 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden mb-2.5">
                 <div class="h-full bg-gradient-to-r from-orange-500 to-emerald-500 rounded-full" style="width: ${pct}%"></div>
               </div>
 
-              <div class="grid grid-cols-2 gap-2 text-xs mb-3">
-                <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+              <div class="grid grid-cols-2 gap-2 text-xs mb-2.5">
+                <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
                   <span class="text-slate-400 block text-[10px] font-bold">Weekly Focus</span>
                   <span class="text-orange-600 dark:text-orange-400 font-extrabold font-mono-code">${weeklyMins}/${weeklyGoal}m</span>
                 </div>
-                <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+                <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
                   <span class="text-slate-400 block text-[10px] font-bold">Best · Streak</span>
                   <span class="text-slate-800 dark:text-white font-extrabold font-mono-code">${longestPb}m · ${streak}d</span>
                 </div>
               </div>
 
-              <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+              <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
                 <div class="flex justify-between text-[10px] font-bold mb-1.5">
                   <span class="text-emerald-700 dark:text-emerald-400">${solidC} Solid</span>
                   <span class="text-amber-700 dark:text-amber-400">${shakyC} Shaky</span>
@@ -3134,10 +4265,70 @@
     }
 
     window.applyRemoteStudentUpdates = function(cloudData) {
-      if (!cloudData) return;
+      if (!cloudData || !currentStudent) return;
       if (cloudData.raiseHand && typeof cloudData.raiseHand.active === 'boolean') {
         isStudentHandRaised = cloudData.raiseHand.active;
         updateRaiseHandButtonUI();
+      }
+
+      // Check for newly bestowed Teacher Awards / Wax Seals
+      if (cloudData.vaultState && typeof cloudData.vaultState === 'object') {
+        const localVault = getStudentVaultState();
+        const remoteAwards = Array.isArray(cloudData.vaultState.teacherAwards) ? cloudData.vaultState.teacherAwards : [];
+        const localAwardIds = new Set((localVault.teacherAwards || []).map(a => a.id));
+        const seenAwardKey = `seen_awards_${currentStudent.code}`;
+        let seenAwards = [];
+        try { seenAwards = JSON.parse(localStorage.getItem(seenAwardKey)) || []; } catch (e) {}
+
+        remoteAwards.forEach(aw => {
+          if (!localAwardIds.has(aw.id)) {
+            localVault.teacherAwards.push(aw);
+            if (localVault.pedestalPins.length < 3 && !localVault.pedestalPins.includes(aw.id)) {
+              localVault.pedestalPins.push(aw.id);
+            }
+          }
+          if (!seenAwards.includes(aw.id)) {
+            seenAwards.push(aw.id);
+            queueCelebration({
+              category: 'LUCAS WAX SEAL BESTOWED',
+              icon: aw.icon || '🏆',
+              code: 'WAX SEAL',
+              title: aw.title,
+              subtitle: 'Lucas personally recognized your hard work and mathematical discipline!',
+              teacherNote: aw.note || '',
+              isWaxSeal: true
+            });
+          }
+        });
+        localStorage.setItem(seenAwardKey, JSON.stringify(seenAwards));
+
+        // Sync inquiry count, badges & homework status
+        if (typeof cloudData.vaultState.inquiryCount === 'number') {
+          localVault.inquiryCount = Math.max(localVault.inquiryCount || 0, cloudData.vaultState.inquiryCount);
+        }
+        if (cloudData.vaultState.homeworkStatus) {
+          localVault.homeworkStatus = cloudData.vaultState.homeworkStatus;
+        }
+        if (typeof cloudData.vaultState.momentumCount === 'number') {
+          localVault.momentumCount = Math.max(localVault.momentumCount || 0, cloudData.vaultState.momentumCount);
+        }
+        if (cloudData.vaultState.earnedBadges) {
+          localVault.earnedBadges = { ...localVault.earnedBadges, ...cloudData.vaultState.earnedBadges };
+        }
+        saveStudentVaultState(localVault, true);
+      }
+
+      // Check for Live Hype Spark cheer from Lucas
+      if (cloudData.hypeSpark && cloudData.hypeSpark.id) {
+        const lastHypeKey = `last_seen_hype_${currentStudent.code}`;
+        const lastSeenId = localStorage.getItem(lastHypeKey);
+        if (lastSeenId !== cloudData.hypeSpark.id) {
+          localStorage.setItem(lastHypeKey, cloudData.hypeSpark.id);
+          const ageMs = Date.now() - new Date(cloudData.hypeSpark.sentAt).getTime();
+          if (ageMs < 120000) {
+            showLiveHypeSparkBanner(cloudData.hypeSpark.message);
+          }
+        }
       }
     };
 
@@ -3148,6 +4339,7 @@
       const confidenceMap = getStudentConfidenceMap();
       const sequenceUnlocks = getStudentSequenceUnlocks();
       const focusStats = getStudentFocusStats();
+      const vaultState = getStudentVaultState();
       const streakCount = parseInt(localStorage.getItem(`portal_streak_count_${code}`) || localStorage.getItem('portal_streak_count') || '1', 10);
       const lastStudyDate = localStorage.getItem(`portal_last_study_date_${code}`) || localStorage.getItem('portal_last_study_date') || new Date().toISOString().slice(0, 10);
       const lockdownMinutes = parseInt(localStorage.getItem(`portal_lockdown_mins_${code}`) || '0', 10);
@@ -3166,6 +4358,7 @@
         confidenceMap,
         sequenceUnlocks,
         focusStats,
+        vaultState,
         raiseHand: {
           active: isStudentHandRaised,
           location: getCurrentStudentActivityLabel(),
@@ -3177,6 +4370,87 @@
         lastLesson
       });
     }
+    /* ================= SANCTUARY MOOD THEMES & STUDIO SHORTCUTS ================= */
+    function initSanctuaryTheme() {
+      const savedMood = localStorage.getItem('portal_sanctuary_theme') || 'ember';
+      setSanctuaryTheme(savedMood, true);
+    }
+
+    function setSanctuaryTheme(mood, silent = false) {
+      document.body.classList.remove('theme-blueprint', 'theme-emerald');
+      if (mood === 'blueprint') document.body.classList.add('theme-blueprint');
+      else if (mood === 'emerald') document.body.classList.add('theme-emerald');
+
+      localStorage.setItem('portal_sanctuary_theme', mood);
+
+      const activeBtnCls = "py-1.5 px-1.5 rounded-lg bg-orange-500 text-zinc-950 font-extrabold text-[10px] cursor-pointer";
+      const inactiveBtnCls = "py-1.5 px-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-[10px] cursor-pointer";
+      const emberBtn = document.getElementById('sanctuaryEmberBtn');
+      const bpBtn = document.getElementById('sanctuaryBlueprintBtn');
+      const emBtn = document.getElementById('sanctuaryEmeraldBtn');
+      if (emberBtn) emberBtn.className = mood === 'ember' ? activeBtnCls : inactiveBtnCls;
+      if (bpBtn) bpBtn.className = mood === 'blueprint' ? activeBtnCls : inactiveBtnCls;
+      if (emBtn) emBtn.className = mood === 'emerald' ? activeBtnCls : inactiveBtnCls;
+
+      if (!silent) {
+        const labels = { ember: 'Obsidian Ember', blueprint: 'Midnight Blueprint', emerald: 'Emerald Dojo' };
+        showToast(`Sanctuary Mood: ${labels[mood] || 'Obsidian Ember'}`);
+      }
+    }
+
+    function initKeyboardAndPencilShortcuts() {
+      // Desktop Studio Keyboard Shortcuts (W = Whiteboard, G = Graph, F = Formulas, 1-4 = Tabs, Space = Play/Pause)
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        const isTyping = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)
+          || (document.activeElement && document.activeElement.isContentEditable)
+          || isEditingText;
+        if (isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
+
+        const key = e.key.toLowerCase();
+        if (key === 'w') {
+          e.preventDefault();
+          toggleScratchpadDrawer();
+        } else if (key === 'g') {
+          e.preventDefault();
+          toggleGraphDrawer();
+        } else if (key === 'f') {
+          e.preventDefault();
+          toggleFormulaDrawer();
+        } else if (['1', '2', '3', '4'].includes(key) && currentChapterIndex !== null) {
+          const ch = chapters[currentChapterIndex];
+          const tabIdx = parseInt(key, 10) - 1;
+          if (ch && ch.tabs && ch.tabs[tabIdx]) {
+            e.preventDefault();
+            switchTab(ch.tabs[tabIdx].id);
+          }
+        } else if (e.code === 'Space' && currentChapterIndex !== null) {
+          const videoEl = document.getElementById('activeMediaVideo');
+          if (videoEl && !videoEl.classList.contains('hidden')) {
+            e.preventDefault();
+            if (videoEl.paused) videoEl.play(); else videoEl.pause();
+          } else if (ytCurrentVideoIds.main && ytPlayers.main && typeof ytPlayers.main.getPlayerState === 'function') {
+            e.preventDefault();
+            const state = ytPlayers.main.getPlayerState();
+            if (state === 1) ytPlayers.main.pauseVideo(); else ytPlayers.main.playVideo();
+          }
+        }
+      });
+
+      // Apple Pencil / Stylus Barrel Button Double-Tap Toggle (Pen <-> Eraser)
+      ['drawer', 'split'].forEach(targetKey => {
+        const canvas = document.getElementById(targetKey === 'drawer' ? 'scratchpadCanvas' : 'splitScratchCanvas');
+        if (!canvas) return;
+        canvas.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'pen' && (e.button === 5 || e.buttons === 32)) {
+            e.preventDefault();
+            const nextTool = canvasEngines[targetKey].currentTool === 'eraser' ? 'pen' : 'eraser';
+            setTool(targetKey, nextTool);
+          }
+        });
+      });
+    }
+
     /* ================= 3 CHILL FOCUS-CONFIRMING SOUNDSCAPES & SMART BREAKS ================= */
     const ambientAudioState = {
       ctx: null,
@@ -4519,7 +5793,7 @@
       if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.add('hidden');
     });
 
-    /* FOCUS LOCKDOWN */
+    /* ================= FOCUS LOCKDOWN WITH "YOU CAN DO IT! LOCK IN!" IGNITION ================= */
     let focusTimerInterval = null, focusTimeRemaining = 0, focusSprintInitialMinutes = 0;
     function openFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.remove('hidden'); }
     function closeFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.add('hidden'); }
@@ -4532,24 +5806,46 @@
           : "focus-preset-btn py-2.5 rounded-xl border-2 border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-xs font-bold cursor-pointer transition";
       });
     }
+
+    function triggerLockInIgnitionAnimation(minutes) {
+      const overlay = document.getElementById('lockInIgnitionOverlay');
+      const card = document.getElementById('lockInIgnitionCard');
+      const sub = document.getElementById('lockInSubtitleText');
+      if (!overlay || !card) return;
+
+      if (sub) sub.textContent = `${minutes}-Minute High-Precision Sprint · Zero Distractions`;
+      overlay.classList.remove('hidden');
+      card.classList.remove('animate-lock-in-banner');
+      void card.offsetWidth;
+      card.classList.add('animate-lock-in-banner');
+      playCelebrationFanfare('charge');
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        card.classList.remove('animate-lock-in-banner');
+      }, 2550);
+    }
+
     function startFocusLockdown() {
       const customInput = document.getElementById('customFocusInput');
       let minutes = Math.max(1, Math.min(180, parseInt(customInput ? customInput.value : '25', 10) || 25));
       focusSprintInitialMinutes = minutes;
       focusTimeRemaining = minutes * 60;
       closeFocusSetupModal();
+      triggerLockInIgnitionAnimation(minutes);
+
       document.getElementById('focusLockdownBar')?.classList.remove('hidden');
       const focusBtn = document.getElementById('focusLockdownBtn');
       if (focusBtn) {
         focusBtn.className = "flex items-center gap-1.5 bg-orange-500 border-2 border-orange-400 text-zinc-950 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition ember-pulse-ring";
-        focusBtn.innerHTML = '<span>Focusing</span>';
+        focusBtn.innerHTML = '<span>Locked In</span>';
       }
       setAmbientSoundscape(selectedSetupSound);
       updateFocusTimerUI();
       clearInterval(focusTimerInterval);
       focusTimerInterval = setInterval(() => { focusTimeRemaining--; updateFocusTimerUI(); if (focusTimeRemaining <= 0) endFocusLockdown(true); }, 1000);
-      showToast(`Deep Focus ignited: ${minutes} minutes.`);
     }
+
     function updateFocusTimerUI() {
       const display = document.getElementById('focusTimeRemainingDisplay');
       if (!display) return;
@@ -4583,7 +5879,7 @@
       }
     }
 
-    /* MOTIVATION, STREAK, DARK MODE, FORMULA DRAWER */
+    /* ================= EVOLVING STREAK FLAMES, PHOENIX RISE COMEBACK & MOTIVATION ================= */
     const MOTIVATIONAL_QUOTES = [
       "Speed in A-Math is a byproduct of precision. Master every algebraic foundation, and speed follows.",
       "An A1 isn't won on the day of O-Levels; it's earned right now in your working steps and sign checks.",
@@ -4597,8 +5893,33 @@
       if (quoteEl) { quoteEl.innerHTML = ''; quoteEl.textContent = `"${MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]}"`; scheduleTextScan(); }
       showToast("Mindset spark refreshed");
     }
-    function checkAndUpdateDailyStreak() {
+
+    function updateEvolvingStreakFlameUI(streakCount) {
+      const badge = document.getElementById('streakBadge');
+      const iconEl = document.getElementById('streakFlameIcon');
       const streakText = document.getElementById('streakCountText');
+      if (streakText) {
+        streakText.innerHTML = '';
+        streakText.textContent = `${streakCount} DAY${streakCount > 1 ? 'S' : ''}`;
+      }
+      if (!badge || !iconEl) return;
+
+      if (streakCount >= 30) {
+        iconEl.textContent = '👑';
+        badge.className = "hidden sm:flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-950 px-2.5 py-1.5 rounded-xl border-2 border-amber-300 text-xs font-mono-code font-extrabold shadow-xs";
+      } else if (streakCount >= 14) {
+        iconEl.textContent = '⚡';
+        badge.className = "hidden sm:flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 px-2.5 py-1.5 rounded-xl border-2 border-emerald-400/70 text-xs font-mono-code font-extrabold";
+      } else if (streakCount >= 7) {
+        iconEl.textContent = '🔥';
+        badge.className = "hidden sm:flex items-center gap-1.5 bg-orange-500/20 text-orange-700 dark:text-orange-300 px-2.5 py-1.5 rounded-xl border-2 border-orange-500 text-xs font-mono-code font-extrabold";
+      } else {
+        iconEl.textContent = '🔥';
+        badge.className = "hidden sm:flex items-center gap-1.5 bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 px-2.5 py-1.5 rounded-xl border-2 border-orange-200 dark:border-orange-800/70 text-xs font-mono-code font-extrabold";
+      }
+    }
+
+    function checkAndUpdateDailyStreak() {
       const today = new Date().toISOString().slice(0, 10);
       const dateKey = currentStudent ? `portal_last_study_date_${currentStudent.code}` : 'portal_last_study_date';
       const countKey = currentStudent ? `portal_streak_count_${currentStudent.code}` : 'portal_streak_count';
@@ -4611,13 +5932,42 @@
         localStorage.setItem(countKey, '1');
       } else if (lastStudyDate !== today) {
         const diffDays = Math.ceil(Math.abs(new Date(today) - new Date(lastStudyDate)) / (1000 * 60 * 60 * 24));
-        streakCount = diffDays === 1 ? streakCount + 1 : 1;
+        if (diffDays === 1) {
+          streakCount += 1;
+        } else {
+          streakCount = 1;
+          // Phoenix Rise Comeback Commendation when returning after missed days
+          if (currentStudent && diffDays >= 2) {
+            grantVaultBadgeIfNew({
+              id: `badge_phoenix_rise_${today}`,
+              title: 'Phoenix Rise Comeback',
+              subtitle: 'Bounced straight back into focused A-Math practice after a busy stretch!',
+              icon: '🔥',
+              code: 'COMEBACK',
+              category: 'PHOENIX RISE COMMENDATION'
+            }, true);
+          }
+        }
         localStorage.setItem(dateKey, today);
         localStorage.setItem(countKey, streakCount.toString());
+
+        // Evolving Streak Milestone Celebrations (7, 14, 30, 60 days)
+        if ([7, 14, 30, 60].includes(streakCount)) {
+          grantVaultBadgeIfNew({
+            id: `badge_streak_${streakCount}`,
+            title: `${streakCount}-Day Iron Streak`,
+            subtitle: `Maintained ${streakCount} consecutive days of A-Math discipline.`,
+            icon: streakCount >= 30 ? '👑' : '🔥',
+            code: `${streakCount}D STREAK`,
+            category: 'STREAK MILESTONE'
+          }, true);
+        }
       }
-      if (streakText) { streakText.innerHTML = ''; streakText.textContent = `${streakCount} DAY${streakCount > 1 ? 'S' : ''}`; scheduleTextScan(); }
+      updateEvolvingStreakFlameUI(streakCount);
+      scheduleTextScan();
       if (currentStudent) pushCurrentStudentTelemetry(true);
     }
+
     function initDarkMode() {
       const savedTheme = localStorage.getItem('portal_theme'), isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.classList.toggle('dark', isDark); updateDarkModeButtonUI(isDark);
@@ -4802,6 +6152,19 @@
             };
             localStorage.setItem(`focus_stats_${student.code}`, JSON.stringify(mergedStats));
           }
+          if (cloudData.vaultState && typeof cloudData.vaultState === 'object') {
+            const localVault = getStudentVaultState();
+            const mergedVault = {
+              ...localVault,
+              forgedShields: { ...cloudData.vaultState.forgedShields, ...localVault.forgedShields },
+              earnedBadges: { ...cloudData.vaultState.earnedBadges, ...localVault.earnedBadges },
+              teacherAwards: Array.isArray(cloudData.vaultState.teacherAwards) ? cloudData.vaultState.teacherAwards : localVault.teacherAwards,
+              inquiryCount: Math.max(localVault.inquiryCount || 0, cloudData.vaultState.inquiryCount || 0),
+              homeworkStatus: cloudData.vaultState.homeworkStatus || localVault.homeworkStatus,
+              momentumCount: Math.max(localVault.momentumCount || 0, cloudData.vaultState.momentumCount || 0)
+            };
+            localStorage.setItem(getStudentVaultKey(), JSON.stringify(mergedVault));
+          }
           if (cloudData.lastLesson) {
             localStorage.setItem(`last_lesson_${student.code}`, JSON.stringify(cloudData.lastLesson));
           }
@@ -4818,6 +6181,9 @@
 
       checkAndUpdateDailyStreak();
       updateProgressDisplay();
+      renderChampionsVault();
+      updateMasteryTierUI(false);
+      updateHomeworkStatusUI();
       renderWeeklyFocusGoalRing();
       renderTrafficLightHeatmap();
       updateChapterConfidenceButtonsUI();
@@ -4882,7 +6248,13 @@
       if (checked && !list.includes(activeTabId)) list.push(activeTabId);
       else if (!checked) list = list.filter(id => id !== activeTabId);
       setStudentCompletedTabs(list);
-      if (currentChapterIndex !== null) loadActiveMedia();
+      if (currentChapterIndex !== null) {
+        if (checked) {
+          checkAndForgeChapterShield(chapters[currentChapterIndex]);
+          updateMasteryTierUI(true);
+        }
+        loadActiveMedia();
+      }
       updateTabCheckboxUI();
       renderChapterTabsBar();
     }
@@ -5046,7 +6418,7 @@
     let chapters = [], currentChapterIndex = null, activeTabId = null, isEditingText = false, isTeacherUnlocked = false;
 
     function initData() {
-      initDarkMode(); initPWA(); loadTextOverridesFromStorage(); loadBroadcastNoticeFromStorage(); loadWalkthroughVideoFromStorage();
+      initDarkMode(); initSanctuaryTheme(); initPWA(); loadTextOverridesFromStorage(); loadBroadcastNoticeFromStorage(); loadWalkthroughVideoFromStorage();
       const storedChapters = localStorage.getItem('portal_custom_chapters');
       let rawList = CHECKLIST_CHAPTERS;
       if (storedChapters) {
@@ -5065,7 +6437,11 @@
       renderChapterNav(); selectHomeView(); checkActiveStudentSession();
       initUnifiedCanvas('drawer'); initUnifiedCanvas('split');
       initDraggablePipWindow();
+      initKeyboardAndPencilShortcuts();
       checkAndUpdateDailyStreak(); loadHomepageGuideVideo();
+      renderChampionsVault();
+      updateMasteryTierUI(false);
+      updateHomeworkStatusUI();
       renderWeeklyFocusGoalRing();
       renderTrafficLightHeatmap();
       scanAndBindAllTextNodes(); initUniversalTextObserver();
@@ -5117,7 +6493,7 @@
       if (homeBtn) homeBtn.className = "w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-extrabold bg-zinc-950 text-white dark:bg-gradient-to-r dark:from-orange-500 dark:to-amber-500 dark:text-zinc-950 transition cursor-pointer shadow-xs";
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      updateProgressDisplay(); renderWeeklyFocusGoalRing(); renderTrafficLightHeatmap(); renderBroadcastNoticeBanner(); syncWalkthroughInputUI(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter();
+      updateProgressDisplay(); renderChampionsVault(); updateMasteryTierUI(false); updateHomeworkStatusUI(); renderWeeklyFocusGoalRing(); renderTrafficLightHeatmap(); renderBroadcastNoticeBanner(); syncWalkthroughInputUI(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter();
       if (currentStudent) pushCurrentStudentTelemetry(true);
       scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5591,4 +6967,3 @@
   </script>
 </body>
 </html>
-
