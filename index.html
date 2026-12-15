@@ -62,7 +62,6 @@
       display: none !important; visibility: hidden !important; pointer-events: none !important; opacity: 0 !important; width: 0 !important; height: 0 !important;
     }
 
-    /* Clean Collapsible Left Sidebar */
     #sidebar {
       width: 272px;
       min-width: 272px;
@@ -90,7 +89,6 @@
       }
     }
 
-    /* Fixed Slide-Over Right Drawers — Never crushes or overlaps the left side */
     .studio-drawer {
       position: fixed;
       top: 3.5rem;
@@ -376,9 +374,8 @@
     </div>
   </div>
 
-  <!-- CLEAN TOP NAVIGATION BAR (ZERO OVERLAP GUARANTEED) -->
+  <!-- CLEAN TOP NAVIGATION BAR -->
   <header id="mainHeader" class="h-14 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-slate-200/90 dark:border-zinc-800 flex items-center justify-between px-3 sm:px-5 sticky top-0 z-30 shrink-0 gap-3">
-    <!-- Left: Syllabus Toggle + Brand + Active Breadcrumb -->
     <div class="flex items-center gap-2.5 min-w-0 flex-1">
       <button type="button" id="toggleSidebarBtn" onclick="toggleSidebar()" title="Toggle Syllabus Rail"
         class="p-2 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer transition">
@@ -397,7 +394,7 @@
       </div>
     </div>
 
-    <!-- Center: Clean Workspace Tool Dock (Slide-Over Triggers) -->
+    <!-- Center: Workspace Tool Dock -->
     <div class="hidden md:flex items-center bg-slate-100/90 dark:bg-zinc-950 p-1 rounded-xl border border-slate-200/80 dark:border-zinc-800 gap-0.5 shrink-0">
       <button type="button" onclick="if(!isEditingText) selectHomeView()"
         class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
@@ -419,27 +416,23 @@
 
     <!-- Right: Focus, Chat, Submit Work & Settings -->
     <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
-      <!-- Live Online Students & Help Ping Badge (Teacher Mode Only) -->
       <button type="button" id="headerOnlineStudentsBadge" data-no-text-edit="true" onclick="selectHomeView()" title="View Live Student Presence & Help Pings"
         class="hidden items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold cursor-pointer transition">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
         <span id="headerOnlineStudentsText">0 ONLINE</span>
       </button>
 
-      <!-- Streak Pill -->
       <div id="streakBadge" title="Daily Study Streak" class="hidden sm:flex items-center gap-1.5 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-mono-code font-bold">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
         <span id="streakCountText">1 DAY</span>
       </div>
 
-      <!-- Focus Sprint Button -->
       <button type="button" id="focusLockdownBtn" onclick="openFocusSetupModal()" title="Start Deep Focus Sprint"
         class="flex items-center gap-1.5 bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 dark:hover:bg-zinc-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition">
         <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 6v6l4 2"/></svg>
         <span class="hidden lg:inline">Focus</span>
       </button>
 
-      <!-- In-App Private Text Chat Toggle -->
       <button type="button" id="messagesToggleBtn" data-no-text-edit="true" onclick="toggleMessagesDrawer()" title="In-App Private Chat with Lucas"
         class="relative flex items-center gap-1.5 bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-semibold cursor-pointer transition">
         <svg class="w-3.5 h-3.5 text-slate-600 dark:text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
@@ -447,7 +440,6 @@
         <span id="unreadMessagesBadge" class="hidden w-2 h-2 rounded-full bg-red-600"></span>
       </button>
 
-      <!-- WhatsApp Submit Work CTA -->
       <a id="topNavWhatsAppBtn" href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20work%20to%20be%20marked%20and%20have%20some%20questions." target="_blank"
         title="Text Lucas on WhatsApp (81980012) to ask questions and submit all work to be marked"
         class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer">
@@ -455,7 +447,6 @@
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
 
-      <!-- Settings Dropdown -->
       <div class="relative" data-no-text-edit="true">
         <button type="button" id="headerMenuToggleBtn" onclick="toggleHeaderMenu(event)" title="Preferences & Teacher Access"
           class="p-2 bg-white dark:bg-zinc-950 text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-medium cursor-pointer transition flex items-center gap-1">
@@ -472,7 +463,6 @@
             <button type="button" onclick="studentSignOut()" class="text-[11px] text-red-600 dark:text-red-400 font-semibold hover:underline shrink-0 cursor-pointer">Sign Out</button>
           </div>
 
-          <!-- Mobile Quick Drawer Shortcuts -->
           <div class="md:hidden grid grid-cols-3 gap-1 pb-1.5 mb-1 border-b border-slate-100 dark:border-zinc-800">
             <button type="button" onclick="closeHeaderMenu(); toggleScratchpadDrawer();" class="p-2 rounded-lg bg-slate-100 dark:bg-zinc-800 font-semibold text-center">Board</button>
             <button type="button" onclick="closeHeaderMenu(); toggleGraphDrawer();" class="p-2 rounded-lg bg-slate-100 dark:bg-zinc-800 font-semibold text-center">Graph</button>
@@ -540,20 +530,19 @@
 
       <nav id="chapterList" class="flex-1 overflow-y-auto p-2 space-y-0.5"></nav>
 
-      <!-- Minimal Sidebar Footer -->
       <div class="p-3 border-t border-slate-100 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 shrink-0 flex justify-between items-center text-[10px] font-mono-code text-slate-400">
         <span>SEAB 4049 A-MATH</span>
         <span class="text-slate-600 dark:text-zinc-300 font-bold" id="activeChapterCount">17 TOPICS</span>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT VIEWPORT (NEVER SQUEEZED BY DRAWERS) -->
+    <!-- MAIN CONTENT VIEWPORT -->
     <main id="mainContainer" class="flex-1 bg-slate-50 dark:bg-zinc-950 flex flex-col min-w-0 overflow-y-auto">
 
       <!-- ================= VIEW 1: CLEAN EXECUTIVE STUDIO DASHBOARD ================= -->
       <section id="homeViewContainer" class="w-full max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-6 pb-32">
 
-        <!-- Broadcast Notice Banner (Auto-hides if empty) -->
+        <!-- Broadcast Notice Banner -->
         <div id="broadcastNoticeBanner" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-emerald-200 dark:border-emerald-800/70 border-l-4 border-l-emerald-600 bg-white dark:bg-zinc-900 p-4 shadow-2xs">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0 flex-1">
@@ -566,7 +555,7 @@
           </div>
         </div>
 
-        <!-- Teacher Studio Toolbar (HIDDEN for students — only shown when Lucas logs in) -->
+        <!-- Teacher Studio Toolbar (HIDDEN for students) -->
         <div id="homeTeacherStudioBar" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-amber-300 dark:border-amber-800 bg-amber-50/90 dark:bg-amber-950/30 px-4 py-3 flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -581,12 +570,12 @@
           </div>
         </div>
 
-        <!-- Live Cloud-Synced Teacher Command Center (Only visible when Teacher is unlocked) -->
+        <!-- Live Cloud-Synced Teacher Command Center -->
         <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs text-left">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100 dark:border-zinc-800">
             <div>
               <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Live Student Command Center</h3>
-              <p class="text-xs text-slate-500 dark:text-zinc-400">Real-time presence, weekly focus progress, help pings &amp; private text chat</p>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Real-time presence, sequence gate progress, weekly focus &amp; private chat</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <button type="button" onclick="toggleMessagesDrawer()" class="px-3 py-1 rounded-lg bg-slate-900 dark:bg-zinc-800 text-white text-xs font-semibold cursor-pointer transition">
@@ -599,7 +588,7 @@
             </div>
           </div>
 
-          <!-- Portal Walkthrough Video Uploader (Teacher Studio) -->
+          <!-- Portal Walkthrough Video Uploader -->
           <div class="p-3.5 mb-4 rounded-xl border border-dashed border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950/60 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -711,7 +700,6 @@
         <!-- 2. SYMMETRIC PERFORMANCE & WEEKLY GOAL CARDS -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
 
-          <!-- Left Metric Card: Syllabus Completion -->
           <div class="rounded-2xl border border-slate-200/90 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900 shadow-2xs text-left flex flex-col justify-between gap-5">
             <div>
               <div class="flex items-center justify-between mb-3">
@@ -728,12 +716,11 @@
             </div>
 
             <div class="pt-3.5 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between text-xs">
-              <span class="text-slate-400">Track tutorials &amp; worksheets inside each chapter</span>
+              <span class="text-slate-400">Worksheet first → Teaching video → Solutions</span>
               <button type="button" onclick="if(!isEditingText) selectChapter(0)" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline shrink-0 cursor-pointer">Open Topics →</button>
             </div>
           </div>
 
-          <!-- Right Metric Card: Self-Editable Weekly Focus Goal Ring & Personal Bests -->
           <div data-no-text-edit="true" class="rounded-2xl border border-slate-200/90 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900 shadow-2xs text-left flex flex-col justify-between gap-4">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div class="flex items-center gap-4">
@@ -755,7 +742,6 @@
                   </div>
                   <p id="weeklyFocusProgressText" class="text-sm font-mono-code font-extrabold text-slate-900 dark:text-white mb-2">0 / 120 mins this week</p>
 
-                  <!-- Student Self-Editable Goal Input -->
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <label for="weeklyFocusGoalInput" class="text-[11px] text-slate-500 dark:text-zinc-400">My target:</label>
                     <input type="number" id="weeklyFocusGoalInput" min="15" max="1200" step="15" value="120"
@@ -770,7 +756,6 @@
                 </div>
               </div>
 
-              <!-- Personal Best Records -->
               <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 w-full sm:w-36 shrink-0">
                 <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 flex items-center justify-between gap-2">
                   <span class="text-[10px] font-medium text-slate-500">Best Sprint</span>
@@ -783,7 +768,6 @@
               </div>
             </div>
 
-            <!-- Quick-Tap Weekly Target Presets -->
             <div class="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between gap-2 flex-wrap text-[11px]">
               <span class="text-slate-400">Quick targets:</span>
               <div class="flex items-center gap-1.5">
@@ -800,7 +784,6 @@
         <!-- 3. CURRICULUM MATRIX (LEFT) + DIRECT COACHING & WALKTHROUGH (RIGHT) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-          <!-- Left Column (7 cols): Clean 17-Chapter Confidence Matrix (No Strand Labels) -->
           <div id="studentHeatmapCard" data-no-text-edit="true" class="lg:col-span-7 rounded-2xl border border-slate-200/90 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900 shadow-2xs text-left">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3.5 border-b border-slate-100 dark:border-zinc-800">
               <div>
@@ -817,10 +800,8 @@
             <div id="studentTrafficHeatmapGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
 
-          <!-- Right Column (5 cols): Direct Coaching & Work Submission + Portal Walkthrough + App Install -->
           <div class="lg:col-span-5 flex flex-col gap-5">
 
-            <!-- Direct Coaching & Mandatory Work Submission Card -->
             <div class="rounded-2xl border border-slate-200/90 dark:border-zinc-800 border-t-4 border-t-emerald-600 bg-white dark:bg-zinc-900 p-6 shadow-2xs text-left">
               <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-1">1-on-1 Coaching</span>
               <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">Ask Questions &amp; Submit All Work</h3>
@@ -839,7 +820,6 @@
               </div>
             </div>
 
-            <!-- Portal Walkthrough Video Card -->
             <div class="rounded-2xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs text-left overflow-hidden">
               <div class="px-5 py-3.5 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2">
                 <div>
@@ -859,7 +839,6 @@
               </div>
             </div>
 
-            <!-- Minimal Install App Row -->
             <div class="rounded-2xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 shadow-2xs flex items-center justify-between gap-3 text-left">
               <div class="min-w-0">
                 <span class="text-xs font-bold text-slate-900 dark:text-white block">Install Desktop &amp; Tablet App</span>
@@ -888,7 +867,6 @@
             </div>
 
             <div class="flex items-center gap-2 flex-wrap shrink-0">
-              <!-- Live Raise Hand / Need Help Ping Button -->
               <button type="button" id="raiseHandToggleBtn" data-no-text-edit="true" onclick="toggleStudentRaiseHand()"
                 class="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-800 dark:text-zinc-200 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition">
                 <span id="raiseHandBtnText">Raise Hand</span>
@@ -906,7 +884,6 @@
             </div>
           </div>
 
-          <!-- Subtle Exam Trap Note -->
           <div id="chapterExamTrapBanner" class="rounded-xl border border-amber-200/80 dark:border-amber-900/50 border-l-4 border-l-amber-500 bg-amber-50/50 dark:bg-amber-950/20 px-4 py-2.5 text-xs">
             <span class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mr-2">Exam Caution:</span>
             <span id="chapterExamTrapText" class="text-slate-700 dark:text-amber-100/90 leading-relaxed"></span>
@@ -915,7 +892,6 @@
 
         <!-- SINGLE-PANE VIEW CONTROLS -->
         <div id="singlePaneControls" class="space-y-4">
-          <!-- Clean Horizontal Underline Tab Bar -->
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-zinc-800 pb-2">
             <div class="flex flex-wrap items-center gap-1.5" id="tabsBar"></div>
             <a id="quickWorksheetDownloadBtn" href="#" download target="_blank"
@@ -924,11 +900,10 @@
             </a>
           </div>
 
-          <!-- Worksheet Print/Export Action Bar -->
           <div id="worksheetActionToolbar" class="hidden rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 px-4 py-2.5 flex-wrap items-center justify-between gap-3 text-xs">
             <div>
               <span class="font-bold text-slate-900 dark:text-white block" id="worksheetToolbarTitle">Practice Worksheet Ready</span>
-              <span class="text-[11px] text-slate-500 dark:text-zinc-400">Download PDF to print or annotate on iPad</span>
+              <span class="text-[11px] text-slate-500 dark:text-zinc-400">Complete this worksheet first before unlocking the teaching video and solutions</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <a id="worksheetDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-zinc-900 text-xs font-bold cursor-pointer transition">Download</a>
@@ -936,7 +911,7 @@
             </div>
           </div>
 
-          <!-- Theater-Grade Media Player -->
+          <!-- Theater-Grade Media Player with Sequential Blur/Lock Gate -->
           <section id="mediaContainer" class="rounded-2xl bg-black border border-zinc-800 shadow-md overflow-hidden flex flex-col">
             <div class="bg-zinc-950 border-b border-zinc-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white text-xs shrink-0">
               <span id="mediaStatusLabel" class="flex items-center gap-2 font-semibold text-zinc-200"><span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>MEDIA PLAYER</span>
@@ -953,6 +928,10 @@
                     <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1.0x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2.0x</option>
                   </select>
                 </div>
+                <button type="button" id="relockCurrentTabBtn" data-no-text-edit="true" onclick="relockCurrentSequenceTab()"
+                  class="hidden px-2.5 py-1 bg-zinc-800 hover:bg-zinc-700 text-amber-300 border border-zinc-700 font-semibold text-[11px] rounded-lg cursor-pointer items-center gap-1 transition">
+                  <span>Re-Lock</span>
+                </button>
                 <button type="button" id="floatVideoBtn" data-no-text-edit="true" onclick="toggleFloatingVideoPip()"
                   class="hidden px-2.5 py-1 bg-zinc-800 hover:bg-zinc-700 text-emerald-300 border border-zinc-700 font-semibold text-[11px] rounded-lg cursor-pointer items-center gap-1 transition">
                   <span>Float Video</span>
@@ -961,16 +940,53 @@
               </div>
             </div>
 
-            <div class="w-full aspect-video min-h-[260px] sm:min-h-[440px] max-h-[70vh] bg-black flex items-center justify-center relative">
-              <iframe id="ytIframe_main" class="w-full h-full border-0 hidden" src="" title="YouTube Lesson Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-              <iframe id="activeMediaIframe" class="w-full h-full border-0 hidden bg-white" src="" title="Document Display" allowfullscreen></iframe>
-              <video id="activeMediaVideo" class="w-full h-full object-contain hidden" controls playsinline></video>
-              <img id="activeMediaImage" class="w-full h-full object-contain hidden bg-neutral-950" src="" alt="Uploaded Resource" />
+            <div class="w-full aspect-video min-h-[280px] sm:min-h-[440px] max-h-[70vh] bg-black flex items-center justify-center relative overflow-hidden">
+              <!-- Underlying Media (Blurred when locked) -->
+              <div id="mediaContentWrapper" class="w-full h-full flex items-center justify-center transition duration-300">
+                <iframe id="ytIframe_main" class="w-full h-full border-0 hidden" src="" title="YouTube Lesson Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <iframe id="activeMediaIframe" class="w-full h-full border-0 hidden bg-white" src="" title="Document Display" allowfullscreen></iframe>
+                <video id="activeMediaVideo" class="w-full h-full object-contain hidden" controls playsinline></video>
+                <img id="activeMediaImage" class="w-full h-full object-contain hidden bg-neutral-950" src="" alt="Uploaded Resource" />
 
-              <div id="mediaPlaceholder" class="hidden absolute inset-0 bg-zinc-950 text-white flex flex-col items-center justify-center p-6 text-center">
-                <h3 class="text-sm font-bold mb-1 text-zinc-200">No Resource Uploaded Yet</h3>
-                <p class="text-xs text-zinc-400 max-w-sm mb-4">Upload a video or PDF worksheet via Teacher Studio.</p>
-                <button type="button" onclick="isTeacherUnlocked ? openTeacherTabsModal() : handleTeacherAuthClick()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">Configure Resource →</button>
+                <div id="mediaPlaceholder" class="hidden w-full h-full bg-zinc-950 text-white flex flex-col items-center justify-center p-6 text-center">
+                  <h3 class="text-sm font-bold mb-1 text-zinc-200">No Resource Uploaded Yet</h3>
+                  <p class="text-xs text-zinc-400 max-w-sm mb-4">Upload a video or PDF worksheet via Teacher Studio.</p>
+                  <button type="button" onclick="isTeacherUnlocked ? openTeacherTabsModal() : handleTeacherAuthClick()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">Configure Resource →</button>
+                </div>
+              </div>
+
+              <!-- Sequential Blur/Lock Overlay: Worksheet First -> Teaching Video -> Solutions -->
+              <div id="sequentialLockOverlay" data-no-text-edit="true" class="hidden absolute inset-0 z-20 bg-zinc-950/75 backdrop-blur-lg flex items-center justify-center p-4">
+                <div class="w-full max-w-md rounded-2xl border border-zinc-700/90 bg-zinc-900/95 text-white p-5 sm:p-6 shadow-2xl text-left space-y-4">
+                  <!-- 3-Step Order Indicator -->
+                  <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono-code font-bold text-center">
+                    <div id="gateStep1Pill" class="py-1.5 px-2 rounded-lg border">1. Worksheet</div>
+                    <div id="gateStep2Pill" class="py-1.5 px-2 rounded-lg border">2. Video</div>
+                    <div id="gateStep3Pill" class="py-1.5 px-2 rounded-lg border">3. Solutions</div>
+                  </div>
+
+                  <div>
+                    <span id="gateStageBadge" class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-amber-300 block mb-1">SEQUENCE LOCK ACTIVE</span>
+                    <h3 id="gateOverlayTitle" class="text-lg font-extrabold text-white leading-snug">Complete the Worksheet First</h3>
+                    <p id="gateOverlayReason" class="text-xs text-zinc-300 mt-1 leading-relaxed"></p>
+                  </div>
+
+                  <label class="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-950/80 border border-zinc-800 cursor-pointer select-none">
+                    <input type="checkbox" id="gateConfirmCheckbox" onchange="handleGateConfirmCheckboxChange(this.checked)" class="w-4 h-4 mt-0.5 rounded accent-emerald-500 cursor-pointer shrink-0" />
+                    <span id="gateConfirmCheckboxLabel" class="text-xs text-zinc-200 font-medium leading-snug">I have attempted the Practice Worksheet questions on my own first.</span>
+                  </label>
+
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-1">
+                    <button type="button" id="gatePrimaryActionBtn" onclick="handleGatePrimaryAction()"
+                      class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition text-center">
+                      Go to Worksheet →
+                    </button>
+                    <button type="button" id="gateSecondaryActionBtn" onclick="handleGateSecondaryAction()"
+                      class="hidden py-2.5 px-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold cursor-pointer transition text-center">
+                      Open Worksheet
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1137,7 +1153,7 @@
       </div>
     </aside>
 
-    <!-- FIXED SLIDE-OVER DRAWER 2: WHITEBOARD WORKING CANVAS (WHITE BACKGROUND, BLACK INK) -->
+    <!-- FIXED SLIDE-OVER DRAWER 2: WHITEBOARD WORKING CANVAS -->
     <aside id="scratchpadDrawer" class="studio-drawer size-standard bg-slate-100 dark:bg-zinc-900 border-l border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
       <div class="px-3.5 py-2.5 bg-zinc-900 text-white border-b border-zinc-800 flex items-center justify-between shrink-0 gap-2">
         <div class="truncate">
@@ -1488,6 +1504,309 @@
     const FORMULA_SHEET_IMAGE_SRC = "IMG_00691fac-85d6-44d7-9a1a-2c5e7a45bedb.png";
     let currentStudent = null;
     window.remoteStudentsTelemetry = {};
+
+    /* ================= SEQUENTIAL WORKSHEET -> TEACHING VIDEO -> SOLUTIONS GATE ================= */
+    function getStudentSequenceUnlocksKey() {
+      return currentStudent ? `sequence_unlocks_${currentStudent.code}` : 'sequence_unlocks_guest';
+    }
+
+    function getStudentSequenceUnlocks() {
+      try {
+        return JSON.parse(localStorage.getItem(getStudentSequenceUnlocksKey())) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setStudentSequenceUnlocks(mapObj) {
+      localStorage.setItem(getStudentSequenceUnlocksKey(), JSON.stringify(mapObj));
+      if (currentStudent) pushCurrentStudentTelemetry(true);
+    }
+
+    function classifyChapterTabRole(tab, tIdx) {
+      if (!tab) return 'other';
+      const titleLower = (tab.title || '').toLowerCase();
+      if (titleLower.includes('worksheet') && tab.type === 'document') return 'worksheet';
+      if (titleLower.includes('solution') || titleLower.includes('answer')) return 'solutions';
+      if (tab.type === 'video' || titleLower.includes('tutorial') || titleLower.includes('walkthrough') || titleLower.includes('video')) return 'video';
+      if (tIdx === 1) return 'worksheet';
+      if (tIdx === 3) return 'solutions';
+      if (tIdx === 0 || tIdx === 2) return 'video';
+      return 'other';
+    }
+
+    function getChapterSequenceContext(ch) {
+      const tabs = ch && Array.isArray(ch.tabs) ? ch.tabs : [];
+      let worksheetTab = null;
+      const videoTabs = [];
+      const solutionTabs = [];
+
+      tabs.forEach((t, idx) => {
+        const role = classifyChapterTabRole(t, idx);
+        if (role === 'worksheet' && !worksheetTab) worksheetTab = t;
+        else if (role === 'video') videoTabs.push(t);
+        else if (role === 'solutions') solutionTabs.push(t);
+      });
+
+      const completedTabs = getStudentCompletedTabs();
+      const unlocks = getStudentSequenceUnlocks();
+
+      const worksheetCompleted = !worksheetTab
+        || completedTabs.includes(worksheetTab.id)
+        || Boolean(unlocks[`ws_${ch.id}`]);
+
+      const anyVideoCompleted = videoTabs.length === 0
+        || videoTabs.some(vt => completedTabs.includes(vt.id))
+        || Boolean(unlocks[`vid_${ch.id}`]);
+
+      return {
+        worksheetTab,
+        videoTabs,
+        solutionTabs,
+        worksheetCompleted,
+        anyVideoCompleted
+      };
+    }
+
+    function evaluateTabGateState(ch, tab) {
+      if (isTeacherUnlocked || !ch || !tab) {
+        return { isLocked: false };
+      }
+      const tabIdx = (ch.tabs || []).findIndex(t => t.id === tab.id);
+      const role = classifyChapterTabRole(tab, tabIdx);
+      const ctx = getChapterSequenceContext(ch);
+
+      if (role === 'worksheet' || role === 'other') {
+        return { isLocked: false };
+      }
+
+      if (role === 'video') {
+        if (!ctx.worksheetCompleted) {
+          return {
+            isLocked: true,
+            stage: 'need_worksheet_for_video',
+            ch,
+            tab,
+            ctx
+          };
+        }
+        return { isLocked: false };
+      }
+
+      if (role === 'solutions') {
+        if (!ctx.worksheetCompleted) {
+          return {
+            isLocked: true,
+            stage: 'need_worksheet_for_solutions',
+            ch,
+            tab,
+            ctx
+          };
+        }
+        if (!ctx.anyVideoCompleted) {
+          return {
+            isLocked: true,
+            stage: 'need_video_for_solutions',
+            ch,
+            tab,
+            ctx
+          };
+        }
+        return { isLocked: false };
+      }
+
+      return { isLocked: false };
+    }
+
+    let currentGateEvaluation = null;
+
+    function applySequentialGateUI(ch, tab) {
+      const overlay = document.getElementById('sequentialLockOverlay');
+      const contentWrapper = document.getElementById('mediaContentWrapper');
+      const relockBtn = document.getElementById('relockCurrentTabBtn');
+      const step1Pill = document.getElementById('gateStep1Pill');
+      const step2Pill = document.getElementById('gateStep2Pill');
+      const step3Pill = document.getElementById('gateStep3Pill');
+      const stageBadge = document.getElementById('gateStageBadge');
+      const titleEl = document.getElementById('gateOverlayTitle');
+      const reasonEl = document.getElementById('gateOverlayReason');
+      const confirmCheckbox = document.getElementById('gateConfirmCheckbox');
+      const confirmLabel = document.getElementById('gateConfirmCheckboxLabel');
+      const primaryBtn = document.getElementById('gatePrimaryActionBtn');
+      const secondaryBtn = document.getElementById('gateSecondaryActionBtn');
+
+      if (!overlay || !contentWrapper) return;
+
+      const evalResult = evaluateTabGateState(ch, tab);
+      currentGateEvaluation = evalResult;
+
+      const tabIdx = (ch.tabs || []).findIndex(t => t.id === tab.id);
+      const role = classifyChapterTabRole(tab, tabIdx);
+      const ctx = getChapterSequenceContext(ch);
+
+      if (!evalResult.isLocked) {
+        overlay.classList.add('hidden');
+        contentWrapper.classList.remove('blur-xl', 'scale-[1.03]', 'pointer-events-none', 'opacity-40');
+
+        const canRelock = !isTeacherUnlocked && (role === 'video' || role === 'solutions');
+        if (relockBtn) {
+          relockBtn.classList.toggle('hidden', !canRelock);
+          relockBtn.classList.toggle('inline-flex', canRelock);
+        }
+        return;
+      }
+
+      // Locked: blur underlying video/solutions and show sequential prompt
+      if (relockBtn) {
+        relockBtn.classList.add('hidden');
+        relockBtn.classList.remove('inline-flex');
+      }
+      contentWrapper.classList.add('blur-xl', 'scale-[1.03]', 'pointer-events-none', 'opacity-40');
+      overlay.classList.remove('hidden');
+
+      // Pause any playing video behind the lock
+      const videoEl = document.getElementById('activeMediaVideo');
+      if (videoEl) { try { videoEl.pause(); } catch (e) {} }
+      if (ytPlayers.main && typeof ytPlayers.main.pauseVideo === 'function') {
+        try { ytPlayers.main.pauseVideo(); } catch (e) {}
+      }
+
+      if (confirmCheckbox) confirmCheckbox.checked = false;
+
+      const donePill = "py-1.5 px-2 rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-300";
+      const activePill = "py-1.5 px-2 rounded-lg border border-amber-400/60 bg-amber-400/15 text-amber-200";
+      const lockedPill = "py-1.5 px-2 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-500";
+
+      if (evalResult.stage === 'need_worksheet_for_video') {
+        if (step1Pill) step1Pill.className = activePill;
+        if (step2Pill) step2Pill.className = lockedPill;
+        if (step3Pill) step3Pill.className = lockedPill;
+        if (stageBadge) stageBadge.textContent = "STEP 1 OF 3 REQUIRED";
+        if (titleEl) titleEl.textContent = "Complete the Practice Worksheet First";
+        if (reasonEl) reasonEl.textContent = "Attempt all questions in the Practice Worksheet on your own before watching the teaching video walkthrough.";
+        if (confirmLabel) confirmLabel.textContent = "I have completed all questions in the Practice Worksheet first.";
+        if (primaryBtn) primaryBtn.textContent = "Go to Practice Worksheet →";
+        secondaryBtn?.classList.add('hidden');
+      } else if (evalResult.stage === 'need_worksheet_for_solutions') {
+        if (step1Pill) step1Pill.className = activePill;
+        if (step2Pill) step2Pill.className = lockedPill;
+        if (step3Pill) step3Pill.className = lockedPill;
+        if (stageBadge) stageBadge.textContent = "STEP 1 OF 3 REQUIRED";
+        if (titleEl) titleEl.textContent = "Complete Worksheet & Video First";
+        if (reasonEl) reasonEl.textContent = "Handwritten Solutions are locked until you complete the Practice Worksheet and watch the Teaching Video.";
+        if (confirmLabel) confirmLabel.textContent = "I have completed the Practice Worksheet first.";
+        if (primaryBtn) primaryBtn.textContent = "Go to Practice Worksheet →";
+        secondaryBtn?.classList.add('hidden');
+      } else if (evalResult.stage === 'need_video_for_solutions') {
+        if (step1Pill) step1Pill.className = donePill;
+        if (step2Pill) step2Pill.className = activePill;
+        if (step3Pill) step3Pill.className = lockedPill;
+        if (stageBadge) stageBadge.textContent = "STEP 2 OF 3 REQUIRED";
+        if (titleEl) titleEl.textContent = "Watch the Teaching Video Before Solutions";
+        if (reasonEl) reasonEl.textContent = "Great job attempting the worksheet. Watch the Teaching Video walkthrough first before unlocking the Handwritten Solutions.";
+        if (confirmLabel) confirmLabel.textContent = "I have watched and understood the Teaching Video walkthrough.";
+        if (primaryBtn) primaryBtn.textContent = "Go to Teaching Video →";
+        if (secondaryBtn) {
+          secondaryBtn.textContent = "Worksheet";
+          secondaryBtn.classList.remove('hidden');
+        }
+      }
+    }
+
+    function handleGateConfirmCheckboxChange(isChecked) {
+      const primaryBtn = document.getElementById('gatePrimaryActionBtn');
+      if (!primaryBtn || !currentGateEvaluation) return;
+      if (isChecked) {
+        if (currentGateEvaluation.stage === 'need_video_for_solutions') {
+          primaryBtn.textContent = "Unlock Handwritten Solutions ✓";
+        } else {
+          primaryBtn.textContent = "Confirm Worksheet Done & Unlock ✓";
+        }
+      } else {
+        if (currentGateEvaluation.stage === 'need_video_for_solutions') {
+          primaryBtn.textContent = "Go to Teaching Video →";
+        } else {
+          primaryBtn.textContent = "Go to Practice Worksheet →";
+        }
+      }
+    }
+
+    function handleGatePrimaryAction() {
+      if (!currentGateEvaluation) return;
+      const confirmCheckbox = document.getElementById('gateConfirmCheckbox');
+      const isConfirmed = confirmCheckbox && confirmCheckbox.checked;
+      const { stage, ch, ctx } = currentGateEvaluation;
+
+      if (!isConfirmed) {
+        if (stage === 'need_video_for_solutions' && ctx.videoTabs.length > 0) {
+          switchTab(ctx.videoTabs[0].id);
+        } else if (ctx.worksheetTab) {
+          switchTab(ctx.worksheetTab.id);
+        }
+        return;
+      }
+
+      const unlocks = getStudentSequenceUnlocks();
+      const completed = getStudentCompletedTabs();
+
+      if (stage === 'need_worksheet_for_video' || stage === 'need_worksheet_for_solutions') {
+        unlocks[`ws_${ch.id}`] = new Date().toISOString();
+        setStudentSequenceUnlocks(unlocks);
+        if (ctx.worksheetTab && !completed.includes(ctx.worksheetTab.id)) {
+          completed.push(ctx.worksheetTab.id);
+          setStudentCompletedTabs(completed);
+        }
+        renderChapterTabsBar();
+        loadActiveMedia();
+        updateTabCheckboxUI();
+        showToast("Worksheet confirmed! Teaching video unlocked.");
+      } else if (stage === 'need_video_for_solutions') {
+        unlocks[`vid_${ch.id}`] = new Date().toISOString();
+        setStudentSequenceUnlocks(unlocks);
+        ctx.videoTabs.forEach(vt => {
+          if (!completed.includes(vt.id)) completed.push(vt.id);
+        });
+        setStudentCompletedTabs(completed);
+        renderChapterTabsBar();
+        loadActiveMedia();
+        updateTabCheckboxUI();
+        showToast("Handwritten solutions unlocked.");
+      }
+    }
+
+    function handleGateSecondaryAction() {
+      if (!currentGateEvaluation || !currentGateEvaluation.ctx.worksheetTab) return;
+      switchTab(currentGateEvaluation.ctx.worksheetTab.id);
+    }
+
+    function relockCurrentSequenceTab() {
+      if (currentChapterIndex === null || !activeTabId) return;
+      const ch = chapters[currentChapterIndex];
+      const tab = ch.tabs.find(t => t.id === activeTabId);
+      if (!tab) return;
+      const tabIdx = ch.tabs.findIndex(t => t.id === tab.id);
+      const role = classifyChapterTabRole(tab, tabIdx);
+      const unlocks = getStudentSequenceUnlocks();
+      let completed = getStudentCompletedTabs();
+      const ctx = getChapterSequenceContext(ch);
+
+      if (role === 'video') {
+        delete unlocks[`ws_${ch.id}`];
+        delete unlocks[`vid_${ch.id}`];
+        if (ctx.worksheetTab) completed = completed.filter(id => id !== ctx.worksheetTab.id);
+        ctx.videoTabs.forEach(vt => { completed = completed.filter(id => id !== vt.id); });
+      } else if (role === 'solutions') {
+        delete unlocks[`vid_${ch.id}`];
+        ctx.videoTabs.forEach(vt => { completed = completed.filter(id => id !== vt.id); });
+      }
+
+      setStudentSequenceUnlocks(unlocks);
+      setStudentCompletedTabs(completed);
+      renderChapterTabsBar();
+      loadActiveMedia();
+      updateTabCheckboxUI();
+      showToast("Tab re-locked so you can practice solo.");
+    }
 
     /* ================= PORTAL WALKTHROUGH VIDEO UPLOAD & SYNC ================= */
     let currentWalkthroughVideoUrl = DEFAULT_WALKTHROUGH_VIDEO_SRC;
@@ -2061,6 +2380,10 @@
         showToast("No video loaded on this tab to float.");
         return;
       }
+      if (currentGateEvaluation && currentGateEvaluation.isLocked) {
+        showToast("Complete the worksheet first to unlock this video.");
+        return;
+      }
 
       const rawUrl = tab.url.trim();
       const ytId = extractYouTubeVideoId(rawUrl);
@@ -2229,7 +2552,7 @@
       scheduleTextScan();
     }
 
-    /* ================= CLEAN SLATE CHAPTER CHECKMARK RESET ================= */
+    /* ================= CLEAN SLATE CHAPTER CHECKMARK & SEQUENCE RESET ================= */
     function resetCurrentChapterCheckmarks() {
       if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
       if (!currentStudent) {
@@ -2237,15 +2560,22 @@
         return;
       }
       const ch = chapters[currentChapterIndex];
-      if (!confirm(`Reset all completed checkmarks for Chapter ${ch.id} (${ch.title})?`)) {
+      if (!confirm(`Reset all completed checkmarks and re-lock sequence gates for Chapter ${ch.id} (${ch.title})?`)) {
         return;
       }
       const chapterTabIds = new Set((ch.tabs || []).map(t => t.id));
       const updated = getStudentCompletedTabs().filter(id => !chapterTabIds.has(id));
       setStudentCompletedTabs(updated);
+
+      const unlocks = getStudentSequenceUnlocks();
+      delete unlocks[`ws_${ch.id}`];
+      delete unlocks[`vid_${ch.id}`];
+      setStudentSequenceUnlocks(unlocks);
+
       updateTabCheckboxUI();
       renderChapterTabsBar();
-      showToast(`Chapter ${ch.id} checkmarks cleared.`);
+      loadActiveMedia();
+      showToast(`Chapter ${ch.id} reset to Worksheet-First sequence.`);
     }
 
     /* ================= UNIFIED 17-CHAPTER CONFIDENCE MATRIX ================= */
@@ -2616,6 +2946,7 @@
       const code = currentStudent.code;
       const completedTabs = getStudentCompletedTabs();
       const confidenceMap = getStudentConfidenceMap();
+      const sequenceUnlocks = getStudentSequenceUnlocks();
       const focusStats = getStudentFocusStats();
       const streakCount = parseInt(localStorage.getItem(`portal_streak_count_${code}`) || localStorage.getItem('portal_streak_count') || '1', 10);
       const lastStudyDate = localStorage.getItem(`portal_last_study_date_${code}`) || localStorage.getItem('portal_last_study_date') || new Date().toISOString().slice(0, 10);
@@ -2633,6 +2964,7 @@
         currentActivity: getCurrentStudentActivityLabel(),
         completedTabs,
         confidenceMap,
+        sequenceUnlocks,
         focusStats,
         raiseHand: {
           active: isStudentHandRaised,
@@ -3859,10 +4191,12 @@
       leftSelect.innerHTML = '';
       rightSelect.innerHTML = `<option value="notepad">Whiteboard Working Canvas</option>`;
       ch.tabs.forEach(t => {
-        const optLeft = document.createElement('option'); optLeft.value = t.id; optLeft.textContent = t.title;
+        const gateEval = evaluateTabGateState(ch, t);
+        const lockSuffix = gateEval.isLocked ? ' (Locked)' : '';
+        const optLeft = document.createElement('option'); optLeft.value = t.id; optLeft.textContent = `${t.title}${lockSuffix}`;
         if (t.id === activeTabId) optLeft.selected = true;
         leftSelect.appendChild(optLeft);
-        const optRight = document.createElement('option'); optRight.value = t.id; optRight.textContent = t.title;
+        const optRight = document.createElement('option'); optRight.value = t.id; optRight.textContent = `${t.title}${lockSuffix}`;
         rightSelect.appendChild(optRight);
       });
       if (activeTabId && leftSelect.querySelector(`option[value="${activeTabId}"]`)) leftSelect.value = activeTabId;
@@ -3871,6 +4205,20 @@
     }
 
     function renderMediaIntoPane(tab, slot, iframe, video, imageEl, placeholder) {
+      const ch = currentChapterIndex !== null ? chapters[currentChapterIndex] : null;
+      const gateEval = evaluateTabGateState(ch, tab);
+      if (gateEval.isLocked) {
+        hideYouTubeInSlot(slot);
+        if (video) { video.classList.add('hidden'); video.pause(); }
+        if (imageEl) { imageEl.classList.add('hidden'); imageEl.src = ''; }
+        if (iframe) { iframe.classList.add('hidden'); iframe.src = ''; }
+        if (placeholder) {
+          placeholder.classList.remove('hidden');
+          placeholder.innerHTML = `<p class="font-bold text-amber-300 mb-1">Locked — Complete Worksheet First</p><p class="text-[11px] text-zinc-400">Switch to Single View to unlock after completing the worksheet.</p>`;
+        }
+        return;
+      }
+
       if (tab && tab.url && tab.url.trim() !== '') {
         const rawUrl = tab.url.trim(), ytId = extractYouTubeVideoId(rawUrl);
         placeholder?.classList.add('hidden');
@@ -3900,14 +4248,18 @@
         if (video) { video.classList.add('hidden'); video.pause(); }
         if (imageEl) { imageEl.classList.add('hidden'); imageEl.src = ''; }
         if (iframe) { iframe.classList.add('hidden'); iframe.src = ''; }
-        placeholder?.classList.remove('hidden');
+        if (placeholder) {
+          placeholder.classList.remove('hidden');
+          placeholder.innerHTML = `<p class="font-medium">No Resource Configured for This Tab</p>`;
+        }
       }
     }
 
     function switchSplitLeftTab(tabId) {
       if (currentChapterIndex === null) return;
       const tab = chapters[currentChapterIndex].tabs.find(t => t.id === tabId), openBtn = document.getElementById('splitLeftOpenBtn');
-      if (openBtn) openBtn.href = (tab && tab.url && tab.url.trim() !== '') ? tab.url.trim() : '#';
+      const gateEval = evaluateTabGateState(chapters[currentChapterIndex], tab);
+      if (openBtn) openBtn.href = (!gateEval.isLocked && tab && tab.url && tab.url.trim() !== '') ? tab.url.trim() : '#';
       renderMediaIntoPane(tab, 'splitLeft', document.getElementById('splitLeftIframe'), document.getElementById('splitLeftVideo'), document.getElementById('splitLeftImage'), document.getElementById('splitLeftPlaceholder'));
     }
 
@@ -4107,6 +4459,7 @@
     }
 
     function jumpVideoTo(seconds) {
+      if (currentGateEvaluation && currentGateEvaluation.isLocked) return;
       const video = document.getElementById('activeMediaVideo');
       if (video && !video.classList.contains('hidden')) { video.currentTime = seconds; video.play(); showToast(`Jumped to ${formatTimestampDisplay(seconds)}`); return; }
       if (ytCurrentVideoIds.main) {
@@ -4126,8 +4479,14 @@
     function renderVideoTimestamps() {
       const container = document.getElementById('timestampsContainer'), bar = document.getElementById('videoTimestampsBar');
       if (!container || !bar || currentChapterIndex === null) return;
-      const activeTab = chapters[currentChapterIndex].tabs?.find(t => t.id === activeTabId), isYouTube = activeTab && extractYouTubeVideoId(activeTab.url);
-      if (!activeTab || (activeTab.type !== 'video' && !isYouTube) || !activeTab.timestamps || activeTab.timestamps.length === 0) { bar.classList.add('hidden'); container.innerHTML = ''; return; }
+      const ch = chapters[currentChapterIndex];
+      const activeTab = ch.tabs?.find(t => t.id === activeTabId), isYouTube = activeTab && extractYouTubeVideoId(activeTab.url);
+      const gateEval = evaluateTabGateState(ch, activeTab);
+      if (gateEval.isLocked || !activeTab || (activeTab.type !== 'video' && !isYouTube) || !activeTab.timestamps || activeTab.timestamps.length === 0) {
+        bar.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
       bar.classList.remove('hidden'); container.innerHTML = '';
       activeTab.timestamps.forEach(stamp => {
         const chip = document.createElement('button');
@@ -4142,8 +4501,10 @@
     function updateWorksheetToolbar(tab) {
       const toolbar = document.getElementById('worksheetActionToolbar'), title = document.getElementById('worksheetToolbarTitle'), downloadBtn = document.getElementById('worksheetDownloadBtn'), printBtn = document.getElementById('worksheetOpenPrintBtn');
       if (!toolbar || !downloadBtn || !printBtn) return;
+      const ch = currentChapterIndex !== null ? chapters[currentChapterIndex] : null;
+      const gateEval = evaluateTabGateState(ch, tab);
       const isYouTube = tab && extractYouTubeVideoId(tab.url);
-      if (tab && tab.type === 'document' && !isYouTube && tab.url && tab.url.trim() !== '') {
+      if (!gateEval.isLocked && tab && tab.type === 'document' && !isYouTube && tab.url && tab.url.trim() !== '') {
         const fileUrl = tab.url.trim();
         toolbar.classList.remove('hidden'); toolbar.classList.add('flex');
         if (title) { title.innerHTML = ''; title.textContent = `${tab.title} Ready`; }
@@ -4218,6 +4579,11 @@
             const localTabs = getStudentCompletedTabs();
             const merged = Array.from(new Set([...localTabs, ...cloudData.completedTabs]));
             localStorage.setItem(`progress_${student.code}`, JSON.stringify(merged));
+          }
+          if (cloudData.sequenceUnlocks && typeof cloudData.sequenceUnlocks === 'object') {
+            const localUnlocks = getStudentSequenceUnlocks();
+            const mergedUnlocks = { ...cloudData.sequenceUnlocks, ...localUnlocks };
+            localStorage.setItem(`sequence_unlocks_${student.code}`, JSON.stringify(mergedUnlocks));
           }
           if (cloudData.confidenceMap && typeof cloudData.confidenceMap === 'object') {
             const localConf = getStudentConfidenceMap();
@@ -4367,106 +4733,89 @@
 
     const CHECKLIST_CHAPTERS = [
       { id: '01', title: 'Quadratic Functions', overview: '', pitfalls: '', tabs: [
-        { id: 'ch01_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 45, label: 'Vertex Form & Completing Square' }, { time: 180, label: 'Discriminant Conditions' }] },
-        { id: 'ch01_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch01_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Q1 to Q3 Solutions' }] },
-        { id: 'ch01_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch01_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch01_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Vertex Form & Completing Square' }, { time: 180, label: 'Discriminant Conditions' }] },
+        { id: 'ch01_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '02', title: 'Equations and Inequalities', overview: '', pitfalls: '', tabs: [
-        { id: 'ch02_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 30, label: 'Sign Diagram Technique' }] },
-        { id: 'ch02_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch02_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Worksheet Solutions' }] },
-        { id: 'ch02_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch02_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch02_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 30, label: 'Sign Diagram Technique' }] },
+        { id: 'ch02_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '03', title: 'Surds', overview: '', pitfalls: '', tabs: [
-        { id: 'ch03_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 40, label: 'Surd Simplification' }] },
-        { id: 'ch03_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch03_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Rationalisation Walkthrough' }] },
-        { id: 'ch03_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch03_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch03_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 40, label: 'Surd Simplification' }] },
+        { id: 'ch03_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '04', title: 'Polynomials, Cubic Equations and Partial Fractions', overview: '', pitfalls: '', tabs: [
-        { id: 'ch04_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 60, label: 'Remainder & Factor Theorems' }] },
-        { id: 'ch04_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch04_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 55, label: 'Partial Fractions Steps' }] },
-        { id: 'ch04_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch04_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch04_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Remainder & Factor Theorems' }] },
+        { id: 'ch04_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '05', title: 'Binomial Theorem', overview: '', pitfalls: '', tabs: [
-        { id: 'ch05_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 50, label: 'General Term T_(r+1)' }] },
-        { id: 'ch05_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch05_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 40, label: 'Unknown Constants Setup' }] },
-        { id: 'ch05_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch05_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch05_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'General Term T_(r+1)' }] },
+        { id: 'ch05_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '06', title: 'Exponential and Logarithmic Functions', overview: '', pitfalls: '', tabs: [
-        { id: 'ch06_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 50, label: 'Change of Base' }] },
-        { id: 'ch06_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch06_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Log Equations Traps' }] },
-        { id: 'ch06_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch06_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch06_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Change of Base' }] },
+        { id: 'ch06_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '07', title: 'Coordinate Geometry', overview: '', pitfalls: '', tabs: [
-        { id: 'ch07_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 60, label: 'Perpendicular Bisectors' }] },
-        { id: 'ch07_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch07_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Circle Tangents' }] },
-        { id: 'ch07_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch07_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch07_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Perpendicular Bisectors' }] },
+        { id: 'ch07_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '08', title: 'Linear Law', overview: '', pitfalls: '', tabs: [
-        { id: 'ch08_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 45, label: 'Y = mX + c Conversion' }] },
-        { id: 'ch08_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch08_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 40, label: 'Finding Constants' }] },
-        { id: 'ch08_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch08_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch08_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Y = mX + c Conversion' }] },
+        { id: 'ch08_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '09', title: 'Trigonometric Functions and Graphs', overview: '', pitfalls: '', tabs: [
-        { id: 'ch09_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 60, label: 'Period & Amplitude' }] },
-        { id: 'ch09_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch09_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 55, label: 'Graphical Intersections' }] },
-        { id: 'ch09_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch09_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch09_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Period & Amplitude' }] },
+        { id: 'ch09_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '10', title: 'Trigonometric Equations and Identities', overview: '', pitfalls: '', tabs: [
-        { id: 'ch10_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 70, label: 'R-Formula Derivations' }] },
-        { id: 'ch10_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch10_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 65, label: 'Proving Identities' }] },
-        { id: 'ch10_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch10_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch10_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 70, label: 'R-Formula Derivations' }] },
+        { id: 'ch10_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '11', title: 'Gradients, Derivatives and Differentiation Techniques', overview: '', pitfalls: '', tabs: [
-        { id: 'ch11_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 45, label: 'Product & Quotient Rules' }] },
-        { id: 'ch11_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch11_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 40, label: 'Quotient Rule Simplification' }] },
-        { id: 'ch11_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch11_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch11_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Product & Quotient Rules' }] },
+        { id: 'ch11_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '12', title: 'Application of Differentiation', overview: '', pitfalls: '', tabs: [
-        { id: 'ch12_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 60, label: 'Connected Rates of Change' }] },
-        { id: 'ch12_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch12_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Optimization Questions' }] },
-        { id: 'ch12_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch12_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch12_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Connected Rates of Change' }] },
+        { id: 'ch12_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '13', title: 'Differentiation of Trigonometric, Exponential and Logarithmic Functions', overview: '', pitfalls: '', tabs: [
-        { id: 'ch13_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 50, label: 'Derivatives of ln(f(x)) and e^(f(x))' }] },
-        { id: 'ch13_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch13_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Stationary Points of Exponentials' }] },
-        { id: 'ch13_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch13_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch13_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Derivatives of ln(f(x)) and e^(f(x))' }] },
+        { id: 'ch13_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '14', title: 'Integration', overview: '', pitfalls: '', tabs: [
-        { id: 'ch14_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 55, label: 'Integration Rules & +c' }] },
-        { id: 'ch14_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch14_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Trig Substitutions' }] },
-        { id: 'ch14_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch14_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch14_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 55, label: 'Integration Rules & +c' }] },
+        { id: 'ch14_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '15', title: 'Applications of Integration', overview: '', pitfalls: '', tabs: [
-        { id: 'ch15_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 60, label: 'Area Under Curve (dx vs dy)' }] },
-        { id: 'ch15_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch15_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 55, label: 'Area Between Curve & Line' }] },
-        { id: 'ch15_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch15_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch15_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Area Under Curve (dx vs dy)' }] },
+        { id: 'ch15_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '16', title: 'Kinematics', overview: '', pitfalls: '', tabs: [
-        { id: 'ch16_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 50, label: 'Displacement, Velocity & Acceleration' }] },
-        { id: 'ch16_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch16_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Total Distance Reversals' }] },
-        { id: 'ch16_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch16_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch16_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Displacement, Velocity & Acceleration' }] },
+        { id: 'ch16_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '17', title: 'Proofs in Plane Geometry', overview: '', pitfalls: '', tabs: [
-        { id: 'ch17_t1', title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [{ time: 60, label: 'Circle Theorems & Cyclic Quads' }] },
-        { id: 'ch17_t2', title: '2. Practice Worksheet', type: 'document', url: '' },
-        { id: 'ch17_t3', title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Formal Proof Writing Layout' }] },
-        { id: 'ch17_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
+        { id: 'ch17_t2', title: '1. Practice Worksheet', type: 'document', url: '' },
+        { id: 'ch17_t1', title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Circle Theorems & Cyclic Quads' }] },
+        { id: 'ch17_t4', title: '3. Handwritten Solutions', type: 'document', url: '' }
       ]}
     ];
 
@@ -4546,7 +4895,8 @@
         document.getElementById('sidebar')?.classList.add('collapsed');
       }
       document.getElementById('expandMediaBtn')?.classList.remove('hidden');
-      activeTabId = (ch.tabs && ch.tabs.length > 0) ? ch.tabs[0].id : null;
+      const ctx = getChapterSequenceContext(ch);
+      activeTabId = ctx.worksheetTab ? ctx.worksheetTab.id : ((ch.tabs && ch.tabs.length > 0) ? ch.tabs[0].id : null);
       recordLastLesson(index, activeTabId);
       document.getElementById('homeViewContainer')?.classList.add('hidden');
       const chapterView = document.getElementById('chapterViewContainer');
@@ -4602,14 +4952,20 @@
       if (!ch.tabs || ch.tabs.length === 0) return;
       ch.tabs.forEach(tab => {
         const isActive = activeTabId === tab.id, isDone = isTabCompleted(tab.id), btn = document.createElement('button');
+        const gateEval = evaluateTabGateState(ch, tab);
         btn.type = 'button'; btn.setAttribute('data-tab-id', tab.id);
         btn.onclick = () => { if (!isEditingText) switchTab(tab.id); };
         btn.className = `tab-btn px-3.5 py-2 border-b-2 text-xs transition flex items-center gap-1.5 cursor-pointer ${
           isActive
             ? 'border-emerald-600 text-emerald-700 dark:border-emerald-400 dark:text-emerald-300 font-bold'
-            : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white font-medium'
+            : (gateEval.isLocked
+                ? 'border-transparent text-slate-400 hover:text-slate-600 dark:text-zinc-500 font-medium'
+                : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white font-medium')
         }`;
-        btn.innerHTML = `<span data-tab-field="title">${tab.title}</span>${isDone ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>' : ''}`;
+        const statusIcon = isDone
+          ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>'
+          : (gateEval.isLocked ? '<span class="text-[10px] opacity-75">🔒</span>' : '');
+        btn.innerHTML = `<span data-tab-field="title">${tab.title}</span>${statusIcon}`;
         tabsBar.appendChild(btn);
       });
       scheduleTextScan();
@@ -4631,10 +4987,11 @@
       if (!tab) return;
       const iframe = document.getElementById('activeMediaIframe'), videoPlayer = document.getElementById('activeMediaVideo'), imageViewer = document.getElementById('activeMediaImage'), placeholder = document.getElementById('mediaPlaceholder'), statusLabel = document.getElementById('mediaStatusLabel'), speedControls = document.getElementById('videoSpeedControls');
       const ytId = tab.url ? extractYouTubeVideoId(tab.url) : null;
-      const isAnyVideo = Boolean(tab.url && tab.url.trim() !== '' && (ytId || (tab.type === 'video' && isDirectVideoFile(tab.url))));
+      const gateEval = evaluateTabGateState(ch, tab);
+      const isAnyVideo = Boolean(!gateEval.isLocked && tab.url && tab.url.trim() !== '' && (ytId || (tab.type === 'video' && isDirectVideoFile(tab.url))));
       updateFloatVideoButtonVisibility(isAnyVideo);
 
-      if (tab.type === 'video' || ytId) { speedControls?.classList.remove('hidden'); speedControls?.classList.add('flex'); }
+      if ((tab.type === 'video' || ytId) && !gateEval.isLocked) { speedControls?.classList.remove('hidden'); speedControls?.classList.add('flex'); }
       else { speedControls?.classList.add('hidden'); speedControls?.classList.remove('flex'); }
 
       const quickBtn = document.getElementById('quickWorksheetDownloadBtn');
@@ -4650,7 +5007,9 @@
 
       if (tab.url && tab.url.trim() !== '') {
         const rawUrl = tab.url.trim();
-        statusLabel.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span> ${tab.title}`;
+        statusLabel.innerHTML = gateEval.isLocked
+          ? `<span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span> ${tab.title} (Locked)`
+          : `<span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span> ${tab.title}`;
         placeholder.classList.add('hidden');
         if (ytId) { iframe.classList.add('hidden'); iframe.src = ''; videoPlayer.classList.add('hidden'); videoPlayer.pause(); imageViewer.classList.add('hidden'); imageViewer.src = ''; showYouTubeInSlot('main', ytId); }
         else if (tab.type === 'video' && isDirectVideoFile(rawUrl)) { hideYouTubeInSlot('main'); iframe.classList.add('hidden'); iframe.src = ''; imageViewer.classList.add('hidden'); imageViewer.src = ''; videoPlayer.classList.remove('hidden'); videoPlayer.src = rawUrl; videoPlayer.playbackRate = currentPlaybackSpeed; videoPlayer.load(); }
@@ -4660,7 +5019,11 @@
         hideYouTubeInSlot('main'); videoPlayer.classList.add('hidden'); videoPlayer.pause(); imageViewer.classList.add('hidden'); imageViewer.src = ''; iframe.classList.add('hidden'); iframe.src = ''; placeholder.classList.remove('hidden');
         statusLabel.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span> ${tab.title} (Not Uploaded)`;
       }
-      renderVideoTimestamps(); updateWorksheetToolbar(tab); scheduleTextScan();
+
+      applySequentialGateUI(ch, tab);
+      renderVideoTimestamps();
+      updateWorksheetToolbar(tab);
+      scheduleTextScan();
     }
 
     function toggleSidebar() {
@@ -4712,6 +5075,10 @@
       renderTeacherCommandCenter();
       renderMessagesDrawer();
       updateUnreadMessagesIndicator();
+      if (currentChapterIndex !== null) {
+        renderChapterTabsBar();
+        loadActiveMedia();
+      }
       showToast('Teacher Studio unlocked.');
     }
 
@@ -4735,6 +5102,10 @@
       document.getElementById('teacherActiveIndicator')?.classList.add('hidden');
       renderTeacherCommandCenter();
       renderMessagesDrawer();
+      if (currentChapterIndex !== null) {
+        renderChapterTabsBar();
+        loadActiveMedia();
+      }
       showToast('Teacher Studio locked.');
     }
 
@@ -4777,10 +5148,9 @@
       chapters.push({
         id: nextNum, title: chapterName.trim(), overview: '', pitfalls: '',
         tabs: [
-          { id: `ch${nextNum}_t1`, title: '1. Lesson Tutorial', type: 'video', url: '', timestamps: [] },
-          { id: `ch${nextNum}_t2`, title: '2. Practice Worksheet', type: 'document', url: '' },
-          { id: `ch${nextNum}_t3`, title: '3. Worksheet Walkthrough', type: 'video', url: '', timestamps: [] },
-          { id: `ch${nextNum}_t4`, title: '4. Handwritten Solutions', type: 'document', url: '' }
+          { id: `ch${nextNum}_t2`, title: '1. Practice Worksheet', type: 'document', url: '' },
+          { id: `ch${nextNum}_t1`, title: '2. Teaching Video Walkthrough', type: 'video', url: '', timestamps: [] },
+          { id: `ch${nextNum}_t4`, title: '3. Handwritten Solutions', type: 'document', url: '' }
         ]
       });
       saveChaptersToStorage(); renderChapterNav(); selectChapter(chapters.length - 1);
