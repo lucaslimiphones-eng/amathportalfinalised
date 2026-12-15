@@ -63,9 +63,9 @@
     }
 
     #sidebar {
-      width: 272px;
-      min-width: 272px;
-      max-width: 272px;
+      width: 280px;
+      min-width: 280px;
+      max-width: 280px;
       transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.25s cubic-bezier(0.4, 0, 0.2, 1), max-width 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
       overflow: hidden;
     }
@@ -85,7 +85,7 @@
         top: 3.5rem;
         bottom: 0;
         z-index: 35;
-        box-shadow: 12px 0 32px rgba(0, 0, 0, 0.18);
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.22);
       }
     }
 
@@ -144,11 +144,11 @@
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.65); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
   </style>
 </head>
-<body class="bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 min-h-screen flex flex-col antialiased transition-colors duration-200 select-none">
+<body class="bg-[#FAFAFA] dark:bg-[#09090B] text-slate-900 dark:text-zinc-100 min-h-screen flex flex-col antialiased transition-colors duration-200 select-none">
 
   <!-- UNIVERSAL TEXT EDIT MODE BAR -->
   <div id="universalEditBanner" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-50 bg-amber-400 text-zinc-950 border-b border-amber-500 px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
@@ -192,12 +192,12 @@
   </div>
 
   <!-- 8-DIGIT STUDENT & TEACHER LOGIN GATE -->
-  <div id="authGateOverlay" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl w-full max-w-sm p-8 shadow-2xl text-center flex flex-col">
+  <div id="authGateOverlay" class="fixed inset-0 z-50 bg-zinc-950/90 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-3xl w-full max-w-sm p-8 shadow-2xl text-center flex flex-col">
       <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-5">
         <svg id="gateIconBadge" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
       </div>
-      <span class="text-[10px] font-mono-code uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 font-bold mb-1">ExcelMathWithLucas</span>
+      <span class="text-[10px] font-mono-code uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400 font-bold mb-1">ExcelMathWithLucas</span>
       <h2 id="gateTitleText" class="text-xl font-extrabold tracking-tight mb-1.5 text-slate-900 dark:text-white">Student Study Studio</h2>
       <p id="gateSubtitleText" class="text-xs text-slate-500 dark:text-zinc-400 mb-6 leading-relaxed">Enter your personal 8-digit access code to enter your O-Level Additional Mathematics workspace.</p>
 
@@ -207,7 +207,7 @@
           <input type="password" id="studentPasscodeInput" maxlength="8" placeholder="••••••••" autocomplete="off" onkeydown="if(event.key === 'Enter') verifyStudentPin()"
             class="w-full border border-slate-300 dark:border-zinc-700 rounded-xl p-3 text-center text-lg font-mono-code tracking-[0.35em] font-bold bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-zinc-900 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 focus:outline-none transition" />
         </div>
-        <button type="button" onclick="verifyStudentPin()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider shadow-xs cursor-pointer transition">Enter Workspace →</button>
+        <button type="button" onclick="verifyStudentPin()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider shadow-sm cursor-pointer transition">Enter Workspace →</button>
       </div>
 
       <div id="gateTeacherForm" class="hidden space-y-4 text-left">
@@ -216,7 +216,7 @@
           <input type="password" id="gateTeacherPasscodeInput" maxlength="12" placeholder="••••••••" autocomplete="off" onkeydown="if(event.key === 'Enter') verifyGateTeacherPin()"
             class="w-full border border-amber-300 dark:border-amber-700 rounded-xl p-3 text-center text-lg font-mono-code tracking-[0.35em] font-bold bg-amber-50/40 dark:bg-zinc-950 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-zinc-900 focus:ring-2 focus:ring-amber-500 focus:outline-none transition" />
         </div>
-        <button type="button" onclick="verifyGateTeacherPin()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-amber-500 hover:bg-slate-800 text-white dark:text-zinc-950 text-xs font-bold uppercase tracking-wider shadow-xs cursor-pointer transition">Enter Teacher Studio →</button>
+        <button type="button" onclick="verifyGateTeacherPin()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-amber-500 hover:bg-slate-800 text-white dark:text-zinc-950 text-xs font-bold uppercase tracking-wider shadow-sm cursor-pointer transition">Enter Teacher Studio →</button>
       </div>
 
       <div id="authErrorBox" class="hidden w-full rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 p-3 mt-4 text-left">
@@ -374,88 +374,88 @@
     </div>
   </div>
 
-  <!-- CLEAN TOP NAVIGATION BAR -->
-  <header id="mainHeader" class="h-14 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-slate-200/90 dark:border-zinc-800 flex items-center justify-between px-3 sm:px-5 sticky top-0 z-30 shrink-0 gap-3">
-    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+  <!-- REDESIGNED SLEEK TOP NAVIGATION HEADER -->
+  <header id="mainHeader" class="h-14 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-between px-3 sm:px-6 sticky top-0 z-30 shrink-0 gap-3">
+    <div class="flex items-center gap-3 min-w-0 flex-1">
       <button type="button" id="toggleSidebarBtn" onclick="toggleSidebar()" title="Toggle Syllabus Rail"
-        class="p-2 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer transition">
+        class="p-2 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
         <span id="sidebarBtnText" class="hidden sm:inline">Syllabus</span>
       </button>
 
-      <div class="flex items-center gap-2 min-w-0 cursor-pointer select-none" onclick="if(!isEditingText) selectHomeView()" title="Return to Overview">
-        <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMath Logo" class="w-7 h-7 rounded-full border border-slate-300 dark:border-zinc-700 object-cover shrink-0" onerror="this.style.display='none'" />
-        <span class="font-extrabold text-xs sm:text-sm tracking-tight text-slate-900 dark:text-white shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0 cursor-pointer select-none" onclick="if(!isEditingText) selectHomeView()" title="Return to Overview">
+        <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMath Logo" class="w-7 h-7 rounded-lg border border-slate-200 dark:border-zinc-700 object-cover shrink-0" onerror="this.style.display='none'" />
+        <span class="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white shrink-0">
           ExcelMath<span class="text-emerald-600 dark:text-emerald-400">WithLucas</span>
         </span>
         <span class="hidden xl:inline text-slate-300 dark:text-zinc-700">/</span>
-        <span id="pinnedChapterBadge" class="hidden xl:inline text-[10px] font-mono-code font-bold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 px-2 py-0.5 rounded shrink-0">HOME</span>
+        <span id="pinnedChapterBadge" class="hidden xl:inline text-[10px] font-mono-code font-bold bg-slate-100 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 px-2 py-0.5 rounded-md shrink-0">HOME</span>
         <span id="pinnedChapterTitle" class="hidden 2xl:inline text-xs font-medium text-slate-500 dark:text-zinc-400 truncate max-w-[180px]">Overview</span>
       </div>
     </div>
 
-    <!-- Center: Workspace Tool Dock -->
-    <div class="hidden md:flex items-center bg-slate-100/90 dark:bg-zinc-950 p-1 rounded-xl border border-slate-200/80 dark:border-zinc-800 gap-0.5 shrink-0">
+    <!-- Center: Segmented Workspace Tool Dock -->
+    <div class="hidden md:flex items-center bg-slate-100/80 dark:bg-zinc-900 p-1 rounded-xl border border-slate-200/70 dark:border-zinc-800 gap-0.5 shrink-0">
       <button type="button" onclick="if(!isEditingText) selectHomeView()"
-        class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
-        <span>Overview</span>
+        class="px-3.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
+        Overview
       </button>
       <button type="button" id="scratchpadToggleBtn" onclick="toggleScratchpadDrawer()" title="Open Whiteboard Working Canvas"
-        class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
-        <span>Whiteboard</span>
+        class="px-3.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
+        Whiteboard
       </button>
       <button type="button" id="graphToggleBtn" onclick="toggleGraphDrawer()" title="Interactive Graphing Calculator (Desmos)"
-        class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
-        <span>Graph</span>
+        class="px-3.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
+        Graph
       </button>
       <button type="button" id="formulaToggleBtn" onclick="toggleFormulaDrawer()" title="Official SEAB Formula Sheet"
-        class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
-        <span>Formulas</span>
+        class="px-3.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
+        Formulas
       </button>
     </div>
 
-    <!-- Right: Focus, Chat, Submit Work & Settings -->
+    <!-- Right: Streak, Focus, Chat, Submit Work & Settings -->
     <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
       <button type="button" id="headerOnlineStudentsBadge" data-no-text-edit="true" onclick="selectHomeView()" title="View Live Student Presence & Help Pings"
-        class="hidden items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold cursor-pointer transition">
+        class="hidden items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2.5 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold cursor-pointer transition">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
         <span id="headerOnlineStudentsText">0 ONLINE</span>
       </button>
 
-      <div id="streakBadge" title="Daily Study Streak" class="hidden sm:flex items-center gap-1.5 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-mono-code font-bold">
+      <div id="streakBadge" title="Daily Study Streak" class="hidden sm:flex items-center gap-1.5 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 px-2.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 text-xs font-mono-code font-bold">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
         <span id="streakCountText">1 DAY</span>
       </div>
 
       <button type="button" id="focusLockdownBtn" onclick="openFocusSetupModal()" title="Start Deep Focus Sprint"
-        class="flex items-center gap-1.5 bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 dark:hover:bg-zinc-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition">
+        class="flex items-center gap-1.5 bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 dark:hover:bg-zinc-700 text-white px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition">
         <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 6v6l4 2"/></svg>
         <span class="hidden lg:inline">Focus</span>
       </button>
 
       <button type="button" id="messagesToggleBtn" data-no-text-edit="true" onclick="toggleMessagesDrawer()" title="In-App Private Chat with Lucas"
-        class="relative flex items-center gap-1.5 bg-white dark:bg-zinc-950 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-semibold cursor-pointer transition">
-        <svg class="w-3.5 h-3.5 text-slate-600 dark:text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+        class="relative flex items-center gap-1.5 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 px-2.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 text-xs font-semibold cursor-pointer transition">
+        <svg class="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
         <span class="hidden sm:inline">Chat</span>
         <span id="unreadMessagesBadge" class="hidden w-2 h-2 rounded-full bg-red-600"></span>
       </button>
 
       <a id="topNavWhatsAppBtn" href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20work%20to%20be%20marked%20and%20have%20some%20questions." target="_blank"
         title="Text Lucas on WhatsApp (81980012) to ask questions and submit all work to be marked"
-        class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer">
+        class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-xs transition cursor-pointer">
         <span>Submit Work</span>
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
 
       <div class="relative" data-no-text-edit="true">
         <button type="button" id="headerMenuToggleBtn" onclick="toggleHeaderMenu(event)" title="Preferences & Teacher Access"
-          class="p-2 bg-white dark:bg-zinc-950 text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-medium cursor-pointer transition flex items-center gap-1">
+          class="p-2 bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 rounded-xl border border-slate-200/90 dark:border-zinc-800 text-xs font-medium cursor-pointer transition flex items-center gap-1">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
           <span id="teacherActiveIndicator" class="hidden w-2 h-2 rounded-full bg-emerald-500"></span>
         </button>
 
-        <div id="headerMenuDropdown" class="hidden absolute right-0 top-full mt-2 w-56 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl shadow-xl p-1.5 z-50 flex flex-col gap-0.5 text-xs">
-          <div id="studentChip" class="hidden items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 mb-1">
+        <div id="headerMenuDropdown" class="hidden absolute right-0 top-full mt-2 w-56 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl p-1.5 z-50 flex flex-col gap-0.5 text-xs">
+          <div id="studentChip" class="hidden items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 mb-1">
             <div class="flex items-center gap-2 min-w-0">
               <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
               <span id="studentChipName" class="font-bold text-xs truncate text-slate-900 dark:text-white">STUDENT</span>
@@ -469,35 +469,35 @@
             <button type="button" onclick="closeHeaderMenu(); toggleFormulaDrawer();" class="p-2 rounded-lg bg-slate-100 dark:bg-zinc-800 font-semibold text-center">Sheet</button>
           </div>
 
-          <button type="button" id="topNavInstallBtn" onclick="closeHeaderMenu(); triggerUniversalInstall();" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-left font-medium text-slate-800 dark:text-zinc-200 cursor-pointer">
+          <button type="button" id="topNavInstallBtn" onclick="closeHeaderMenu(); triggerUniversalInstall();" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-left font-medium text-slate-800 dark:text-zinc-200 cursor-pointer">
             <span id="topNavInstallText">Install Web App</span>
             <span class="text-[10px] font-mono-code font-bold text-emerald-600 dark:text-emerald-400">PWA</span>
           </button>
 
-          <button type="button" id="darkModeToggleBtn" onclick="toggleDarkMode(); closeHeaderMenu();" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-left font-medium text-slate-800 dark:text-zinc-200 cursor-pointer">
+          <button type="button" id="darkModeToggleBtn" onclick="toggleDarkMode(); closeHeaderMenu();" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-left font-medium text-slate-800 dark:text-zinc-200 cursor-pointer">
             <span class="flex items-center gap-1.5"><span id="darkModeIcon">🌙</span><span>Theme</span></span>
             <span id="darkModeText" class="text-[10px] font-mono-code font-bold text-slate-500">NIGHT</span>
           </button>
 
-          <button type="button" id="expandMediaBtn" onclick="toggleMediaFullscreen(); closeHeaderMenu();" class="hidden w-full items-center gap-2 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 font-medium cursor-pointer">
+          <button type="button" id="expandMediaBtn" onclick="toggleMediaFullscreen(); closeHeaderMenu();" class="hidden w-full items-center gap-2 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 font-medium cursor-pointer">
             <span>Fullscreen Media</span>
           </button>
 
           <div class="border-t border-slate-100 dark:border-zinc-800 my-1"></div>
           <div class="px-2 py-0.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Instructor</div>
 
-          <button type="button" id="teacherAuthBtn" onclick="closeHeaderMenu(); handleTeacherAuthClick();" class="w-full text-left p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 font-bold text-slate-800 dark:text-zinc-200 cursor-pointer">TEACHER LOGIN</button>
+          <button type="button" id="teacherAuthBtn" onclick="closeHeaderMenu(); handleTeacherAuthClick();" class="w-full text-left p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 font-bold text-slate-800 dark:text-zinc-200 cursor-pointer">TEACHER LOGIN</button>
 
-          <button type="button" id="editTextToggle" onclick="toggleEditTextMode(); closeHeaderMenu();" class="hidden w-full items-center justify-between p-2 rounded-lg bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 font-bold text-amber-900 dark:text-amber-200 cursor-pointer">
+          <button type="button" id="editTextToggle" onclick="toggleEditTextMode(); closeHeaderMenu();" class="hidden w-full items-center justify-between p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 font-bold text-amber-900 dark:text-amber-200 cursor-pointer">
             <span>Edit Every Text</span>
             <span id="editTextStatus" class="text-red-600 font-bold">OFF</span>
           </button>
 
-          <button type="button" id="resetTextHeaderBtn" onclick="resetAllTextOverrides(); closeHeaderMenu();" class="hidden w-full items-center gap-2 p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/50 font-medium text-red-600 dark:text-red-400 cursor-pointer">
+          <button type="button" id="resetTextHeaderBtn" onclick="resetAllTextOverrides(); closeHeaderMenu();" class="hidden w-full items-center gap-2 p-2 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/50 font-medium text-red-600 dark:text-red-400 cursor-pointer">
             <span>Reset All Custom Text</span>
           </button>
 
-          <button type="button" id="teacherExportBtn" onclick="exportPortalConfiguration(); closeHeaderMenu();" class="hidden w-full items-center gap-2 p-2 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-950/50 font-medium text-emerald-700 dark:text-emerald-300 cursor-pointer">
+          <button type="button" id="teacherExportBtn" onclick="exportPortalConfiguration(); closeHeaderMenu();" class="hidden w-full items-center gap-2 p-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/50 font-medium text-emerald-700 dark:text-emerald-300 cursor-pointer">
             <span>Export Portal JSON</span>
           </button>
         </div>
@@ -507,43 +507,43 @@
 
   <!-- BODY WORKSPACE -->
   <div class="flex-1 flex relative min-w-0">
-    <!-- CLEAN SYLLABUS NAVIGATION SIDEBAR -->
-    <aside id="sidebar" class="bg-white dark:bg-zinc-900 border-r border-slate-200/90 dark:border-zinc-800 flex flex-col shrink-0 z-20 sticky top-14 h-[calc(100vh-3.5rem)]">
-      <div class="p-3 space-y-2 border-b border-slate-100 dark:border-zinc-800 shrink-0">
+    <!-- REDESIGNED SYLLABUS NAVIGATION RAIL -->
+    <aside id="sidebar" class="bg-white dark:bg-zinc-900/95 border-r border-slate-200/80 dark:border-zinc-800/80 flex flex-col shrink-0 z-20 sticky top-14 h-[calc(100vh-3.5rem)]">
+      <div class="p-3.5 space-y-2.5 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
         <button type="button" id="sidebarHomeBtn" onclick="if(!isEditingText) selectHomeView()"
-          class="w-full text-left px-3 py-2 rounded-lg flex items-center justify-between text-xs font-bold bg-slate-900 text-white dark:bg-emerald-600 dark:text-white transition cursor-pointer">
+          class="w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-bold bg-slate-900 text-white dark:bg-emerald-600 dark:text-white transition cursor-pointer shadow-2xs">
           <span>Dashboard Overview</span>
           <span>→</span>
         </button>
 
         <div class="relative">
-          <input type="text" id="chapterSearchInput" oninput="filterChapters(this.value)" placeholder="Search 17 chapters..."
-            class="w-full bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-white px-3 py-1.5 text-xs rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-600 transition" />
+          <input type="text" id="chapterSearchInput" oninput="filterChapters(this.value)" placeholder="Filter 17 syllabus topics..."
+            class="w-full bg-slate-50 dark:bg-zinc-950 border border-slate-200/90 dark:border-zinc-800 text-slate-900 dark:text-white px-3 py-2 text-xs rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600 transition" />
         </div>
       </div>
 
       <div id="teacherAddChapterBar" data-no-text-edit="true" class="p-2.5 border-b border-slate-100 dark:border-zinc-800 bg-emerald-50/70 dark:bg-emerald-950/40 hidden shrink-0">
-        <button type="button" onclick="addNewChapter()" class="w-full py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer flex items-center justify-center gap-1.5 transition">
+        <button type="button" onclick="addNewChapter()" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer flex items-center justify-center gap-1.5 transition">
           <span>+ Add New Chapter</span>
         </button>
       </div>
 
-      <nav id="chapterList" class="flex-1 overflow-y-auto p-2 space-y-0.5"></nav>
+      <nav id="chapterList" class="flex-1 overflow-y-auto p-2.5 space-y-1"></nav>
 
-      <div class="p-3 border-t border-slate-100 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 shrink-0 flex justify-between items-center text-[10px] font-mono-code text-slate-400">
+      <div class="p-3.5 border-t border-slate-100 dark:border-zinc-800/80 bg-slate-50/60 dark:bg-zinc-950/60 shrink-0 flex justify-between items-center text-[10px] font-mono-code text-slate-400">
         <span>SEAB 4049 A-MATH</span>
         <span class="text-slate-600 dark:text-zinc-300 font-bold" id="activeChapterCount">17 TOPICS</span>
       </div>
     </aside>
 
     <!-- MAIN CONTENT VIEWPORT -->
-    <main id="mainContainer" class="flex-1 bg-slate-50 dark:bg-zinc-950 flex flex-col min-w-0 overflow-y-auto">
+    <main id="mainContainer" class="flex-1 bg-[#FAFAFA] dark:bg-[#09090B] flex flex-col min-w-0 overflow-y-auto">
 
-      <!-- ================= VIEW 1: CLEAN EXECUTIVE STUDIO DASHBOARD ================= -->
-      <section id="homeViewContainer" class="w-full max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-6 pb-32">
+      <!-- ================= VIEW 1: MODERN BENTO STUDIO DASHBOARD ================= -->
+      <section id="homeViewContainer" class="w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-6 pb-32">
 
-        <!-- Broadcast Notice Banner -->
-        <div id="broadcastNoticeBanner" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-emerald-200 dark:border-emerald-800/70 border-l-4 border-l-emerald-600 bg-white dark:bg-zinc-900 p-4 shadow-2xs">
+        <!-- Class Announcement Banner -->
+        <div id="broadcastNoticeBanner" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-emerald-200/90 dark:border-emerald-800/70 border-l-4 border-l-emerald-600 bg-white dark:bg-zinc-900 px-5 py-4 shadow-2xs">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap mb-1">
@@ -562,27 +562,27 @@
             <span class="text-xs font-bold text-amber-950 dark:text-amber-200">Teacher Studio Active — Cloud Sync Enabled</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="forceSyncFourTabStructure()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">Sync 4-Tab Layout</button>
-            <button type="button" onclick="addNewChapter()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">+ Chapter</button>
-            <button type="button" onclick="toggleEditTextMode()" class="px-2.5 py-1 rounded-lg bg-amber-300 text-zinc-950 text-xs font-bold cursor-pointer">Edit Text: <span id="homeEditTextStatus" class="text-red-700">OFF</span></button>
-            <button type="button" onclick="resetAllTextOverrides()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800 text-red-600 dark:text-red-400 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">Reset Text</button>
-            <button type="button" onclick="exportPortalConfiguration()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">Export JSON</button>
-            <button type="button" onclick="lockTeacherMode()" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold cursor-pointer">Lock</button>
+            <button type="button" onclick="forceSyncFourTabStructure()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">Sync 4-Tab Layout</button>
+            <button type="button" onclick="addNewChapter()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">+ Chapter</button>
+            <button type="button" onclick="toggleEditTextMode()" class="px-3 py-1.5 rounded-xl bg-amber-300 text-zinc-950 text-xs font-bold cursor-pointer">Edit Text: <span id="homeEditTextStatus" class="text-red-700">OFF</span></button>
+            <button type="button" onclick="resetAllTextOverrides()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-800 text-red-600 dark:text-red-400 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">Reset Text</button>
+            <button type="button" onclick="exportPortalConfiguration()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">Export JSON</button>
+            <button type="button" onclick="lockTeacherMode()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer">Lock</button>
           </div>
         </div>
 
         <!-- Live Cloud-Synced Teacher Command Center -->
-        <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs text-left">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100 dark:border-zinc-800">
+        <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs text-left">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-zinc-800">
             <div>
               <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Live Student Command Center</h3>
               <p class="text-xs text-slate-500 dark:text-zinc-400">Real-time presence, sequence gate progress, weekly focus &amp; private chat</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <button type="button" onclick="toggleMessagesDrawer()" class="px-3 py-1 rounded-lg bg-slate-900 dark:bg-zinc-800 text-white text-xs font-semibold cursor-pointer transition">
+              <button type="button" onclick="toggleMessagesDrawer()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-zinc-800 text-white text-xs font-semibold cursor-pointer transition">
                 Open Student Messages
               </button>
-              <div id="activeNowSummaryPill" class="text-[11px] font-mono-code font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800 flex items-center gap-1.5">
+              <div id="activeNowSummaryPill" class="text-[11px] font-mono-code font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                 <span id="activeNowSummaryText">Checking online students...</span>
               </div>
@@ -590,13 +590,13 @@
           </div>
 
           <!-- Portal Walkthrough Video Uploader -->
-          <div class="p-3.5 mb-4 rounded-xl border border-dashed border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950/60 space-y-2.5">
+          <div class="p-4 mb-4 rounded-xl border border-dashed border-slate-300 dark:border-zinc-700 bg-slate-50/70 dark:bg-zinc-950/60 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="text-xs font-bold text-slate-900 dark:text-white block">Portal Walkthrough Video</span>
                 <span class="text-[11px] text-slate-500 dark:text-zinc-400 block">Upload an MP4/WebM video file or paste a YouTube / video URL for all students</span>
               </div>
-              <label class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 transition">
+              <label class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 transition">
                 <span>Upload Video File</span>
                 <input type="file" id="walkthroughVideoFileInput" accept="video/*" class="hidden" onchange="handleWalkthroughVideoFileUpload(this)" />
               </label>
@@ -615,14 +615,14 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <input type="text" id="teacherWalkthroughUrlInput" placeholder="Walkthrough video URL or YouTube link..."
                 onkeydown="if(event.key === 'Enter') saveWalkthroughVideoUrl()"
-                class="flex-1 border border-slate-300 dark:border-zinc-700 rounded-lg px-3 py-1.5 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-600" />
+                class="flex-1 border border-slate-300 dark:border-zinc-700 rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-600" />
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" onclick="saveWalkthroughVideoUrl()"
-                  class="px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-xs font-bold cursor-pointer transition">
+                  class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-bold cursor-pointer transition">
                   Save Link
                 </button>
                 <button type="button" onclick="clearWalkthroughVideo()"
-                  class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-red-600 dark:text-red-400 text-xs font-semibold cursor-pointer transition">
+                  class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-red-600 dark:text-red-400 text-xs font-semibold cursor-pointer transition">
                   Clear
                 </button>
               </div>
@@ -630,64 +630,67 @@
           </div>
 
           <!-- Live Raise Hand Alerts Box -->
-          <div id="teacherRaiseHandAlertsBox" class="hidden mb-4 p-3.5 rounded-xl border border-red-300 dark:border-red-800 bg-red-50/80 dark:bg-red-950/40 space-y-2">
+          <div id="teacherRaiseHandAlertsBox" class="hidden mb-4 p-4 rounded-xl border border-red-300 dark:border-red-800 bg-red-50/80 dark:bg-red-950/40 space-y-2">
             <div class="text-xs font-bold text-red-700 dark:text-red-300">Live Student Help Requests</div>
             <div id="teacherRaiseHandList" class="space-y-2"></div>
           </div>
 
           <!-- Broadcast Notice Composer -->
-          <div class="p-3.5 mb-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 space-y-2">
+          <div class="p-4 mb-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-800 dark:text-zinc-200">Class Announcement Banner</span>
               <span class="text-[10px] font-mono-code text-emerald-600 dark:text-emerald-400">Syncs to all students</span>
             </div>
             <div class="flex flex-col sm:flex-row gap-2">
-              <input type="text" id="teacherBroadcastInput" placeholder="e.g. Complete Ch 06 Worksheet Q1–Q20 before Thursday's lesson."
+              <input type="text" id="teacherBroadcastInput" placeholder="e.g. Complete Ch 06 Practice Worksheet before Thursday's lesson."
                 onkeydown="if(event.key === 'Enter') publishTeacherBroadcastNotice()"
-                class="flex-1 border border-slate-300 dark:border-zinc-700 rounded-lg px-3 py-1.5 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-600" />
+                class="flex-1 border border-slate-300 dark:border-zinc-700 rounded-xl px-3 py-1.5 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-600" />
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" onclick="publishTeacherBroadcastNotice()"
-                  class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer transition">
+                  class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer transition">
                   Post Notice
                 </button>
                 <button type="button" onclick="clearTeacherBroadcastNotice()"
-                  class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-red-600 dark:text-red-400 text-xs font-semibold cursor-pointer transition">
+                  class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-red-600 dark:text-red-400 text-xs font-semibold cursor-pointer transition">
                   Clear
                 </button>
               </div>
             </div>
           </div>
 
-          <div id="teacherStudentTelemetryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+          <div id="teacherStudentTelemetryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
 
         <!-- 1. HERO STUDIO HEADER -->
-        <div class="rounded-3xl bg-slate-900 text-white p-6 sm:p-8 shadow-sm border border-slate-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-emerald-950/90 text-white p-7 sm:p-9 shadow-md border border-zinc-800/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div class="flex items-start gap-5 flex-1 min-w-0">
-            <img id="portalLogoImage" src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Crest" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-slate-700 object-cover shrink-0 bg-slate-950 p-0.5 hidden sm:block" onerror="this.style.display='none';" />
+            <img id="portalLogoImage" src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Crest" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-white/15 object-cover shrink-0 bg-zinc-950 p-0.5 hidden sm:block shadow-lg" onerror="this.style.display='none';" />
             <div id="logoPlaceholderBox" class="hidden"></div>
 
             <div class="min-w-0 flex-1">
-              <span class="text-[10px] font-mono-code uppercase tracking-[0.2em] text-emerald-400 font-bold block mb-1.5">SEAB 4049 Additional Mathematics</span>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20 mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span class="text-[10px] font-mono-code uppercase tracking-[0.18em] text-emerald-300 font-bold">SEAB 4049 Additional Mathematics</span>
+              </div>
               <h1 id="personalizedWelcomeHeader" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2.5">Welcome <span class="text-emerald-400">to ExcelMathWithLucas</span></h1>
-              <div class="flex items-center gap-2.5 text-xs text-slate-300 max-w-2xl">
-                <p id="dailyMotivationQuote" class="italic leading-relaxed">"Speed in A-Math is a byproduct of precision. Master every algebraic foundation, and speed follows."</p>
-                <button type="button" onclick="generateNewMotivationQuote()" title="Refresh Quote" class="text-slate-400 hover:text-emerald-300 shrink-0 cursor-pointer p-1 transition">
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300 max-w-2xl">
+                <p id="dailyMotivationQuote" class="leading-relaxed text-zinc-300/90">"Speed in A-Math is a byproduct of precision. Master every algebraic foundation, and speed follows."</p>
+                <button type="button" onclick="generateNewMotivationQuote()" title="Refresh Quote" class="text-zinc-400 hover:text-emerald-300 shrink-0 cursor-pointer p-1.5 rounded-lg hover:bg-white/5 transition">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 w-full lg:w-56 shrink-0">
-            <button type="button" onclick="if(!isEditingText) selectChapter(0)" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold tracking-wide cursor-pointer transition text-center">
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 w-full lg:w-60 shrink-0">
+            <button type="button" onclick="if(!isEditingText) selectChapter(0)" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold tracking-wide cursor-pointer transition text-center shadow-sm">
               Start Chapter 01 →
             </button>
             <button type="button" onclick="openFocusSetupModal()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white text-xs font-semibold tracking-wide cursor-pointer transition text-center">
               Start Focus Sprint
             </button>
             <div id="resumeLessonCard" class="hidden w-full">
-              <button type="button" onclick="resumeLastLesson()" class="w-full py-2 px-3 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-200 text-xs font-semibold cursor-pointer transition text-left flex items-center justify-between gap-2">
+              <button type="button" onclick="resumeLastLesson()" class="w-full py-2.5 px-3.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-200 text-xs font-semibold cursor-pointer transition text-left flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <span class="text-[9px] font-mono-code uppercase tracking-wider text-amber-300 block">Resume Last</span>
                   <span id="resumeLessonLabel" class="text-[11px] font-bold truncate block">CHAPTER 01</span>
@@ -698,16 +701,16 @@
           </div>
         </div>
 
-        <!-- 2. SYMMETRIC PERFORMANCE & WEEKLY GOAL CARDS -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+        <!-- 2. BENTO METRICS ROW: SYLLABUS MASTERY & WEEKLY FOCUS -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
 
-          <div class="rounded-2xl border border-slate-200/90 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900 shadow-2xs text-left flex flex-col justify-between gap-5">
+          <div class="rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 p-6 sm:p-7 bg-white dark:bg-zinc-900/90 shadow-2xs text-left flex flex-col justify-between gap-5">
             <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400" id="progressStudentTitle">SYLLABUS MASTERY</span>
-                <span id="overallPercentageText" class="text-xs font-mono-code font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800/70 px-2.5 py-0.5 rounded-md">0% COMPLETE</span>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-400" id="progressStudentTitle">SYLLABUS MASTERY</span>
+                <span id="overallPercentageText" class="text-xs font-mono-code font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200/80 dark:border-emerald-800/70 px-2.5 py-1 rounded-lg">0% COMPLETE</span>
               </div>
-              <div class="w-full bg-slate-100 dark:bg-zinc-800 rounded-full h-2.5 overflow-hidden mb-3">
+              <div class="w-full bg-slate-100 dark:bg-zinc-800 rounded-full h-3 overflow-hidden mb-3.5">
                 <div id="overallProgressBar" class="bg-emerald-600 dark:bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
               <div class="flex justify-between text-xs text-slate-500 dark:text-zinc-400">
@@ -716,13 +719,13 @@
               </div>
             </div>
 
-            <div class="pt-3.5 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between text-xs">
-              <span class="text-slate-400">Worksheet &amp; Q1–5 → Remaining 15 Qs → Solutions</span>
+            <div class="pt-4 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between text-xs">
+              <span class="text-slate-400">Practice Worksheet → Walkthrough → Solutions</span>
               <button type="button" onclick="if(!isEditingText) selectChapter(0)" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline shrink-0 cursor-pointer">Open Topics →</button>
             </div>
           </div>
 
-          <div data-no-text-edit="true" class="rounded-2xl border border-slate-200/90 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900 shadow-2xs text-left flex flex-col justify-between gap-4">
+          <div data-no-text-edit="true" class="rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 p-6 sm:p-7 bg-white dark:bg-zinc-900/90 shadow-2xs text-left flex flex-col justify-between gap-4">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div class="flex items-center gap-4">
                 <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
@@ -738,19 +741,19 @@
 
                 <div>
                   <div class="flex items-center gap-2 mb-0.5">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Weekly Focus Target</span>
-                    <span id="weeklyGoalReachedBadge" class="hidden text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">Goal Met</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-400">Weekly Focus Target</span>
+                    <span id="weeklyGoalReachedBadge" class="hidden text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-md">Goal Met</span>
                   </div>
-                  <p id="weeklyFocusProgressText" class="text-sm font-mono-code font-extrabold text-slate-900 dark:text-white mb-2">0 / 120 mins this week</p>
+                  <p id="weeklyFocusProgressText" class="text-base font-mono-code font-extrabold text-slate-900 dark:text-white mb-2">0 / 120 mins this week</p>
 
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <label for="weeklyFocusGoalInput" class="text-[11px] text-slate-500 dark:text-zinc-400">My target:</label>
                     <input type="number" id="weeklyFocusGoalInput" min="15" max="1200" step="15" value="120"
                       onkeydown="if(event.key === 'Enter') saveCustomWeeklyFocusGoal()"
-                      class="w-16 bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 rounded-md px-2 py-0.5 text-xs font-mono-code font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-600" />
+                      class="w-16 bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-700 rounded-lg px-2 py-1 text-xs font-mono-code font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-600" />
                     <span class="text-[11px] text-slate-400">mins</span>
                     <button type="button" onclick="saveCustomWeeklyFocusGoal()"
-                      class="px-2.5 py-0.5 rounded-md bg-slate-900 dark:bg-emerald-600 hover:bg-slate-800 text-white text-[10px] font-bold cursor-pointer transition">
+                      class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-emerald-600 hover:bg-slate-800 text-white text-[10px] font-bold cursor-pointer transition">
                       Save
                     </button>
                   </div>
@@ -758,55 +761,55 @@
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 w-full sm:w-36 shrink-0">
-                <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 flex items-center justify-between gap-2">
-                  <span class="text-[10px] font-medium text-slate-500">Best Sprint</span>
+                <div class="px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-semibold text-slate-500">Best Sprint</span>
                   <span id="pbLongestSprintText" class="text-xs font-mono-code font-bold text-slate-900 dark:text-white">0m</span>
                 </div>
-                <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 flex items-center justify-between gap-2">
-                  <span class="text-[10px] font-medium text-slate-500">Best Week</span>
+                <div class="px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-zinc-950 border border-slate-200/70 dark:border-zinc-800 flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-semibold text-slate-500">Best Week</span>
                   <span id="pbBestWeekText" class="text-xs font-mono-code font-bold text-slate-900 dark:text-white">0m</span>
                 </div>
               </div>
             </div>
 
-            <div class="pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between gap-2 flex-wrap text-[11px]">
+            <div class="pt-4 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between gap-2 flex-wrap text-[11px]">
               <span class="text-slate-400">Quick targets:</span>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="updateWeeklyFocusGoalTarget(60)" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-zinc-300 font-mono-code font-semibold cursor-pointer transition">60m</button>
-                <button type="button" onclick="updateWeeklyFocusGoalTarget(120)" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-zinc-300 font-mono-code font-semibold cursor-pointer transition">120m</button>
-                <button type="button" onclick="updateWeeklyFocusGoalTarget(180)" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-zinc-300 font-mono-code font-semibold cursor-pointer transition">180m</button>
-                <button type="button" onclick="updateWeeklyFocusGoalTarget(240)" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-zinc-300 font-mono-code font-semibold cursor-pointer transition">240m</button>
-                <button type="button" onclick="updateWeeklyFocusGoalTarget(300)" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-zinc-300 font-mono-code font-semibold cursor-pointer transition">300m</button>
+                <button type="button" onclick="updateWeeklyFocusGoalTarget(60)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-zinc-300 font-mono-code font-semibold cursor-pointer transition">60m</button>
+                <button type="button" onclick="updateWeeklyFocusGoalTarget(120)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-zinc-300 font-mono-code font-semibold cursor-pointer transition">120m</button>
+                <button type="button" onclick="updateWeeklyFocusGoalTarget(180)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-zinc-300 font-mono-code font-semibold cursor-pointer transition">180m</button>
+                <button type="button" onclick="updateWeeklyFocusGoalTarget(240)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-zinc-300 font-mono-code font-semibold cursor-pointer transition">240m</button>
+                <button type="button" onclick="updateWeeklyFocusGoalTarget(300)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-zinc-300 font-mono-code font-semibold cursor-pointer transition">300m</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 3. CURRICULUM MATRIX (LEFT) + DIRECT COACHING & WALKTHROUGH (RIGHT) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- 3. CURRICULUM MATRIX (7 COLS) + COACHING & WALKTHROUGH (5 COLS) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-          <div id="studentHeatmapCard" data-no-text-edit="true" class="lg:col-span-7 rounded-2xl border border-slate-200/90 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900 shadow-2xs text-left">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3.5 border-b border-slate-100 dark:border-zinc-800">
+          <div id="studentHeatmapCard" data-no-text-edit="true" class="lg:col-span-7 rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 p-6 sm:p-7 bg-white dark:bg-zinc-900/90 shadow-2xs text-left">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100 dark:border-zinc-800">
               <div>
                 <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Syllabus &amp; Confidence Matrix</h3>
                 <p class="text-xs text-slate-500 dark:text-zinc-400">Select any topic to launch worksheets, content &amp; walkthroughs</p>
               </div>
               <div id="heatmapLegendCounts" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-                <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">0 Solid</span>
-                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">0 Shaky</span>
-                <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200">0 Help</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80">0 Solid</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80">0 Shaky</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-red-50 text-red-700 border border-red-200/80">0 Help</span>
               </div>
             </div>
 
-            <div id="studentTrafficHeatmapGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            <div id="studentTrafficHeatmapGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
           </div>
 
-          <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="lg:col-span-5 flex flex-col gap-6">
 
-            <div class="rounded-2xl border border-slate-200/90 dark:border-zinc-800 border-t-4 border-t-emerald-600 bg-white dark:bg-zinc-900 p-6 shadow-2xs text-left">
-              <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-1">1-on-1 Coaching</span>
+            <div class="rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 border-t-4 border-t-emerald-600 bg-white dark:bg-zinc-900/90 p-6 sm:p-7 shadow-2xs text-left">
+              <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-1.5">1-on-1 Coaching</span>
               <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">Ask Questions &amp; Submit All Work</h3>
-              <p class="text-xs text-slate-600 dark:text-zinc-300 mb-4 leading-relaxed">
+              <p class="text-xs text-slate-600 dark:text-zinc-300 mb-5 leading-relaxed">
                 Text me anytime on <strong>WhatsApp</strong> or use the <strong>in-app Chat</strong> to communicate—ask me lots of questions whenever you're stuck, and most importantly, <strong>submit all your completed work to be marked.</strong>
               </p>
               <div class="grid grid-cols-2 gap-2.5">
@@ -821,13 +824,13 @@
               </div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs text-left overflow-hidden">
-              <div class="px-5 py-3.5 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+            <div class="rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/90 shadow-2xs text-left overflow-hidden">
+              <div class="px-6 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2">
                 <div>
                   <h3 class="text-xs font-bold text-slate-900 dark:text-white">Portal Walkthrough</h3>
                   <p class="text-[11px] text-slate-500 dark:text-zinc-400">How to use split screen, whiteboard &amp; worksheets</p>
                 </div>
-                <span class="text-[10px] font-mono-code font-bold bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 px-2 py-0.5 rounded">GUIDE</span>
+                <span class="text-[10px] font-mono-code font-bold bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 px-2.5 py-1 rounded-lg">GUIDE</span>
               </div>
 
               <div class="bg-black relative w-full aspect-video flex items-center justify-center overflow-hidden">
@@ -840,26 +843,26 @@
               </div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 shadow-2xs flex items-center justify-between gap-3 text-left">
+            <div class="rounded-2xl border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/90 p-4 shadow-2xs flex items-center justify-between gap-3 text-left">
               <div class="min-w-0">
                 <span class="text-xs font-bold text-slate-900 dark:text-white block">Install Desktop &amp; Tablet App</span>
                 <span class="text-[11px] text-slate-500 dark:text-zinc-400 block truncate">Distraction-free full-screen study</span>
               </div>
-              <button type="button" onclick="triggerUniversalInstall()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-slate-100 text-slate-900 dark:text-white text-xs font-bold cursor-pointer shrink-0 transition">Install</button>
+              <button type="button" onclick="triggerUniversalInstall()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-slate-100 text-slate-900 dark:text-white text-xs font-bold cursor-pointer shrink-0 transition">Install</button>
             </div>
           </div>
 
         </div>
       </section>
 
-      <!-- ================= VIEW 2: IMMERSIVE CHAPTER WORKSPACE ================= -->
-      <section id="chapterViewContainer" class="hidden w-full max-w-5xl mx-auto p-3 sm:p-6 lg:p-8 flex-col gap-4 pb-32">
+      <!-- ================= VIEW 2: REDESIGNED CHAPTER LESSON STUDIO ================= -->
+      <section id="chapterViewContainer" class="hidden w-full max-w-6xl mx-auto p-3 sm:p-6 lg:p-8 flex-col gap-5 pb-32">
 
-        <!-- Chapter Header & Subtle Exam Trap Strip -->
-        <div class="rounded-2xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-2xs flex flex-col gap-4">
+        <!-- Chapter Header Card -->
+        <div class="rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/90 p-5 sm:p-7 shadow-2xs flex flex-col gap-4">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="min-w-0">
-              <div class="flex items-center gap-2 mb-1">
+              <div class="flex items-center gap-2 mb-1.5">
                 <button type="button" onclick="if(!isEditingText) selectHomeView()" class="text-xs font-semibold text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 cursor-pointer transition">← Overview</button>
                 <span class="text-slate-300 dark:text-zinc-700">/</span>
                 <span id="currentChapterIndexText" class="text-[11px] font-mono-code font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">CHAPTER 01</span>
@@ -869,29 +872,29 @@
 
             <div class="flex items-center gap-2 flex-wrap shrink-0">
               <button type="button" id="raiseHandToggleBtn" data-no-text-edit="true" onclick="toggleStudentRaiseHand()"
-                class="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-800 dark:text-zinc-200 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition">
+                class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-800 dark:text-zinc-200 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition">
                 <span id="raiseHandBtnText">Raise Hand</span>
               </button>
 
               <!-- Teacher Student-Gate Preview Toggle -->
               <button type="button" id="teacherPreviewGateBtn" data-no-text-edit="true" onclick="toggleTeacherPreviewStudentGate()"
-                class="hidden px-3 py-1.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition">
+                class="hidden px-3.5 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition">
                 <span>Student Lock Preview:</span><span id="teacherPreviewGateStatus" class="text-red-600">OFF</span>
               </button>
 
               <button type="button" id="teacherManageTabsBtn" data-no-text-edit="true" onclick="openTeacherTabsModal()"
-                class="hidden px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-zinc-950 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition">
+                class="hidden px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-zinc-950 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition">
                 <span>Manage Tabs &amp; Files</span>
               </button>
 
               <button type="button" id="splitScreenToggleBtn" onclick="toggleSplitScreenMode()"
-                class="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-slate-100 text-slate-900 dark:text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition">
+                class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-slate-100 text-slate-900 dark:text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition">
                 <span id="splitScreenBtnText">Split Screen</span>
               </button>
             </div>
           </div>
 
-          <div id="chapterExamTrapBanner" class="rounded-xl border border-amber-200/80 dark:border-amber-900/50 border-l-4 border-l-amber-500 bg-amber-50/50 dark:bg-amber-950/20 px-4 py-2.5 text-xs">
+          <div id="chapterExamTrapBanner" class="rounded-2xl border border-amber-200/80 dark:border-amber-900/50 border-l-4 border-l-amber-500 bg-amber-50/50 dark:bg-amber-950/20 px-4 py-3 text-xs">
             <span class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mr-2">Exam Caution:</span>
             <span id="chapterExamTrapText" class="text-slate-700 dark:text-amber-100/90 leading-relaxed"></span>
           </div>
@@ -899,39 +902,40 @@
 
         <!-- SINGLE-PANE VIEW CONTROLS -->
         <div id="singlePaneControls" class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-zinc-800 pb-2">
+          <!-- Modern Pill Stepper Navigation -->
+          <div class="rounded-2xl bg-white dark:bg-zinc-900/90 border border-slate-200/80 dark:border-zinc-800/80 p-2 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
             <div class="flex flex-wrap items-center gap-1.5" id="tabsBar"></div>
             <a id="quickWorksheetDownloadBtn" href="#" download target="_blank"
-              class="hidden items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold text-xs px-3.5 py-1.5 transition cursor-pointer">
+              class="hidden items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs px-3.5 py-2 transition cursor-pointer shrink-0">
               <span>Download Worksheet PDF</span>
             </a>
           </div>
 
-          <div id="worksheetActionToolbar" class="hidden rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 px-4 py-2.5 flex-wrap items-center justify-between gap-3 text-xs">
+          <div id="worksheetActionToolbar" class="hidden rounded-2xl bg-white dark:bg-zinc-900/90 border border-slate-200/80 dark:border-zinc-800/80 px-5 py-3 flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
             <div>
               <span class="font-bold text-slate-900 dark:text-white block" id="worksheetToolbarTitle">Practice Worksheet Ready</span>
-              <span class="text-[11px] text-slate-500 dark:text-zinc-400">Use Tab 2 for content &amp; Q1–Q5; complete the full worksheet before unlocking the remaining 15 questions video &amp; solutions</span>
+              <span class="text-[11px] text-slate-500 dark:text-zinc-400">Watch the second tab for content &amp; the first 5 questions, then complete the full worksheet to unlock the remaining questions video</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <a id="worksheetDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-zinc-900 text-xs font-bold cursor-pointer transition">Download</a>
-              <a id="worksheetOpenPrintBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-800 dark:bg-zinc-800 dark:text-white border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer transition">Open / Print</a>
+              <a id="worksheetDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-zinc-900 text-xs font-bold cursor-pointer transition">Download</a>
+              <a id="worksheetOpenPrintBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 dark:bg-zinc-800 dark:text-white border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer transition">Open / Print</a>
             </div>
           </div>
 
           <!-- Theater-Grade Media Player with Sequential Blur/Lock Gate -->
-          <section id="mediaContainer" class="rounded-2xl bg-black border border-zinc-800 shadow-md overflow-hidden flex flex-col">
-            <div class="bg-zinc-950 border-b border-zinc-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white text-xs shrink-0">
+          <section id="mediaContainer" class="rounded-3xl bg-black border border-zinc-800/90 shadow-lg overflow-hidden flex flex-col">
+            <div class="bg-zinc-950 border-b border-zinc-800/90 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-white text-xs shrink-0">
               <span id="mediaStatusLabel" class="flex items-center gap-2 font-semibold text-zinc-200"><span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>MEDIA PLAYER</span>
               <div class="flex items-center gap-2.5 flex-wrap">
                 <div id="videoSpeedControls" class="flex items-center gap-1.5 text-[11px]">
                   <span class="text-zinc-400">Speed:</span>
                   <div class="flex items-center gap-1">
-                    <button type="button" onclick="setVideoSpeed(1)" class="speed-btn px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-xs cursor-pointer" data-speed="1">1x</button>
-                    <button type="button" onclick="setVideoSpeed(1.25)" class="speed-btn px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs cursor-pointer" data-speed="1.25">1.25x</button>
-                    <button type="button" onclick="setVideoSpeed(1.5)" class="speed-btn px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs cursor-pointer" data-speed="1.5">1.5x</button>
-                    <button type="button" onclick="setVideoSpeed(2)" class="speed-btn px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs cursor-pointer" data-speed="2">2x</button>
+                    <button type="button" onclick="setVideoSpeed(1)" class="speed-btn px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-xs cursor-pointer" data-speed="1">1x</button>
+                    <button type="button" onclick="setVideoSpeed(1.25)" class="speed-btn px-2 py-0.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs cursor-pointer" data-speed="1.25">1.25x</button>
+                    <button type="button" onclick="setVideoSpeed(1.5)" class="speed-btn px-2 py-0.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs cursor-pointer" data-speed="1.5">1.5x</button>
+                    <button type="button" onclick="setVideoSpeed(2)" class="speed-btn px-2 py-0.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs cursor-pointer" data-speed="2">2x</button>
                   </div>
-                  <select id="customSpeedDropdown" onchange="setVideoSpeed(parseFloat(this.value))" class="bg-zinc-800 text-emerald-400 border border-zinc-700 px-1.5 py-0.5 rounded text-[11px] font-mono-code font-bold focus:outline-none cursor-pointer">
+                  <select id="customSpeedDropdown" onchange="setVideoSpeed(parseFloat(this.value))" class="bg-zinc-800 text-emerald-400 border border-zinc-700 px-1.5 py-0.5 rounded-md text-[11px] font-mono-code font-bold focus:outline-none cursor-pointer">
                     <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1.0x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2.0x</option>
                   </select>
                 </div>
@@ -947,7 +951,7 @@
               </div>
             </div>
 
-            <div class="w-full aspect-video min-h-[280px] sm:min-h-[440px] max-h-[70vh] bg-black flex items-center justify-center relative overflow-hidden">
+            <div class="w-full aspect-video min-h-[300px] sm:min-h-[460px] max-h-[72vh] bg-black flex items-center justify-center relative overflow-hidden">
               <div id="mediaContentWrapper" class="w-full h-full flex items-center justify-center transition duration-300">
                 <iframe id="ytIframe_main" class="w-full h-full border-0 hidden" src="" title="YouTube Lesson Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                 <iframe id="activeMediaIframe" class="w-full h-full border-0 hidden bg-white" src="" title="Document Display" allowfullscreen></iframe>
@@ -961,41 +965,41 @@
                 </div>
               </div>
 
-              <!-- Sequential Blur/Lock Overlay: Full Worksheet -> Remaining 15 Qs Video -> Handwritten Solutions -->
-              <div id="sequentialLockOverlay" data-no-text-edit="true" class="hidden absolute inset-0 z-20 bg-zinc-950/80 backdrop-blur-lg flex items-center justify-center p-4">
-                <div class="w-full max-w-md rounded-2xl border border-zinc-700/90 bg-zinc-900/95 text-white p-5 sm:p-6 shadow-2xl text-left space-y-4">
+              <!-- Sequential Blur/Lock Overlay -->
+              <div id="sequentialLockOverlay" data-no-text-edit="true" class="hidden absolute inset-0 z-20 bg-zinc-950/85 backdrop-blur-xl flex items-center justify-center p-4">
+                <div class="w-full max-w-md rounded-3xl border border-zinc-700/80 bg-zinc-900/95 text-white p-6 shadow-2xl text-left space-y-4">
                   <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono-code font-bold text-center">
-                    <div id="gateStep1Pill" class="py-1.5 px-2 rounded-lg border">1. Worksheet</div>
-                    <div id="gateStep2Pill" class="py-1.5 px-2 rounded-lg border">2. 15-Q Video</div>
-                    <div id="gateStep3Pill" class="py-1.5 px-2 rounded-lg border">3. Solutions</div>
+                    <div id="gateStep1Pill" class="py-1.5 px-2 rounded-xl border">1. Worksheet</div>
+                    <div id="gateStep2Pill" class="py-1.5 px-2 rounded-xl border">2. 15-Q Video</div>
+                    <div id="gateStep3Pill" class="py-1.5 px-2 rounded-xl border">3. Solutions</div>
                   </div>
 
                   <div>
                     <span id="gateStageBadge" class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-amber-300 block mb-1">SEQUENCE LOCK ACTIVE</span>
                     <h3 id="gateOverlayTitle" class="text-lg font-extrabold text-white leading-snug">Complete the Full Worksheet First</h3>
-                    <p id="gateOverlayReason" class="text-xs text-zinc-300 mt-1 leading-relaxed"></p>
+                    <p id="gateOverlayReason" class="text-xs text-zinc-300 mt-1.5 leading-relaxed"></p>
                   </div>
 
-                  <label class="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-950/80 border border-zinc-800 cursor-pointer select-none">
+                  <label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-zinc-950/80 border border-zinc-800 cursor-pointer select-none">
                     <input type="checkbox" id="gateConfirmCheckbox" onchange="handleGateConfirmCheckboxChange(this.checked)" class="w-4 h-4 mt-0.5 rounded accent-emerald-500 cursor-pointer shrink-0" />
                     <span id="gateConfirmCheckboxLabel" class="text-xs text-zinc-200 font-medium leading-snug">I have completed the full worksheet first.</span>
                   </label>
 
                   <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-1">
                     <button type="button" id="gatePrimaryActionBtn" onclick="handleGatePrimaryAction()"
-                      class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition text-center">
+                      class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition text-center">
                       Go to Practice Worksheet →
                     </button>
                     <button type="button" id="gateSecondaryActionBtn" onclick="handleGateSecondaryAction()"
-                      class="hidden py-2.5 px-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold cursor-pointer transition text-center">
-                      Content &amp; Q1–5
+                      class="hidden py-3 px-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold cursor-pointer transition text-center">
+                      Content &amp; First 5 Qs
                     </button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div id="videoTimestampsBar" class="bg-zinc-950 border-t border-zinc-800 px-4 py-2.5">
+            <div id="videoTimestampsBar" class="bg-zinc-950 border-t border-zinc-800/90 px-5 py-3">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-[10px] font-mono-code font-bold text-zinc-400 uppercase tracking-wider">Chapter Timestamps</span>
               </div>
@@ -1004,16 +1008,16 @@
           </section>
 
           <!-- Unified Bottom Completion & Topic Confidence Bar -->
-          <div class="rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-3 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+          <div class="rounded-2xl border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/90 px-5 py-3.5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
             <div class="flex items-center justify-between sm:justify-start gap-3 flex-wrap">
-              <label class="flex items-center gap-2 cursor-pointer select-none font-bold text-slate-800 dark:text-zinc-200">
+              <label class="flex items-center gap-2.5 cursor-pointer select-none font-bold text-slate-800 dark:text-zinc-200">
                 <input type="checkbox" id="tabCompletionCheckbox" onchange="toggleCurrentTabCompletion(this.checked)" class="w-4 h-4 rounded text-emerald-600 border-slate-300 cursor-pointer accent-emerald-600" />
                 <span>Mark module completed</span>
               </label>
-              <span id="tabCompletionStatusTag" class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded border border-slate-200 bg-slate-50 text-slate-500 dark:bg-zinc-800 dark:text-zinc-400 uppercase shrink-0">NOT COMPLETED</span>
+              <span id="tabCompletionStatusTag" class="text-[10px] font-mono-code font-bold px-2.5 py-0.5 rounded-md border border-slate-200 bg-slate-50 text-slate-500 dark:bg-zinc-800 dark:text-zinc-400 uppercase shrink-0">NOT COMPLETED</span>
 
               <button type="button" data-no-text-edit="true" onclick="resetCurrentChapterCheckmarks()" title="Clear completed checkmarks for this chapter"
-                class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-500 hover:text-red-600 text-[11px] font-semibold cursor-pointer transition">
+                class="px-3 py-1 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-500 hover:text-red-600 text-[11px] font-semibold cursor-pointer transition">
                 Reset Chapter
               </button>
             </div>
@@ -1021,15 +1025,15 @@
             <div id="chapterConfidenceGroup" data-no-text-edit="true" class="flex items-center gap-1.5 flex-wrap pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-zinc-800">
               <span class="text-[11px] font-semibold text-slate-400 mr-1">Topic Confidence:</span>
               <button type="button" onclick="setCurrentChapterConfidence('solid')" data-conf-btn="solid"
-                class="conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer">
+                class="conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer">
                 Solid
               </button>
               <button type="button" onclick="setCurrentChapterConfidence('shaky')" data-conf-btn="shaky"
-                class="conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer">
+                class="conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer">
                 Shaky
               </button>
               <button type="button" onclick="setCurrentChapterConfidence('help')" data-conf-btn="help"
-                class="conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer">
+                class="conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer">
                 Need Help
               </button>
             </div>
@@ -1038,7 +1042,7 @@
 
         <!-- SPLIT SCREEN VIEW CONTAINER -->
         <div id="splitScreenContainer" class="hidden flex-col gap-3">
-          <div class="rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 px-4 py-2.5 flex items-center justify-between text-xs font-bold text-slate-800 dark:text-zinc-200 flex-wrap gap-2 shadow-2xs">
+          <div class="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 px-4 py-2.5 flex items-center justify-between text-xs font-bold text-slate-800 dark:text-zinc-200 flex-wrap gap-2 shadow-2xs">
             <span>Two-Pane Study Workspace</span>
             <div class="flex items-center gap-1.5">
               <span class="text-[11px] text-slate-400 mr-1">Ratio:</span>
@@ -1048,8 +1052,8 @@
           </div>
 
           <div id="splitGridWrapper" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div id="splitLeftPaneContainer" class="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xs flex flex-col h-[700px] overflow-hidden transition-all">
-              <div class="px-3.5 py-2.5 bg-zinc-900 text-white flex items-center justify-between text-xs font-semibold shrink-0">
+            <div id="splitLeftPaneContainer" class="rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xs flex flex-col h-[700px] overflow-hidden transition-all">
+              <div class="px-4 py-2.5 bg-zinc-900 text-white flex items-center justify-between text-xs font-semibold shrink-0">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="shrink-0 text-zinc-400">Left:</span>
                   <select id="splitLeftTabSelect" onchange="switchSplitLeftTab(this.value)" class="bg-zinc-800 text-white border border-zinc-700 px-2.5 py-1 text-xs font-medium rounded-lg truncate max-w-[200px] sm:max-w-none"></select>
@@ -1067,8 +1071,8 @@
               </div>
             </div>
 
-            <div id="splitRightPaneContainer" class="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xs flex flex-col h-[700px] overflow-hidden transition-all">
-              <div class="px-3.5 py-2.5 bg-zinc-900 text-white flex items-center justify-between text-xs font-semibold shrink-0">
+            <div id="splitRightPaneContainer" class="rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xs flex flex-col h-[700px] overflow-hidden transition-all">
+              <div class="px-4 py-2.5 bg-zinc-900 text-white flex items-center justify-between text-xs font-semibold shrink-0">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="shrink-0 text-zinc-400">Right:</span>
                   <select id="splitRightTabSelect" onchange="switchSplitRightTab(this.value)" class="bg-zinc-800 text-white border border-zinc-700 px-2.5 py-1 text-xs font-medium rounded-lg truncate max-w-[220px] sm:max-w-none">
@@ -1317,7 +1321,7 @@
   </div>
 
   <div id="toast" data-no-text-edit="true" class="fixed bottom-5 left-5 bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 text-xs font-semibold px-4 py-2.5 rounded-xl border border-zinc-700 dark:border-zinc-200 shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">Changes saved!</div>
-    <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC -->
+  <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
@@ -1519,10 +1523,12 @@
       let didMigrate = false;
       const migrated = rawChapters.map((ch) => {
         const oldTabs = Array.isArray(ch.tabs) ? ch.tabs : [];
-        const alreadyHasFourTabs = oldTabs.length >= 4 && oldTabs.some(t => {
-          const tl = (t.title || '').toLowerCase();
-          return tl.includes('first 5') || tl.includes('q1–q5') || tl.includes('q1-q5') || tl.includes('content &');
-        });
+        const alreadyHasFourTabs = oldTabs.length >= 4
+          && oldTabs[0].title === 'Practice Worksheet'
+          && oldTabs.some(t => {
+            const tl = (t.title || '').toLowerCase();
+            return tl.includes('first 5') || tl.includes('q1–q5') || tl.includes('q1-q5') || tl.includes('content &');
+          });
 
         if (alreadyHasFourTabs && !forceRebuild) {
           return ch;
@@ -1568,7 +1574,6 @@
             vid1Url = single.url;
             vid1Ts = single.timestamps;
           } else {
-            // Existing single teaching video moves to Tab 3 (Remaining 15 Questions) so Tab 2 is ready for Q1-Q5 video
             vid2Url = single.url;
             vid2Ts = single.timestamps;
           }
@@ -1581,7 +1586,7 @@
         return {
           ...ch,
           tabs: [
-            { id: `ch${ch.id}_t2`, title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: wsUrl },
+            { id: `ch${ch.id}_t2`, title: 'Practice Worksheet', type: 'document', url: wsUrl },
             { id: `ch${ch.id}_t1`, title: '2. Content & First 5 Questions', type: 'video', url: vid1Url, timestamps: vid1Ts.length ? vid1Ts : defaultTs1 },
             { id: `ch${ch.id}_t3`, title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: vid2Url, timestamps: vid2Ts.length ? vid2Ts : defaultTs2 },
             { id: `ch${ch.id}_t4`, title: '4. Handwritten Solutions', type: 'document', url: solUrl }
@@ -1783,9 +1788,9 @@
 
       if (confirmCheckbox) confirmCheckbox.checked = false;
 
-      const donePill = "py-1.5 px-2 rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-300";
-      const activePill = "py-1.5 px-2 rounded-lg border border-amber-400/60 bg-amber-400/15 text-amber-200";
-      const lockedPill = "py-1.5 px-2 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-500";
+      const donePill = "py-1.5 px-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-300";
+      const activePill = "py-1.5 px-2 rounded-xl border border-amber-400/60 bg-amber-400/15 text-amber-200";
+      const lockedPill = "py-1.5 px-2 rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-500";
 
       if (evalResult.stage === 'need_worksheet_for_video') {
         if (step1Pill) step1Pill.className = activePill;
@@ -1793,11 +1798,11 @@
         if (step3Pill) step3Pill.className = lockedPill;
         if (stageBadge) stageBadge.textContent = "STEP 1 OF 3 REQUIRED";
         if (titleEl) titleEl.textContent = "Complete the Full Worksheet First";
-        if (reasonEl) reasonEl.textContent = "Watch Tab 2 for the chapter content and first 5 questions, then complete all remaining 15 questions on the worksheet before unlocking this teaching video.";
-        if (confirmLabel) confirmLabel.textContent = "I have completed the full worksheet (all 20 questions) first.";
+        if (reasonEl) reasonEl.textContent = "Watch Tab 2 for the chapter content and first 5 questions, then complete all remaining 15 questions on the Practice Worksheet before unlocking this teaching video.";
+        if (confirmLabel) confirmLabel.textContent = "I have completed the full Practice Worksheet first.";
         if (primaryBtn) primaryBtn.textContent = "Go to Practice Worksheet →";
         if (secondaryBtn) {
-          secondaryBtn.textContent = "Content & Q1–5";
+          secondaryBtn.textContent = "Content & First 5 Qs";
           secondaryBtn.classList.toggle('hidden', ctx.exampleTabs.length === 0);
         }
       } else if (evalResult.stage === 'need_worksheet_for_solutions') {
@@ -1806,8 +1811,8 @@
         if (step3Pill) step3Pill.className = lockedPill;
         if (stageBadge) stageBadge.textContent = "STEP 1 OF 3 REQUIRED";
         if (titleEl) titleEl.textContent = "Complete Worksheet & Full Video First";
-        if (reasonEl) reasonEl.textContent = "Handwritten Solutions stay locked until you complete the full worksheet and watch the remaining 15 questions teaching video.";
-        if (confirmLabel) confirmLabel.textContent = "I have completed the full worksheet first.";
+        if (reasonEl) reasonEl.textContent = "Handwritten Solutions stay locked until you complete the full Practice Worksheet and watch the remaining 15 questions teaching video.";
+        if (confirmLabel) confirmLabel.textContent = "I have completed the full Practice Worksheet first.";
         if (primaryBtn) primaryBtn.textContent = "Go to Practice Worksheet →";
         secondaryBtn?.classList.add('hidden');
       } else if (evalResult.stage === 'need_video_for_solutions') {
@@ -2159,10 +2164,10 @@
       if (!btn || !textEl) return;
 
       if (isStudentHandRaised) {
-        btn.className = "px-3.5 py-1.5 rounded-xl border border-red-600 bg-red-600 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 transition animate-pulse";
+        btn.className = "px-3.5 py-2 rounded-xl border border-red-600 bg-red-600 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 transition animate-pulse";
         textEl.textContent = "Hand Raised (Cancel)";
       } else {
-        btn.className = "px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-800 dark:text-zinc-200 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition";
+        btn.className = "px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-800 dark:text-zinc-200 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition";
         textEl.textContent = "Raise Hand";
       }
     }
@@ -2742,16 +2747,16 @@
         const isSelected = lvl === activeLevel;
         if (lvl === 'solid') {
           btn.className = isSelected
-            ? "conf-btn px-3 py-1 rounded-lg border border-emerald-600 bg-emerald-600 text-white text-[11px] font-bold cursor-pointer transition"
-            : "conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-emerald-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
+            ? "conf-btn px-3.5 py-1.5 rounded-xl border border-emerald-600 bg-emerald-600 text-white text-[11px] font-bold cursor-pointer transition"
+            : "conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-emerald-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
         } else if (lvl === 'shaky') {
           btn.className = isSelected
-            ? "conf-btn px-3 py-1 rounded-lg border border-amber-500 bg-amber-500 text-zinc-950 text-[11px] font-bold cursor-pointer transition"
-            : "conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-amber-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
+            ? "conf-btn px-3.5 py-1.5 rounded-xl border border-amber-500 bg-amber-500 text-zinc-950 text-[11px] font-bold cursor-pointer transition"
+            : "conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-amber-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
         } else if (lvl === 'help') {
           btn.className = isSelected
-            ? "conf-btn px-3 py-1 rounded-lg border border-red-600 bg-red-600 text-white text-[11px] font-bold cursor-pointer transition"
-            : "conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
+            ? "conf-btn px-3.5 py-1.5 rounded-xl border border-red-600 bg-red-600 text-white text-[11px] font-bold cursor-pointer transition"
+            : "conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
         }
       });
     }
@@ -2797,10 +2802,10 @@
         tile.type = 'button';
         tile.onclick = () => selectChapter(idx);
         tile.title = `Chapter ${ch.id}: ${ch.title} (${badgeText})`;
-        tile.className = `p-3 rounded-xl text-left transition cursor-pointer flex items-start justify-between gap-2.5 ${cardCls}`;
+        tile.className = `p-3.5 rounded-2xl text-left transition cursor-pointer flex items-start justify-between gap-2.5 ${cardCls}`;
         tile.innerHTML = `
           <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 mb-0.5">
+            <div class="flex items-center gap-2 mb-1">
               <span class="font-mono-code font-bold text-[10px] text-slate-400">CH ${ch.id}</span>
               <span class="text-[10px] font-bold ${badgeClass}">${badgeText}</span>
             </div>
@@ -2813,9 +2818,9 @@
 
       if (legend) {
         legend.innerHTML = `
-          <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">${solidCount} Solid</span>
-          <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">${shakyCount} Shaky</span>
-          <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200">${helpCount} Help</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80">${solidCount} Solid</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80">${shakyCount} Shaky</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-red-50 text-red-700 border border-red-200/80">${helpCount} Help</span>
         `;
       }
     }
@@ -2955,7 +2960,7 @@
 
         if (grid) {
           const card = document.createElement('div');
-          card.className = `rounded-xl border ${onlineNow ? 'border-emerald-500/70 ring-1 ring-emerald-500/20' : 'border-slate-200 dark:border-zinc-800'} bg-slate-50/80 dark:bg-zinc-950/70 p-4 flex flex-col justify-between gap-3`;
+          card.className = `rounded-2xl border ${onlineNow ? 'border-emerald-500/70 ring-1 ring-emerald-500/20' : 'border-slate-200 dark:border-zinc-800'} bg-slate-50/80 dark:bg-zinc-950/70 p-4 flex flex-col justify-between gap-3`;
           card.innerHTML = `
             <div>
               <div class="flex items-center justify-between gap-1.5 mb-0.5">
@@ -2963,13 +2968,13 @@
                   ${onlineNow ? '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block"></span>' : '<span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-zinc-600 inline-block"></span>'}
                   <span>${student.name}</span>
                 </span>
-                <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded ${onlineNow ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300'}">
+                <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md ${onlineNow ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300'}">
                   ${onlineNow ? 'ONLINE' : formatRelativeSeenTime(data.lastActiveAt || data.updatedAt)}
                 </span>
               </div>
               <div class="text-[11px] font-mono-code text-slate-400 mb-2.5">PIN: ${student.code}</div>
 
-              <div class="text-[11px] ${onlineNow ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300'} rounded-lg border px-2.5 py-1.5 mb-3 truncate" title="${escapeHtml(activityLabel)}">
+              <div class="text-[11px] ${onlineNow ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300'} rounded-xl border px-3 py-1.5 mb-3 truncate" title="${escapeHtml(activityLabel)}">
                 <span class="font-semibold">${onlineNow ? 'Viewing:' : 'Last on:'}</span> ${escapeHtml(activityLabel)}
               </div>
 
@@ -2982,17 +2987,17 @@
               </div>
 
               <div class="grid grid-cols-2 gap-2 text-xs mb-3">
-                <div class="p-2 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+                <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
                   <span class="text-slate-400 block text-[10px]">Weekly Focus</span>
                   <span class="text-emerald-700 dark:text-emerald-400 font-bold font-mono-code">${weeklyMins}/${weeklyGoal}m</span>
                 </div>
-                <div class="p-2 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+                <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
                   <span class="text-slate-400 block text-[10px]">Best · Streak</span>
                   <span class="text-slate-800 dark:text-white font-bold font-mono-code">${longestPb}m · ${streak}d</span>
                 </div>
               </div>
 
-              <div class="p-2 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+              <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
                 <div class="flex justify-between text-[10px] font-semibold mb-1.5">
                   <span class="text-emerald-700 dark:text-emerald-400">${solidC} Solid</span>
                   <span class="text-amber-700 dark:text-amber-400">${shakyC} Shaky</span>
@@ -3004,11 +3009,11 @@
 
             <div class="grid grid-cols-2 gap-1.5 pt-1">
               <button type="button" onclick="toggleMessagesDrawer('${student.code}')"
-                class="py-2 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold text-center cursor-pointer transition">
+                class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold text-center cursor-pointer transition">
                 In-App Chat
               </button>
               <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your A-Math progress (${pct}% complete${helpTopics.length ? ', saw you flagged ' + helpTopics.join(', ') + ' for help' : ''}). Remember to send your work over to be marked!`)}" target="_blank"
-                class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold text-center cursor-pointer transition">
+                class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold text-center cursor-pointer transition">
                 WhatsApp
               </a>
             </div>
@@ -3023,7 +3028,7 @@
           raiseHandList.innerHTML = '';
           activeHands.forEach(item => {
             const row = document.createElement('div');
-            row.className = "p-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-red-200 dark:border-red-800 flex flex-wrap items-center justify-between gap-2 text-xs";
+            row.className = "p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-red-200 dark:border-red-800 flex flex-wrap items-center justify-between gap-2 text-xs";
             row.innerHTML = `
               <div>
                 <span class="font-bold text-red-700 dark:text-red-300">${escapeHtml(item.name)}</span>
@@ -3031,8 +3036,8 @@
                 <span class="text-[10px] text-slate-400 ml-1">(${formatRelativeSeenTime(item.raisedAt)})</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="toggleMessagesDrawer('${item.code}')" class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-[11px] font-bold cursor-pointer">Reply</button>
-                <button type="button" onclick="resolveStudentRaiseHand('${item.code}')" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">Resolve</button>
+                <button type="button" onclick="toggleMessagesDrawer('${item.code}')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">Reply</button>
+                <button type="button" onclick="resolveStudentRaiseHand('${item.code}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">Resolve</button>
               </div>
             `;
             raiseHandList.appendChild(row);
@@ -4286,7 +4291,7 @@
         singlePane?.classList.add('hidden');
         if (splitPane) { splitPane.classList.remove('hidden'); splitPane.classList.add('flex'); }
         if (btnText) btnText.textContent = "Single View";
-        if (toggleBtn) toggleBtn.className = "px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 transition";
+        if (toggleBtn) toggleBtn.className = "px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 transition";
         setupSplitScreenPanes();
         setTimeout(() => resizeCanvasSmoothly('split'), 150);
         showToast("Two-Pane Study Workspace Active");
@@ -4295,7 +4300,7 @@
         if (splitPane) { splitPane.classList.add('hidden'); splitPane.classList.remove('flex'); }
         singlePane?.classList.remove('hidden');
         if (btnText) btnText.textContent = "Split Screen";
-        if (toggleBtn) toggleBtn.className = "px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-slate-100 text-slate-900 dark:text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition";
+        if (toggleBtn) toggleBtn.className = "px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-slate-100 text-slate-900 dark:text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition";
         showToast("Returned to Single View");
       }
       scheduleTextScan();
@@ -4459,7 +4464,7 @@
       document.getElementById('focusLockdownBar')?.classList.remove('hidden');
       const focusBtn = document.getElementById('focusLockdownBtn');
       if (focusBtn) {
-        focusBtn.className = "flex items-center gap-1.5 bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition";
+        focusBtn.className = "flex items-center gap-1.5 bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition";
         focusBtn.innerHTML = '<span>Focusing</span>';
       }
       setAmbientSoundscape(selectedSetupSound);
@@ -4481,7 +4486,7 @@
       document.getElementById('focusLockdownBar')?.classList.add('hidden');
       const focusBtn = document.getElementById('focusLockdownBtn');
       if (focusBtn) {
-        focusBtn.className = "flex items-center gap-1.5 bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 dark:hover:bg-zinc-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition";
+        focusBtn.className = "flex items-center gap-1.5 bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 dark:hover:bg-zinc-700 text-white px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition";
         focusBtn.innerHTML = '<svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 6v6l4 2"/></svg><span class="hidden lg:inline">Focus</span>';
       }
       if (completedSuccessfully) {
@@ -4775,8 +4780,8 @@
       const isMainYouTube = Boolean(ytCurrentVideoIds.main), uiSpeed = (isMainYouTube && speed > 2) ? 2 : speed;
       document.querySelectorAll('.speed-btn').forEach(btn => {
         btn.className = parseFloat(btn.getAttribute('data-speed')) === uiSpeed
-          ? "speed-btn px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-xs cursor-pointer"
-          : "speed-btn px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs cursor-pointer";
+          ? "speed-btn px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-xs cursor-pointer"
+          : "speed-btn px-2 py-0.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs cursor-pointer";
       });
       const customSelect = document.getElementById('customSpeedDropdown');
       if (customSelect) customSelect.value = uiSpeed.toString();
@@ -4812,8 +4817,8 @@
       if (statusTag) {
         statusTag.innerHTML = ''; statusTag.textContent = completed ? "COMPLETED" : "NOT COMPLETED";
         statusTag.className = completed
-          ? "text-[10px] font-mono-code font-bold px-2 py-0.5 rounded border border-emerald-300 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-300 uppercase shrink-0"
-          : "text-[10px] font-mono-code font-bold px-2 py-0.5 rounded border border-slate-200 bg-slate-50 text-slate-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-400 uppercase shrink-0";
+          ? "text-[10px] font-mono-code font-bold px-2.5 py-0.5 rounded-md border border-emerald-300 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-300 uppercase shrink-0"
+          : "text-[10px] font-mono-code font-bold px-2.5 py-0.5 rounded-md border border-slate-200 bg-slate-50 text-slate-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-400 uppercase shrink-0";
         scheduleTextScan();
       }
     }
@@ -4858,103 +4863,103 @@
 
     const CHECKLIST_CHAPTERS = [
       { id: '01', title: 'Quadratic Functions', overview: '', pitfalls: '', tabs: [
-        { id: 'ch01_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch01_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch01_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 45, label: 'Vertex Form & Completing Square' }, { time: 180, label: 'Discriminant Conditions' }] },
         { id: 'ch01_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch01_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '02', title: 'Equations and Inequalities', overview: '', pitfalls: '', tabs: [
-        { id: 'ch02_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch02_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch02_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 30, label: 'Sign Diagram Technique' }] },
         { id: 'ch02_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch02_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '03', title: 'Surds', overview: '', pitfalls: '', tabs: [
-        { id: 'ch03_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch03_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch03_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 40, label: 'Surd Simplification' }] },
         { id: 'ch03_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch03_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '04', title: 'Polynomials, Cubic Equations and Partial Fractions', overview: '', pitfalls: '', tabs: [
-        { id: 'ch04_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch04_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch04_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Remainder & Factor Theorems' }] },
         { id: 'ch04_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 55, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch04_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '05', title: 'Binomial Theorem', overview: '', pitfalls: '', tabs: [
-        { id: 'ch05_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch05_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch05_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 50, label: 'General Term T_(r+1)' }] },
         { id: 'ch05_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 40, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch05_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '06', title: 'Exponential and Logarithmic Functions', overview: '', pitfalls: '', tabs: [
-        { id: 'ch06_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch06_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch06_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 50, label: 'Change of Base' }] },
         { id: 'ch06_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch06_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '07', title: 'Coordinate Geometry', overview: '', pitfalls: '', tabs: [
-        { id: 'ch07_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch07_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch07_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Perpendicular Bisectors' }] },
         { id: 'ch07_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch07_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '08', title: 'Linear Law', overview: '', pitfalls: '', tabs: [
-        { id: 'ch08_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch08_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch08_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 45, label: 'Y = mX + c Conversion' }] },
         { id: 'ch08_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 40, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch08_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '09', title: 'Trigonometric Functions and Graphs', overview: '', pitfalls: '', tabs: [
-        { id: 'ch09_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch09_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch09_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Period & Amplitude' }] },
         { id: 'ch09_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 55, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch09_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '10', title: 'Trigonometric Equations and Identities', overview: '', pitfalls: '', tabs: [
-        { id: 'ch10_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch10_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch10_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 70, label: 'R-Formula Derivations' }] },
         { id: 'ch10_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 65, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch10_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '11', title: 'Gradients, Derivatives and Differentiation Techniques', overview: '', pitfalls: '', tabs: [
-        { id: 'ch11_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch11_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch11_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 45, label: 'Product & Quotient Rules' }] },
         { id: 'ch11_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 40, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch11_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '12', title: 'Application of Differentiation', overview: '', pitfalls: '', tabs: [
-        { id: 'ch12_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch12_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch12_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Connected Rates of Change' }] },
         { id: 'ch12_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch12_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '13', title: 'Differentiation of Trigonometric, Exponential and Logarithmic Functions', overview: '', pitfalls: '', tabs: [
-        { id: 'ch13_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch13_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch13_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 50, label: 'Derivatives of ln(f(x)) and e^(f(x))' }] },
         { id: 'ch13_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch13_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '14', title: 'Integration', overview: '', pitfalls: '', tabs: [
-        { id: 'ch14_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch14_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch14_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 55, label: 'Integration Rules & +c' }] },
         { id: 'ch14_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch14_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '15', title: 'Applications of Integration', overview: '', pitfalls: '', tabs: [
-        { id: 'ch15_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch15_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch15_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Area Under Curve (dx vs dy)' }] },
         { id: 'ch15_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 55, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch15_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '16', title: 'Kinematics', overview: '', pitfalls: '', tabs: [
-        { id: 'ch16_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch16_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch16_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 50, label: 'Displacement, Velocity & Acceleration' }] },
         { id: 'ch16_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch16_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '17', title: 'Proofs in Plane Geometry', overview: '', pitfalls: '', tabs: [
-        { id: 'ch17_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+        { id: 'ch17_t2', title: 'Practice Worksheet', type: 'document', url: '' },
         { id: 'ch17_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Circle Theorems & Cyclic Quads' }] },
         { id: 'ch17_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch17_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
@@ -5032,7 +5037,7 @@
       if (badge) { badge.innerHTML = ''; badge.textContent = 'HOME'; }
       if (title) { title.innerHTML = ''; title.textContent = currentStudent ? `Welcome ${currentStudent.name}` : 'Overview'; }
       const homeBtn = document.getElementById('sidebarHomeBtn');
-      if (homeBtn) homeBtn.className = "w-full text-left px-3 py-2 rounded-lg flex items-center justify-between text-xs font-bold bg-slate-900 text-white dark:bg-emerald-600 dark:text-white transition cursor-pointer";
+      if (homeBtn) homeBtn.className = "w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-bold bg-slate-900 text-white dark:bg-emerald-600 dark:text-white transition cursor-pointer shadow-2xs";
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
       updateProgressDisplay(); renderWeeklyFocusGoalRing(); renderTrafficLightHeatmap(); renderBroadcastNoticeBanner(); syncWalkthroughInputUI(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter();
@@ -5055,7 +5060,7 @@
       const chapterView = document.getElementById('chapterViewContainer');
       if (chapterView) { chapterView.classList.remove('hidden'); chapterView.classList.add('flex'); }
       const homeBtn = document.getElementById('sidebarHomeBtn');
-      if (homeBtn) homeBtn.className = "w-full text-left px-3 py-2 rounded-lg flex items-center justify-between text-xs font-bold bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 transition cursor-pointer";
+      if (homeBtn) homeBtn.className = "w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-bold bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 transition cursor-pointer";
       const badge = document.getElementById('pinnedChapterBadge'), pTitle = document.getElementById('pinnedChapterTitle'), chIndex = document.getElementById('currentChapterIndexText'), chTitle = document.getElementById('currentChapterTitle');
       if (badge) { badge.innerHTML = ''; badge.textContent = `CH ${ch.id}`; }
       if (pTitle) { pTitle.innerHTML = ''; pTitle.textContent = ch.title; }
@@ -5084,11 +5089,11 @@
         const dotHtml = st === 'solid' ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>' : st === 'shaky' ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>' : st === 'help' ? '<span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span>' : '';
 
         item.setAttribute('data-chapter-idx', idx);
-        item.className = `w-full text-left px-3 py-2 rounded-lg flex items-center justify-between text-xs transition cursor-pointer ${
-          isCurrent ? 'bg-emerald-600 text-white font-bold' : 'text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/70 font-medium'
+        item.className = `w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between text-xs transition cursor-pointer ${
+          isCurrent ? 'bg-emerald-600 text-white font-bold shadow-2xs' : 'text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/70 font-medium'
         }`;
         item.onclick = () => { if (!isEditingText) selectChapter(idx); };
-        item.innerHTML = `<div class="flex items-center gap-2 truncate min-w-0 flex-1 mr-2"><span class="font-mono-code opacity-60 font-bold shrink-0 text-[11px]">${ch.id}</span>${dotHtml}<span class="truncate" data-chapter-field="title">${ch.title}</span></div><span class="text-xs opacity-50 shrink-0">→</span>`;
+        item.innerHTML = `<div class="flex items-center gap-2.5 truncate min-w-0 flex-1 mr-2"><span class="font-mono-code opacity-60 font-bold shrink-0 text-[11px]">${ch.id}</span>${dotHtml}<span class="truncate" data-chapter-field="title">${ch.title}</span></div><span class="text-xs opacity-50 shrink-0">→</span>`;
         container.appendChild(item);
       });
       const countEl = document.getElementById('activeChapterCount');
@@ -5108,15 +5113,15 @@
         const gateEval = evaluateTabGateState(ch, tab);
         btn.type = 'button'; btn.setAttribute('data-tab-id', tab.id);
         btn.onclick = () => { if (!isEditingText) switchTab(tab.id); };
-        btn.className = `tab-btn px-3.5 py-2 border-b-2 text-xs transition flex items-center gap-1.5 cursor-pointer ${
+        btn.className = `tab-btn px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-2 cursor-pointer ${
           isActive
-            ? 'border-emerald-600 text-emerald-700 dark:border-emerald-400 dark:text-emerald-300 font-bold'
+            ? 'bg-slate-900 text-white dark:bg-emerald-600 dark:text-white font-bold shadow-2xs'
             : (gateEval.isLocked
-                ? 'border-transparent text-slate-400 hover:text-slate-600 dark:text-zinc-500 font-medium'
-                : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white font-medium')
+                ? 'text-slate-400 hover:text-slate-600 hover:bg-slate-100/50 dark:text-zinc-500 dark:hover:bg-zinc-800/40 font-medium'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 dark:text-zinc-300 dark:hover:text-white dark:hover:bg-zinc-800/70 font-semibold')
         }`;
         const statusIcon = isDone
-          ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>'
+          ? `<span class="${isActive ? 'text-emerald-300 dark:text-white' : 'text-emerald-600 dark:text-emerald-400'} font-bold">✓</span>`
           : (gateEval.isLocked ? '<span class="text-[10px] opacity-75">🔒</span>' : '');
         btn.innerHTML = `<span data-tab-field="title">${tab.title}</span>${statusIcon}`;
         tabsBar.appendChild(btn);
@@ -5211,8 +5216,8 @@
       }
       if (btnEl) {
         btnEl.className = isPreviewingStudentLock
-          ? "px-3 py-1.5 rounded-xl border border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition"
-          : "px-3 py-1.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition";
+          ? "px-3.5 py-2 rounded-xl border border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition"
+          : "px-3.5 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition";
       }
       if (currentChapterIndex !== null) {
         renderChapterTabsBar();
@@ -5329,7 +5334,7 @@
       chapters.push({
         id: nextNum, title: chapterName.trim(), overview: '', pitfalls: '',
         tabs: [
-          { id: `ch${nextNum}_t2`, title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
+          { id: `ch${nextNum}_t2`, title: 'Practice Worksheet', type: 'document', url: '' },
           { id: `ch${nextNum}_t1`, title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [] },
           { id: `ch${nextNum}_t3`, title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [] },
           { id: `ch${nextNum}_t4`, title: '4. Handwritten Solutions', type: 'document', url: '' }
