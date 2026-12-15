@@ -641,7 +641,7 @@
               <span class="text-[10px] font-mono-code text-emerald-600 dark:text-emerald-400">Syncs to all students</span>
             </div>
             <div class="flex flex-col sm:flex-row gap-2">
-              <input type="text" id="teacherBroadcastInput" placeholder="e.g. Complete Ch 06 Worksheet Q1–Q6 before Thursday's lesson."
+              <input type="text" id="teacherBroadcastInput" placeholder="e.g. Complete Ch 06 Worksheet Q1–Q20 before Thursday's lesson."
                 onkeydown="if(event.key === 'Enter') publishTeacherBroadcastNotice()"
                 class="flex-1 border border-slate-300 dark:border-zinc-700 rounded-lg px-3 py-1.5 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-600" />
               <div class="flex items-center gap-1.5 shrink-0">
@@ -716,7 +716,7 @@
             </div>
 
             <div class="pt-3.5 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between text-xs">
-              <span class="text-slate-400">Worksheet first → Video walkthrough → Solutions</span>
+              <span class="text-slate-400">Worksheet &amp; Q1–5 → Remaining 15 Qs → Solutions</span>
               <button type="button" onclick="if(!isEditingText) selectChapter(0)" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline shrink-0 cursor-pointer">Open Topics →</button>
             </div>
           </div>
@@ -788,7 +788,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3.5 border-b border-slate-100 dark:border-zinc-800">
               <div>
                 <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Syllabus &amp; Confidence Matrix</h3>
-                <p class="text-xs text-slate-500 dark:text-zinc-400">Select any topic to launch worksheets, worked examples &amp; walkthroughs</p>
+                <p class="text-xs text-slate-500 dark:text-zinc-400">Select any topic to launch worksheets, content &amp; walkthroughs</p>
               </div>
               <div id="heatmapLegendCounts" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
                 <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">0 Solid</span>
@@ -903,7 +903,7 @@
           <div id="worksheetActionToolbar" class="hidden rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 px-4 py-2.5 flex-wrap items-center justify-between gap-3 text-xs">
             <div>
               <span class="font-bold text-slate-900 dark:text-white block" id="worksheetToolbarTitle">Practice Worksheet Ready</span>
-              <span class="text-[11px] text-slate-500 dark:text-zinc-400">20 questions total: Q1–Q5 worked examples, Q6–Q20 practice — complete all 15 practice questions before unlocking walkthrough &amp; solutions</span>
+              <span class="text-[11px] text-slate-500 dark:text-zinc-400">Use Tab 2 for content &amp; Q1–Q5; complete the full worksheet before unlocking the remaining 15 questions video &amp; solutions</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <a id="worksheetDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-zinc-900 text-xs font-bold cursor-pointer transition">Download</a>
@@ -954,7 +954,7 @@
                 </div>
               </div>
 
-              <!-- Sequential Blur/Lock Overlay: Worksheet (20 Qs: 5 Worked + 15 Practice) -> 15-Q Walkthrough Video -> Handwritten Solutions -->
+              <!-- Sequential Blur/Lock Overlay: Full Worksheet -> Remaining 15 Qs Video -> Handwritten Solutions -->
               <div id="sequentialLockOverlay" data-no-text-edit="true" class="hidden absolute inset-0 z-20 bg-zinc-950/80 backdrop-blur-lg flex items-center justify-center p-4">
                 <div class="w-full max-w-md rounded-2xl border border-zinc-700/90 bg-zinc-900/95 text-white p-5 sm:p-6 shadow-2xl text-left space-y-4">
                   <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono-code font-bold text-center">
@@ -965,13 +965,13 @@
 
                   <div>
                     <span id="gateStageBadge" class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-amber-300 block mb-1">SEQUENCE LOCK ACTIVE</span>
-                    <h3 id="gateOverlayTitle" class="text-lg font-extrabold text-white leading-snug">Complete All 15 Worksheet Questions First</h3>
+                    <h3 id="gateOverlayTitle" class="text-lg font-extrabold text-white leading-snug">Complete the Full Worksheet First</h3>
                     <p id="gateOverlayReason" class="text-xs text-zinc-300 mt-1 leading-relaxed"></p>
                   </div>
 
                   <label class="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-950/80 border border-zinc-800 cursor-pointer select-none">
                     <input type="checkbox" id="gateConfirmCheckbox" onchange="handleGateConfirmCheckboxChange(this.checked)" class="w-4 h-4 mt-0.5 rounded accent-emerald-500 cursor-pointer shrink-0" />
-                    <span id="gateConfirmCheckboxLabel" class="text-xs text-zinc-200 font-medium leading-snug">I have completed all 15 practice questions on the worksheet first.</span>
+                    <span id="gateConfirmCheckboxLabel" class="text-xs text-zinc-200 font-medium leading-snug">I have completed the full worksheet first.</span>
                   </label>
 
                   <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-1">
@@ -981,7 +981,7 @@
                     </button>
                     <button type="button" id="gateSecondaryActionBtn" onclick="handleGateSecondaryAction()"
                       class="hidden py-2.5 px-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold cursor-pointer transition text-center">
-                      Worksheet
+                      Content &amp; Q1–5
                     </button>
                   </div>
                 </div>
@@ -1503,7 +1503,7 @@
     let currentStudent = null;
     window.remoteStudentsTelemetry = {};
 
-    /* ================= SEQUENTIAL WORKSHEET -> 15-Q WALKTHROUGH VIDEO -> SOLUTIONS GATE ================= */
+    /* ================= SEQUENTIAL WORKSHEET -> REMAINING 15 Qs VIDEO -> HANDWRITTEN SOLUTIONS GATE ================= */
     function getStudentSequenceUnlocksKey() {
       return currentStudent ? `sequence_unlocks_${currentStudent.code}` : 'sequence_unlocks_guest';
     }
@@ -1525,9 +1525,9 @@
       if (!tab) return 'other';
       const titleLower = (tab.title || '').toLowerCase();
       if (titleLower.includes('worksheet') && tab.type === 'document') return 'worksheet';
-      if (titleLower.includes('worked example') || titleLower.includes('concept') || titleLower.includes('content')) return 'examples';
+      if (titleLower.includes('first 5') || titleLower.includes('q1–q5') || titleLower.includes('q1-q5') || titleLower.includes('worked example') || titleLower.includes('content')) return 'examples';
       if (titleLower.includes('solution') || titleLower.includes('answer')) return 'solutions';
-      if (tab.type === 'video' || titleLower.includes('walkthrough') || titleLower.includes('15') || titleLower.includes('video')) return 'practice_video';
+      if (tab.type === 'video' || titleLower.includes('15') || titleLower.includes('remaining') || titleLower.includes('walkthrough')) return 'practice_video';
       if (tIdx === 0) return 'worksheet';
       if (tIdx === 1) return 'examples';
       if (tIdx === 2) return 'practice_video';
@@ -1579,12 +1579,12 @@
       const role = classifyChapterTabRole(tab, tabIdx);
       const ctx = getChapterSequenceContext(ch);
 
-      // Tab 1 (Practice Worksheet) and Tab 2 (Worked Examples & Content) are unlocked from the start
+      // Tab 1 (Practice Worksheet) and Tab 2 (Content & First 5 Questions Video) are unlocked from the start
       if (role === 'worksheet' || role === 'examples' || role === 'other') {
         return { isLocked: false };
       }
 
-      // Tab 3 (Remaining 15 Questions Teaching Video) requires completing the worksheet first
+      // Tab 3 (Remaining 15 Questions Walkthrough Video) requires completing the full worksheet first
       if (role === 'practice_video') {
         if (!ctx.worksheetCompleted) {
           return {
@@ -1598,7 +1598,7 @@
         return { isLocked: false };
       }
 
-      // Tab 4 (Handwritten Solutions) requires completing the worksheet AND watching the 15-question teaching video first
+      // Tab 4 (Handwritten Solutions) requires completing the full worksheet AND watching the full 15-question video first
       if (role === 'solutions') {
         if (!ctx.worksheetCompleted) {
           return {
@@ -1686,12 +1686,12 @@
         if (step2Pill) step2Pill.className = lockedPill;
         if (step3Pill) step3Pill.className = lockedPill;
         if (stageBadge) stageBadge.textContent = "STEP 1 OF 3 REQUIRED";
-        if (titleEl) titleEl.textContent = "Complete All 15 Worksheet Questions First";
-        if (reasonEl) reasonEl.textContent = "Q1–Q5 are worked examples and Q6–Q20 are practice questions. Complete all 15 practice questions first before watching the teaching video.";
-        if (confirmLabel) confirmLabel.textContent = "I have completed all 15 practice questions on the worksheet first.";
+        if (titleEl) titleEl.textContent = "Complete the Full Worksheet First";
+        if (reasonEl) reasonEl.textContent = "Use Tab 2 for the chapter content and first 5 questions, then complete all remaining 15 questions on the worksheet before unlocking this teaching video.";
+        if (confirmLabel) confirmLabel.textContent = "I have completed the full worksheet (all 20 questions) first.";
         if (primaryBtn) primaryBtn.textContent = "Go to Practice Worksheet →";
         if (secondaryBtn) {
-          secondaryBtn.textContent = "Worked Examples";
+          secondaryBtn.textContent = "Content & Q1–5";
           secondaryBtn.classList.toggle('hidden', ctx.exampleTabs.length === 0);
         }
       } else if (evalResult.stage === 'need_worksheet_for_solutions') {
@@ -1699,9 +1699,9 @@
         if (step2Pill) step2Pill.className = lockedPill;
         if (step3Pill) step3Pill.className = lockedPill;
         if (stageBadge) stageBadge.textContent = "STEP 1 OF 3 REQUIRED";
-        if (titleEl) titleEl.textContent = "Complete Worksheet & Video First";
-        if (reasonEl) reasonEl.textContent = "Handwritten Solutions stay locked until you complete all 15 worksheet questions and watch the teaching video walkthrough.";
-        if (confirmLabel) confirmLabel.textContent = "I have completed all 15 practice questions on the worksheet first.";
+        if (titleEl) titleEl.textContent = "Complete Worksheet & Full Video First";
+        if (reasonEl) reasonEl.textContent = "Handwritten Solutions stay locked until you complete the full worksheet and watch the remaining 15 questions teaching video.";
+        if (confirmLabel) confirmLabel.textContent = "I have completed the full worksheet first.";
         if (primaryBtn) primaryBtn.textContent = "Go to Practice Worksheet →";
         secondaryBtn?.classList.add('hidden');
       } else if (evalResult.stage === 'need_video_for_solutions') {
@@ -1709,10 +1709,10 @@
         if (step2Pill) step2Pill.className = activePill;
         if (step3Pill) step3Pill.className = lockedPill;
         if (stageBadge) stageBadge.textContent = "STEP 2 OF 3 REQUIRED";
-        if (titleEl) titleEl.textContent = "Watch the Teaching Video Before Solutions";
-        if (reasonEl) reasonEl.textContent = "You have completed the worksheet. Watch the teaching video for the 15 questions first before unlocking the handwritten solutions.";
-        if (confirmLabel) confirmLabel.textContent = "I have watched and followed the teaching video walkthrough.";
-        if (primaryBtn) primaryBtn.textContent = "Go to Teaching Video →";
+        if (titleEl) titleEl.textContent = "Watch the Full 15-Question Video First";
+        if (reasonEl) reasonEl.textContent = "You have completed the worksheet. Watch the full teaching video walkthrough for the remaining 15 questions before unlocking the handwritten solutions.";
+        if (confirmLabel) confirmLabel.textContent = "I have watched the full remaining 15 questions teaching video.";
+        if (primaryBtn) primaryBtn.textContent = "Go to 15-Q Teaching Video →";
         if (secondaryBtn) {
           secondaryBtn.textContent = "Worksheet";
           secondaryBtn.classList.remove('hidden');
@@ -1727,11 +1727,11 @@
         if (currentGateEvaluation.stage === 'need_video_for_solutions') {
           primaryBtn.textContent = "Unlock Handwritten Solutions ✓";
         } else {
-          primaryBtn.textContent = "Confirm Worksheet Done & Unlock Video ✓";
+          primaryBtn.textContent = "Confirm Full Worksheet Done & Unlock ✓";
         }
       } else {
         if (currentGateEvaluation.stage === 'need_video_for_solutions') {
-          primaryBtn.textContent = "Go to Teaching Video →";
+          primaryBtn.textContent = "Go to 15-Q Teaching Video →";
         } else {
           primaryBtn.textContent = "Go to Practice Worksheet →";
         }
@@ -1766,7 +1766,7 @@
         renderChapterTabsBar();
         loadActiveMedia();
         updateTabCheckboxUI();
-        showToast("Worksheet confirmed. Teaching video unlocked.");
+        showToast("Full worksheet confirmed. Remaining 15 questions video unlocked.");
       } else if (stage === 'need_video_for_solutions') {
         unlocks[`vid_${ch.id}`] = new Date().toISOString();
         setStudentSequenceUnlocks(unlocks);
@@ -2393,7 +2393,7 @@
         return;
       }
       if (currentGateEvaluation && currentGateEvaluation.isLocked) {
-        showToast("Complete the worksheet first to unlock this video.");
+        showToast("Complete the full worksheet first to unlock this video.");
         return;
       }
 
@@ -4754,104 +4754,104 @@
     const CHECKLIST_CHAPTERS = [
       { id: '01', title: 'Quadratic Functions', overview: '', pitfalls: '', tabs: [
         { id: 'ch01_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch01_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 45, label: 'Vertex Form & Completing Square' }, { time: 180, label: 'Discriminant Conditions' }] },
-        { id: 'ch01_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 60, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch01_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 45, label: 'Vertex Form & Completing Square' }, { time: 180, label: 'Discriminant Conditions' }] },
+        { id: 'ch01_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch01_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '02', title: 'Equations and Inequalities', overview: '', pitfalls: '', tabs: [
         { id: 'ch02_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch02_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 30, label: 'Sign Diagram Technique' }] },
-        { id: 'ch02_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch02_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 30, label: 'Sign Diagram Technique' }] },
+        { id: 'ch02_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch02_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '03', title: 'Surds', overview: '', pitfalls: '', tabs: [
         { id: 'ch03_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch03_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 40, label: 'Surd Simplification' }] },
-        { id: 'ch03_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 45, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch03_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 40, label: 'Surd Simplification' }] },
+        { id: 'ch03_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch03_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '04', title: 'Polynomials, Cubic Equations and Partial Fractions', overview: '', pitfalls: '', tabs: [
         { id: 'ch04_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch04_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 60, label: 'Remainder & Factor Theorems' }] },
-        { id: 'ch04_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 55, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch04_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Remainder & Factor Theorems' }] },
+        { id: 'ch04_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 55, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch04_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '05', title: 'Binomial Theorem', overview: '', pitfalls: '', tabs: [
         { id: 'ch05_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch05_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 50, label: 'General Term T_(r+1)' }] },
-        { id: 'ch05_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 40, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch05_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 50, label: 'General Term T_(r+1)' }] },
+        { id: 'ch05_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 40, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch05_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '06', title: 'Exponential and Logarithmic Functions', overview: '', pitfalls: '', tabs: [
         { id: 'ch06_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch06_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 50, label: 'Change of Base' }] },
-        { id: 'ch06_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 60, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch06_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 50, label: 'Change of Base' }] },
+        { id: 'ch06_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 60, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch06_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '07', title: 'Coordinate Geometry', overview: '', pitfalls: '', tabs: [
         { id: 'ch07_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch07_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 60, label: 'Perpendicular Bisectors' }] },
-        { id: 'ch07_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch07_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Perpendicular Bisectors' }] },
+        { id: 'ch07_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch07_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '08', title: 'Linear Law', overview: '', pitfalls: '', tabs: [
         { id: 'ch08_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch08_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 45, label: 'Y = mX + c Conversion' }] },
-        { id: 'ch08_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 40, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch08_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 45, label: 'Y = mX + c Conversion' }] },
+        { id: 'ch08_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 40, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch08_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '09', title: 'Trigonometric Functions and Graphs', overview: '', pitfalls: '', tabs: [
         { id: 'ch09_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch09_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 60, label: 'Period & Amplitude' }] },
-        { id: 'ch09_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 55, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch09_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Period & Amplitude' }] },
+        { id: 'ch09_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 55, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch09_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '10', title: 'Trigonometric Equations and Identities', overview: '', pitfalls: '', tabs: [
         { id: 'ch10_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch10_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 70, label: 'R-Formula Derivations' }] },
-        { id: 'ch10_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 65, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch10_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 70, label: 'R-Formula Derivations' }] },
+        { id: 'ch10_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 65, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch10_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '11', title: 'Gradients, Derivatives and Differentiation Techniques', overview: '', pitfalls: '', tabs: [
         { id: 'ch11_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch11_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 45, label: 'Product & Quotient Rules' }] },
-        { id: 'ch11_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 40, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch11_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 45, label: 'Product & Quotient Rules' }] },
+        { id: 'ch11_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 40, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch11_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '12', title: 'Application of Differentiation', overview: '', pitfalls: '', tabs: [
         { id: 'ch12_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch12_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 60, label: 'Connected Rates of Change' }] },
-        { id: 'ch12_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch12_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Connected Rates of Change' }] },
+        { id: 'ch12_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch12_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '13', title: 'Differentiation of Trigonometric, Exponential and Logarithmic Functions', overview: '', pitfalls: '', tabs: [
         { id: 'ch13_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch13_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 50, label: 'Derivatives of ln(f(x)) and e^(f(x))' }] },
-        { id: 'ch13_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 45, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch13_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 50, label: 'Derivatives of ln(f(x)) and e^(f(x))' }] },
+        { id: 'ch13_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch13_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '14', title: 'Integration', overview: '', pitfalls: '', tabs: [
         { id: 'ch14_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch14_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 55, label: 'Integration Rules & +c' }] },
-        { id: 'ch14_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch14_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 55, label: 'Integration Rules & +c' }] },
+        { id: 'ch14_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch14_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '15', title: 'Applications of Integration', overview: '', pitfalls: '', tabs: [
         { id: 'ch15_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch15_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 60, label: 'Area Under Curve (dx vs dy)' }] },
-        { id: 'ch15_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 55, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch15_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Area Under Curve (dx vs dy)' }] },
+        { id: 'ch15_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 55, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch15_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '16', title: 'Kinematics', overview: '', pitfalls: '', tabs: [
         { id: 'ch16_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch16_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 50, label: 'Displacement, Velocity & Acceleration' }] },
-        { id: 'ch16_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 45, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch16_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 50, label: 'Displacement, Velocity & Acceleration' }] },
+        { id: 'ch16_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 45, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch16_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]},
       { id: '17', title: 'Proofs in Plane Geometry', overview: '', pitfalls: '', tabs: [
         { id: 'ch17_t2', title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-        { id: 'ch17_t1', title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [{ time: 60, label: 'Circle Theorems & Cyclic Quads' }] },
-        { id: 'ch17_t3', title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
+        { id: 'ch17_t1', title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [{ time: 60, label: 'Circle Theorems & Cyclic Quads' }] },
+        { id: 'ch17_t3', title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [{ time: 50, label: 'Q6 to Q20 Walkthrough' }] },
         { id: 'ch17_t4', title: '4. Handwritten Solutions', type: 'document', url: '' }
       ]}
     ];
@@ -5186,8 +5186,8 @@
         id: nextNum, title: chapterName.trim(), overview: '', pitfalls: '',
         tabs: [
           { id: `ch${nextNum}_t2`, title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: '' },
-          { id: `ch${nextNum}_t1`, title: '2. Worked Examples & Content (Q1–Q5)', type: 'video', url: '', timestamps: [] },
-          { id: `ch${nextNum}_t3`, title: '3. Teaching Video (Remaining 15 Qs)', type: 'video', url: '', timestamps: [] },
+          { id: `ch${nextNum}_t1`, title: '2. Content & First 5 Questions', type: 'video', url: '', timestamps: [] },
+          { id: `ch${nextNum}_t3`, title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: '', timestamps: [] },
           { id: `ch${nextNum}_t4`, title: '4. Handwritten Solutions', type: 'document', url: '' }
         ]
       });
