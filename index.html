@@ -105,14 +105,14 @@
     }
 
     #formulaDrawer { width: 440px; max-width: 100vw; }
-    #messagesDrawer { width: 410px; max-width: 100vw; }
+    #messagesDrawer { width: 430px; max-width: 100vw; }
     #graphDrawer.size-standard { width: 520px; max-width: 100vw; }
     #graphDrawer.size-full,
     #scratchpadDrawer.size-full { width: 100vw; max-width: 100vw; z-index: 45; }
     #scratchpadDrawer.size-standard { width: 560px; max-width: 100vw; }
     #scratchpadDrawer.size-wide { width: 840px; max-width: 100vw; }
 
-    #scratchpadCanvas, #splitScratchCanvas { touch-action: none; cursor: crosshair; }
+    #scratchpadCanvas, #splitScratchCanvas, #markingOverlayCanvas { touch-action: none; cursor: crosshair; }
 
     .math-grid {
       background-size: 24px 24px !important;
@@ -188,6 +188,52 @@
     <div class="w-full aspect-video bg-black relative">
       <iframe id="ytIframe_pip" class="w-full h-full border-0 hidden" src="" title="Floating YouTube Lesson" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       <video id="pipMediaVideo" class="w-full h-full object-contain hidden" controls playsinline></video>
+    </div>
+  </div>
+
+  <!-- TEACHER RED-PEN MARKING CANVAS MODAL (#5) -->
+  <div id="markingCanvasModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[65] bg-zinc-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl w-full max-w-4xl shadow-2xl p-5 flex flex-col max-h-[92vh] gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-zinc-800 shrink-0">
+        <div>
+          <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Red-Pen Marking Studio</span>
+          <h3 id="markingModalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Mark Student Submission</h3>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="clearMarkingCanvas()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 text-xs font-bold cursor-pointer">Clear Ink</button>
+          <button type="button" onclick="closeMarkingModal()" class="px-3 py-1.5 rounded-xl bg-zinc-900 text-white text-xs font-bold cursor-pointer">✕ Close</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-zinc-950 p-2.5 rounded-2xl border border-slate-200 dark:border-zinc-800 shrink-0">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[10px] font-semibold uppercase text-slate-400 mr-1">Pen:</span>
+          <button type="button" onclick="setMarkingPenColor('#dc2626')" title="Red Pen" class="w-5 h-5 rounded-full bg-red-600 border-2 border-slate-900 dark:border-white cursor-pointer"></button>
+          <button type="button" onclick="setMarkingPenColor('#059669')" title="Green Tick Pen" class="w-5 h-5 rounded-full bg-emerald-600 border border-slate-300 cursor-pointer"></button>
+          <button type="button" onclick="setMarkingPenColor('#2563eb')" title="Blue Note Pen" class="w-5 h-5 rounded-full bg-blue-600 border border-slate-300 cursor-pointer"></button>
+        </div>
+        <input type="text" id="markingTeacherNoteInput" placeholder="Add brief feedback or correction instruction (e.g. Fix sign on Step 3, re-submit)..."
+          class="flex-1 min-w-[200px] bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-xl px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-600" />
+      </div>
+
+      <div class="flex-1 min-h-[300px] bg-zinc-950 rounded-2xl border border-slate-300 dark:border-zinc-800 relative overflow-hidden flex items-center justify-center">
+        <img id="markingBaseImage" src="" alt="Student Submission" class="max-h-full max-w-full object-contain pointer-events-none select-none" />
+        <canvas id="markingOverlayCanvas" class="absolute inset-0 w-full h-full"></canvas>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <span class="text-[11px] text-slate-500 dark:text-zinc-400">Returning <strong>Corrections Needed</strong> flags a redo task &amp; awards a Comeback badge once cleared.</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="finalizeMarkedSubmission('corrections_needed')"
+            class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition">
+            Return: Corrections Needed
+          </button>
+          <button type="button" onclick="finalizeMarkedSubmission('cleared')"
+            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer transition">
+            Return: Cleared ✓
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -414,8 +460,13 @@
       </button>
     </div>
 
-    <!-- Right: Streak, Focus, Chat, Submit Work & Settings -->
+    <!-- Right: Tokens, Streak, Focus, Chat, Submit Work & Settings -->
     <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+      <div id="tokenBalancePill" data-no-text-edit="true" title="Earned Reward Tokens" class="hidden sm:flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 px-2.5 py-1.5 rounded-xl border border-amber-200/80 dark:border-amber-800/70 text-xs font-mono-code font-bold">
+        <span>★</span>
+        <span id="tokenBalanceText">0 PTS</span>
+      </div>
+
       <button type="button" id="headerOnlineStudentsBadge" data-no-text-edit="true" onclick="selectHomeView()" title="View Live Student Presence & Help Pings"
         class="hidden items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2.5 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold cursor-pointer transition">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
@@ -433,18 +484,17 @@
         <span class="hidden lg:inline">Focus</span>
       </button>
 
-      <button type="button" id="messagesToggleBtn" data-no-text-edit="true" onclick="toggleMessagesDrawer()" title="In-App Private Chat with Lucas"
+      <button type="button" id="messagesToggleBtn" data-no-text-edit="true" onclick="toggleMessagesDrawer()" title="In-App Work Submissions, Marking & Chat"
         class="relative flex items-center gap-1.5 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 px-2.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 text-xs font-semibold cursor-pointer transition">
         <svg class="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-        <span class="hidden sm:inline">Chat</span>
+        <span class="hidden sm:inline">Chat &amp; Work</span>
         <span id="unreadMessagesBadge" class="hidden w-2 h-2 rounded-full bg-red-600"></span>
       </button>
 
       <a id="topNavWhatsAppBtn" href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20work%20to%20be%20marked%20and%20have%20some%20questions." target="_blank"
-        title="Text Lucas on WhatsApp (81980012) to ask questions and submit all work to be marked"
-        class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-xs transition cursor-pointer">
-        <span>Submit Work</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        title="Text Lucas on WhatsApp (81980012)"
+        class="hidden xl:flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-2xs transition cursor-pointer">
+        <span>WhatsApp</span>
       </a>
 
       <div class="relative" data-no-text-edit="true">
@@ -572,15 +622,15 @@
         </div>
 
         <!-- Live Cloud-Synced Teacher Command Center -->
-        <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs text-left">
+        <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/90 p-6 shadow-xs text-left">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-zinc-800">
             <div>
               <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Live Student Command Center</h3>
-              <p class="text-xs text-slate-500 dark:text-zinc-400">Real-time presence, sequence gate progress, weekly focus &amp; private chat</p>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Real-time presence, submitted work &amp; red-pen marking, badges &amp; reward claims</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <button type="button" onclick="toggleMessagesDrawer()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-zinc-800 text-white text-xs font-semibold cursor-pointer transition">
-                Open Student Messages
+                Open Marking &amp; Chat
               </button>
               <div id="activeNowSummaryPill" class="text-[11px] font-mono-code font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
@@ -590,7 +640,7 @@
           </div>
 
           <!-- Portal Walkthrough Video Uploader -->
-          <div class="p-4 mb-4 rounded-xl border border-dashed border-slate-300 dark:border-zinc-700 bg-slate-50/70 dark:bg-zinc-950/60 space-y-2.5">
+          <div class="p-4 mb-4 rounded-2xl border border-dashed border-slate-300 dark:border-zinc-700 bg-slate-50/70 dark:bg-zinc-950/60 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="text-xs font-bold text-slate-900 dark:text-white block">Portal Walkthrough Video</span>
@@ -630,13 +680,13 @@
           </div>
 
           <!-- Live Raise Hand Alerts Box -->
-          <div id="teacherRaiseHandAlertsBox" class="hidden mb-4 p-4 rounded-xl border border-red-300 dark:border-red-800 bg-red-50/80 dark:bg-red-950/40 space-y-2">
+          <div id="teacherRaiseHandAlertsBox" class="hidden mb-4 p-4 rounded-2xl border border-red-300 dark:border-red-800 bg-red-50/80 dark:bg-red-950/40 space-y-2">
             <div class="text-xs font-bold text-red-700 dark:text-red-300">Live Student Help Requests</div>
             <div id="teacherRaiseHandList" class="space-y-2"></div>
           </div>
 
           <!-- Broadcast Notice Composer -->
-          <div class="p-4 mb-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 space-y-2">
+          <div class="p-4 mb-5 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-800 dark:text-zinc-200">Class Announcement Banner</span>
               <span class="text-[10px] font-mono-code text-emerald-600 dark:text-emerald-400">Syncs to all students</span>
@@ -686,8 +736,8 @@
             <button type="button" onclick="if(!isEditingText) selectChapter(0)" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold tracking-wide cursor-pointer transition text-center shadow-sm">
               Start Chapter 01 →
             </button>
-            <button type="button" onclick="openFocusSetupModal()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white text-xs font-semibold tracking-wide cursor-pointer transition text-center">
-              Start Focus Sprint
+            <button type="button" onclick="toggleMessagesDrawer('submit_work')" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white text-xs font-semibold tracking-wide cursor-pointer transition text-center">
+              Submit Work for Marking
             </button>
             <div id="resumeLessonCard" class="hidden w-full">
               <button type="button" onclick="resumeLastLesson()" class="w-full py-2.5 px-3.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-200 text-xs font-semibold cursor-pointer transition text-left flex items-center justify-between gap-2">
@@ -715,12 +765,12 @@
               </div>
               <div class="flex justify-between text-xs text-slate-500 dark:text-zinc-400">
                 <span id="completedItemsCountText">0 of 68 modules completed</span>
-                <span class="font-bold text-slate-800 dark:text-zinc-200">Target: Grade A1</span>
+                <span id="clearedScriptsSummaryText" class="font-bold text-slate-800 dark:text-zinc-200">0 Scripts Cleared</span>
               </div>
             </div>
 
             <div class="pt-4 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between text-xs">
-              <span class="text-slate-400">Practice Worksheet → Walkthrough → Solutions</span>
+              <span class="text-slate-400">Worksheet → Content &amp; Q1–5 → Remaining Qs → Solutions</span>
               <button type="button" onclick="if(!isEditingText) selectChapter(0)" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline shrink-0 cursor-pointer">Open Topics →</button>
             </div>
           </div>
@@ -785,6 +835,47 @@
           </div>
         </div>
 
+        <!-- BADGE CABINET, BOSS TIERS (#1, #6) & PRIZE SHELF -->
+        <div id="studentBadgesAndPrizesCard" data-no-text-edit="true" class="rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 p-6 sm:p-7 bg-white dark:bg-zinc-900/90 shadow-2xs text-left space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-zinc-800">
+            <div>
+              <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400 block mb-0.5">Milestones &amp; Rewards</span>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Achievement Badges &amp; Prize Shelf</h3>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Earn badges &amp; tokens by completing chapters, asking questions, and submitting work to be marked</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="rewardPointsCounterBadge" class="text-xs font-mono-code font-extrabold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800 px-3 py-1.5 rounded-xl">0 Tokens Available</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left 7 Cols: Milestone Badges + Chapter Boss Tiers (Bronze / Silver / Gold + Comeback) -->
+            <div class="lg:col-span-7 space-y-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Habit &amp; Comeback Badges</div>
+                <div id="habitBadgesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Chapter Boss Tiers</span>
+                  <span class="text-[10px] text-slate-400">Bronze: Done · Silver: Submitted · Gold: Cleared</span>
+                </div>
+                <div id="chapterBossTiersGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Redeemable Prize Shelf -->
+            <div class="lg:col-span-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-900 dark:text-white">Prize &amp; Perk Shelf</span>
+                <span class="text-[10px] font-mono-code text-emerald-600 dark:text-emerald-400 font-bold">CLAIMABLE</span>
+              </div>
+              <div id="prizeShelfList" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+
         <!-- 3. CURRICULUM MATRIX (7 COLS) + COACHING & WALKTHROUGH (5 COLS) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
@@ -808,17 +899,17 @@
 
             <div class="rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 border-t-4 border-t-emerald-600 bg-white dark:bg-zinc-900/90 p-6 sm:p-7 shadow-2xs text-left">
               <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 block mb-1.5">1-on-1 Coaching</span>
-              <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">Ask Questions &amp; Submit All Work</h3>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">Submit Work, Ask Questions &amp; Earn Rewards</h3>
               <p class="text-xs text-slate-600 dark:text-zinc-300 mb-5 leading-relaxed">
-                Text me anytime on <strong>WhatsApp</strong> or use the <strong>in-app Chat</strong> to communicate—ask me lots of questions whenever you're stuck, and most importantly, <strong>submit all your completed work to be marked.</strong>
+                Submit your completed work in-app for <strong>red-pen marking &amp; corrections</strong>, ask questions anytime, and earn tokens &amp; badges as you progress.
               </p>
               <div class="grid grid-cols-2 gap-2.5">
                 <button type="button" onclick="toggleMessagesDrawer()"
-                  class="py-2.5 px-3 rounded-xl bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition">
-                  <span>In-App Chat</span>
+                  class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition">
+                  <span>In-App Work &amp; Chat</span>
                 </button>
                 <a href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20work%20to%20be%20marked%20and%20have%20some%20questions." target="_blank"
-                  class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  class="py-2.5 px-3 rounded-xl bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
                   <span>WhatsApp Lucas</span>
                 </a>
               </div>
@@ -862,15 +953,22 @@
         <div class="rounded-3xl border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/90 p-5 sm:p-7 shadow-2xs flex flex-col gap-4">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="min-w-0">
-              <div class="flex items-center gap-2 mb-1.5">
+              <div class="flex items-center gap-2 mb-1.5 flex-wrap">
                 <button type="button" onclick="if(!isEditingText) selectHomeView()" class="text-xs font-semibold text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 cursor-pointer transition">← Overview</button>
                 <span class="text-slate-300 dark:text-zinc-700">/</span>
                 <span id="currentChapterIndexText" class="text-[11px] font-mono-code font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">CHAPTER 01</span>
+                <span id="currentChapterBossBadge" data-no-text-edit="true" class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md border"></span>
+                <span id="currentChapterSubmissionStatusPill" data-no-text-edit="true" class="hidden text-[10px] font-mono-code font-bold px-2.5 py-0.5 rounded-md border"></span>
               </div>
               <h2 id="currentChapterTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white" contenteditable="false" onblur="handleChapterTitleEdit(this.innerText)">Quadratic Functions</h2>
             </div>
 
             <div class="flex items-center gap-2 flex-wrap shrink-0">
+              <button type="button" data-no-text-edit="true" onclick="openChapterSubmissionInDrawer()"
+                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 transition shadow-2xs">
+                <span>Submit Chapter Work</span>
+              </button>
+
               <button type="button" id="raiseHandToggleBtn" data-no-text-edit="true" onclick="toggleStudentRaiseHand()"
                 class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-800 dark:text-zinc-200 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition">
                 <span id="raiseHandBtnText">Raise Hand</span>
@@ -914,7 +1012,7 @@
           <div id="worksheetActionToolbar" class="hidden rounded-2xl bg-white dark:bg-zinc-900/90 border border-slate-200/80 dark:border-zinc-800/80 px-5 py-3 flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
             <div>
               <span class="font-bold text-slate-900 dark:text-white block" id="worksheetToolbarTitle">Practice Worksheet Ready</span>
-              <span class="text-[11px] text-slate-500 dark:text-zinc-400">Watch the second tab for content &amp; the first 5 questions, then complete the full worksheet to unlock the remaining questions video</span>
+              <span class="text-[11px] text-slate-500 dark:text-zinc-400">Watch Tab 2 for content &amp; first 5 questions, finish the worksheet, then unlock the remaining 15 questions video &amp; solutions</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <a id="worksheetDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-zinc-900 text-xs font-bold cursor-pointer transition">Download</a>
@@ -982,7 +1080,7 @@
 
                   <label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-zinc-950/80 border border-zinc-800 cursor-pointer select-none">
                     <input type="checkbox" id="gateConfirmCheckbox" onchange="handleGateConfirmCheckboxChange(this.checked)" class="w-4 h-4 mt-0.5 rounded accent-emerald-500 cursor-pointer shrink-0" />
-                    <span id="gateConfirmCheckboxLabel" class="text-xs text-zinc-200 font-medium leading-snug">I have completed the full worksheet first.</span>
+                    <span id="gateConfirmCheckboxLabel" class="text-xs text-zinc-200 font-medium leading-snug">I have completed the full Practice Worksheet first.</span>
                   </label>
 
                   <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-1">
@@ -1138,12 +1236,12 @@
       </section>
     </main>
 
-    <!-- FIXED SLIDE-OVER DRAWER 1: TEXT-ONLY PRIVATE MESSAGES -->
+    <!-- FIXED SLIDE-OVER DRAWER 1: WORK SUBMISSIONS, RED-PEN MARKING & PRIVATE CHAT -->
     <aside id="messagesDrawer" data-no-text-edit="true" class="studio-drawer bg-white dark:bg-zinc-900 border-l border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
       <div class="px-4 py-3 bg-zinc-900 text-white border-b border-zinc-800 flex items-center justify-between shrink-0 gap-2">
         <div class="truncate">
-          <h3 class="font-bold text-xs tracking-wide truncate">Direct Coaching Messages</h3>
-          <span id="messagesThreadSubtitle" class="text-[11px] text-emerald-400 block truncate">1-on-1 with Lucas</span>
+          <h3 class="font-bold text-xs tracking-wide truncate">Work Submissions &amp; Coaching</h3>
+          <span id="messagesThreadSubtitle" class="text-[11px] text-emerald-400 block truncate">Submit work · Red-pen marking · 1-on-1 chat</span>
         </div>
         <button type="button" onclick="toggleMessagesDrawer()" class="font-bold px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs transition cursor-pointer shrink-0">✕</button>
       </div>
@@ -1151,6 +1249,24 @@
       <div id="messagesTeacherStudentTabs" class="hidden p-2 bg-slate-50 dark:bg-zinc-950 border-b border-slate-200 dark:border-zinc-800 grid-cols-3 gap-1.5 shrink-0 text-xs font-bold"></div>
 
       <div id="messagesThreadContainer" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50 dark:bg-zinc-950"></div>
+
+      <!-- Student Work Submission Bar (Photo Upload or Whiteboard Snapshot, Base64 Free-Tier) -->
+      <div id="studentWorkSubmitBox" class="px-3.5 py-2.5 bg-emerald-50/70 dark:bg-emerald-950/30 border-t border-emerald-200/70 dark:border-emerald-900/60 space-y-2 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-emerald-950 dark:text-emerald-200">Submit Completed Work to Mark:</span>
+          <select id="submissionChapterSelect" class="bg-white dark:bg-zinc-900 border border-emerald-300 dark:border-emerald-800 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-800 dark:text-zinc-200 max-w-[180px] truncate"></select>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="flex-1 py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold text-center cursor-pointer transition">
+            <span>Attach Photo of Work</span>
+            <input type="file" id="studentWorkPhotoInput" accept="image/*" class="hidden" onchange="handleStudentWorkPhotoSelected(this)" />
+          </label>
+          <button type="button" onclick="submitWhiteboardSnapshotForMarking()"
+            class="py-1.5 px-3 rounded-xl bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 text-white text-[11px] font-bold cursor-pointer transition shrink-0">
+            Send Whiteboard
+          </button>
+        </div>
+      </div>
 
       <div class="p-3 bg-white dark:bg-zinc-900 border-t border-slate-200 dark:border-zinc-800 flex items-center gap-2 shrink-0">
         <input type="text" id="privateMessageInput" placeholder="Ask Lucas a question..." onkeydown="if(event.key === 'Enter') sendPrivateTextMessage()"
@@ -1228,7 +1344,7 @@
 
       <div class="px-3 py-2.5 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-between text-xs shrink-0">
         <button type="button" onclick="downloadScratchpadPNG()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 text-slate-900 dark:text-white font-bold text-[11px] cursor-pointer transition">Save PNG</button>
-        <button type="button" onclick="sendScratchpadToLucas()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] cursor-pointer transition">Submit Work to Lucas</button>
+        <button type="button" onclick="submitWhiteboardSnapshotForMarking()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] cursor-pointer transition">Submit Working to Mark</button>
       </div>
     </aside>
 
@@ -1499,6 +1615,9 @@
       if (typeof updateUnreadMessagesIndicator === 'function') {
         updateUnreadMessagesIndicator();
       }
+      if (typeof renderBadgesAndPrizesUI === 'function') {
+        renderBadgesAndPrizesUI();
+      }
     }, (error) => console.error("Students telemetry listener error:", error));
   </script>
 
@@ -1515,7 +1634,7 @@
     let isPreviewingStudentLock = false;
     window.remoteStudentsTelemetry = {};
 
-    /* ================= AUTOMATIC 4-TAB MIGRATION (PRESERVES ALL UPLOADED LINKS) ================= */
+    /* ================= AUTOMATIC 4-TAB MIGRATION (FIRST TAB = "Practice Worksheet") ================= */
     function migrateChaptersToFourTabLayout(rawChapters, forceRebuild = false) {
       if (!Array.isArray(rawChapters) || rawChapters.length === 0) {
         return { chapters: CHECKLIST_CHAPTERS, didMigrate: true };
@@ -1690,44 +1809,23 @@
       const role = classifyChapterTabRole(tab, tabIdx);
       const ctx = getChapterSequenceContext(ch);
 
-      // Tab 1 (Practice Worksheet) and Tab 2 (Content & First 5 Questions) are always unlocked
       if (role === 'worksheet' || role === 'examples' || role === 'other') {
         return { isLocked: false };
       }
 
-      // Tab 3 (Remaining 15 Questions Walkthrough) requires completing the full worksheet first
       if (role === 'practice_video') {
         if (!ctx.worksheetCompleted) {
-          return {
-            isLocked: true,
-            stage: 'need_worksheet_for_video',
-            ch,
-            tab,
-            ctx
-          };
+          return { isLocked: true, stage: 'need_worksheet_for_video', ch, tab, ctx };
         }
         return { isLocked: false };
       }
 
-      // Tab 4 (Handwritten Solutions) requires completing the full worksheet AND watching the remaining 15 questions video first
       if (role === 'solutions') {
         if (!ctx.worksheetCompleted) {
-          return {
-            isLocked: true,
-            stage: 'need_worksheet_for_solutions',
-            ch,
-            tab,
-            ctx
-          };
+          return { isLocked: true, stage: 'need_worksheet_for_solutions', ch, tab, ctx };
         }
         if (!ctx.practiceVideoCompleted) {
-          return {
-            isLocked: true,
-            stage: 'need_video_for_solutions',
-            ch,
-            tab,
-            ctx
-          };
+          return { isLocked: true, stage: 'need_video_for_solutions', ch, tab, ctx };
         }
         return { isLocked: false };
       }
@@ -1798,7 +1896,7 @@
         if (step3Pill) step3Pill.className = lockedPill;
         if (stageBadge) stageBadge.textContent = "STEP 1 OF 3 REQUIRED";
         if (titleEl) titleEl.textContent = "Complete the Full Worksheet First";
-        if (reasonEl) reasonEl.textContent = "Watch Tab 2 for the chapter content and first 5 questions, then complete all remaining 15 questions on the Practice Worksheet before unlocking this teaching video.";
+        if (reasonEl) reasonEl.textContent = "Watch Tab 2 for the chapter content and first 5 questions, then complete all remaining questions on the Practice Worksheet before unlocking this teaching video.";
         if (confirmLabel) confirmLabel.textContent = "I have completed the full Practice Worksheet first.";
         if (primaryBtn) primaryBtn.textContent = "Go to Practice Worksheet →";
         if (secondaryBtn) {
@@ -1811,7 +1909,7 @@
         if (step3Pill) step3Pill.className = lockedPill;
         if (stageBadge) stageBadge.textContent = "STEP 1 OF 3 REQUIRED";
         if (titleEl) titleEl.textContent = "Complete Worksheet & Full Video First";
-        if (reasonEl) reasonEl.textContent = "Handwritten Solutions stay locked until you complete the full Practice Worksheet and watch the remaining 15 questions teaching video.";
+        if (reasonEl) reasonEl.textContent = "Handwritten Solutions stay locked until you complete the full Practice Worksheet and watch the remaining questions teaching video.";
         if (confirmLabel) confirmLabel.textContent = "I have completed the full Practice Worksheet first.";
         if (primaryBtn) primaryBtn.textContent = "Go to Practice Worksheet →";
         secondaryBtn?.classList.add('hidden');
@@ -1820,10 +1918,10 @@
         if (step2Pill) step2Pill.className = activePill;
         if (step3Pill) step3Pill.className = lockedPill;
         if (stageBadge) stageBadge.textContent = "STEP 2 OF 3 REQUIRED";
-        if (titleEl) titleEl.textContent = "Watch the Full 15-Question Video First";
-        if (reasonEl) reasonEl.textContent = "You have completed the worksheet. Watch the full teaching video walkthrough for the remaining 15 questions before unlocking the handwritten solutions.";
-        if (confirmLabel) confirmLabel.textContent = "I have watched the full remaining 15 questions teaching video.";
-        if (primaryBtn) primaryBtn.textContent = "Go to 15-Q Teaching Video →";
+        if (titleEl) titleEl.textContent = "Watch the Full Video First";
+        if (reasonEl) reasonEl.textContent = "You have completed the worksheet. Watch the full teaching video walkthrough for the remaining questions before unlocking the handwritten solutions.";
+        if (confirmLabel) confirmLabel.textContent = "I have watched the full remaining questions teaching video.";
+        if (primaryBtn) primaryBtn.textContent = "Go to Teaching Video →";
         if (secondaryBtn) {
           secondaryBtn.textContent = "Worksheet";
           secondaryBtn.classList.remove('hidden');
@@ -1842,7 +1940,7 @@
         }
       } else {
         if (currentGateEvaluation.stage === 'need_video_for_solutions') {
-          primaryBtn.textContent = "Go to 15-Q Teaching Video →";
+          primaryBtn.textContent = "Go to Teaching Video →";
         } else {
           primaryBtn.textContent = "Go to Practice Worksheet →";
         }
@@ -1877,7 +1975,8 @@
         renderChapterTabsBar();
         loadActiveMedia();
         updateTabCheckboxUI();
-        showToast("Full worksheet confirmed. Remaining 15 questions video unlocked.");
+        renderBadgesAndPrizesUI();
+        showToast("Full worksheet confirmed. Remaining questions video unlocked.");
       } else if (stage === 'need_video_for_solutions') {
         unlocks[`vid_${ch.id}`] = new Date().toISOString();
         setStudentSequenceUnlocks(unlocks);
@@ -1888,6 +1987,7 @@
         renderChapterTabsBar();
         loadActiveMedia();
         updateTabCheckboxUI();
+        renderBadgesAndPrizesUI();
         showToast("Handwritten solutions unlocked.");
       }
     }
@@ -1928,261 +2028,1056 @@
       renderChapterTabsBar();
       loadActiveMedia();
       updateTabCheckboxUI();
+      renderBadgesAndPrizesUI();
       showToast("Tab re-locked so you can practice solo.");
     }
 
-    /* ================= PORTAL WALKTHROUGH VIDEO UPLOAD & SYNC ================= */
-    let currentWalkthroughVideoUrl = DEFAULT_WALKTHROUGH_VIDEO_SRC;
+    /* ================= STATEFUL SUBMISSION -> RED-PEN MARKING -> CORRECTIONS LOOP (#5, BASE64 FREE TIER) ================= */
+    const PRIZE_ITEMS = [
+      { id: 'perk_skip2', title: 'Skip 2 Routine Questions', desc: 'Skip 2 practice questions on a completed chapter', cost: 25 },
+      { id: 'perk_priority', title: 'Priority Marking Slot', desc: 'Get your submitted worksheet marked first', cost: 30 },
+      { id: 'perk_pastpaper', title: 'Custom Past-Paper Drill', desc: 'Request an extra topic drill from Lucas', cost: 45 }
+    ];
 
-    function loadWalkthroughVideoFromStorage() {
-      const savedUrl = localStorage.getItem('portal_walkthrough_video_url');
-      if (savedUrl !== null) {
-        currentWalkthroughVideoUrl = savedUrl;
-      } else {
-        currentWalkthroughVideoUrl = DEFAULT_WALKTHROUGH_VIDEO_SRC;
+    let activeMarkingContext = null;
+    let markingCanvas = null, markingCtx = null, isMarkingDrawing = false, markingLastX = 0, markingLastY = 0, markingPenColor = '#dc2626';
+
+    function populateSubmissionChapterDropdown() {
+      const sel = document.getElementById('submissionChapterSelect');
+      if (!sel || !chapters || chapters.length === 0) return;
+      const prevVal = sel.value;
+      sel.innerHTML = '';
+      chapters.forEach(ch => {
+        const opt = document.createElement('option');
+        opt.value = ch.id;
+        opt.textContent = `CH ${ch.id}: ${ch.title}`;
+        sel.appendChild(opt);
+      });
+      if (currentChapterIndex !== null && chapters[currentChapterIndex]) {
+        sel.value = chapters[currentChapterIndex].id;
+      } else if (prevVal && sel.querySelector(`option[value="${prevVal}"]`)) {
+        sel.value = prevVal;
       }
-      syncWalkthroughInputUI();
-      loadHomepageGuideVideo();
     }
 
-    window.applyRemoteWalkthroughVideo = function(remoteUrl) {
-      currentWalkthroughVideoUrl = typeof remoteUrl === 'string' ? remoteUrl.trim() : '';
-      localStorage.setItem('portal_walkthrough_video_url', currentWalkthroughVideoUrl);
-      syncWalkthroughInputUI();
-      loadHomepageGuideVideo();
-    };
-
-    function syncWalkthroughInputUI() {
-      const inputEl = document.getElementById('teacherWalkthroughUrlInput');
-      if (inputEl && document.activeElement !== inputEl) {
-        inputEl.value = currentWalkthroughVideoUrl || '';
-      }
+    function openChapterSubmissionInDrawer() {
+      const chId = (currentChapterIndex !== null && chapters[currentChapterIndex]) ? chapters[currentChapterIndex].id : '01';
+      toggleMessagesDrawer(null, chId);
     }
 
-    function saveWalkthroughVideoUrl() {
-      if (!isTeacherUnlocked) return;
-      const inputEl = document.getElementById('teacherWalkthroughUrlInput');
-      const val = inputEl ? inputEl.value.trim() : '';
-      currentWalkthroughVideoUrl = val;
-      localStorage.setItem('portal_walkthrough_video_url', currentWalkthroughVideoUrl);
-      loadHomepageGuideVideo();
-      if (typeof window.syncPortalToFirebase === 'function') {
-        window.syncPortalToFirebase(chapters, textOverrides, currentBroadcastNotice, currentWalkthroughVideoUrl);
-      }
-      showToast("Walkthrough video updated & synced.");
-    }
-
-    function clearWalkthroughVideo() {
-      if (!isTeacherUnlocked) return;
-      currentWalkthroughVideoUrl = '';
-      localStorage.setItem('portal_walkthrough_video_url', '');
-      syncWalkthroughInputUI();
-      loadHomepageGuideVideo();
-      if (typeof window.syncPortalToFirebase === 'function') {
-        window.syncPortalToFirebase(chapters, textOverrides, currentBroadcastNotice, '');
-      }
-      showToast("Walkthrough video cleared.");
-    }
-
-    function handleWalkthroughVideoFileUpload(inputEl) {
-      if (!inputEl.files || inputEl.files.length === 0 || !isTeacherUnlocked) return;
-      const file = inputEl.files[0];
-      const progBox = document.getElementById('walkthroughUploadProgressBox');
-      const fileLabel = document.getElementById('walkthroughUploadFilename');
-      const pctLabel = document.getElementById('walkthroughUploadPercent');
-      const barEl = document.getElementById('walkthroughUploadBar');
-
-      progBox?.classList.remove('hidden');
-      if (fileLabel) fileLabel.textContent = `Uploading: ${file.name}`;
-      if (pctLabel) pctLabel.textContent = '0%';
-      if (barEl) barEl.style.width = '0%';
-
-      if (typeof window.uploadStorageFileToFirebase === 'function') {
-        window.uploadStorageFileToFirebase(
-          file,
-          'portal_walkthrough',
-          file.name,
-          (percent) => {
-            if (pctLabel) pctLabel.textContent = `${percent}%`;
-            if (barEl) barEl.style.width = `${percent}%`;
-          },
-          (downloadURL) => {
-            currentWalkthroughVideoUrl = downloadURL;
-            localStorage.setItem('portal_walkthrough_video_url', downloadURL);
-            syncWalkthroughInputUI();
-            loadHomepageGuideVideo();
-            if (typeof window.syncPortalToFirebase === 'function') {
-              window.syncPortalToFirebase(chapters, textOverrides, currentBroadcastNotice, currentWalkthroughVideoUrl);
+    function compressImageFileToBase64(file, maxWidth = 1000, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
             }
-            if (fileLabel) fileLabel.textContent = `Uploaded & Live: ${file.name}`;
-            if (pctLabel) pctLabel.textContent = '100%';
-            showToast(`Walkthrough video "${file.name}" uploaded.`);
-          },
-          (err) => {
-            const localBlobUrl = URL.createObjectURL(file);
-            currentWalkthroughVideoUrl = localBlobUrl;
-            syncWalkthroughInputUI();
-            loadHomepageGuideVideo();
-            if (fileLabel) fileLabel.textContent = `Storage Blocked (${err.code || 'check rules'}) — Local Preview`;
-            if (pctLabel) pctLabel.textContent = 'LOCAL';
-            if (barEl) barEl.style.width = '100%';
-            showToast("Firebase Storage blocked upload — check Storage Rules.");
-          }
-        );
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getWhiteboardCompressedBase64(maxWidth = 960, quality = 0.72) {
+      const srcCanvas = canvasEngines.drawer.canvas;
+      if (!srcCanvas || srcCanvas.width === 0 || srcCanvas.height === 0) return null;
+      let w = srcCanvas.width, h = srcCanvas.height;
+      if (w > maxWidth) {
+        h = Math.round((h * maxWidth) / w);
+        w = maxWidth;
       }
+      const out = document.createElement('canvas');
+      out.width = w;
+      out.height = h;
+      const oCtx = out.getContext('2d');
+      oCtx.fillStyle = '#ffffff';
+      oCtx.fillRect(0, 0, w, h);
+      oCtx.drawImage(srcCanvas, 0, 0, w, h);
+      return out.toDataURL('image/jpeg', quality);
     }
 
-    /* ================= SELF-EDITABLE WEEKLY FOCUS GOAL RING & PERSONAL BESTS ================= */
-    function getCurrentWeekStartIso() {
-      const now = new Date();
-      const day = now.getDay();
-      const diffToMonday = day === 0 ? -6 : 1 - day;
-      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
-      return `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, '0')}-${String(monday.getDate()).padStart(2, '0')}`;
-    }
-
-    function getStudentFocusStatsKey() {
-      return currentStudent ? `focus_stats_${currentStudent.code}` : 'focus_stats_guest';
-    }
-
-    function getStudentFocusStats() {
-      const currentWeekKey = getCurrentWeekStartIso();
-      let stats = {
-        weeklyGoalMins: 120,
-        weekStartIso: currentWeekKey,
-        weeklyMinutes: 0,
-        longestSprintMins: 0,
-        bestWeekMins: 0
-      };
+    async function handleStudentWorkPhotoSelected(inputEl) {
+      if (!inputEl.files || inputEl.files.length === 0) return;
+      const file = inputEl.files[0];
       try {
-        const raw = JSON.parse(localStorage.getItem(getStudentFocusStatsKey()));
-        if (raw && typeof raw === 'object') {
-          stats = { ...stats, ...raw };
-        }
-      } catch (e) {}
-
-      if (stats.weekStartIso !== currentWeekKey) {
-        stats.weekStartIso = currentWeekKey;
-        stats.weeklyMinutes = 0;
-        localStorage.setItem(getStudentFocusStatsKey(), JSON.stringify(stats));
+        const base64Img = await compressImageFileToBase64(file, 960, 0.7);
+        submitWorkBase64ToThread(base64Img, 'Photo Submission');
+      } catch (e) {
+        showToast("Could not process image. Try another photo.");
       }
-      return stats;
+      inputEl.value = '';
     }
 
-    function saveStudentFocusStats(statsObj) {
-      localStorage.setItem(getStudentFocusStatsKey(), JSON.stringify(statsObj));
-      renderWeeklyFocusGoalRing();
+    function submitWhiteboardSnapshotForMarking() {
+      const base64Img = getWhiteboardCompressedBase64(960, 0.7);
+      if (!base64Img) {
+        showToast("Write your working on the Whiteboard first.");
+        return;
+      }
+      if (!currentStudent && !isTeacherUnlocked) {
+        showToast("Log in with your 8-digit student code first.");
+        return;
+      }
+      if (!isTeacherUnlocked) {
+        toggleMessagesDrawer();
+      }
+      submitWorkBase64ToThread(base64Img, 'Whiteboard Working');
+    }
+
+    function submitWorkBase64ToThread(base64DataUrl, sourceLabel) {
+      const targetCode = getActiveChatTargetStudentCode();
+      if (!targetCode) {
+        showToast("Log in with your 8-digit code to submit work.");
+        return;
+      }
+      const sel = document.getElementById('submissionChapterSelect');
+      const chId = (sel && sel.value) || ((currentChapterIndex !== null && chapters[currentChapterIndex]) ? chapters[currentChapterIndex].id : '01');
+      const chObj = chapters.find(c => c.id === chId);
+      const chTitle = chObj ? `CH ${chObj.id}: ${chObj.title}` : `CH ${chId}`;
+
+      const existingData = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[targetCode]) || {};
+      const existingMsgs = Array.isArray(existingData.privateMessages) ? existingData.privateMessages : [];
+      const prevSubMap = existingData.chapterSubmissions || {};
+      const prevChSub = prevSubMap[chId];
+      const isRedo = prevChSub && prevChSub.status === 'corrections_needed';
+
+      const subId = `sub_${Date.now()}`;
+      const newMsg = {
+        id: subId,
+        sender: 'student',
+        senderName: currentStudent ? currentStudent.name : 'Student',
+        type: 'work_submission',
+        chapterId: chId,
+        chapterLabel: chTitle,
+        sourceLabel,
+        isRedo,
+        markingStatus: 'submitted', // 'submitted' | 'corrections_needed' | 'cleared'
+        teacherNote: '',
+        imageDataUrl: base64DataUrl,
+        sentAt: new Date().toISOString()
+      };
+
+      const updatedMsgs = [...existingMsgs, newMsg];
+      const updatedSubmissions = {
+        ...prevSubMap,
+        [chId]: {
+          status: 'submitted',
+          isRedo,
+          updatedAt: new Date().toISOString(),
+          latestMsgId: subId
+        }
+      };
+
+      if (!window.remoteStudentsTelemetry[targetCode]) window.remoteStudentsTelemetry[targetCode] = {};
+      window.remoteStudentsTelemetry[targetCode].privateMessages = updatedMsgs;
+      window.remoteStudentsTelemetry[targetCode].chapterSubmissions = updatedSubmissions;
+
+      renderMessagesDrawer();
+      markActiveChatThreadAsRead();
+      renderChapterSubmissionStatusUI();
+      renderBadgesAndPrizesUI();
+      renderTeacherCommandCenter();
+
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(targetCode, {
+          privateMessages: updatedMsgs,
+          chapterSubmissions: updatedSubmissions
+        });
+      }
+      showToast(isRedo ? `Redo submitted for ${chTitle}!` : `Work submitted for ${chTitle} (+10 Tokens).`);
+    }
+
+    function openMarkingCanvasForMessage(studentCode, msgId) {
+      if (!isTeacherUnlocked) return;
+      const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[studentCode]) || {};
+      const msgs = Array.isArray(data.privateMessages) ? data.privateMessages : [];
+      const msg = msgs.find(m => m.id === msgId);
+      if (!msg || !msg.imageDataUrl) {
+        showToast("Submission image not found.");
+        return;
+      }
+
+      activeMarkingContext = { studentCode, msgId, msg };
+      const modal = document.getElementById('markingCanvasModal');
+      const titleEl = document.getElementById('markingModalTitle');
+      const baseImg = document.getElementById('markingBaseImage');
+      const noteInput = document.getElementById('markingTeacherNoteInput');
+
+      const stObj = AUTHORIZED_STUDENTS.find(s => s.code === studentCode);
+      if (titleEl) titleEl.textContent = `Marking ${stObj ? stObj.name : 'Student'} · ${msg.chapterLabel || ''}`;
+      if (noteInput) noteInput.value = msg.teacherNote || '';
+      if (baseImg) {
+        baseImg.onload = () => setupMarkingOverlayCanvas();
+        baseImg.src = msg.imageDataUrl;
+      }
+      modal?.classList.remove('hidden');
+      setTimeout(() => setupMarkingOverlayCanvas(), 80);
+    }
+
+    function setupMarkingOverlayCanvas() {
+      markingCanvas = document.getElementById('markingOverlayCanvas');
+      if (!markingCanvas) return;
+      const rect = markingCanvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      markingCanvas.width = Math.round(rect.width);
+      markingCanvas.height = Math.round(rect.height);
+      markingCtx = markingCanvas.getContext('2d');
+      markingCtx.clearRect(0, 0, markingCanvas.width, markingCanvas.height);
+
+      markingCanvas.onpointerdown = (e) => {
+        isMarkingDrawing = true;
+        const r = markingCanvas.getBoundingClientRect();
+        markingLastX = e.clientX - r.left;
+        markingLastY = e.clientY - r.top;
+        try { markingCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      };
+      markingCanvas.onpointermove = (e) => {
+        if (!isMarkingDrawing || !markingCtx) return;
+        const r = markingCanvas.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        markingCtx.save();
+        markingCtx.strokeStyle = markingPenColor;
+        markingCtx.lineWidth = 3;
+        markingCtx.lineCap = 'round';
+        markingCtx.lineJoin = 'round';
+        markingCtx.beginPath();
+        markingCtx.moveTo(markingLastX, markingLastY);
+        markingCtx.lineTo(x, y);
+        markingCtx.stroke();
+        markingCtx.restore();
+        markingLastX = x;
+        markingLastY = y;
+      };
+      const endMark = (e) => {
+        if (!isMarkingDrawing) return;
+        isMarkingDrawing = false;
+        try { markingCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      markingCanvas.onpointerup = endMark;
+      markingCanvas.onpointercancel = endMark;
+    }
+
+    function setMarkingPenColor(color) { markingPenColor = color; }
+    function clearMarkingCanvas() {
+      if (markingCtx && markingCanvas) markingCtx.clearRect(0, 0, markingCanvas.width, markingCanvas.height);
+    }
+    function closeMarkingModal() {
+      document.getElementById('markingCanvasModal')?.classList.add('hidden');
+      activeMarkingContext = null;
+    }
+
+    function buildCompositeMarkedBase64(baseImgEl, overlayCanvasEl) {
+      const w = Math.min(960, baseImgEl.naturalWidth || 800);
+      const h = Math.min(1200, Math.round((w * (baseImgEl.naturalHeight || 1000)) / (baseImgEl.naturalWidth || 800)));
+      const out = document.createElement('canvas');
+      out.width = w;
+      out.height = h;
+      const ctx = out.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(baseImgEl, 0, 0, w, h);
+      if (overlayCanvasEl && overlayCanvasEl.width > 0 && overlayCanvasEl.height > 0) {
+        ctx.drawImage(overlayCanvasEl, 0, 0, w, h);
+      }
+      return out.toDataURL('image/jpeg', 0.72);
+    }
+
+    function finalizeMarkedSubmission(outcomeStatus) {
+      if (!activeMarkingContext || !isTeacherUnlocked) return;
+      const { studentCode, msgId, msg } = activeMarkingContext;
+      const baseImg = document.getElementById('markingBaseImage');
+      const noteInput = document.getElementById('markingTeacherNoteInput');
+      const teacherNote = noteInput ? noteInput.value.trim() : '';
+      const markedDataUrl = buildCompositeMarkedBase64(baseImg, markingCanvas);
+
+      const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[studentCode]) || {};
+      const msgs = Array.isArray(data.privateMessages) ? data.privateMessages : [];
+      const prevSubMap = data.chapterSubmissions || {};
+      const chId = msg.chapterId || '01';
+      const chObj = chapters.find(c => c.id === chId);
+      const chLabel = msg.chapterLabel || (chObj ? `CH ${chObj.id}: ${chObj.title}` : `CH ${chId}`);
+
+      const wasCorrectionsNeeded = Boolean(msg.isRedo) || (prevSubMap[chId] && prevSubMap[chId].status === 'corrections_needed');
+      const earnedComeback = outcomeStatus === 'cleared' && wasCorrectionsNeeded;
+
+      const updatedMsgs = msgs.map(m => {
+        if (m.id === msgId) {
+          return {
+            ...m,
+            markingStatus: outcomeStatus,
+            teacherNote,
+            markedImageDataUrl: markedDataUrl,
+            markedAt: new Date().toISOString()
+          };
+        }
+        return m;
+      });
+
+      const replyMsg = {
+        id: `mark_${Date.now()}`,
+        sender: 'teacher',
+        senderName: 'Lucas',
+        type: 'marked_return',
+        chapterId: chId,
+        chapterLabel: chLabel,
+        markingStatus: outcomeStatus,
+        earnedComeback,
+        teacherNote: teacherNote || (outcomeStatus === 'cleared' ? 'Cleared! Good working.' : 'Please review marked steps and submit your redo.'),
+        markedImageDataUrl: markedDataUrl,
+        sentAt: new Date().toISOString()
+      };
+      updatedMsgs.push(replyMsg);
+
+      const updatedSubmissions = {
+        ...prevSubMap,
+        [chId]: {
+          status: outcomeStatus,
+          earnedComeback,
+          teacherNote: replyMsg.teacherNote,
+          updatedAt: new Date().toISOString()
+        }
+      };
+
+      const prevBonusTokens = parseInt(data.teacherBonusTokens || 0, 10) + (outcomeStatus === 'cleared' ? 15 : 5) + (earnedComeback ? 10 : 0);
+      const prevComebackCount = parseInt(data.comebackBadgesCount || 0, 10) + (earnedComeback ? 1 : 0);
+
+      if (!window.remoteStudentsTelemetry[studentCode]) window.remoteStudentsTelemetry[studentCode] = {};
+      window.remoteStudentsTelemetry[studentCode].privateMessages = updatedMsgs;
+      window.remoteStudentsTelemetry[studentCode].chapterSubmissions = updatedSubmissions;
+      window.remoteStudentsTelemetry[studentCode].teacherBonusTokens = prevBonusTokens;
+      window.remoteStudentsTelemetry[studentCode].comebackBadgesCount = prevComebackCount;
+
+      closeMarkingModal();
+      renderMessagesDrawer();
+      renderTeacherCommandCenter();
+      renderChapterSubmissionStatusUI();
+      renderBadgesAndPrizesUI();
+
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(studentCode, {
+          privateMessages: updatedMsgs,
+          chapterSubmissions: updatedSubmissions,
+          teacherBonusTokens: prevBonusTokens,
+          comebackBadgesCount: prevComebackCount
+        });
+      }
+      showToast(outcomeStatus === 'cleared' ? "Returned as CLEARED!" : "Returned as CORRECTIONS NEEDED.");
+    }
+
+    function renderChapterSubmissionStatusUI() {
+      const pill = document.getElementById('currentChapterSubmissionStatusPill');
+      if (!pill || currentChapterIndex === null || !chapters[currentChapterIndex]) return;
+      const ch = chapters[currentChapterIndex];
+      const targetCode = currentStudent ? currentStudent.code : (isTeacherUnlocked ? activeTeacherChatStudentCode : null);
+      const data = (targetCode && window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[targetCode]) || {};
+      const sub = (data.chapterSubmissions && data.chapterSubmissions[ch.id]) || null;
+
+      if (!sub || !sub.status) {
+        pill.classList.add('hidden');
+        pill.textContent = '';
+        return;
+      }
+
+      pill.classList.remove('hidden');
+      if (sub.status === 'cleared') {
+        pill.textContent = sub.earnedComeback ? 'CLEARED · COMEBACK' : 'CLEARED ✓';
+        pill.className = "text-[10px] font-mono-code font-bold px-2.5 py-0.5 rounded-md border border-emerald-300 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-300";
+      } else if (sub.status === 'corrections_needed') {
+        pill.textContent = 'CORRECTIONS NEEDED';
+        pill.className = "text-[10px] font-mono-code font-bold px-2.5 py-0.5 rounded-md border border-amber-300 bg-amber-50 text-amber-800 dark:bg-amber-950 dark:border-amber-800 dark:text-amber-300";
+      } else {
+        pill.textContent = 'SUBMITTED FOR MARKING';
+        pill.className = "text-[10px] font-mono-code font-bold px-2.5 py-0.5 rounded-md border border-sky-300 bg-sky-50 text-sky-700 dark:bg-sky-950 dark:border-sky-800 dark:text-sky-300";
+      }
+    }
+
+    /* ================= CHAPTER BOSS TIERS (#1), COMEBACK BADGES (#6), HABIT BADGES & PRIZES ================= */
+    function getChapterBossTier(ch, completedTabsArr, submissionsMap) {
+      const chTabIds = (ch.tabs || []).map(t => t.id);
+      const allDone = chTabIds.length > 0 && chTabIds.every(id => completedTabsArr.includes(id));
+      const sub = submissionsMap[ch.id];
+      if (sub && sub.status === 'cleared') return 'gold';
+      if (sub && (sub.status === 'submitted' || sub.status === 'corrections_needed')) return 'silver';
+      if (allDone) return 'bronze';
+      return 'none';
+    }
+
+    function computeStudentRewardsSummary(studentCode) {
+      const isSelf = currentStudent && currentStudent.code === studentCode;
+      const cloudData = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[studentCode]) || {};
+
+      const completedTabs = isSelf
+        ? getStudentCompletedTabs()
+        : (Array.isArray(cloudData.completedTabs) ? cloudData.completedTabs : []);
+
+      const submissionsMap = cloudData.chapterSubmissions || {};
+      const msgs = Array.isArray(cloudData.privateMessages) ? cloudData.privateMessages : [];
+      const questionsAskedCount = msgs.filter(m => m.sender === 'student' && (!m.type || m.type === 'text')).length;
+
+      let completedChaptersCount = 0;
+      let bronzeCount = 0, silverCount = 0, goldCount = 0;
+      const chapterTiers = {};
+
+      chapters.forEach(ch => {
+        const chTabIds = (ch.tabs || []).map(t => t.id);
+        const isChDone = chTabIds.length > 0 && chTabIds.every(id => completedTabs.includes(id));
+        if (isChDone) completedChaptersCount++;
+
+        const tier = getChapterBossTier(ch, completedTabs, submissionsMap);
+        chapterTiers[ch.id] = tier;
+        if (tier === 'bronze') bronzeCount++;
+        else if (tier === 'silver') silverCount++;
+        else if (tier === 'gold') goldCount++;
+      });
+
+      const submissionsCount = msgs.filter(m => m.sender === 'student' && m.type === 'work_submission').length;
+      const comebackCount = Object.values(submissionsMap).filter(s => s && s.earnedComeback).length;
+
+      const claimedPrizes = Array.isArray(cloudData.claimedPrizes) ? cloudData.claimedPrizes : [];
+      const spentTokens = claimedPrizes.reduce((sum, p) => sum + (parseInt(p.cost, 10) || 0), 0);
+      const bonusTokens = parseInt(cloudData.teacherBonusTokens || 0, 10);
+
+      const earnedTokens =
+        (completedChaptersCount * 15) +
+        (questionsAskedCount * 5) +
+        (submissionsCount * 10) +
+        bonusTokens;
+
+      const availableTokens = Math.max(0, earnedTokens - spentTokens);
+
+      return {
+        completedChaptersCount,
+        questionsAskedCount,
+        submissionsCount,
+        comebackCount,
+        bronzeCount,
+        silverCount,
+        goldCount,
+        chapterTiers,
+        availableTokens,
+        claimedPrizes
+      };
+    }
+
+    function claimPrizePerk(prizeId) {
+      if (!currentStudent) {
+        showToast("Log in with your 8-digit student code to claim rewards.");
+        return;
+      }
+      const perk = PRIZE_ITEMS.find(p => p.id === prizeId);
+      if (!perk) return;
+
+      const summary = computeStudentRewardsSummary(currentStudent.code);
+      if (summary.availableTokens < perk.cost) {
+        showToast(`Need ${perk.cost} tokens (you have ${summary.availableTokens}).`);
+        return;
+      }
+
+      const existingData = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[currentStudent.code]) || {};
+      const existingClaims = Array.isArray(existingData.claimedPrizes) ? existingData.claimedPrizes : [];
+      const newClaim = {
+        id: `claim_${Date.now()}`,
+        perkId: perk.id,
+        title: perk.title,
+        cost: perk.cost,
+        claimedAt: new Date().toISOString()
+      };
+      const updatedClaims = [...existingClaims, newClaim];
+
+      if (!window.remoteStudentsTelemetry[currentStudent.code]) window.remoteStudentsTelemetry[currentStudent.code] = {};
+      window.remoteStudentsTelemetry[currentStudent.code].claimedPrizes = updatedClaims;
+
+      renderBadgesAndPrizesUI();
+      renderTeacherCommandCenter();
+
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(currentStudent.code, {
+          claimedPrizes: updatedClaims
+        });
+      }
+      showToast(`Claimed "${perk.title}"! Lucas sees this in Command Center.`);
+    }
+
+    function renderBadgesAndPrizesUI() {
+      const targetCode = currentStudent ? currentStudent.code : (isTeacherUnlocked ? activeTeacherChatStudentCode : null);
+      const habitGrid = document.getElementById('habitBadgesGrid');
+      const bossGrid = document.getElementById('chapterBossTiersGrid');
+      const prizeList = document.getElementById('prizeShelfList');
+      const counterBadge = document.getElementById('rewardPointsCounterBadge');
+      const navTokenText = document.getElementById('tokenBalanceText');
+      const navTokenPill = document.getElementById('tokenBalancePill');
+      const clearedSummary = document.getElementById('clearedScriptsSummaryText');
+
+      if (!targetCode) {
+        navTokenPill?.classList.add('hidden');
+        navTokenPill?.classList.remove('sm:flex');
+        if (habitGrid) habitGrid.innerHTML = `<p class="text-xs text-slate-400 col-span-2 py-3">Log in with your 8-digit student code to view your badges &amp; tokens.</p>`;
+        if (bossGrid) bossGrid.innerHTML = '';
+        if (prizeList) prizeList.innerHTML = '';
+        return;
+      }
+
+      navTokenPill?.classList.remove('hidden');
+      navTokenPill?.classList.add('sm:flex');
+
+      const s = computeStudentRewardsSummary(targetCode);
+      if (counterBadge) counterBadge.textContent = `${s.availableTokens} Tokens Available`;
+      if (navTokenText) navTokenText.textContent = `${s.availableTokens} PTS`;
+      if (clearedSummary) clearedSummary.textContent = `${s.goldCount} Scripts Cleared · ${s.comebackCount} Comebacks`;
+
+      const habitBadges = [
+        {
+          title: 'Chapter Finisher',
+          desc: `Complete 1+ full chapter (${s.completedChaptersCount}/17 done)`,
+          unlocked: s.completedChaptersCount >= 1
+        },
+        {
+          title: 'Curious Questioner',
+          desc: `Ask 3+ questions in chat (${s.questionsAskedCount} asked)`,
+          unlocked: s.questionsAskedCount >= 3
+        },
+        {
+          title: 'Work Submitter',
+          desc: `Submit work for marking (${s.submissionsCount} submitted)`,
+          unlocked: s.submissionsCount >= 1
+        },
+        {
+          title: 'Comeback Badge',
+          desc: `Redo & clear a correction (${s.comebackCount} earned)`,
+          unlocked: s.comebackCount >= 1
+        }
+      ];
+
+      if (habitGrid) {
+        habitGrid.innerHTML = '';
+        habitBadges.forEach(b => {
+          const el = document.createElement('div');
+          el.className = b.unlocked
+            ? "p-3 rounded-2xl border border-emerald-300/80 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/30 flex items-start gap-2.5"
+            : "p-3 rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950/40 opacity-60 flex items-start gap-2.5";
+          el.innerHTML = `
+            <span class="w-7 h-7 rounded-xl ${b.unlocked ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-zinc-800 text-slate-400'} flex items-center justify-center text-xs font-extrabold shrink-0">${b.unlocked ? '★' : '•'}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(b.title)}</div>
+              <div class="text-[10px] text-slate-500 dark:text-zinc-400 leading-snug">${escapeHtml(b.desc)}</div>
+            </div>
+          `;
+          habitGrid.appendChild(el);
+        });
+      }
+
+      if (bossGrid) {
+        bossGrid.innerHTML = '';
+        chapters.forEach((ch, idx) => {
+          const tier = s.chapterTiers[ch.id] || 'none';
+          let tierLabel = 'Unranked';
+          let cls = "border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-950/40 text-slate-500";
+          if (tier === 'bronze') {
+            tierLabel = 'Bronze';
+            cls = "border-amber-700/40 bg-amber-900/10 text-amber-800 dark:text-amber-300";
+          } else if (tier === 'silver') {
+            tierLabel = 'Silver';
+            cls = "border-slate-400/60 bg-slate-200/50 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200";
+          } else if (tier === 'gold') {
+            tierLabel = 'Gold Cleared';
+            cls = "border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200";
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => selectChapter(idx);
+          btn.className = `p-2.5 rounded-xl border text-left transition cursor-pointer ${cls}`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between text-[10px] font-mono-code font-bold">
+              <span>CH ${ch.id}</span>
+              <span>${tierLabel}</span>
+            </div>
+            <div class="text-[11px] font-semibold truncate mt-0.5">${escapeHtml(ch.title)}</div>
+          `;
+          bossGrid.appendChild(btn);
+        });
+      }
+
+      if (prizeList) {
+        prizeList.innerHTML = '';
+        PRIZE_ITEMS.forEach(perk => {
+          const canAfford = !isTeacherUnlocked && currentStudent && s.availableTokens >= perk.cost;
+          const alreadyClaimedCount = s.claimedPrizes.filter(c => c.perkId === perk.id).length;
+          const row = document.createElement('div');
+          row.className = "p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-between gap-2.5";
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(perk.title)}${alreadyClaimedCount > 0 ? ` <span class="text-[10px] font-mono-code text-emerald-600">(${alreadyClaimedCount}×)</span>` : ''}</div>
+              <div class="text-[10px] text-slate-500 dark:text-zinc-400 leading-snug">${escapeHtml(perk.desc)}</div>
+            </div>
+            <button type="button" onclick="claimPrizePerk('${perk.id}')" ${canAfford ? '' : 'disabled'}
+              class="px-3 py-1.5 rounded-xl text-[11px] font-mono-code font-bold shrink-0 transition ${canAfford ? 'bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer' : 'bg-slate-100 dark:bg-zinc-800 text-slate-400 cursor-not-allowed'}">
+              ${perk.cost} PTS
+            </button>
+          `;
+          prizeList.appendChild(row);
+        });
+      }
+
+      const bossBadge = document.getElementById('currentChapterBossBadge');
+      if (bossBadge && currentChapterIndex !== null && chapters[currentChapterIndex]) {
+        const curCh = chapters[currentChapterIndex];
+        const t = s.chapterTiers[curCh.id] || 'none';
+        if (t === 'none') {
+          bossBadge.textContent = 'TIER: UNRANKED';
+          bossBadge.className = "text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md border border-slate-200 bg-slate-50 text-slate-500 dark:bg-zinc-800 dark:text-zinc-400";
+        } else {
+          const labels = { bronze: 'BRONZE TIER', silver: 'SILVER TIER', gold: 'GOLD CLEARED' };
+          const styles = {
+            bronze: "text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md border border-amber-700/40 bg-amber-900/10 text-amber-800 dark:text-amber-300",
+            silver: "text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md border border-slate-400 bg-slate-200/70 text-slate-800 dark:bg-zinc-800 dark:text-zinc-200",
+            gold: "text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md border border-amber-400 bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
+          };
+          bossBadge.textContent = labels[t];
+          bossBadge.className = styles[t];
+        }
+      }
+    }
+    /* ================= UNIFIED 17-CHAPTER CONFIDENCE MATRIX ================= */
+    function getStudentConfidenceKey() {
+      return currentStudent ? `confidence_${currentStudent.code}` : 'confidence_guest';
+    }
+
+    function getStudentConfidenceMap() {
+      try {
+        return JSON.parse(localStorage.getItem(getStudentConfidenceKey())) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setStudentConfidenceMap(mapObj) {
+      localStorage.setItem(getStudentConfidenceKey(), JSON.stringify(mapObj));
+      renderTrafficLightHeatmap();
+      updateChapterConfidenceButtonsUI();
       if (currentStudent) pushCurrentStudentTelemetry(true);
     }
 
-    function saveCustomWeeklyFocusGoal() {
-      const inputEl = document.getElementById('weeklyFocusGoalInput');
-      if (!inputEl) return;
-      const rawVal = parseInt(inputEl.value, 10);
-      if (isNaN(rawVal) || rawVal < 15 || rawVal > 1200) {
-        showToast("Enter a target between 15 and 1200 minutes.");
-        return;
+    function setCurrentChapterConfidence(level) {
+      if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
+      const chId = chapters[currentChapterIndex].id;
+      const map = getStudentConfidenceMap();
+      if (map[chId] === level) {
+        delete map[chId];
+        showToast(`Cleared confidence rating for Chapter ${chId}`);
+      } else {
+        map[chId] = level;
+        const labels = { solid: 'Solid', shaky: 'Shaky', help: 'Need Help' };
+        showToast(`Chapter ${chId} marked as ${labels[level]}`);
       }
-      updateWeeklyFocusGoalTarget(rawVal);
+      setStudentConfidenceMap(map);
     }
 
-    function updateWeeklyFocusGoalTarget(newGoalVal) {
-      const parsed = Math.max(15, Math.min(1200, parseInt(newGoalVal, 10) || 120));
-      const stats = getStudentFocusStats();
-      stats.weeklyGoalMins = parsed;
-      saveStudentFocusStats(stats);
-      showToast(`Weekly focus target set to ${parsed} mins.`);
+    function updateChapterConfidenceButtonsUI() {
+      const buttons = document.querySelectorAll('.conf-btn');
+      if (!buttons.length) return;
+      const activeLevel = (currentChapterIndex !== null && chapters[currentChapterIndex])
+        ? getStudentConfidenceMap()[chapters[currentChapterIndex].id]
+        : null;
+
+      buttons.forEach(btn => {
+        const lvl = btn.getAttribute('data-conf-btn');
+        const isSelected = lvl === activeLevel;
+        if (lvl === 'solid') {
+          btn.className = isSelected
+            ? "conf-btn px-3.5 py-1.5 rounded-xl border border-emerald-600 bg-emerald-600 text-white text-[11px] font-bold cursor-pointer transition"
+            : "conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-emerald-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
+        } else if (lvl === 'shaky') {
+          btn.className = isSelected
+            ? "conf-btn px-3.5 py-1.5 rounded-xl border border-amber-500 bg-amber-500 text-zinc-950 text-[11px] font-bold cursor-pointer transition"
+            : "conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-amber-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
+        } else if (lvl === 'help') {
+          btn.className = isSelected
+            ? "conf-btn px-3.5 py-1.5 rounded-xl border border-red-600 bg-red-600 text-white text-[11px] font-bold cursor-pointer transition"
+            : "conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
+        }
+      });
     }
 
-    function recordCompletedFocusSprintStats(sprintMinutes) {
-      const stats = getStudentFocusStats();
-      let isNewPb = false;
+    function renderTrafficLightHeatmap() {
+      const grid = document.getElementById('studentTrafficHeatmapGrid');
+      const legend = document.getElementById('heatmapLegendCounts');
+      if (!grid) return;
 
-      stats.weeklyMinutes = (stats.weeklyMinutes || 0) + sprintMinutes;
-      if (sprintMinutes > (stats.longestSprintMins || 0)) {
-        stats.longestSprintMins = sprintMinutes;
-        isNewPb = true;
-      }
-      if (stats.weeklyMinutes > (stats.bestWeekMins || 0)) {
-        stats.bestWeekMins = stats.weeklyMinutes;
-        isNewPb = true;
-      }
+      const map = getStudentConfidenceMap();
+      let solidCount = 0, shakyCount = 0, helpCount = 0;
 
-      saveStudentFocusStats(stats);
-      return isNewPb;
+      grid.innerHTML = '';
+      chapters.forEach((ch, idx) => {
+        const status = map[ch.id] || 'unrated';
+        if (status === 'solid') solidCount++;
+        else if (status === 'shaky') shakyCount++;
+        else if (status === 'help') helpCount++;
+
+        let dotClass = "bg-slate-300 dark:bg-zinc-600";
+        let badgeText = "Unrated";
+        let badgeClass = "text-slate-400";
+        let cardCls = "border border-slate-200/80 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 hover:border-slate-400 dark:hover:border-zinc-600";
+
+        if (status === 'solid') {
+          dotClass = "bg-emerald-500";
+          badgeText = "Solid";
+          badgeClass = "text-emerald-700 dark:text-emerald-400";
+          cardCls = "border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/40 dark:bg-emerald-950/30 hover:border-emerald-400";
+        } else if (status === 'shaky') {
+          dotClass = "bg-amber-500";
+          badgeText = "Shaky";
+          badgeClass = "text-amber-700 dark:text-amber-400";
+          cardCls = "border border-amber-200 dark:border-amber-900/70 bg-amber-50/40 dark:bg-amber-950/30 hover:border-amber-400";
+        } else if (status === 'help') {
+          dotClass = "bg-red-600";
+          badgeText = "Need Help";
+          badgeClass = "text-red-700 dark:text-red-400";
+          cardCls = "border border-red-200 dark:border-red-900/70 bg-red-50/40 dark:bg-red-950/30 hover:border-red-400";
+        }
+
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.onclick = () => selectChapter(idx);
+        tile.title = `Chapter ${ch.id}: ${ch.title} (${badgeText})`;
+        tile.className = `p-3.5 rounded-2xl text-left transition cursor-pointer flex items-start justify-between gap-2.5 ${cardCls}`;
+        tile.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="font-mono-code font-bold text-[10px] text-slate-400">CH ${ch.id}</span>
+              <span class="text-[10px] font-bold ${badgeClass}">${badgeText}</span>
+            </div>
+            <span class="text-xs font-semibold text-slate-900 dark:text-zinc-100 leading-snug line-clamp-2 block">${escapeHtml(ch.title)}</span>
+          </div>
+          <span class="w-2 h-2 rounded-full ${dotClass} shrink-0 mt-1.5"></span>
+        `;
+        grid.appendChild(tile);
+      });
+
+      if (legend) {
+        legend.innerHTML = `
+          <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80">${solidCount} Solid</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80">${shakyCount} Shaky</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-red-50 text-red-700 border border-red-200/80">${helpCount} Help</span>
+        `;
+      }
     }
 
-    function renderWeeklyFocusGoalRing() {
-      const stats = getStudentFocusStats();
-      const goal = stats.weeklyGoalMins || 120;
-      const done = stats.weeklyMinutes || 0;
-      const pct = Math.min(100, Math.round((done / goal) * 100));
-      const circumference = 201.06;
-      const offset = circumference - (pct / 100) * circumference;
+    /* ================= LIVE ACTIVE STUDENT PRESENCE & TEACHER COMMAND CENTER ================= */
+    let studentHeartbeatInterval = null;
 
-      const circleEl = document.getElementById('weeklyFocusRingCircle');
-      const pctEl = document.getElementById('weeklyFocusRingPct');
-      const textEl = document.getElementById('weeklyFocusProgressText');
-      const reachedBadge = document.getElementById('weeklyGoalReachedBadge');
-      const goalInput = document.getElementById('weeklyFocusGoalInput');
-      const pbSprintEl = document.getElementById('pbLongestSprintText');
-      const pbWeekEl = document.getElementById('pbBestWeekText');
-
-      if (circleEl) {
-        circleEl.style.strokeDashoffset = offset;
-        circleEl.setAttribute('stroke', done >= goal ? '#d97706' : '#059669');
+    function getCurrentStudentActivityLabel() {
+      if (currentChapterIndex !== null && chapters[currentChapterIndex]) {
+        const ch = chapters[currentChapterIndex];
+        const tab = (ch.tabs || []).find(t => t.id === activeTabId);
+        return `CH ${ch.id}: ${ch.title}${tab ? ' (' + tab.title + ')' : ''}`;
       }
-      if (pctEl) pctEl.textContent = `${pct}%`;
-      if (textEl) textEl.textContent = `${done} / ${goal} mins this week`;
-      if (reachedBadge) reachedBadge.classList.toggle('hidden', done < goal);
-      if (goalInput && document.activeElement !== goalInput) goalInput.value = goal;
-      if (pbSprintEl) pbSprintEl.textContent = `${stats.longestSprintMins || 0}m`;
-      if (pbWeekEl) pbWeekEl.textContent = `${stats.bestWeekMins || 0}m`;
+      return "Dashboard Overview";
     }
 
-    /* ================= LIVE "RAISE HAND / NEED HELP PING" ALERT ================= */
-    let isStudentHandRaised = false;
+    function isStudentCurrentlyOnline(data) {
+      if (!data || data.isOnline === false || !data.lastActiveAt) return false;
+      const diffMs = Date.now() - new Date(data.lastActiveAt).getTime();
+      return diffMs >= -10000 && diffMs < 90000;
+    }
 
-    function toggleStudentRaiseHand() {
-      if (!currentStudent) {
-        showToast("Log in with your 8-digit student code to ping Lucas.");
-        return;
-      }
-      isStudentHandRaised = !isStudentHandRaised;
-      updateRaiseHandButtonUI();
+    function formatRelativeSeenTime(isoString) {
+      if (!isoString) return 'Never logged in';
+      const diffSec = Math.max(1, Math.floor((Date.now() - new Date(isoString).getTime()) / 1000));
+      if (diffSec < 60) return `${diffSec}s ago`;
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}m ago`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr}h ago`;
+      return new Date(isoString).toLocaleDateString([], { month: 'short', day: 'numeric' });
+    }
+
+    function startStudentPresenceHeartbeat() {
+      clearInterval(studentHeartbeatInterval);
+      if (!currentStudent) return;
       pushCurrentStudentTelemetry(true);
-      if (isStudentHandRaised) {
-        showToast("Help ping sent to Lucas. He can see which chapter you are viewing.");
-      } else {
-        showToast("Help ping lowered.");
-      }
+      studentHeartbeatInterval = setInterval(() => {
+        if (currentStudent && !document.hidden) {
+          pushCurrentStudentTelemetry(true);
+        }
+      }, 25000);
     }
 
-    function updateRaiseHandButtonUI() {
-      const btn = document.getElementById('raiseHandToggleBtn');
-      const textEl = document.getElementById('raiseHandBtnText');
-      if (!btn || !textEl) return;
+    document.addEventListener('visibilitychange', () => {
+      if (!currentStudent) return;
+      if (!document.hidden) pushCurrentStudentTelemetry(true);
+    });
 
-      if (isStudentHandRaised) {
-        btn.className = "px-3.5 py-2 rounded-xl border border-red-600 bg-red-600 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 transition animate-pulse";
-        textEl.textContent = "Hand Raised (Cancel)";
-      } else {
-        btn.className = "px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-800 dark:text-zinc-200 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition";
-        textEl.textContent = "Raise Hand";
+    window.addEventListener('beforeunload', () => {
+      if (currentStudent) pushCurrentStudentTelemetry(false);
+    });
+
+    setInterval(() => {
+      if (isTeacherUnlocked && typeof renderTeacherCommandCenter === 'function') {
+        renderTeacherCommandCenter();
       }
-    }
+    }, 12000);
 
-    function resolveStudentRaiseHand(studentCode) {
-      if (!isTeacherUnlocked || !studentCode) return;
-      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
-        window.syncStudentTelemetryToFirebase(studentCode, {
-          raiseHand: { active: false, resolvedAt: new Date().toISOString() }
+    function renderTeacherCommandCenter() {
+      const panel = document.getElementById('teacherCommandCenterPanel');
+      const grid = document.getElementById('teacherStudentTelemetryGrid');
+      const headerBadge = document.getElementById('headerOnlineStudentsBadge');
+      const headerBadgeText = document.getElementById('headerOnlineStudentsText');
+      const summaryText = document.getElementById('activeNowSummaryText');
+      const raiseHandBox = document.getElementById('teacherRaiseHandAlertsBox');
+      const raiseHandList = document.getElementById('teacherRaiseHandList');
+
+      if (!isTeacherUnlocked) {
+        panel?.classList.add('hidden');
+        headerBadge?.classList.add('hidden');
+        headerBadge?.classList.remove('flex');
+        return;
+      }
+
+      panel?.classList.remove('hidden');
+      if (headerBadge) {
+        headerBadge.classList.remove('hidden');
+        headerBadge.classList.add('flex');
+      }
+
+      let totalTabs = 0;
+      chapters.forEach(ch => { totalTabs += (ch.tabs ? ch.tabs.length : 0); });
+      const onlineNames = [];
+      const activeHands = [];
+
+      if (grid) grid.innerHTML = '';
+
+      AUTHORIZED_STUDENTS.forEach(student => {
+        const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[student.code]) || {};
+        const onlineNow = isStudentCurrentlyOnline(data);
+        if (onlineNow) onlineNames.push(student.name);
+
+        if (data.raiseHand && data.raiseHand.active) {
+          activeHands.push({
+            code: student.code,
+            name: student.name,
+            location: data.raiseHand.location || data.currentActivity || 'Portal',
+            raisedAt: data.raiseHand.raisedAt
+          });
+        }
+
+        const completedArr = Array.isArray(data.completedTabs) ? data.completedTabs : [];
+        const pct = totalTabs > 0 ? Math.round((completedArr.length / totalTabs) * 100) : 0;
+        const streak = data.streakCount || 0;
+        const fStats = data.focusStats || {};
+        const currentWeekKey = getCurrentWeekStartIso();
+        const weeklyMins = fStats.weekStartIso === currentWeekKey ? (fStats.weeklyMinutes || 0) : 0;
+        const weeklyGoal = fStats.weeklyGoalMins || 120;
+        const longestPb = fStats.longestSprintMins || 0;
+        const confMap = data.confidenceMap || {};
+        const subMap = data.chapterSubmissions || {};
+        const pendingCorr = Object.entries(subMap).filter(([, v]) => v && v.status === 'corrections_needed').map(([k]) => `CH ${k}`);
+        const pendingMarkCount = (Array.isArray(data.privateMessages) ? data.privateMessages : []).filter(m => m.sender === 'student' && m.type === 'work_submission' && m.markingStatus === 'submitted').length;
+        const claims = Array.isArray(data.claimedPrizes) ? data.claimedPrizes : [];
+        const latestClaim = claims.length > 0 ? claims[claims.length - 1] : null;
+        const rewardSummary = computeStudentRewardsSummary(student.code);
+
+        let solidC = 0, shakyC = 0, helpC = 0;
+        const helpTopics = [];
+        chapters.forEach(ch => {
+          const st = confMap[ch.id];
+          if (st === 'solid') solidC++;
+          else if (st === 'shaky') shakyC++;
+          else if (st === 'help') {
+            helpC++;
+            helpTopics.push(`CH ${ch.id}`);
+          }
         });
+
+        const miniStripHtml = chapters.map(ch => {
+          const st = confMap[ch.id];
+          const bg = st === 'solid' ? 'bg-emerald-500' : st === 'shaky' ? 'bg-amber-500' : st === 'help' ? 'bg-red-600' : 'bg-slate-200 dark:bg-zinc-700';
+          return `<span title="CH ${ch.id}: ${escapeHtml(ch.title)} (${st || 'Unrated'})" class="h-1.5 flex-1 rounded-full ${bg}"></span>`;
+        }).join('');
+
+        let activityLabel = data.currentActivity || '';
+        if (!activityLabel && data.lastLesson && typeof data.lastLesson.chapterIndex === 'number' && chapters[data.lastLesson.chapterIndex]) {
+          const ch = chapters[data.lastLesson.chapterIndex];
+          activityLabel = `CH ${ch.id}: ${ch.title}`;
+        }
+        if (!activityLabel) activityLabel = 'Not started yet';
+
+        if (grid) {
+          const card = document.createElement('div');
+          card.className = `rounded-2xl border ${onlineNow ? 'border-emerald-500/70 ring-1 ring-emerald-500/20' : 'border-slate-200 dark:border-zinc-800'} bg-slate-50/80 dark:bg-zinc-950/70 p-4 flex flex-col justify-between gap-3`;
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-1.5 mb-0.5">
+                <span class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                  ${onlineNow ? '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block"></span>' : '<span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-zinc-600 inline-block"></span>'}
+                  <span>${student.name}</span>
+                </span>
+                <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md ${onlineNow ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300'}">
+                  ${onlineNow ? 'ONLINE' : formatRelativeSeenTime(data.lastActiveAt || data.updatedAt)}
+                </span>
+              </div>
+              <div class="text-[11px] font-mono-code text-slate-400 mb-2">PIN: ${student.code} · ${rewardSummary.availableTokens} PTS</div>
+
+              <div class="text-[11px] ${onlineNow ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300'} rounded-xl border px-3 py-1.5 mb-2.5 truncate" title="${escapeHtml(activityLabel)}">
+                <span class="font-semibold">${onlineNow ? 'Viewing:' : 'Last on:'}</span> ${escapeHtml(activityLabel)}
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 mb-2.5 space-y-1 text-[11px]">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">To Mark:</span>
+                  <span class="font-bold ${pendingMarkCount > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-600 dark:text-zinc-300'}">${pendingMarkCount} script(s)</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Redo Loop:</span>
+                  <span class="font-bold ${pendingCorr.length > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}">${pendingCorr.length > 0 ? pendingCorr.join(', ') : 'All clear'}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Tiers / Comeback:</span>
+                  <span class="font-mono-code font-bold text-slate-800 dark:text-zinc-200">${rewardSummary.goldCount}G · ${rewardSummary.silverCount}S · ${rewardSummary.bronzeCount}B (${rewardSummary.comebackCount}↺)</span>
+                </div>
+                ${latestClaim ? `<div class="pt-1 border-t border-slate-100 dark:border-zinc-800 text-[10px] text-amber-700 dark:text-amber-300 font-semibold truncate">Claimed: ${escapeHtml(latestClaim.title)}</div>` : ''}
+              </div>
+
+              <div class="flex justify-between text-[11px] font-semibold mb-1 text-slate-700 dark:text-zinc-200">
+                <span>Syllabus Mastery</span>
+                <span class="font-mono-code">${pct}% (${completedArr.length}/${totalTabs})</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-emerald-600 rounded-full" style="width: ${pct}%"></div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+                <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+                  <span class="text-slate-400 block text-[10px]">Weekly Focus</span>
+                  <span class="text-emerald-700 dark:text-emerald-400 font-bold font-mono-code">${weeklyMins}/${weeklyGoal}m</span>
+                </div>
+                <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+                  <span class="text-slate-400 block text-[10px]">Best · Streak</span>
+                  <span class="text-slate-800 dark:text-white font-bold font-mono-code">${longestPb}m · ${streak}d</span>
+                </div>
+              </div>
+
+              <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+                <div class="flex justify-between text-[10px] font-semibold mb-1.5">
+                  <span class="text-emerald-700 dark:text-emerald-400">${solidC} Solid</span>
+                  <span class="text-amber-700 dark:text-amber-400">${shakyC} Shaky</span>
+                  <span class="text-red-700 dark:text-red-400">${helpC} Help${helpTopics.length ? ` (${helpTopics.join(', ')})` : ''}</span>
+                </div>
+                <div class="flex gap-0.5 w-full">${miniStripHtml}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+              <button type="button" onclick="toggleMessagesDrawer('${student.code}')"
+                class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold text-center cursor-pointer transition">
+                Mark &amp; Chat
+              </button>
+              <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your A-Math progress (${pct}% complete${helpTopics.length ? ', saw you flagged ' + helpTopics.join(', ') + ' for help' : ''}). Remember to send your work over to be marked!`)}" target="_blank"
+                class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold text-center cursor-pointer transition">
+                WhatsApp
+              </a>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      });
+
+      if (raiseHandBox && raiseHandList) {
+        if (activeHands.length > 0) {
+          raiseHandBox.classList.remove('hidden');
+          raiseHandList.innerHTML = '';
+          activeHands.forEach(item => {
+            const row = document.createElement('div');
+            row.className = "p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-red-200 dark:border-red-800 flex flex-wrap items-center justify-between gap-2 text-xs";
+            row.innerHTML = `
+              <div>
+                <span class="font-bold text-red-700 dark:text-red-300">${escapeHtml(item.name)}</span>
+                <span class="text-slate-600 dark:text-zinc-300"> requested help on <strong>${escapeHtml(item.location)}</strong></span>
+                <span class="text-[10px] text-slate-400 ml-1">(${formatRelativeSeenTime(item.raisedAt)})</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleMessagesDrawer('${item.code}')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">Reply</button>
+                <button type="button" onclick="resolveStudentRaiseHand('${item.code}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">Resolve</button>
+              </div>
+            `;
+            raiseHandList.appendChild(row);
+          });
+        } else {
+          raiseHandBox.classList.add('hidden');
+          raiseHandList.innerHTML = '';
+        }
       }
-      showToast("Help ping marked as resolved.");
+
+      const onlineLabel = activeHands.length > 0
+        ? `${activeHands.length} HELP PING · ${onlineNames.length} ONLINE`
+        : (onlineNames.length > 0 ? `${onlineNames.length} Online (${onlineNames.join(', ')})` : '0 Students Online');
+      if (headerBadgeText) headerBadgeText.textContent = onlineLabel;
+      if (summaryText) summaryText.textContent = onlineLabel;
     }
 
-    /* ================= TEXT-ONLY PRIVATE MESSAGING (STUDENT <-> LUCAS) ================= */
+    window.applyRemoteStudentUpdates = function(cloudData) {
+      if (!cloudData) return;
+      if (cloudData.raiseHand && typeof cloudData.raiseHand.active === 'boolean') {
+        isStudentHandRaised = cloudData.raiseHand.active;
+        updateRaiseHandButtonUI();
+      }
+      renderChapterSubmissionStatusUI();
+      renderBadgesAndPrizesUI();
+    };
+
+    function pushCurrentStudentTelemetry(isOnlineFlag = true) {
+      if (!currentStudent || typeof window.syncStudentTelemetryToFirebase !== 'function') return;
+      const code = currentStudent.code;
+      const completedTabs = getStudentCompletedTabs();
+      const confidenceMap = getStudentConfidenceMap();
+      const sequenceUnlocks = getStudentSequenceUnlocks();
+      const focusStats = getStudentFocusStats();
+      const streakCount = parseInt(localStorage.getItem(`portal_streak_count_${code}`) || localStorage.getItem('portal_streak_count') || '1', 10);
+      const lastStudyDate = localStorage.getItem(`portal_last_study_date_${code}`) || localStorage.getItem('portal_last_study_date') || new Date().toISOString().slice(0, 10);
+      const lockdownMinutes = parseInt(localStorage.getItem(`portal_lockdown_mins_${code}`) || '0', 10);
+      let lastLesson = null;
+      try {
+        const rawLesson = localStorage.getItem(`last_lesson_${code}`);
+        if (rawLesson) lastLesson = JSON.parse(rawLesson);
+      } catch (e) {}
+
+      window.syncStudentTelemetryToFirebase(code, {
+        name: currentStudent.name,
+        isOnline: isOnlineFlag,
+        lastActiveAt: new Date().toISOString(),
+        currentActivity: getCurrentStudentActivityLabel(),
+        completedTabs,
+        confidenceMap,
+        sequenceUnlocks,
+        focusStats,
+        raiseHand: {
+          active: isStudentHandRaised,
+          location: getCurrentStudentActivityLabel(),
+          raisedAt: isStudentHandRaised ? new Date().toISOString() : null
+        },
+        streakCount,
+        lastStudyDate,
+        lockdownMinutes,
+        lastLesson
+      });
+    }
+
+    /* ================= TEXT & WORK SUBMISSIONS IN CHAT DRAWER ================= */
     let activeTeacherChatStudentCode = AUTHORIZED_STUDENTS[0].code;
 
     function getActiveChatTargetStudentCode() {
@@ -2200,20 +3095,25 @@
       document.getElementById('messagesToggleBtn')?.classList.remove('ring-1', 'ring-emerald-600');
     }
 
-    function toggleMessagesDrawer(specificStudentCode = null) {
+    function toggleMessagesDrawer(specificStudentCode = null, presetChapterId = null) {
       const drawer = document.getElementById('messagesDrawer');
       const btn = document.getElementById('messagesToggleBtn');
       if (!drawer) return;
 
-      if (specificStudentCode && isTeacherUnlocked) {
+      if (specificStudentCode && specificStudentCode !== 'submit_work' && isTeacherUnlocked) {
         activeTeacherChatStudentCode = specificStudentCode;
       }
 
-      const willOpen = specificStudentCode ? true : !drawer.classList.contains('open');
+      const willOpen = (specificStudentCode || presetChapterId) ? true : !drawer.classList.contains('open');
       closeAllSlideDrawers();
       if (willOpen) {
         drawer.classList.add('open');
         btn?.classList.add('ring-1', 'ring-emerald-600');
+        populateSubmissionChapterDropdown();
+        if (presetChapterId) {
+          const sel = document.getElementById('submissionChapterSelect');
+          if (sel && sel.querySelector(`option[value="${presetChapterId}"]`)) sel.value = presetChapterId;
+        }
         renderMessagesDrawer();
         markActiveChatThreadAsRead();
       }
@@ -2271,11 +3171,13 @@
       const threadContainer = document.getElementById('messagesThreadContainer');
       const subtitle = document.getElementById('messagesThreadSubtitle');
       const inputEl = document.getElementById('privateMessageInput');
+      const submitBox = document.getElementById('studentWorkSubmitBox');
       if (!threadContainer) return;
 
       if (isTeacherUnlocked) {
         tabsContainer?.classList.remove('hidden');
         tabsContainer?.classList.add('grid');
+        submitBox?.classList.add('hidden');
         if (tabsContainer) {
           tabsContainer.innerHTML = '';
           AUTHORIZED_STUDENTS.forEach(st => {
@@ -2297,18 +3199,19 @@
           });
         }
         const activeStudentObj = AUTHORIZED_STUDENTS.find(s => s.code === activeTeacherChatStudentCode);
-        if (subtitle) subtitle.textContent = `1-on-1 with ${activeStudentObj ? activeStudentObj.name : 'Student'}`;
+        if (subtitle) subtitle.textContent = `Submissions & chat with ${activeStudentObj ? activeStudentObj.name : 'Student'}`;
         if (inputEl) inputEl.placeholder = `Reply privately to ${activeStudentObj ? activeStudentObj.name : 'student'}...`;
       } else {
         tabsContainer?.classList.add('hidden');
         tabsContainer?.classList.remove('grid');
-        if (subtitle) subtitle.textContent = "1-on-1 with Lucas";
+        submitBox?.classList.remove('hidden');
+        if (subtitle) subtitle.textContent = "Submit work · Red-pen marking · 1-on-1 chat";
         if (inputEl) inputEl.placeholder = "Ask Lucas a question...";
       }
 
       const targetCode = getActiveChatTargetStudentCode();
       if (!targetCode) {
-        threadContainer.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Log in with your 8-digit code to message Lucas.</p>`;
+        threadContainer.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Log in with your 8-digit code to submit work &amp; chat with Lucas.</p>`;
         return;
       }
 
@@ -2317,9 +3220,9 @@
 
       if (messages.length === 0) {
         threadContainer.innerHTML = `
-          <div class="text-center py-12 px-5 space-y-2">
-            <p class="text-xs font-bold text-slate-700 dark:text-zinc-300">No messages yet</p>
-            <p class="text-[11px] text-slate-500 dark:text-zinc-400 leading-relaxed">Ask Lucas any A-Math question here, or text on WhatsApp to submit all your completed work to be marked.</p>
+          <div class="text-center py-10 px-5 space-y-2">
+            <p class="text-xs font-bold text-slate-700 dark:text-zinc-300">No submissions or messages yet</p>
+            <p class="text-[11px] text-slate-500 dark:text-zinc-400 leading-relaxed">Attach a photo of your completed worksheet or send your Whiteboard working below to get red-pen marking &amp; corrections.</p>
           </div>`;
         return;
       }
@@ -2337,16 +3240,57 @@
         const wrapper = document.createElement('div');
         wrapper.className = `flex flex-col ${isMine ? 'items-end' : 'items-start'}`;
 
-        const bubbleClass = isMine
-          ? 'bg-emerald-600 text-white rounded-2xl rounded-br-sm'
-          : 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white border border-slate-200 dark:border-zinc-700 rounded-2xl rounded-bl-sm';
+        if (msg.type === 'work_submission') {
+          let statusBadge = `<span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">SUBMITTED</span>`;
+          if (msg.markingStatus === 'corrections_needed') {
+            statusBadge = `<span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">CORRECTIONS NEEDED</span>`;
+          } else if (msg.markingStatus === 'cleared') {
+            statusBadge = `<span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">CLEARED ✓</span>`;
+          }
 
-        wrapper.innerHTML = `
-          <span class="text-[10px] font-medium text-slate-400 mb-1 px-1">${escapeHtml(senderLabel)} · ${timeStr}</span>
-          <div class="max-w-[85%] px-3.5 py-2.5 shadow-2xs ${bubbleClass}">
-            <p class="text-xs leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(msg.text || '')}</p>
-          </div>
-        `;
+          const markActionHtml = isTeacherUnlocked
+            ? `<button type="button" onclick="openMarkingCanvasForMessage('${targetCode}', '${msg.id}')" class="mt-2 w-full py-1.5 px-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold cursor-pointer transition">Open Red-Pen Marking Canvas</button>`
+            : '';
+
+          wrapper.innerHTML = `
+            <span class="text-[10px] font-medium text-slate-400 mb-1 px-1">${escapeHtml(senderLabel)} · ${timeStr}</span>
+            <div class="max-w-[90%] rounded-2xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2.5 shadow-2xs space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-slate-900 dark:text-white truncate">${escapeHtml(msg.chapterLabel || 'Worksheet')} ${msg.isRedo ? '(Redo)' : ''}</span>
+                ${statusBadge}
+              </div>
+              <div class="text-[10px] text-slate-400">${escapeHtml(msg.sourceLabel || 'Submitted Work')}</div>
+              ${msg.imageDataUrl ? `<img src="${msg.imageDataUrl}" alt="Submitted Work" class="w-full max-h-48 object-contain rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800" />` : ''}
+              ${msg.teacherNote ? `<p class="text-[11px] text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1.5 rounded-lg">Note: ${escapeHtml(msg.teacherNote)}</p>` : ''}
+              ${markActionHtml}
+            </div>
+          `;
+        } else if (msg.type === 'marked_return') {
+          const isCleared = msg.markingStatus === 'cleared';
+          wrapper.innerHTML = `
+            <span class="text-[10px] font-medium text-slate-400 mb-1 px-1">${escapeHtml(senderLabel)} · ${timeStr}</span>
+            <div class="max-w-[90%] rounded-2xl border ${isCleared ? 'border-emerald-300 dark:border-emerald-800' : 'border-amber-300 dark:border-amber-800'} bg-white dark:bg-zinc-900 p-2.5 shadow-2xs space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-slate-900 dark:text-white truncate">Marked: ${escapeHtml(msg.chapterLabel || 'Work')}</span>
+                <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded ${isCleared ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${isCleared ? (msg.earnedComeback ? 'CLEARED · COMEBACK' : 'CLEARED ✓') : 'CORRECTIONS NEEDED'}</span>
+              </div>
+              ${msg.markedImageDataUrl ? `<img src="${msg.markedImageDataUrl}" alt="Marked Work" class="w-full max-h-52 object-contain rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800" />` : ''}
+              <p class="text-xs text-slate-700 dark:text-zinc-200 leading-relaxed">${escapeHtml(msg.teacherNote || '')}</p>
+            </div>
+          `;
+        } else {
+          const bubbleClass = isMine
+            ? 'bg-emerald-600 text-white rounded-2xl rounded-br-sm'
+            : 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white border border-slate-200 dark:border-zinc-700 rounded-2xl rounded-bl-sm';
+
+          wrapper.innerHTML = `
+            <span class="text-[10px] font-medium text-slate-400 mb-1 px-1">${escapeHtml(senderLabel)} · ${timeStr}</span>
+            <div class="max-w-[85%] px-3.5 py-2.5 shadow-2xs ${bubbleClass}">
+              <p class="text-xs leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(msg.text || '')}</p>
+            </div>
+          `;
+        }
+
         threadContainer.appendChild(wrapper);
       });
 
@@ -2385,6 +3329,7 @@
       if (inputEl) inputEl.value = '';
       renderMessagesDrawer();
       markActiveChatThreadAsRead();
+      renderBadgesAndPrizesUI();
 
       if (typeof window.syncStudentTelemetryToFirebase === 'function') {
         window.syncStudentTelemetryToFirebase(targetCode, {
@@ -2698,406 +3643,8 @@
       updateTabCheckboxUI();
       renderChapterTabsBar();
       loadActiveMedia();
+      renderBadgesAndPrizesUI();
       showToast(`Chapter ${ch.id} reset to Worksheet-First sequence.`);
-    }
-    /* ================= UNIFIED 17-CHAPTER CONFIDENCE MATRIX ================= */
-    function getStudentConfidenceKey() {
-      return currentStudent ? `confidence_${currentStudent.code}` : 'confidence_guest';
-    }
-
-    function getStudentConfidenceMap() {
-      try {
-        return JSON.parse(localStorage.getItem(getStudentConfidenceKey())) || {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function setStudentConfidenceMap(mapObj) {
-      localStorage.setItem(getStudentConfidenceKey(), JSON.stringify(mapObj));
-      renderTrafficLightHeatmap();
-      updateChapterConfidenceButtonsUI();
-      if (currentStudent) pushCurrentStudentTelemetry(true);
-    }
-
-    function setCurrentChapterConfidence(level) {
-      if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
-      const chId = chapters[currentChapterIndex].id;
-      const map = getStudentConfidenceMap();
-      if (map[chId] === level) {
-        delete map[chId];
-        showToast(`Cleared confidence rating for Chapter ${chId}`);
-      } else {
-        map[chId] = level;
-        const labels = { solid: 'Solid', shaky: 'Shaky', help: 'Need Help' };
-        showToast(`Chapter ${chId} marked as ${labels[level]}`);
-      }
-      setStudentConfidenceMap(map);
-    }
-
-    function updateChapterConfidenceButtonsUI() {
-      const buttons = document.querySelectorAll('.conf-btn');
-      if (!buttons.length) return;
-      const activeLevel = (currentChapterIndex !== null && chapters[currentChapterIndex])
-        ? getStudentConfidenceMap()[chapters[currentChapterIndex].id]
-        : null;
-
-      buttons.forEach(btn => {
-        const lvl = btn.getAttribute('data-conf-btn');
-        const isSelected = lvl === activeLevel;
-        if (lvl === 'solid') {
-          btn.className = isSelected
-            ? "conf-btn px-3.5 py-1.5 rounded-xl border border-emerald-600 bg-emerald-600 text-white text-[11px] font-bold cursor-pointer transition"
-            : "conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-emerald-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
-        } else if (lvl === 'shaky') {
-          btn.className = isSelected
-            ? "conf-btn px-3.5 py-1.5 rounded-xl border border-amber-500 bg-amber-500 text-zinc-950 text-[11px] font-bold cursor-pointer transition"
-            : "conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-amber-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
-        } else if (lvl === 'help') {
-          btn.className = isSelected
-            ? "conf-btn px-3.5 py-1.5 rounded-xl border border-red-600 bg-red-600 text-white text-[11px] font-bold cursor-pointer transition"
-            : "conf-btn px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 text-slate-700 dark:text-zinc-200 text-[11px] font-bold transition cursor-pointer";
-        }
-      });
-    }
-
-    function renderTrafficLightHeatmap() {
-      const grid = document.getElementById('studentTrafficHeatmapGrid');
-      const legend = document.getElementById('heatmapLegendCounts');
-      if (!grid) return;
-
-      const map = getStudentConfidenceMap();
-      let solidCount = 0, shakyCount = 0, helpCount = 0;
-
-      grid.innerHTML = '';
-      chapters.forEach((ch, idx) => {
-        const status = map[ch.id] || 'unrated';
-        if (status === 'solid') solidCount++;
-        else if (status === 'shaky') shakyCount++;
-        else if (status === 'help') helpCount++;
-
-        let dotClass = "bg-slate-300 dark:bg-zinc-600";
-        let badgeText = "Unrated";
-        let badgeClass = "text-slate-400";
-        let cardCls = "border border-slate-200/80 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 hover:border-slate-400 dark:hover:border-zinc-600";
-
-        if (status === 'solid') {
-          dotClass = "bg-emerald-500";
-          badgeText = "Solid";
-          badgeClass = "text-emerald-700 dark:text-emerald-400";
-          cardCls = "border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/40 dark:bg-emerald-950/30 hover:border-emerald-400";
-        } else if (status === 'shaky') {
-          dotClass = "bg-amber-500";
-          badgeText = "Shaky";
-          badgeClass = "text-amber-700 dark:text-amber-400";
-          cardCls = "border border-amber-200 dark:border-amber-900/70 bg-amber-50/40 dark:bg-amber-950/30 hover:border-amber-400";
-        } else if (status === 'help') {
-          dotClass = "bg-red-600";
-          badgeText = "Need Help";
-          badgeClass = "text-red-700 dark:text-red-400";
-          cardCls = "border border-red-200 dark:border-red-900/70 bg-red-50/40 dark:bg-red-950/30 hover:border-red-400";
-        }
-
-        const tile = document.createElement('button');
-        tile.type = 'button';
-        tile.onclick = () => selectChapter(idx);
-        tile.title = `Chapter ${ch.id}: ${ch.title} (${badgeText})`;
-        tile.className = `p-3.5 rounded-2xl text-left transition cursor-pointer flex items-start justify-between gap-2.5 ${cardCls}`;
-        tile.innerHTML = `
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="font-mono-code font-bold text-[10px] text-slate-400">CH ${ch.id}</span>
-              <span class="text-[10px] font-bold ${badgeClass}">${badgeText}</span>
-            </div>
-            <span class="text-xs font-semibold text-slate-900 dark:text-zinc-100 leading-snug line-clamp-2 block">${escapeHtml(ch.title)}</span>
-          </div>
-          <span class="w-2 h-2 rounded-full ${dotClass} shrink-0 mt-1.5"></span>
-        `;
-        grid.appendChild(tile);
-      });
-
-      if (legend) {
-        legend.innerHTML = `
-          <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80">${solidCount} Solid</span>
-          <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80">${shakyCount} Shaky</span>
-          <span class="px-2.5 py-0.5 rounded-lg bg-red-50 text-red-700 border border-red-200/80">${helpCount} Help</span>
-        `;
-      }
-    }
-
-    /* ================= LIVE ACTIVE STUDENT PRESENCE & TEACHER COMMAND CENTER ================= */
-    let studentHeartbeatInterval = null;
-
-    function getCurrentStudentActivityLabel() {
-      if (currentChapterIndex !== null && chapters[currentChapterIndex]) {
-        const ch = chapters[currentChapterIndex];
-        const tab = (ch.tabs || []).find(t => t.id === activeTabId);
-        return `CH ${ch.id}: ${ch.title}${tab ? ' (' + tab.title + ')' : ''}`;
-      }
-      return "Dashboard Overview";
-    }
-
-    function isStudentCurrentlyOnline(data) {
-      if (!data || data.isOnline === false || !data.lastActiveAt) return false;
-      const diffMs = Date.now() - new Date(data.lastActiveAt).getTime();
-      return diffMs >= -10000 && diffMs < 90000;
-    }
-
-    function formatRelativeSeenTime(isoString) {
-      if (!isoString) return 'Never logged in';
-      const diffSec = Math.max(1, Math.floor((Date.now() - new Date(isoString).getTime()) / 1000));
-      if (diffSec < 60) return `${diffSec}s ago`;
-      const diffMin = Math.floor(diffSec / 60);
-      if (diffMin < 60) return `${diffMin}m ago`;
-      const diffHr = Math.floor(diffMin / 60);
-      if (diffHr < 24) return `${diffHr}h ago`;
-      return new Date(isoString).toLocaleDateString([], { month: 'short', day: 'numeric' });
-    }
-
-    function startStudentPresenceHeartbeat() {
-      clearInterval(studentHeartbeatInterval);
-      if (!currentStudent) return;
-      pushCurrentStudentTelemetry(true);
-      studentHeartbeatInterval = setInterval(() => {
-        if (currentStudent && !document.hidden) {
-          pushCurrentStudentTelemetry(true);
-        }
-      }, 25000);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (!currentStudent) return;
-      if (!document.hidden) pushCurrentStudentTelemetry(true);
-    });
-
-    window.addEventListener('beforeunload', () => {
-      if (currentStudent) pushCurrentStudentTelemetry(false);
-    });
-
-    setInterval(() => {
-      if (isTeacherUnlocked && typeof renderTeacherCommandCenter === 'function') {
-        renderTeacherCommandCenter();
-      }
-    }, 12000);
-
-    function renderTeacherCommandCenter() {
-      const panel = document.getElementById('teacherCommandCenterPanel');
-      const grid = document.getElementById('teacherStudentTelemetryGrid');
-      const headerBadge = document.getElementById('headerOnlineStudentsBadge');
-      const headerBadgeText = document.getElementById('headerOnlineStudentsText');
-      const summaryText = document.getElementById('activeNowSummaryText');
-      const raiseHandBox = document.getElementById('teacherRaiseHandAlertsBox');
-      const raiseHandList = document.getElementById('teacherRaiseHandList');
-
-      if (!isTeacherUnlocked) {
-        panel?.classList.add('hidden');
-        headerBadge?.classList.add('hidden');
-        headerBadge?.classList.remove('flex');
-        return;
-      }
-
-      panel?.classList.remove('hidden');
-      if (headerBadge) {
-        headerBadge.classList.remove('hidden');
-        headerBadge.classList.add('flex');
-      }
-
-      let totalTabs = 0;
-      chapters.forEach(ch => { totalTabs += (ch.tabs ? ch.tabs.length : 0); });
-      const onlineNames = [];
-      const activeHands = [];
-
-      if (grid) grid.innerHTML = '';
-
-      AUTHORIZED_STUDENTS.forEach(student => {
-        const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[student.code]) || {};
-        const onlineNow = isStudentCurrentlyOnline(data);
-        if (onlineNow) onlineNames.push(student.name);
-
-        if (data.raiseHand && data.raiseHand.active) {
-          activeHands.push({
-            code: student.code,
-            name: student.name,
-            location: data.raiseHand.location || data.currentActivity || 'Portal',
-            raisedAt: data.raiseHand.raisedAt
-          });
-        }
-
-        const completedArr = Array.isArray(data.completedTabs) ? data.completedTabs : [];
-        const pct = totalTabs > 0 ? Math.round((completedArr.length / totalTabs) * 100) : 0;
-        const streak = data.streakCount || 0;
-        const fStats = data.focusStats || {};
-        const currentWeekKey = getCurrentWeekStartIso();
-        const weeklyMins = fStats.weekStartIso === currentWeekKey ? (fStats.weeklyMinutes || 0) : 0;
-        const weeklyGoal = fStats.weeklyGoalMins || 120;
-        const longestPb = fStats.longestSprintMins || 0;
-        const confMap = data.confidenceMap || {};
-
-        let solidC = 0, shakyC = 0, helpC = 0;
-        const helpTopics = [];
-        chapters.forEach(ch => {
-          const st = confMap[ch.id];
-          if (st === 'solid') solidC++;
-          else if (st === 'shaky') shakyC++;
-          else if (st === 'help') {
-            helpC++;
-            helpTopics.push(`CH ${ch.id}`);
-          }
-        });
-
-        const miniStripHtml = chapters.map(ch => {
-          const st = confMap[ch.id];
-          const bg = st === 'solid' ? 'bg-emerald-500' : st === 'shaky' ? 'bg-amber-500' : st === 'help' ? 'bg-red-600' : 'bg-slate-200 dark:bg-zinc-700';
-          return `<span title="CH ${ch.id}: ${escapeHtml(ch.title)} (${st || 'Unrated'})" class="h-1.5 flex-1 rounded-full ${bg}"></span>`;
-        }).join('');
-
-        let activityLabel = data.currentActivity || '';
-        if (!activityLabel && data.lastLesson && typeof data.lastLesson.chapterIndex === 'number' && chapters[data.lastLesson.chapterIndex]) {
-          const ch = chapters[data.lastLesson.chapterIndex];
-          activityLabel = `CH ${ch.id}: ${ch.title}`;
-        }
-        if (!activityLabel) activityLabel = 'Not started yet';
-
-        if (grid) {
-          const card = document.createElement('div');
-          card.className = `rounded-2xl border ${onlineNow ? 'border-emerald-500/70 ring-1 ring-emerald-500/20' : 'border-slate-200 dark:border-zinc-800'} bg-slate-50/80 dark:bg-zinc-950/70 p-4 flex flex-col justify-between gap-3`;
-          card.innerHTML = `
-            <div>
-              <div class="flex items-center justify-between gap-1.5 mb-0.5">
-                <span class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                  ${onlineNow ? '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block"></span>' : '<span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-zinc-600 inline-block"></span>'}
-                  <span>${student.name}</span>
-                </span>
-                <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md ${onlineNow ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300'}">
-                  ${onlineNow ? 'ONLINE' : formatRelativeSeenTime(data.lastActiveAt || data.updatedAt)}
-                </span>
-              </div>
-              <div class="text-[11px] font-mono-code text-slate-400 mb-2.5">PIN: ${student.code}</div>
-
-              <div class="text-[11px] ${onlineNow ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300'} rounded-xl border px-3 py-1.5 mb-3 truncate" title="${escapeHtml(activityLabel)}">
-                <span class="font-semibold">${onlineNow ? 'Viewing:' : 'Last on:'}</span> ${escapeHtml(activityLabel)}
-              </div>
-
-              <div class="flex justify-between text-[11px] font-semibold mb-1 text-slate-700 dark:text-zinc-200">
-                <span>Syllabus Mastery</span>
-                <span class="font-mono-code">${pct}% (${completedArr.length}/${totalTabs})</span>
-              </div>
-              <div class="w-full h-1.5 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden mb-3">
-                <div class="h-full bg-emerald-600 rounded-full" style="width: ${pct}%"></div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2 text-xs mb-3">
-                <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
-                  <span class="text-slate-400 block text-[10px]">Weekly Focus</span>
-                  <span class="text-emerald-700 dark:text-emerald-400 font-bold font-mono-code">${weeklyMins}/${weeklyGoal}m</span>
-                </div>
-                <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
-                  <span class="text-slate-400 block text-[10px]">Best · Streak</span>
-                  <span class="text-slate-800 dark:text-white font-bold font-mono-code">${longestPb}m · ${streak}d</span>
-                </div>
-              </div>
-
-              <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
-                <div class="flex justify-between text-[10px] font-semibold mb-1.5">
-                  <span class="text-emerald-700 dark:text-emerald-400">${solidC} Solid</span>
-                  <span class="text-amber-700 dark:text-amber-400">${shakyC} Shaky</span>
-                  <span class="text-red-700 dark:text-red-400">${helpC} Help${helpTopics.length ? ` (${helpTopics.join(', ')})` : ''}</span>
-                </div>
-                <div class="flex gap-0.5 w-full">${miniStripHtml}</div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-1.5 pt-1">
-              <button type="button" onclick="toggleMessagesDrawer('${student.code}')"
-                class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold text-center cursor-pointer transition">
-                In-App Chat
-              </button>
-              <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your A-Math progress (${pct}% complete${helpTopics.length ? ', saw you flagged ' + helpTopics.join(', ') + ' for help' : ''}). Remember to send your work over to be marked!`)}" target="_blank"
-                class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold text-center cursor-pointer transition">
-                WhatsApp
-              </a>
-            </div>
-          `;
-          grid.appendChild(card);
-        }
-      });
-
-      if (raiseHandBox && raiseHandList) {
-        if (activeHands.length > 0) {
-          raiseHandBox.classList.remove('hidden');
-          raiseHandList.innerHTML = '';
-          activeHands.forEach(item => {
-            const row = document.createElement('div');
-            row.className = "p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-red-200 dark:border-red-800 flex flex-wrap items-center justify-between gap-2 text-xs";
-            row.innerHTML = `
-              <div>
-                <span class="font-bold text-red-700 dark:text-red-300">${escapeHtml(item.name)}</span>
-                <span class="text-slate-600 dark:text-zinc-300"> requested help on <strong>${escapeHtml(item.location)}</strong></span>
-                <span class="text-[10px] text-slate-400 ml-1">(${formatRelativeSeenTime(item.raisedAt)})</span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="toggleMessagesDrawer('${item.code}')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer">Reply</button>
-                <button type="button" onclick="resolveStudentRaiseHand('${item.code}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">Resolve</button>
-              </div>
-            `;
-            raiseHandList.appendChild(row);
-          });
-        } else {
-          raiseHandBox.classList.add('hidden');
-          raiseHandList.innerHTML = '';
-        }
-      }
-
-      const onlineLabel = activeHands.length > 0
-        ? `${activeHands.length} HELP PING · ${onlineNames.length} ONLINE`
-        : (onlineNames.length > 0 ? `${onlineNames.length} Online (${onlineNames.join(', ')})` : '0 Students Online');
-      if (headerBadgeText) headerBadgeText.textContent = onlineLabel;
-      if (summaryText) summaryText.textContent = onlineLabel;
-    }
-
-    window.applyRemoteStudentUpdates = function(cloudData) {
-      if (!cloudData) return;
-      if (cloudData.raiseHand && typeof cloudData.raiseHand.active === 'boolean') {
-        isStudentHandRaised = cloudData.raiseHand.active;
-        updateRaiseHandButtonUI();
-      }
-    };
-
-    function pushCurrentStudentTelemetry(isOnlineFlag = true) {
-      if (!currentStudent || typeof window.syncStudentTelemetryToFirebase !== 'function') return;
-      const code = currentStudent.code;
-      const completedTabs = getStudentCompletedTabs();
-      const confidenceMap = getStudentConfidenceMap();
-      const sequenceUnlocks = getStudentSequenceUnlocks();
-      const focusStats = getStudentFocusStats();
-      const streakCount = parseInt(localStorage.getItem(`portal_streak_count_${code}`) || localStorage.getItem('portal_streak_count') || '1', 10);
-      const lastStudyDate = localStorage.getItem(`portal_last_study_date_${code}`) || localStorage.getItem('portal_last_study_date') || new Date().toISOString().slice(0, 10);
-      const lockdownMinutes = parseInt(localStorage.getItem(`portal_lockdown_mins_${code}`) || '0', 10);
-      let lastLesson = null;
-      try {
-        const rawLesson = localStorage.getItem(`last_lesson_${code}`);
-        if (rawLesson) lastLesson = JSON.parse(rawLesson);
-      } catch (e) {}
-
-      window.syncStudentTelemetryToFirebase(code, {
-        name: currentStudent.name,
-        isOnline: isOnlineFlag,
-        lastActiveAt: new Date().toISOString(),
-        currentActivity: getCurrentStudentActivityLabel(),
-        completedTabs,
-        confidenceMap,
-        sequenceUnlocks,
-        focusStats,
-        raiseHand: {
-          active: isStudentHandRaised,
-          location: getCurrentStudentActivityLabel(),
-          raisedAt: isStudentHandRaised ? new Date().toISOString() : null
-        },
-        streakCount,
-        lastStudyDate,
-        lockdownMinutes,
-        lastLesson
-      });
     }
 
     /* ================= 3 CHILL FOCUS-CONFIRMING SOUNDSCAPES & SMART BREAKS ================= */
@@ -4228,11 +4775,6 @@
       showToast("Saved working as PNG.");
     }
 
-    function sendScratchpadToLucas() {
-      const studentName = currentStudent ? currentStudent.name : 'Student';
-      window.open(`https://wa.me/6581980012?text=${encodeURIComponent(`Hi Lucas, I am ${studentName}! I'm submitting my working to be marked and have some questions to ask.`)}`, '_blank');
-    }
-
     /* ================= PWA, SPLIT SCREEN & PORTAL FEATURES ================= */
     let deferredPrompt = null, isSplitScreenActive = false, splitRightSelectedValue = 'notepad';
 
@@ -4749,6 +5291,8 @@
       startStudentPresenceHeartbeat();
       renderMessagesDrawer();
       updateUnreadMessagesIndicator();
+      renderBadgesAndPrizesUI();
+      renderChapterSubmissionStatusUI();
       if (currentChapterIndex !== null) {
         renderChapterTabsBar();
         loadActiveMedia();
@@ -4796,6 +5340,7 @@
       if (!k) return;
       localStorage.setItem(k, JSON.stringify(tabsArray));
       updateProgressDisplay();
+      renderBadgesAndPrizesUI();
       if (currentStudent) pushCurrentStudentTelemetry(true);
     }
     function isTabCompleted(tabId) { return getStudentCompletedTabs().includes(tabId); }
@@ -4985,12 +5530,14 @@
         document.getElementById('sidebar')?.classList.add('collapsed');
       }
 
+      populateSubmissionChapterDropdown();
       renderChapterNav(); selectHomeView(); checkActiveStudentSession();
       initUnifiedCanvas('drawer'); initUnifiedCanvas('split');
       initDraggablePipWindow();
       checkAndUpdateDailyStreak(); loadHomepageGuideVideo();
       renderWeeklyFocusGoalRing();
       renderTrafficLightHeatmap();
+      renderBadgesAndPrizesUI();
       scanAndBindAllTextNodes(); initUniversalTextObserver();
     }
 
@@ -5006,10 +5553,12 @@
       if (migrationResult.didMigrate && isTeacherUnlocked) {
         saveChaptersToStorage();
       }
+      populateSubmissionChapterDropdown();
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
       updateProgressDisplay();
       renderTrafficLightHeatmap();
+      renderBadgesAndPrizesUI();
       if (currentChapterIndex !== null) {
         if (currentChapterIndex >= chapters.length) selectHomeView();
         else {
@@ -5017,7 +5566,7 @@
           if (chTitle) { chTitle.innerHTML = ''; chTitle.textContent = ch.title; }
           if (pTitle) { pTitle.innerHTML = ''; pTitle.textContent = ch.title; }
           if (!ch.tabs.some(t => t.id === activeTabId)) activeTabId = ch.tabs.length > 0 ? ch.tabs[0].id : null;
-          renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner();
+          renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner(); renderChapterSubmissionStatusUI();
           if (isSplitScreenActive) setupSplitScreenPanes();
         }
       }
@@ -5040,7 +5589,7 @@
       if (homeBtn) homeBtn.className = "w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-bold bg-slate-900 text-white dark:bg-emerald-600 dark:text-white transition cursor-pointer shadow-2xs";
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      updateProgressDisplay(); renderWeeklyFocusGoalRing(); renderTrafficLightHeatmap(); renderBroadcastNoticeBanner(); syncWalkthroughInputUI(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter();
+      updateProgressDisplay(); renderWeeklyFocusGoalRing(); renderTrafficLightHeatmap(); renderBadgesAndPrizesUI(); renderBroadcastNoticeBanner(); syncWalkthroughInputUI(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter();
       if (currentStudent) pushCurrentStudentTelemetry(true);
       scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5056,6 +5605,7 @@
       const ctx = getChapterSequenceContext(ch);
       activeTabId = ctx.worksheetTab ? ctx.worksheetTab.id : ((ch.tabs && ch.tabs.length > 0) ? ch.tabs[0].id : null);
       recordLastLesson(index, activeTabId);
+      populateSubmissionChapterDropdown();
       document.getElementById('homeViewContainer')?.classList.add('hidden');
       const chapterView = document.getElementById('chapterViewContainer');
       if (chapterView) { chapterView.classList.remove('hidden'); chapterView.classList.add('flex'); }
@@ -5068,7 +5618,7 @@
       if (chTitle) { chTitle.innerHTML = ''; chTitle.textContent = ch.title; chTitle.contentEditable = isEditingText ? "true" : "false"; }
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner(); updateDynamicWhatsAppLinks();
+      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner(); renderChapterSubmissionStatusUI(); renderBadgesAndPrizesUI(); updateDynamicWhatsAppLinks();
       if (isSplitScreenActive) setupSplitScreenPanes();
       scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5257,6 +5807,7 @@
       renderTeacherCommandCenter();
       renderMessagesDrawer();
       updateUnreadMessagesIndicator();
+      renderBadgesAndPrizesUI();
       if (currentChapterIndex !== null) {
         renderChapterTabsBar();
         loadActiveMedia();
@@ -5288,6 +5839,7 @@
       document.getElementById('teacherActiveIndicator')?.classList.add('hidden');
       renderTeacherCommandCenter();
       renderMessagesDrawer();
+      renderBadgesAndPrizesUI();
       if (currentChapterIndex !== null) {
         renderChapterTabsBar();
         loadActiveMedia();
