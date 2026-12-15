@@ -562,6 +562,7 @@
             <span class="text-xs font-bold text-amber-950 dark:text-amber-200">Teacher Studio Active — Cloud Sync Enabled</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="forceSyncFourTabStructure()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">Sync 4-Tab Layout</button>
             <button type="button" onclick="addNewChapter()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">+ Chapter</button>
             <button type="button" onclick="toggleEditTextMode()" class="px-2.5 py-1 rounded-lg bg-amber-300 text-zinc-950 text-xs font-bold cursor-pointer">Edit Text: <span id="homeEditTextStatus" class="text-red-700">OFF</span></button>
             <button type="button" onclick="resetAllTextOverrides()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800 text-red-600 dark:text-red-400 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">Reset Text</button>
@@ -870,6 +871,12 @@
               <button type="button" id="raiseHandToggleBtn" data-no-text-edit="true" onclick="toggleStudentRaiseHand()"
                 class="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-800 dark:text-zinc-200 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition">
                 <span id="raiseHandBtnText">Raise Hand</span>
+              </button>
+
+              <!-- Teacher Student-Gate Preview Toggle -->
+              <button type="button" id="teacherPreviewGateBtn" data-no-text-edit="true" onclick="toggleTeacherPreviewStudentGate()"
+                class="hidden px-3 py-1.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition">
+                <span>Student Lock Preview:</span><span id="teacherPreviewGateStatus" class="text-red-600">OFF</span>
               </button>
 
               <button type="button" id="teacherManageTabsBtn" data-no-text-edit="true" onclick="openTeacherTabsModal()"
@@ -1310,7 +1317,7 @@
   </div>
 
   <div id="toast" data-no-text-edit="true" class="fixed bottom-5 left-5 bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 text-xs font-semibold px-4 py-2.5 rounded-xl border border-zinc-700 dark:border-zinc-200 shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">Changes saved!</div>
-  <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC -->
+    <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
@@ -1501,7 +1508,106 @@
     ];
     const FORMULA_SHEET_IMAGE_SRC = "IMG_00691fac-85d6-44d7-9a1a-2c5e7a45bedb.png";
     let currentStudent = null;
+    let isPreviewingStudentLock = false;
     window.remoteStudentsTelemetry = {};
+
+    /* ================= AUTOMATIC 4-TAB MIGRATION (PRESERVES ALL UPLOADED LINKS) ================= */
+    function migrateChaptersToFourTabLayout(rawChapters, forceRebuild = false) {
+      if (!Array.isArray(rawChapters) || rawChapters.length === 0) {
+        return { chapters: CHECKLIST_CHAPTERS, didMigrate: true };
+      }
+      let didMigrate = false;
+      const migrated = rawChapters.map((ch) => {
+        const oldTabs = Array.isArray(ch.tabs) ? ch.tabs : [];
+        const alreadyHasFourTabs = oldTabs.length >= 4 && oldTabs.some(t => {
+          const tl = (t.title || '').toLowerCase();
+          return tl.includes('first 5') || tl.includes('q1–q5') || tl.includes('q1-q5') || tl.includes('content &');
+        });
+
+        if (alreadyHasFourTabs && !forceRebuild) {
+          return ch;
+        }
+
+        didMigrate = true;
+        let wsUrl = '';
+        let solUrl = '';
+        const videoEntries = [];
+
+        oldTabs.forEach((t) => {
+          const tl = (t.title || '').toLowerCase();
+          const url = (t.url || '').trim();
+          const isYt = Boolean(extractYouTubeVideoId(url));
+          if (tl.includes('solution') || tl.includes('answer')) {
+            if (url) solUrl = url;
+          } else if (tl.includes('worksheet') && t.type === 'document' && !isYt) {
+            if (url) wsUrl = url;
+          } else if (t.type === 'video' || isYt) {
+            videoEntries.push({
+              titleLower: tl,
+              url,
+              timestamps: Array.isArray(t.timestamps) ? t.timestamps : []
+            });
+          } else if (t.type === 'document' && !wsUrl && url) {
+            wsUrl = url;
+          }
+        });
+
+        let vid1Url = '';
+        let vid1Ts = [];
+        let vid2Url = '';
+        let vid2Ts = [];
+
+        if (videoEntries.length >= 2) {
+          vid1Url = videoEntries[0].url;
+          vid1Ts = videoEntries[0].timestamps;
+          vid2Url = videoEntries[1].url;
+          vid2Ts = videoEntries[1].timestamps;
+        } else if (videoEntries.length === 1) {
+          const single = videoEntries[0];
+          if (single.titleLower.includes('first 5') || single.titleLower.includes('content')) {
+            vid1Url = single.url;
+            vid1Ts = single.timestamps;
+          } else {
+            // Existing single teaching video moves to Tab 3 (Remaining 15 Questions) so Tab 2 is ready for Q1-Q5 video
+            vid2Url = single.url;
+            vid2Ts = single.timestamps;
+          }
+        }
+
+        const defaultCh = CHECKLIST_CHAPTERS.find(d => d.id === ch.id);
+        const defaultTs1 = defaultCh && defaultCh.tabs[1] ? defaultCh.tabs[1].timestamps : [];
+        const defaultTs2 = defaultCh && defaultCh.tabs[2] ? defaultCh.tabs[2].timestamps : [];
+
+        return {
+          ...ch,
+          tabs: [
+            { id: `ch${ch.id}_t2`, title: '1. Practice Worksheet (Q1–Q20)', type: 'document', url: wsUrl },
+            { id: `ch${ch.id}_t1`, title: '2. Content & First 5 Questions', type: 'video', url: vid1Url, timestamps: vid1Ts.length ? vid1Ts : defaultTs1 },
+            { id: `ch${ch.id}_t3`, title: '3. Remaining 15 Questions Walkthrough', type: 'video', url: vid2Url, timestamps: vid2Ts.length ? vid2Ts : defaultTs2 },
+            { id: `ch${ch.id}_t4`, title: '4. Handwritten Solutions', type: 'document', url: solUrl }
+          ]
+        };
+      });
+
+      return { chapters: migrated, didMigrate };
+    }
+
+    function forceSyncFourTabStructure() {
+      if (!isTeacherUnlocked) return;
+      const res = migrateChaptersToFourTabLayout(chapters, true);
+      chapters = res.chapters;
+      saveChaptersToStorage();
+      renderChapterNav();
+      if (currentChapterIndex !== null) {
+        const ch = chapters[currentChapterIndex];
+        activeTabId = ch.tabs[0].id;
+        renderChapterTabsBar();
+        loadActiveMedia();
+        updateTabCheckboxUI();
+        if (isSplitScreenActive) setupSplitScreenPanes();
+      }
+      showToast("All chapters synced to 4-tab layout.");
+    }
 
     /* ================= SEQUENTIAL WORKSHEET -> REMAINING 15 Qs VIDEO -> HANDWRITTEN SOLUTIONS GATE ================= */
     function getStudentSequenceUnlocksKey() {
@@ -1572,19 +1678,19 @@
     }
 
     function evaluateTabGateState(ch, tab) {
-      if (isTeacherUnlocked || !ch || !tab) {
+      if ((isTeacherUnlocked && !isPreviewingStudentLock) || !ch || !tab) {
         return { isLocked: false };
       }
       const tabIdx = (ch.tabs || []).findIndex(t => t.id === tab.id);
       const role = classifyChapterTabRole(tab, tabIdx);
       const ctx = getChapterSequenceContext(ch);
 
-      // Tab 1 (Practice Worksheet) and Tab 2 (Content & First 5 Questions Video) are unlocked from the start
+      // Tab 1 (Practice Worksheet) and Tab 2 (Content & First 5 Questions) are always unlocked
       if (role === 'worksheet' || role === 'examples' || role === 'other') {
         return { isLocked: false };
       }
 
-      // Tab 3 (Remaining 15 Questions Walkthrough Video) requires completing the full worksheet first
+      // Tab 3 (Remaining 15 Questions Walkthrough) requires completing the full worksheet first
       if (role === 'practice_video') {
         if (!ctx.worksheetCompleted) {
           return {
@@ -1598,7 +1704,7 @@
         return { isLocked: false };
       }
 
-      // Tab 4 (Handwritten Solutions) requires completing the full worksheet AND watching the full 15-question video first
+      // Tab 4 (Handwritten Solutions) requires completing the full worksheet AND watching the remaining 15 questions video first
       if (role === 'solutions') {
         if (!ctx.worksheetCompleted) {
           return {
@@ -1654,7 +1760,7 @@
         overlay.classList.add('hidden');
         contentWrapper.classList.remove('blur-xl', 'scale-[1.03]', 'pointer-events-none', 'opacity-40');
 
-        const canRelock = !isTeacherUnlocked && (role === 'practice_video' || role === 'solutions');
+        const canRelock = (!isTeacherUnlocked || isPreviewingStudentLock) && (role === 'practice_video' || role === 'solutions');
         if (relockBtn) {
           relockBtn.classList.toggle('hidden', !canRelock);
           relockBtn.classList.toggle('inline-flex', canRelock);
@@ -1687,7 +1793,7 @@
         if (step3Pill) step3Pill.className = lockedPill;
         if (stageBadge) stageBadge.textContent = "STEP 1 OF 3 REQUIRED";
         if (titleEl) titleEl.textContent = "Complete the Full Worksheet First";
-        if (reasonEl) reasonEl.textContent = "Use Tab 2 for the chapter content and first 5 questions, then complete all remaining 15 questions on the worksheet before unlocking this teaching video.";
+        if (reasonEl) reasonEl.textContent = "Watch Tab 2 for the chapter content and first 5 questions, then complete all remaining 15 questions on the worksheet before unlocking this teaching video.";
         if (confirmLabel) confirmLabel.textContent = "I have completed the full worksheet (all 20 questions) first.";
         if (primaryBtn) primaryBtn.textContent = "Go to Practice Worksheet →";
         if (secondaryBtn) {
@@ -2567,7 +2673,7 @@
     /* ================= CLEAN SLATE CHAPTER CHECKMARK & SEQUENCE RESET ================= */
     function resetCurrentChapterCheckmarks() {
       if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
-      if (!currentStudent) {
+      if (!currentStudent && !isPreviewingStudentLock) {
         showToast("Log in with your 8-digit student code to save progress.");
         return;
       }
@@ -2589,7 +2695,6 @@
       loadActiveMedia();
       showToast(`Chapter ${ch.id} reset to Worksheet-First sequence.`);
     }
-
     /* ================= UNIFIED 17-CHAPTER CONFIDENCE MATRIX ================= */
     function getStudentConfidenceKey() {
       return currentStudent ? `confidence_${currentStudent.code}` : 'confidence_guest';
@@ -4679,14 +4784,14 @@
     }
 
     /* PROGRESS & CHAPTER DATA */
-    function getStudentProgressKey() { return currentStudent ? `progress_${currentStudent.code}` : null; }
+    function getStudentProgressKey() { return currentStudent ? `progress_${currentStudent.code}` : 'progress_guest'; }
     function getStudentCompletedTabs() { const k = getStudentProgressKey(); if (!k) return []; try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
     function setStudentCompletedTabs(tabsArray) {
       const k = getStudentProgressKey();
       if (!k) return;
       localStorage.setItem(k, JSON.stringify(tabsArray));
       updateProgressDisplay();
-      pushCurrentStudentTelemetry(true);
+      if (currentStudent) pushCurrentStudentTelemetry(true);
     }
     function isTabCompleted(tabId) { return getStudentCompletedTabs().includes(tabId); }
     function toggleCurrentTabCompletion(checked) {
@@ -4861,8 +4966,15 @@
     function initData() {
       initDarkMode(); initPWA(); loadTextOverridesFromStorage(); loadBroadcastNoticeFromStorage(); loadWalkthroughVideoFromStorage();
       const storedChapters = localStorage.getItem('portal_custom_chapters');
-      if (storedChapters) { try { chapters = JSON.parse(storedChapters); } catch (e) { chapters = CHECKLIST_CHAPTERS; } }
-      else chapters = CHECKLIST_CHAPTERS;
+      let rawList = CHECKLIST_CHAPTERS;
+      if (storedChapters) {
+        try { rawList = JSON.parse(storedChapters); } catch (e) { rawList = CHECKLIST_CHAPTERS; }
+      }
+      const migrationResult = migrateChaptersToFourTabLayout(rawList, false);
+      chapters = migrationResult.chapters;
+      if (migrationResult.didMigrate) {
+        saveChaptersToStorage();
+      }
 
       if (window.innerWidth < 1024) {
         document.getElementById('sidebar')?.classList.add('collapsed');
@@ -4883,8 +4995,12 @@
     }
 
     window.applyRemoteChaptersUpdate = function(remoteChapters) {
-      chapters = remoteChapters;
+      const migrationResult = migrateChaptersToFourTabLayout(remoteChapters, false);
+      chapters = migrationResult.chapters;
       localStorage.setItem('portal_custom_chapters', JSON.stringify(chapters));
+      if (migrationResult.didMigrate && isTeacherUnlocked) {
+        saveChaptersToStorage();
+      }
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
       updateProgressDisplay();
@@ -5084,6 +5200,28 @@
     }
 
     /* TEACHER AUTH & STUDIO */
+    function toggleTeacherPreviewStudentGate() {
+      if (!isTeacherUnlocked) return;
+      isPreviewingStudentLock = !isPreviewingStudentLock;
+      const statusEl = document.getElementById('teacherPreviewGateStatus');
+      const btnEl = document.getElementById('teacherPreviewGateBtn');
+      if (statusEl) {
+        statusEl.textContent = isPreviewingStudentLock ? 'ON' : 'OFF';
+        statusEl.className = isPreviewingStudentLock ? 'text-emerald-600 dark:text-emerald-400 font-extrabold' : 'text-red-600';
+      }
+      if (btnEl) {
+        btnEl.className = isPreviewingStudentLock
+          ? "px-3 py-1.5 rounded-xl border border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition"
+          : "px-3 py-1.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition";
+      }
+      if (currentChapterIndex !== null) {
+        renderChapterTabsBar();
+        loadActiveMedia();
+        if (isSplitScreenActive) setupSplitScreenPanes();
+      }
+      showToast(isPreviewingStudentLock ? "Student Lock Preview ON — viewing locks as a student." : "Student Lock Preview OFF — teacher bypass active.");
+    }
+
     function handleTeacherAuthClick() {
       if (isTeacherUnlocked) { if (confirm("Teacher mode is currently UNLOCKED. Do you want to log out and lock teacher access?")) lockTeacherMode(); }
       else { document.getElementById('authModal')?.classList.remove('hidden'); document.getElementById('passwordInput')?.focus(); }
@@ -5105,6 +5243,8 @@
       document.getElementById('teacherAddChapterBar')?.classList.remove('hidden');
       const teacherExportBtn = document.getElementById('teacherExportBtn');
       if (teacherExportBtn) { teacherExportBtn.classList.remove('hidden'); teacherExportBtn.classList.add('flex'); }
+      const previewBtn = document.getElementById('teacherPreviewGateBtn');
+      if (previewBtn) { previewBtn.classList.remove('hidden'); previewBtn.classList.add('flex'); }
       document.getElementById('teacherManageTabsBtn')?.classList.remove('hidden');
       document.getElementById('teacherActiveIndicator')?.classList.remove('hidden');
       renderBroadcastNoticeBanner();
@@ -5121,7 +5261,7 @@
 
     function lockTeacherMode() {
       if (isEditingText) toggleEditTextMode();
-      isTeacherUnlocked = false; isEditingText = false;
+      isTeacherUnlocked = false; isEditingText = false; isPreviewingStudentLock = false;
       const studioBar = document.getElementById('homeTeacherStudioBar');
       if (studioBar) { studioBar.classList.add('hidden'); studioBar.classList.remove('flex'); }
       const teacherAuthBtn = document.getElementById('teacherAuthBtn');
@@ -5133,6 +5273,10 @@
       if (homeEditTextStatus) { homeEditTextStatus.textContent = "OFF"; homeEditTextStatus.className = "text-red-700"; }
       document.getElementById('teacherAddChapterBar')?.classList.add('hidden');
       document.getElementById('teacherExportBtn')?.classList.add('hidden');
+      const previewBtn = document.getElementById('teacherPreviewGateBtn');
+      const previewStatus = document.getElementById('teacherPreviewGateStatus');
+      if (previewBtn) { previewBtn.classList.add('hidden'); previewBtn.classList.remove('flex'); }
+      if (previewStatus) { previewStatus.textContent = "OFF"; previewStatus.className = "text-red-600"; }
       document.getElementById('teacherManageTabsBtn')?.classList.add('hidden');
       const chTitle = document.getElementById('currentChapterTitle');
       if (chTitle) chTitle.contentEditable = "false";
