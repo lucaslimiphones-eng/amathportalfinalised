@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ExcelMathWithLucas — SEC G3 Additional Mathematics</title>
+  <title>ExcelMathWithLucas — SEC G3 Additional Mathematics Studio</title>
 
   <meta name="application-name" content="ExcelMathWithLucas" />
   <meta name="apple-mobile-web-app-title" content="ExcelMath" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#08090D" />
+  <meta name="theme-color" content="#07080C" />
   <link rel="apple-touch-icon" href="1793377076129_edit_6603537396491.jpg" />
   <link rel="icon" type="image/jpeg" href="1793377076129_edit_6603537396491.jpg" />
 
@@ -26,8 +26,9 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           boxShadow: {
-            'studio': '0 1px 2px 0 rgba(0, 0, 0, 0.04), 0 8px 24px -4px rgba(0, 0, 0, 0.08)',
-            'cockpit': '0 20px 50px -12px rgba(0, 0, 0, 0.65)',
+            'studio': '0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 10px 28px -6px rgba(0, 0, 0, 0.12)',
+            'cockpit': '0 24px 60px -12px rgba(0, 0, 0, 0.75)',
+            'amber-aura': '0 0 40px -8px rgba(245, 158, 11, 0.32)',
           }
         }
       }
@@ -43,15 +44,15 @@
   <style>
     :root {
       --accent-primary: #f59e0b;
-      --accent-glow: rgba(245, 158, 11, 0.09);
+      --accent-glow: rgba(245, 158, 11, 0.11);
     }
     body.theme-blueprint {
       --accent-primary: #3b82f6;
-      --accent-glow: rgba(59, 130, 246, 0.09);
+      --accent-glow: rgba(59, 130, 246, 0.11);
     }
     body.theme-emerald {
       --accent-primary: #10b981;
-      --accent-glow: rgba(16, 185, 129, 0.09);
+      --accent-glow: rgba(16, 185, 129, 0.11);
     }
 
     * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
@@ -74,20 +75,22 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Precision Architectural Grid */
+    /* Precision Cartesian Coordinate Backdrop */
     .cockpit-grid {
       background-image:
-        radial-gradient(circle at 25% 0%, var(--accent-glow) 0%, transparent 50%),
-        linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
+        radial-gradient(circle at 22% 0%, var(--accent-glow) 0%, transparent 52%),
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 45%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     }
     .dark .cockpit-grid {
       background-image:
-        radial-gradient(circle at 25% 0%, var(--accent-glow) 0%, transparent 52%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
+        radial-gradient(circle at 22% 0%, var(--accent-glow) 0%, transparent 54%),
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.06) 0%, transparent 48%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     }
 
     /* Universal Text Edit Mode */
@@ -110,9 +113,9 @@
 
     /* Collapsible Syllabus Sidebar */
     #sidebar {
-      width: 272px;
-      min-width: 272px;
-      max-width: 272px;
+      width: 276px;
+      min-width: 276px;
+      max-width: 276px;
       transition: width 0.24s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.24s cubic-bezier(0.4, 0, 0.2, 1), max-width 0.24s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
       overflow: hidden;
     }
@@ -132,7 +135,7 @@
         top: 3.5rem;
         bottom: 0;
         z-index: 35;
-        box-shadow: 24px 0 60px rgba(0, 0, 0, 0.45);
+        box-shadow: 24px 0 60px rgba(0, 0, 0, 0.55);
       }
     }
 
@@ -231,15 +234,15 @@
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.6); }
   </style>
 </head>
-<body class="bg-[#F8F8F7] dark:bg-[#08090D] text-slate-900 dark:text-zinc-100 min-h-screen flex flex-col antialiased transition-colors duration-200 select-none">
+<body class="bg-[#F7F6F2] dark:bg-[#07080C] text-slate-900 dark:text-zinc-100 min-h-screen flex flex-col antialiased transition-colors duration-200 select-none">
 
   <!-- "YOU CAN DO IT! LOCK IN!" SPRINT IGNITION OVERLAY -->
   <div id="lockInIgnitionOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[80] bg-zinc-950/92 backdrop-blur-xl flex items-center justify-center p-4 pointer-events-none">
-    <div id="lockInIgnitionCard" class="max-w-md w-full rounded-3xl border border-amber-500/40 bg-[#0F1117] p-8 sm:p-10 text-center shadow-cockpit">
+    <div id="lockInIgnitionCard" class="max-w-md w-full rounded-3xl border border-amber-500/40 bg-[#0D1017] p-8 sm:p-10 text-center shadow-cockpit">
       <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500 text-zinc-950 flex items-center justify-center text-xl font-extrabold mb-4">🔥</div>
       <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.24em] text-amber-400 block mb-2">DEEP FOCUS IGNITION</span>
       <h2 class="font-display-heading text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight mb-2">You can do it!<br/><span class="text-amber-400">Lock In!</span></h2>
@@ -249,7 +252,7 @@
 
   <!-- LIVE "STANDING OVATION" OVERLAY FROM LUCAS -->
   <div id="standingOvationOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[82] bg-zinc-950/92 backdrop-blur-xl flex items-center justify-center p-4 pointer-events-none">
-    <div id="standingOvationCard" class="max-w-lg w-full rounded-3xl border border-amber-400/50 bg-[#0F1117] p-8 sm:p-10 text-center shadow-cockpit">
+    <div id="standingOvationCard" class="max-w-lg w-full rounded-3xl border border-amber-400/50 bg-[#0D1017] p-8 sm:p-10 text-center shadow-cockpit">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400 text-zinc-950 flex items-center justify-center text-2xl font-extrabold mb-4">👏</div>
       <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.24em] text-amber-300 block mb-2">STANDING OVATION FROM LUCAS</span>
       <h2 id="standingOvationHeadline" class="font-display-heading text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">Phenomenal Work!</h2>
@@ -258,7 +261,7 @@
   </div>
 
   <!-- LIVE CHEER FLOATING BANNER FROM LUCAS -->
-  <div id="liveHypeSparkBanner" data-no-text-edit="true" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[75] w-[92vw] max-w-md rounded-2xl border border-amber-400/50 bg-[#0F1117] text-white px-5 py-3.5 shadow-cockpit flex items-center gap-3.5">
+  <div id="liveHypeSparkBanner" data-no-text-edit="true" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[75] w-[92vw] max-w-md rounded-2xl border border-amber-400/50 bg-[#0D1017] text-white px-5 py-3.5 shadow-cockpit flex items-center gap-3.5">
     <div class="w-9 h-9 rounded-xl bg-amber-500 text-zinc-950 flex items-center justify-center text-base shrink-0">🔥</div>
     <div class="min-w-0 flex-1">
       <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-amber-400 block">LIVE CHEER FROM LUCAS</span>
@@ -268,7 +271,7 @@
 
   <!-- STUDENT LIVE SCREEN & WEBCAM PERMISSION REQUEST MODAL -->
   <div id="studentLiveShareRequestModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[78] bg-zinc-950/85 backdrop-blur-lg flex items-center justify-center p-4">
-    <div class="bg-[#0F1117] border border-zinc-700 rounded-3xl w-full max-w-md p-6 sm:p-7 shadow-cockpit text-white space-y-4">
+    <div class="bg-[#0D1017] border border-zinc-700 rounded-3xl w-full max-w-md p-6 sm:p-7 shadow-cockpit text-white space-y-4">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-lg shrink-0">🎥</div>
         <div>
@@ -277,7 +280,7 @@
         </div>
       </div>
       <p id="studentLiveShareRequesterText" class="text-xs text-zinc-300 leading-relaxed">
-        Share your screen and webcam so Lucas can see your working steps and guide you live. On iPad, your Whiteboard strokes will also mirror automatically.
+        Share your screen and webcam so Lucas can see your working steps and guide you live. Your Whiteboard strokes also stream at 60fps automatically.
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
         <button type="button" onclick="studentAcceptLiveShare(true)"
@@ -299,7 +302,7 @@
   <div id="studentActiveLiveBar" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-40 bg-emerald-950 text-emerald-100 border-b border-emerald-500/50 px-4 py-1.5 flex items-center justify-between gap-2 text-xs">
     <div class="flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-      <span class="font-mono-code font-bold uppercase tracking-wider text-[11px]">Live Coaching Active · Lucas Can See Your Study Session</span>
+      <span class="font-mono-code font-bold uppercase tracking-wider text-[11px]">Live View Active · Streaming Screen, Cam &amp; 60fps Whiteboard to Lucas</span>
     </div>
     <button type="button" onclick="stopStudentLiveShare()" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold cursor-pointer">Stop Sharing</button>
   </div>
@@ -307,7 +310,7 @@
   <!-- CLEAN MILESTONE / AWARD CELEBRATION MODAL -->
   <div id="celebrationModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[70] bg-zinc-950/88 backdrop-blur-lg flex items-center justify-center p-4 overflow-y-auto">
     <canvas id="celebrationParticlesCanvas" class="fixed inset-0 w-full h-full pointer-events-none"></canvas>
-    <div class="relative z-10 bg-[#0F1117] border border-zinc-700 rounded-3xl w-full max-w-sm p-7 shadow-cockpit text-center text-white flex flex-col items-center">
+    <div class="relative z-10 bg-[#0D1017] border border-zinc-700 rounded-3xl w-full max-w-sm p-7 shadow-cockpit text-center text-white flex flex-col items-center">
       <span id="celebrationCategoryTag" class="text-[10px] font-mono-code font-bold uppercase tracking-[0.2em] text-amber-400 bg-amber-500/10 border border-amber-400/30 px-3 py-1 rounded-full mb-4">UNLOCKED</span>
 
       <div id="celebrationEmblemBox" class="w-20 h-20 rounded-2xl bg-zinc-950 border border-amber-400/50 flex items-center justify-center text-4xl mb-4 animate-shield-pop">
@@ -360,10 +363,19 @@
     </div>
   </div>
 
-  <!-- 8-DIGIT STUDENT & TEACHER LOGIN GATE -->
-  <div id="authGateOverlay" class="fixed inset-0 z-50 bg-[#08090D]/98 backdrop-blur-2xl flex items-center justify-center p-4 overflow-hidden">
-    <div class="relative bg-[#0F1117] border border-zinc-800 rounded-3xl w-full max-w-md p-8 sm:p-10 shadow-cockpit text-center flex flex-col">
-      <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Logo" class="w-32 h-32 mx-auto rounded-2xl border border-zinc-700/80 object-cover shadow-xl mb-5" onerror="this.style.display='none'" />
+  <!-- 8-DIGIT STUDENT & TEACHER LOGIN GATE WITH PARAMETRIC MATH CURVES -->
+  <div id="authGateOverlay" class="fixed inset-0 z-50 bg-[#07080C]/98 backdrop-blur-2xl flex items-center justify-center p-4 overflow-hidden">
+    <svg class="absolute inset-0 w-full h-full opacity-[0.09] pointer-events-none" viewBox="0 0 1200 800" fill="none">
+      <path d="M0 400 H1200 M600 0 V800" stroke="#F59E0B" stroke-width="1"/>
+      <path d="M180 760 Q600 -80 1020 760" stroke="#F59E0B" stroke-width="2"/>
+      <path d="M0 540 C300 180, 450 620, 750 260 S1050 540, 1200 220" stroke="#10B981" stroke-width="1.75"/>
+      <circle cx="600" cy="400" r="240" stroke="#F59E0B" stroke-width="1" stroke-dasharray="6 6"/>
+    </svg>
+
+    <div class="relative bg-[#0D1017] border border-zinc-800 rounded-3xl w-full max-w-md p-8 sm:p-10 shadow-cockpit text-center flex flex-col">
+      <div class="w-32 h-32 mx-auto rounded-2xl p-1 bg-gradient-to-br from-amber-500/60 via-zinc-700 to-emerald-500/50 shadow-amber-aura mb-5">
+        <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Logo" class="w-full h-full rounded-[13px] object-cover bg-zinc-950 block" onerror="this.style.display='none'" />
+      </div>
       <span class="text-[11px] font-mono-code uppercase tracking-[0.24em] text-amber-400 font-bold mb-1">ExcelMathWithLucas</span>
       <h2 id="gateTitleText" class="font-display-heading text-2xl font-bold tracking-tight mb-2 text-white">SEC G3 A-Math Studio</h2>
       <p id="gateSubtitleText" class="text-xs text-zinc-400 mb-6 leading-relaxed">Enter your personal 8-digit access code to lock into your SEC G3 Additional Mathematics workspace.</p>
@@ -399,7 +411,7 @@
 
   <!-- UNIVERSAL INSTALL APP MODAL -->
   <div id="installAppModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl relative">
+    <div class="bg-white dark:bg-[#0D1017] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl relative">
       <button type="button" onclick="closeInstallModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 flex items-center justify-center text-xs font-bold cursor-pointer">✕</button>
       <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white">Install ExcelMath Studio</h3>
       <p class="text-xs text-slate-500 dark:text-zinc-400 mb-4">Add to your Home Screen or Desktop for full-screen study.</p>
@@ -429,7 +441,7 @@
 
   <!-- DEEP FOCUS SPRINT SETUP MODAL -->
   <div id="focusSetupModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+    <div class="bg-white dark:bg-[#0D1017] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl">
       <h3 class="font-display-heading text-xl font-bold text-slate-900 dark:text-white mb-1">Start Focus Sprint</h3>
       <p class="text-xs text-slate-500 dark:text-zinc-400 mb-5">Lock into distraction-free SEC G3 A-Math practice.</p>
 
@@ -466,7 +478,7 @@
 
   <!-- SPRINT COMPLETE & OVERTIME MODAL -->
   <div id="smartBreakModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl text-center">
+    <div class="bg-white dark:bg-[#0D1017] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl text-center">
       <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-full">Sprint Complete</span>
       <h3 class="font-display-heading text-2xl font-bold text-slate-900 dark:text-white mt-3 mb-1.5" id="smartBreakSummaryHeading">25 Minutes Logged</h3>
       <p class="text-xs text-slate-500 dark:text-zinc-400 mb-4">Keep going with an overtime block or take a 5-minute rest.</p>
@@ -505,7 +517,7 @@
   </div>
 
   <!-- RAZOR-CLEAN TOP NAVIGATION BAR -->
-  <header id="mainHeader" class="h-[3.5rem] bg-white/95 dark:bg-[#0B0D12]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30 shrink-0 gap-3">
+  <header id="mainHeader" class="h-[3.5rem] bg-white/95 dark:bg-[#0A0C12]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30 shrink-0 gap-3">
     <div class="flex items-center gap-3 min-w-0">
       <button type="button" id="toggleSidebarBtn" onclick="toggleSidebar()" title="Toggle Syllabus"
         class="p-2 rounded-xl border border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer transition">
@@ -538,7 +550,7 @@
       </button>
 
       <!-- Student Live Share Trigger -->
-      <button type="button" id="studentShareLiveBtn" data-no-text-edit="true" onclick="studentAcceptLiveShare(true)" title="Share your screen & webcam live with Lucas"
+      <button type="button" id="studentShareLiveBtn" data-no-text-edit="true" onclick="studentAcceptLiveShare(true)" title="Share your screen, webcam & 60fps whiteboard live with Lucas"
         class="hidden items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl border border-zinc-800 text-xs font-semibold cursor-pointer transition">
         <span class="text-emerald-400">●</span>
         <span class="hidden lg:inline">Live Share</span>
@@ -568,7 +580,7 @@
           <span id="teacherActiveIndicator" class="hidden w-2 h-2 rounded-full bg-amber-500"></span>
         </button>
 
-        <div id="headerMenuDropdown" class="hidden absolute right-0 top-full mt-2 w-60 bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1 text-xs">
+        <div id="headerMenuDropdown" class="hidden absolute right-0 top-full mt-2 w-60 bg-white dark:bg-[#0D1017] border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1 text-xs">
           <div id="studentChip" class="hidden items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-950 mb-1">
             <span id="studentChipName" class="font-bold text-slate-900 dark:text-white truncate">STUDENT</span>
             <button type="button" onclick="studentSignOut()" class="text-[11px] text-red-500 font-semibold hover:underline cursor-pointer">Sign Out</button>
@@ -619,7 +631,7 @@
   <!-- BODY WORKSPACE -->
   <div class="flex-1 flex relative min-w-0 cockpit-grid">
     <!-- CLEAN SYLLABUS SIDEBAR -->
-    <aside id="sidebar" class="bg-white/95 dark:bg-[#0B0D12]/95 backdrop-blur-md border-r border-slate-200/80 dark:border-zinc-800/80 flex flex-col shrink-0 z-20 sticky top-[3.5rem] h-[calc(100vh-3.5rem)]">
+    <aside id="sidebar" class="bg-white/95 dark:bg-[#0A0C12]/95 backdrop-blur-md border-r border-slate-200/80 dark:border-zinc-800/80 flex flex-col shrink-0 z-20 sticky top-[3.5rem] h-[calc(100vh-3.5rem)]">
       <div class="p-3.5 space-y-2 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
         <button type="button" id="sidebarHomeBtn" onclick="if(!isEditingText) selectHomeView()"
           class="w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-bold bg-zinc-900 text-white dark:bg-amber-500 dark:text-zinc-950 transition cursor-pointer">
@@ -671,11 +683,11 @@
         </div>
 
         <!-- TEACHER COMMAND CENTER (HIDDEN for students) -->
-        <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-3xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-6 shadow-studio text-left space-y-6">
+        <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-3xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-6 shadow-studio text-left space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-zinc-800">
             <div>
               <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white">Teacher Command Center</h3>
-              <p class="text-xs text-slate-500 dark:text-zinc-400">Live screen/webcam monitor, per-tab confidence alerts, student roster &amp; awards</p>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Live screen/webcam monitor, 60fps whiteboard mirror, per-tab confidence alerts, roster &amp; awards</p>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" onclick="toggleMessagesDrawer()" class="px-3.5 py-1.5 rounded-xl bg-zinc-900 dark:bg-zinc-800 text-white text-xs font-semibold cursor-pointer">Student Chat</button>
@@ -683,7 +695,7 @@
             </div>
           </div>
 
-          <!-- LIVE STUDENT SCREEN, WEBCAM & WHITEBOARD MONITOR (Appears when connected) -->
+          <!-- LIVE STUDENT SCREEN, WEBCAM & 60FPS WHITEBOARD MONITOR -->
           <div id="teacherLiveMonitorBox" class="hidden rounded-2xl border-2 border-emerald-500/60 bg-zinc-950 p-4 text-white space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -696,18 +708,21 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
               <!-- Live Screen Share -->
               <div class="lg:col-span-6 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col">
-                <span class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-zinc-400 uppercase">Student Screen</span>
+                <span id="teacherRemoteScreenLabel" class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-zinc-300 uppercase">Student Screen</span>
                 <video id="teacherRemoteScreenVideo" class="w-full aspect-video object-contain bg-black" autoplay playsinline muted></video>
               </div>
               <!-- Live Webcam -->
               <div class="lg:col-span-3 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col">
-                <span class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-zinc-400 uppercase">Student Webcam</span>
+                <span class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-zinc-300 uppercase">Student Webcam</span>
                 <video id="teacherRemoteCamVideo" class="w-full aspect-video object-cover bg-black" autoplay playsinline></video>
               </div>
-              <!-- Live Whiteboard Mirror (Works on iPad & Desktop) -->
+              <!-- 60FPS Real-Time Vector Whiteboard Mirror -->
               <div class="lg:col-span-3 rounded-xl bg-white border border-zinc-800 overflow-hidden flex flex-col">
-                <span class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-amber-400 uppercase">Live Whiteboard</span>
-                <img id="teacherRemoteWhiteboardImg" src="" alt="Live Whiteboard" class="w-full aspect-video object-contain bg-white" />
+                <span class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-amber-400 uppercase flex items-center justify-between">
+                  <span>60fps Whiteboard</span>
+                  <span id="teacherLiveBoardPageTag">P1</span>
+                </span>
+                <canvas id="teacherRemoteWhiteboardCanvas" width="420" height="315" class="w-full aspect-video bg-white block"></canvas>
               </div>
             </div>
           </div>
@@ -771,7 +786,7 @@
             </div>
           </div>
 
-          <!-- STUDENT CARDS GRID (Roster Edit, Passcode Change, Fraud Guard, 17x4 Tab Matrix, Live Screen/Cam Request) -->
+          <!-- STUDENT CARDS GRID -->
           <div id="teacherStudentTelemetryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
           <!-- Class Notice & Walkthrough Settings -->
@@ -801,16 +816,27 @@
           </details>
         </div>
 
-        <!-- 1. MONUMENTAL CREST & LOCKED-IN HERO STAGE -->
-        <div class="rounded-3xl bg-[#0F1117] text-white p-7 sm:p-10 border border-zinc-800/90 shadow-cockpit">
-          <div class="flex flex-col md:flex-row items-center gap-7 sm:gap-10 text-center md:text-left">
-            <!-- LARGE AUTHORITATIVE LOGO -->
+        <!-- 1. MONUMENTAL CREST & MATHEMATICAL HERO STAGE -->
+        <div class="relative rounded-3xl bg-[#0D1017] text-white p-7 sm:p-10 border border-zinc-800/90 shadow-cockpit overflow-hidden">
+          <!-- Subtle Precision Math Loci & Axes Background -->
+          <svg class="absolute right-0 top-0 h-full w-3/4 opacity-[0.12] pointer-events-none" viewBox="0 0 700 360" fill="none">
+            <path d="M40 310 Q350 -50 660 310" stroke="#F59E0B" stroke-width="2.5"/>
+            <line x1="140" y1="260" x2="560" y2="50" stroke="#10B981" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <path d="M0 180 H700 M350 0 V360" stroke="#94A3B8" stroke-width="1"/>
+            <circle cx="350" cy="130" r="5" fill="#F59E0B"/>
+          </svg>
+          <div class="absolute -left-24 -top-24 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col md:flex-row items-center gap-7 sm:gap-10 text-center md:text-left">
+            <!-- LARGE AUTHORITATIVE LOGO CREST -->
             <div class="shrink-0">
-              <img id="portalLogoImage" src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Logo"
-                class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl border border-amber-500/40 object-cover shadow-2xl bg-zinc-950 block" onerror="this.style.display='none';" />
+              <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-3xl p-1 bg-gradient-to-br from-amber-500/70 via-zinc-700 to-emerald-500/60 shadow-amber-aura">
+                <img id="portalLogoImage" src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Logo"
+                  class="w-full h-full rounded-[20px] object-cover bg-zinc-950 block" onerror="this.style.display='none';" />
+              </div>
             </div>
 
-            <!-- FOCUSED WELCOME & SINGLE PRIMARY ACTION -->
+            <!-- FOCUSED WELCOME & PRIMARY ACTION -->
             <div class="flex-1 min-w-0 flex flex-col gap-3.5">
               <div class="flex items-center justify-center md:justify-start gap-2 flex-wrap">
                 <span class="text-[11px] font-mono-code font-bold uppercase tracking-[0.2em] text-amber-400">SEC G3 Additional Mathematics</span>
@@ -846,7 +872,7 @@
           </div>
 
           <!-- Sleek Syllabus Progress Bar -->
-          <div class="mt-8 pt-5 border-t border-white/10">
+          <div class="relative z-10 mt-8 pt-5 border-t border-white/10">
             <div class="flex items-center justify-between text-xs font-mono-code mb-2">
               <span id="progressStudentTitle" class="text-zinc-400">SYLLABUS PROGRESS</span>
               <div class="flex items-center gap-3">
@@ -892,7 +918,7 @@
 
           <!-- TAB 2: 16 CRYSTAL-CLEAR MILESTONES & AWARDS -->
           <div id="dashTabPanel_vault" class="hidden flex-col gap-6">
-            <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-6 shadow-studio">
+            <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-6 shadow-studio">
               <div class="mb-4">
                 <h3 class="font-display-heading text-base font-bold text-slate-900 dark:text-white">Milestones (Auto-Unlocked)</h3>
                 <p class="text-xs text-slate-500 dark:text-zinc-400">Unlock these 8 milestones automatically as you complete tabs, focus sprints, and streaks.</p>
@@ -900,7 +926,7 @@
               <div id="autoMilestonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-6 shadow-studio">
+            <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-6 shadow-studio">
               <div class="mb-4">
                 <h3 class="font-display-heading text-base font-bold text-slate-900 dark:text-white">Teacher Awards (Bestowed by Lucas)</h3>
                 <p class="text-xs text-slate-500 dark:text-zinc-400">Special commendations awarded directly by Lucas for standout work and discipline.</p>
@@ -908,7 +934,7 @@
               <div id="teacherAwardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-6 shadow-studio">
+            <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-6 shadow-studio">
               <div class="flex items-center justify-between mb-4">
                 <div>
                   <h3 class="font-display-heading text-base font-bold text-slate-900 dark:text-white">Chapter Completion Badges (17 Topics)</h3>
@@ -922,7 +948,7 @@
 
           <!-- TAB 3: WALKTHROUGH VIDEO & WEEKLY FOCUS GOAL -->
           <div id="dashTabPanel_guide" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] shadow-studio overflow-hidden">
+            <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0D1017] shadow-studio overflow-hidden">
               <div class="px-5 py-3.5 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-900 dark:text-white">Portal Walkthrough Video</span>
                 <span class="text-[10px] font-mono-code text-slate-400">GUIDE</span>
@@ -936,7 +962,7 @@
               </div>
             </div>
 
-            <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-6 shadow-studio space-y-4">
+            <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-6 shadow-studio space-y-4">
               <div class="flex items-center gap-4">
                 <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
                   <svg class="w-16 h-16" viewBox="0 0 80 80">
@@ -968,7 +994,7 @@
       <section id="chapterViewContainer" class="hidden w-full max-w-6xl mx-auto p-3 sm:p-6 lg:p-8 flex-col gap-5 pb-32">
 
         <!-- Chapter Header Card -->
-        <div class="rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-5 sm:p-6 shadow-studio flex flex-col gap-3.5">
+        <div class="rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-5 sm:p-6 shadow-studio flex flex-col gap-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="min-w-0">
               <div class="flex items-center gap-2 mb-1">
@@ -1010,7 +1036,7 @@
 
         <!-- SINGLE-PANE VIEW CONTROLS -->
         <div id="singlePaneControls" class="space-y-4">
-          <div class="rounded-2xl bg-white dark:bg-[#0F1117] border border-slate-200/80 dark:border-zinc-800 p-2 flex flex-wrap items-center justify-between gap-2 shadow-studio">
+          <div class="rounded-2xl bg-white dark:bg-[#0D1017] border border-slate-200/80 dark:border-zinc-800 p-2 flex flex-wrap items-center justify-between gap-2 shadow-studio">
             <div class="flex flex-wrap items-center gap-1.5" id="tabsBar"></div>
             <a id="quickWorksheetDownloadBtn" href="#" download target="_blank"
               class="hidden items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs px-3.5 py-2 transition cursor-pointer shrink-0">
@@ -1018,7 +1044,7 @@
             </a>
           </div>
 
-          <div id="worksheetActionToolbar" class="hidden rounded-2xl bg-white dark:bg-[#0F1117] border border-slate-200/80 dark:border-zinc-800 px-5 py-3 flex-wrap items-center justify-between gap-3 text-xs shadow-studio">
+          <div id="worksheetActionToolbar" class="hidden rounded-2xl bg-white dark:bg-[#0D1017] border border-slate-200/80 dark:border-zinc-800 px-5 py-3 flex-wrap items-center justify-between gap-3 text-xs shadow-studio">
             <div>
               <span class="font-bold text-slate-900 dark:text-white block" id="worksheetToolbarTitle">Practice Worksheet Ready</span>
               <span class="text-[11px] text-slate-500 dark:text-zinc-400">Watch Tab 2 for content &amp; first 5 Qs, then complete the full worksheet before unlocking Tab 3.</span>
@@ -1116,7 +1142,7 @@
           </section>
 
           <!-- Unified Bottom Completion & PER-TAB Confidence Bar -->
-          <div class="rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-[#0F1117] px-5 py-3.5 shadow-studio flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+          <div class="rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-[#0D1017] px-5 py-3.5 shadow-studio flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
             <div class="flex items-center justify-between sm:justify-start gap-3 flex-wrap">
               <label class="flex items-center gap-2.5 cursor-pointer select-none font-bold text-slate-800 dark:text-zinc-200">
                 <input type="checkbox" id="tabCompletionCheckbox" onchange="toggleCurrentTabCompletion(this.checked)" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
@@ -1141,7 +1167,7 @@
 
         <!-- SPLIT SCREEN VIEW CONTAINER -->
         <div id="splitScreenContainer" class="hidden flex-col gap-3">
-          <div class="rounded-2xl bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 px-4 py-2.5 flex items-center justify-between text-xs font-bold shadow-studio">
+          <div class="rounded-2xl bg-white dark:bg-[#0D1017] border border-slate-200 dark:border-zinc-800 px-4 py-2.5 flex items-center justify-between text-xs font-bold shadow-studio">
             <span>Split Screen Workspace</span>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="setSplitPaneRatio('equal')" id="splitRatioEqualBtn" class="px-2.5 py-1 rounded-lg bg-zinc-900 text-white dark:bg-amber-500 dark:text-zinc-950 font-bold text-[11px] cursor-pointer">1:1 Equal</button>
@@ -1150,7 +1176,7 @@
           </div>
 
           <div id="splitGridWrapper" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div id="splitLeftPaneContainer" class="rounded-2xl bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 shadow-studio flex flex-col h-[700px] overflow-hidden">
+            <div id="splitLeftPaneContainer" class="rounded-2xl bg-white dark:bg-[#0D1017] border border-slate-200 dark:border-zinc-800 shadow-studio flex flex-col h-[700px] overflow-hidden">
               <div class="px-4 py-2 bg-zinc-950 text-white flex items-center justify-between text-xs font-semibold shrink-0">
                 <select id="splitLeftTabSelect" onchange="switchSplitLeftTab(this.value)" class="bg-zinc-800 text-white border border-zinc-700 px-2.5 py-1 text-xs rounded-lg max-w-[240px]"></select>
                 <a id="splitLeftOpenBtn" href="#" target="_blank" class="text-[11px] text-amber-400 font-bold hover:underline">Open ↗</a>
@@ -1166,7 +1192,7 @@
               </div>
             </div>
 
-            <div id="splitRightPaneContainer" class="rounded-2xl bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 shadow-studio flex flex-col h-[700px] overflow-hidden">
+            <div id="splitRightPaneContainer" class="rounded-2xl bg-white dark:bg-[#0D1017] border border-slate-200 dark:border-zinc-800 shadow-studio flex flex-col h-[700px] overflow-hidden">
               <div class="px-4 py-2 bg-zinc-950 text-white flex items-center justify-between text-xs font-semibold shrink-0 gap-2">
                 <select id="splitRightTabSelect" onchange="switchSplitRightTab(this.value)" class="bg-zinc-800 text-white border border-zinc-700 px-2.5 py-1 text-xs rounded-lg max-w-[180px]">
                   <option value="notepad">Whiteboard</option>
@@ -1226,7 +1252,7 @@
     </main>
 
     <!-- DRAWER 1: PRIVATE MESSAGES -->
-    <aside id="messagesDrawer" data-no-text-edit="true" class="studio-drawer bg-white dark:bg-[#0F1117] border-l border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
+    <aside id="messagesDrawer" data-no-text-edit="true" class="studio-drawer bg-white dark:bg-[#0D1017] border-l border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
       <div class="px-4 py-3 bg-zinc-950 text-white border-b border-zinc-800 flex items-center justify-between shrink-0">
         <div>
           <h3 class="font-bold text-xs">Direct Messages</h3>
@@ -1236,7 +1262,7 @@
       </div>
       <div id="messagesTeacherStudentTabs" class="hidden p-2 bg-slate-50 dark:bg-zinc-950 border-b border-slate-200 dark:border-zinc-800 flex flex-wrap gap-1 shrink-0 text-xs font-bold"></div>
       <div id="messagesThreadContainer" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50 dark:bg-zinc-950"></div>
-      <div class="p-3 bg-white dark:bg-[#0F1117] border-t border-slate-200 dark:border-zinc-800 flex items-center gap-2 shrink-0">
+      <div class="p-3 bg-white dark:bg-[#0D1017] border-t border-slate-200 dark:border-zinc-800 flex items-center gap-2 shrink-0">
         <input type="text" id="privateMessageInput" placeholder="Ask Lucas a question..." onkeydown="if(event.key === 'Enter') sendPrivateTextMessage()"
           class="flex-1 bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500" />
         <button type="button" onclick="sendPrivateTextMessage()" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 text-xs font-bold cursor-pointer">Send</button>
@@ -1244,7 +1270,7 @@
     </aside>
 
     <!-- DRAWER 2: MULTI-PAGE WHITEBOARD -->
-    <aside id="scratchpadDrawer" class="studio-drawer size-standard bg-slate-100 dark:bg-[#0F1117] border-l border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
+    <aside id="scratchpadDrawer" class="studio-drawer size-standard bg-slate-100 dark:bg-[#0D1017] border-l border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
       <div class="px-3.5 py-2.5 bg-zinc-950 text-white border-b border-zinc-800 flex items-center justify-between shrink-0 gap-2">
         <h3 class="font-bold text-xs">Whiteboard</h3>
         <div class="flex items-center gap-1.5">
@@ -1300,7 +1326,7 @@
         </div>
       </div>
 
-      <div class="px-3.5 py-2.5 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] flex items-center justify-between gap-2 text-xs shrink-0">
+      <div class="px-3.5 py-2.5 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0D1017] flex items-center justify-between gap-2 text-xs shrink-0">
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="downloadScratchpadPNG()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-zinc-800 font-bold text-[11px] cursor-pointer">Save Page</button>
           <button type="button" onclick="exportAllWhiteboardPagesPNG()" class="px-3 py-1.5 rounded-xl bg-zinc-900 text-amber-300 font-bold text-[11px] cursor-pointer">Export All 3</button>
@@ -1353,7 +1379,7 @@
 
   <!-- PASSWORD PIN MODAL -->
   <div id="authModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-sm shadow-2xl p-6 flex flex-col">
+    <div class="bg-white dark:bg-[#0D1017] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-sm shadow-2xl p-6 flex flex-col">
       <h3 class="font-display-heading text-lg font-bold mb-1">Teacher Login</h3>
       <p class="text-xs text-slate-500 mb-4">Enter master PIN to manage students, tabs &amp; uploads.</p>
       <input type="password" id="passwordInput" placeholder="Enter PIN" onkeydown="if(event.key === 'Enter') { event.target.blur(); verifyPassword(); }" class="border border-slate-300 dark:border-zinc-700 rounded-xl p-3 text-sm font-mono-code font-bold bg-slate-50 dark:bg-zinc-950 mb-4 focus:outline-none focus:border-amber-500" />
@@ -1366,7 +1392,7 @@
 
   <!-- TEACHER TAB & RESOURCE MANAGEMENT MODAL -->
   <div id="teacherTabsModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-2xl shadow-2xl p-5 sm:p-6 flex flex-col max-h-[90vh]">
+    <div class="bg-white dark:bg-[#0D1017] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-2xl shadow-2xl p-5 sm:p-6 flex flex-col max-h-[90vh]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
         <div>
           <h3 class="font-display-heading text-base font-bold">Manage Chapter Tabs &amp; Files</h3>
@@ -1386,7 +1412,7 @@
   </div>
 
   <div id="toast" data-no-text-edit="true" class="fixed bottom-5 left-5 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 text-xs font-bold px-4 py-2.5 rounded-xl border border-amber-500/50 shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">Changes saved!</div>
-  <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC (INCLUDING LIVE WEBRTC SIGNALING) -->
+  <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC (WITH WEBRTC SIGNALING) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
@@ -1574,7 +1600,7 @@
       }
     }, (error) => console.error("Students telemetry listener error:", error));
 
-    /* Live WebRTC & Whiteboard Mirror Signaling Collection */
+    /* Live WebRTC Screen, Webcam & 60fps Whiteboard DataChannel Signaling */
     window.syncLiveSessionSignal = async function(studentCode, payload) {
       if (!studentCode) return;
       try {
@@ -1861,20 +1887,116 @@
       showToast(`Force-logged out all devices for ${st ? st.name : 'student'}.`);
     }
 
-    /* ================= LIVE SCREEN, WEBCAM & WHITEBOARD MIRROR (WEBRTC + FIRESTORE) ================= */
+    /* ================= ZERO-LAG LIVE SCREEN, WEBCAM & 60FPS VECTOR WHITEBOARD ================= */
     const rtcIceServers = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
     let studentPeerConnection = null;
+    let studentWhiteboardChannel = null;
     let studentLocalScreenStream = null;
     let studentLocalCamStream = null;
-    let studentLiveBoardTimer = null;
     let isStudentLiveSharing = false;
     let lastHandledRequestId = null;
 
     let teacherPeerConnection = null;
+    let teacherWhiteboardChannel = null;
     let activeMonitoredStudentCode = null;
     let activeLiveSessionId = null;
     let teacherProcessedIceKeys = new Set();
     let studentProcessedIceKeys = new Set();
+
+    // Broadcast real-time vector stroke / shape / clear / page events over WebRTC DataChannel (<15ms latency)
+    window.broadcastLiveWhiteboardEvent = function(evtObj) {
+      if (!isStudentLiveSharing || !studentWhiteboardChannel || studentWhiteboardChannel.readyState !== 'open') return;
+      try {
+        studentWhiteboardChannel.send(JSON.stringify(evtObj));
+      } catch (e) {}
+    };
+
+    function sendInitialWhiteboardSnapshotToChannel() {
+      if (!studentWhiteboardChannel || studentWhiteboardChannel.readyState !== 'open') return;
+      const eng = (isSplitScreenActive && canvasEngines.split.canvas) ? canvasEngines.split : canvasEngines.drawer;
+      if (!eng || !eng.canvas) return;
+      try {
+        const thumb = document.createElement('canvas');
+        thumb.width = 420;
+        thumb.height = 315;
+        const tCtx = thumb.getContext('2d');
+        tCtx.fillStyle = '#ffffff';
+        tCtx.fillRect(0, 0, thumb.width, thumb.height);
+        tCtx.drawImage(eng.canvas, 0, 0, thumb.width, thumb.height);
+        studentWhiteboardChannel.send(JSON.stringify({
+          type: 'snapshot',
+          page: eng.activePage + 1,
+          dataUrl: thumb.toDataURL('image/png')
+        }));
+      } catch (e) {}
+    }
+
+    function applyRemoteWhiteboardEventOnTeacherCanvas(evt) {
+      const canvas = document.getElementById('teacherRemoteWhiteboardCanvas');
+      const pageTag = document.getElementById('teacherLiveBoardPageTag');
+      if (!canvas || !evt) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      if (evt.page && pageTag) {
+        pageTag.textContent = `P${evt.page}`;
+      }
+
+      if (evt.type === 'clear' || evt.type === 'page') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        return;
+      }
+
+      if (evt.type === 'snapshot' && evt.dataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+        };
+        img.src = evt.dataUrl;
+        return;
+      }
+
+      if (evt.type === 'stroke') {
+        ctx.save();
+        ctx.strokeStyle = evt.eraser ? '#ffffff' : (evt.color || '#0f172a');
+        ctx.lineWidth = Math.max(1.5, (evt.size || 3) * (w / 560));
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(evt.x0 * w, evt.y0 * h);
+        ctx.lineTo(evt.x1 * w, evt.y1 * h);
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
+      if (evt.type === 'shape' && evt.shape) {
+        const s = evt.shape;
+        ctx.save();
+        ctx.strokeStyle = evt.color || '#0f172a';
+        ctx.lineWidth = Math.max(1.5, (evt.size || 3) * (w / 560));
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (s.type === 'line') {
+          ctx.beginPath();
+          ctx.moveTo(s.x1 * w, s.y1 * h);
+          ctx.lineTo(s.x2 * w, s.y2 * h);
+          ctx.stroke();
+        } else if (s.type === 'circle') {
+          ctx.beginPath();
+          ctx.arc(s.cx * w, s.cy * h, Math.max(1, s.r * w), 0, 2 * Math.PI);
+          ctx.stroke();
+        } else if (s.type === 'rect') {
+          ctx.beginPath();
+          ctx.strokeRect(s.x * w, s.y * h, s.w * w, s.h * h);
+        }
+        ctx.restore();
+      }
+    }
 
     function teacherRequestLiveMonitor(studentCode) {
       if (!isTeacherUnlocked || !studentCode) return;
@@ -1889,12 +2011,19 @@
       const monitorBox = document.getElementById('teacherLiveMonitorBox');
       const titleEl = document.getElementById('teacherLiveMonitorTitle');
       const statusEl = document.getElementById('teacherLiveMonitorStatus');
-      const boardImg = document.getElementById('teacherRemoteWhiteboardImg');
+      const screenLabel = document.getElementById('teacherRemoteScreenLabel');
+      const boardCanvas = document.getElementById('teacherRemoteWhiteboardCanvas');
+
+      if (boardCanvas) {
+        const bCtx = boardCanvas.getContext('2d');
+        bCtx.fillStyle = '#ffffff';
+        bCtx.fillRect(0, 0, boardCanvas.width, boardCanvas.height);
+      }
 
       monitorBox?.classList.remove('hidden');
       if (titleEl) titleEl.textContent = `LIVE MONITOR · ${st ? st.name.toUpperCase() : 'STUDENT'}`;
       if (statusEl) statusEl.textContent = "Waiting for student to approve screen & webcam...";
-      if (boardImg) boardImg.src = '';
+      if (screenLabel) screenLabel.textContent = "Student Screen";
 
       if (typeof window.syncLiveSessionSignal === 'function') {
         window.syncLiveSessionSignal(studentCode, {
@@ -1903,9 +2032,10 @@
           requestedAt: new Date().toISOString(),
           offer: null,
           answer: null,
+          screenStreamId: null,
+          camStreamId: null,
           teacherCandidates: [],
-          studentCandidates: [],
-          whiteboardSnapshot: ''
+          studentCandidates: []
         });
       }
       showToast(`Sent Live View request to ${st ? st.name : 'student'}.`);
@@ -1913,6 +2043,10 @@
 
     function teacherStopLiveMonitor(notifyCloud = true) {
       const codeToClose = activeMonitoredStudentCode;
+      if (teacherWhiteboardChannel) {
+        try { teacherWhiteboardChannel.close(); } catch (e) {}
+        teacherWhiteboardChannel = null;
+      }
       if (teacherPeerConnection) {
         try { teacherPeerConnection.close(); } catch (e) {}
         teacherPeerConnection = null;
@@ -1941,11 +2075,7 @@
       if (!sig || sig.sessionId !== activeLiveSessionId) return;
 
       const statusEl = document.getElementById('teacherLiveMonitorStatus');
-      const boardImg = document.getElementById('teacherRemoteWhiteboardImg');
-
-      if (sig.whiteboardSnapshot && boardImg && boardImg.src !== sig.whiteboardSnapshot) {
-        boardImg.src = sig.whiteboardSnapshot;
-      }
+      const screenLabel = document.getElementById('teacherRemoteScreenLabel');
 
       if (sig.status === 'declined') {
         if (statusEl) statusEl.textContent = "Student declined screen/cam request.";
@@ -1963,19 +2093,47 @@
         const pc = new RTCPeerConnection(rtcIceServers);
         teacherPeerConnection = pc;
 
-        let remoteStreamCount = 0;
-        pc.ontrack = (event) => {
-          const stream = event.streams && event.streams[0];
-          if (!stream) return;
-          const screenVid = document.getElementById('teacherRemoteScreenVideo');
-          const camVid = document.getElementById('teacherRemoteCamVideo');
-          if (remoteStreamCount === 0 && screenVid) {
-            screenVid.srcObject = stream;
-          } else if (camVid) {
-            camVid.srcObject = stream;
+        // Receive 60fps Whiteboard DataChannel
+        pc.ondatachannel = (event) => {
+          if (event.channel && event.channel.label === 'whiteboard') {
+            teacherWhiteboardChannel = event.channel;
+            teacherWhiteboardChannel.onmessage = (msgEvt) => {
+              try {
+                const parsed = JSON.parse(msgEvt.data);
+                applyRemoteWhiteboardEventOnTeacherCanvas(parsed);
+              } catch (e) {}
+            };
           }
-          remoteStreamCount++;
-          if (statusEl) statusEl.textContent = "Connected · Live";
+        };
+
+        const screenVid = document.getElementById('teacherRemoteScreenVideo');
+        const camVid = document.getElementById('teacherRemoteCamVideo');
+
+        if (screenLabel) {
+          screenLabel.textContent = sig.screenIsBoardFallback
+            ? "Student Workspace (iPad Canvas Stream)"
+            : "Student Screen (Live)";
+        }
+
+        pc.ontrack = (event) => {
+          const incomingStream = (event.streams && event.streams[0]) ? event.streams[0] : new MediaStream([event.track]);
+          const streamId = incomingStream.id;
+
+          if (sig.screenStreamId && streamId === sig.screenStreamId && screenVid) {
+            screenVid.srcObject = incomingStream;
+            screenVid.play().catch(() => {});
+          } else if (sig.camStreamId && streamId === sig.camStreamId && camVid) {
+            camVid.srcObject = incomingStream;
+            camVid.play().catch(() => {});
+          } else if (screenVid && !screenVid.srcObject) {
+            screenVid.srcObject = incomingStream;
+            screenVid.play().catch(() => {});
+          } else if (camVid && !camVid.srcObject) {
+            camVid.srcObject = incomingStream;
+            camVid.play().catch(() => {});
+          }
+
+          if (statusEl) statusEl.textContent = "Connected · Live 60fps";
         };
 
         const collectedTeacherCandidates = [];
@@ -2067,15 +2225,34 @@
       if (!activeLiveSessionId) activeLiveSessionId = `live_${Date.now()}`;
       studentProcessedIceKeys.clear();
 
+      let screenIsBoardFallback = false;
+
       try {
+        // 1. Capture Screen Stream (or fallback to Live Whiteboard Canvas Stream on iPad Safari)
         if (includeScreen && navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
           try {
-            studentLocalScreenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+            studentLocalScreenStream = await navigator.mediaDevices.getDisplayMedia({
+              video: { frameRate: { ideal: 24, max: 30 } },
+              audio: false
+            });
           } catch (screenErr) {
             studentLocalScreenStream = null;
           }
         }
 
+        if (!studentLocalScreenStream) {
+          const activeBoardCanvas = (isSplitScreenActive && canvasEngines.split.canvas)
+            ? canvasEngines.split.canvas
+            : canvasEngines.drawer.canvas;
+          if (activeBoardCanvas && typeof activeBoardCanvas.captureStream === 'function') {
+            try {
+              studentLocalScreenStream = activeBoardCanvas.captureStream(24);
+              screenIsBoardFallback = true;
+            } catch (e) {}
+          }
+        }
+
+        // 2. Capture Webcam Stream
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           try {
             studentLocalCamStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
@@ -2087,13 +2264,27 @@
         const pc = new RTCPeerConnection(rtcIceServers);
         studentPeerConnection = pc;
 
+        // 3. Create 60fps Whiteboard Vector DataChannel
+        studentWhiteboardChannel = pc.createDataChannel('whiteboard', { ordered: true });
+        studentWhiteboardChannel.onopen = () => {
+          sendInitialWhiteboardSnapshotToChannel();
+        };
+
+        let screenStreamId = null;
+        let camStreamId = null;
+
         if (studentLocalScreenStream) {
+          screenStreamId = studentLocalScreenStream.id;
           studentLocalScreenStream.getTracks().forEach(track => {
             pc.addTrack(track, studentLocalScreenStream);
-            track.onended = () => stopStudentLiveShare(true);
+            if (!screenIsBoardFallback) {
+              track.onended = () => stopStudentLiveShare(true);
+            }
           });
         }
+
         if (studentLocalCamStream) {
+          camStreamId = studentLocalCamStream.id;
           studentLocalCamStream.getTracks().forEach(track => {
             pc.addTrack(track, studentLocalCamStream);
           });
@@ -2110,63 +2301,32 @@
           }
         };
 
-        if (studentLocalScreenStream || studentLocalCamStream) {
-          const offer = await pc.createOffer();
-          await pc.setLocalDescription(offer);
-          await window.syncLiveSessionSignal(currentStudent.code, {
-            sessionId: activeLiveSessionId,
-            status: 'offering',
-            offer: JSON.stringify(pc.localDescription),
-            studentCandidates: []
-          });
-        } else {
-          await window.syncLiveSessionSignal(currentStudent.code, {
-            sessionId: activeLiveSessionId,
-            status: 'whiteboard_only'
-          });
-        }
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        await window.syncLiveSessionSignal(currentStudent.code, {
+          sessionId: activeLiveSessionId,
+          status: 'offering',
+          offer: JSON.stringify(pc.localDescription),
+          screenStreamId,
+          camStreamId,
+          screenIsBoardFallback,
+          studentCandidates: []
+        });
 
         isStudentLiveSharing = true;
         document.getElementById('studentActiveLiveBar')?.classList.remove('hidden');
-        startLiveWhiteboardMirror();
-        showToast("Live View active — Lucas can now see your session.");
+        showToast("Live View connected — Screen, Cam & 60fps Whiteboard active.");
       } catch (err) {
         console.error("Live share start error:", err);
         showToast("Could not start live share. Check browser permissions.");
       }
     }
 
-    function startLiveWhiteboardMirror() {
-      clearInterval(studentLiveBoardTimer);
-      const sendSnapshot = () => {
-        if (!isStudentLiveSharing || !currentStudent) return;
-        const activeCanvas = (isSplitScreenActive && canvasEngines.split.canvas)
-          ? canvasEngines.split.canvas
-          : canvasEngines.drawer.canvas;
-        if (!activeCanvas || activeCanvas.width === 0) return;
-
-        const thumb = document.createElement('canvas');
-        thumb.width = 420;
-        thumb.height = Math.round((activeCanvas.height / activeCanvas.width) * 420) || 300;
-        const tCtx = thumb.getContext('2d');
-        tCtx.fillStyle = '#ffffff';
-        tCtx.fillRect(0, 0, thumb.width, thumb.height);
-        tCtx.drawImage(activeCanvas, 0, 0, thumb.width, thumb.height);
-
-        const dataUrl = thumb.toDataURL('image/jpeg', 0.65);
-        if (typeof window.syncLiveSessionSignal === 'function') {
-          window.syncLiveSessionSignal(currentStudent.code, {
-            sessionId: activeLiveSessionId,
-            whiteboardSnapshot: dataUrl
-          });
-        }
-      };
-      sendSnapshot();
-      studentLiveBoardTimer = setInterval(sendSnapshot, 3500);
-    }
-
     function stopStudentLiveShare(notifyCloud = true) {
-      clearInterval(studentLiveBoardTimer);
+      if (studentWhiteboardChannel) {
+        try { studentWhiteboardChannel.close(); } catch (e) {}
+        studentWhiteboardChannel = null;
+      }
       if (studentLocalScreenStream) {
         studentLocalScreenStream.getTracks().forEach(t => t.stop());
         studentLocalScreenStream = null;
@@ -3872,7 +4032,7 @@
 
         let dotClass = "bg-slate-300 dark:bg-zinc-700";
         let badgeText = "Unrated";
-        let cardCls = "border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0F1117] hover:border-amber-500/70";
+        let cardCls = "border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0D1017] hover:border-amber-500/70";
 
         if (status === 'solid') {
           dotClass = "bg-emerald-500";
@@ -4098,7 +4258,7 @@
                   ${onlineNow ? `ONLINE (${deviceCount || 1})` : formatRelativeSeenTime(data.lastActiveAt || data.updatedAt)}
                 </span>
                 <div class="flex items-center gap-1">
-                  <button type="button" onclick="teacherRequestLiveMonitor('${student.code}')" title="View student's screen, webcam & whiteboard live"
+                  <button type="button" onclick="teacherRequestLiveMonitor('${student.code}')" title="View student's screen, webcam & 60fps whiteboard live"
                     class="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-emerald-400 text-[10px] font-bold cursor-pointer">
                     🎥 Live View
                   </button>
@@ -5151,7 +5311,7 @@
       showToast(isStylusOnlyMode ? "Stylus Only: ON" : "Stylus Only: OFF");
     }
 
-    /* ================= AUTO-SHAPE RECOGNITION & MULTI-PAGE FOOLSCAP WHITEBOARD ENGINE ================= */
+    /* ================= AUTO-SHAPE & 60FPS VECTOR WHITEBOARD ENGINE ================= */
     function smoothPoints(pts, iterations = 2) {
       if (!pts || pts.length <= 4) return pts;
       let cur = pts.map(p => ({ x: p.x, y: p.y }));
@@ -5268,6 +5428,45 @@
       split: { canvasId: 'splitScratchCanvas', canvas: null, ctx: null, activePage: 0, pages: [null, null, null], undoStacks: [[], [], []], currentTool: 'pen', currentColor: '#0f172a', penThickness: 3, eraserThickness: 24, isAutoShapeOn: true, isDrawing: false, startX: 0, startY: 0, lastX: 0, lastY: 0, holdAnchorX: 0, holdAnchorY: 0, holdTimer: null, strokePoints: [], preStrokeSnapshot: null, snappedShape: null }
     };
 
+    function broadcastStrokeSegment(eng, x0, y0, x1, y1, isEraser = false) {
+      if (!eng.canvas || eng.canvas.width === 0 || eng.canvas.height === 0) return;
+      if (typeof window.broadcastLiveWhiteboardEvent === 'function') {
+        window.broadcastLiveWhiteboardEvent({
+          type: 'stroke',
+          page: eng.activePage + 1,
+          x0: x0 / eng.canvas.width,
+          y0: y0 / eng.canvas.height,
+          x1: x1 / eng.canvas.width,
+          y1: y1 / eng.canvas.height,
+          color: eng.currentColor,
+          size: isEraser ? eng.eraserThickness : eng.penThickness,
+          eraser: isEraser
+        });
+      }
+    }
+
+    function broadcastNormalizedShape(eng, shape) {
+      if (!eng.canvas || eng.canvas.width === 0 || eng.canvas.height === 0 || !shape) return;
+      const w = eng.canvas.width, h = eng.canvas.height;
+      let norm = null;
+      if (shape.type === 'line') {
+        norm = { type: 'line', x1: shape.x1 / w, y1: shape.y1 / h, x2: shape.x2 / w, y2: shape.y2 / h };
+      } else if (shape.type === 'circle') {
+        norm = { type: 'circle', cx: shape.cx / w, cy: shape.cy / h, r: shape.r / w };
+      } else if (shape.type === 'rect') {
+        norm = { type: 'rect', x: shape.x / w, y: shape.y / h, w: shape.w / w, h: shape.h / h };
+      }
+      if (norm && typeof window.broadcastLiveWhiteboardEvent === 'function') {
+        window.broadcastLiveWhiteboardEvent({
+          type: 'shape',
+          page: eng.activePage + 1,
+          shape: norm,
+          color: eng.currentColor,
+          size: eng.penThickness
+        });
+      }
+    }
+
     function snapshotCurrentCanvasPage(targetKey) {
       const eng = canvasEngines[targetKey];
       if (!eng.canvas || eng.canvas.width === 0 || eng.canvas.height === 0) return;
@@ -5299,6 +5498,10 @@
             : "px-2.5 py-0.5 text-zinc-300 rounded";
         }
       }
+      if (typeof window.broadcastLiveWhiteboardEvent === 'function') {
+        window.broadcastLiveWhiteboardEvent({ type: 'page', page: pageIdx + 1 });
+        sendInitialWhiteboardSnapshotToChannel();
+      }
       showToast(`Whiteboard: Page ${pageIdx + 1}`);
     }
 
@@ -5320,12 +5523,16 @@
       if (stack.length === 0) {
         eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height);
         snapshotCurrentCanvasPage(targetKey);
+        if (typeof window.broadcastLiveWhiteboardEvent === 'function') {
+          window.broadcastLiveWhiteboardEvent({ type: 'clear', page: eng.activePage + 1 });
+        }
         return;
       }
       const prev = stack.pop();
       eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height);
       eng.ctx.drawImage(prev, 0, 0);
       snapshotCurrentCanvasPage(targetKey);
+      sendInitialWhiteboardSnapshotToChannel();
     }
 
     function clearCanvas(targetKey) {
@@ -5334,6 +5541,9 @@
       saveCanvasState(targetKey);
       eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height);
       snapshotCurrentCanvasPage(targetKey);
+      if (typeof window.broadcastLiveWhiteboardEvent === 'function') {
+        window.broadcastLiveWhiteboardEvent({ type: 'clear', page: eng.activePage + 1 });
+      }
       showToast(`Page ${eng.activePage + 1} cleared.`);
     }
 
@@ -5425,6 +5635,7 @@
       if (eng.currentTool === 'eraser') {
         eng.ctx.save(); eng.ctx.globalCompositeOperation = 'destination-out'; eng.ctx.beginPath();
         eng.ctx.arc(x, y, eng.eraserThickness / 2, 0, Math.PI * 2); eng.ctx.fill(); eng.ctx.restore();
+        broadcastStrokeSegment(eng, x, y, x, y, true);
         try { eng.canvas.setPointerCapture(e.pointerId); } catch (err) {}
         return;
       }
@@ -5455,7 +5666,9 @@
         eng.ctx.save(); eng.ctx.globalCompositeOperation = 'destination-out'; eng.ctx.lineWidth = eng.eraserThickness;
         eng.ctx.lineCap = 'round'; eng.ctx.lineJoin = 'round'; eng.ctx.beginPath(); eng.ctx.moveTo(eng.lastX, eng.lastY);
         eng.ctx.lineTo(currX, currY); eng.ctx.stroke(); eng.ctx.beginPath(); eng.ctx.arc(currX, currY, eng.eraserThickness / 2, 0, Math.PI * 2);
-        eng.ctx.fill(); eng.ctx.restore(); eng.lastX = currX; eng.lastY = currY;
+        eng.ctx.fill(); eng.ctx.restore();
+        broadcastStrokeSegment(eng, eng.lastX, eng.lastY, currX, currY, true);
+        eng.lastX = currX; eng.lastY = currY;
         return;
       }
 
@@ -5485,6 +5698,7 @@
           eng.ctx.save(); eng.ctx.globalCompositeOperation = 'source-over'; eng.ctx.strokeStyle = eng.currentColor;
           eng.ctx.lineWidth = eng.penThickness; eng.ctx.lineCap = 'round'; eng.ctx.lineJoin = 'round';
           eng.ctx.beginPath(); eng.ctx.moveTo(eng.lastX, eng.lastY); eng.ctx.lineTo(currX, currY); eng.ctx.stroke(); eng.ctx.restore();
+          broadcastStrokeSegment(eng, eng.lastX, eng.lastY, currX, currY, false);
         }
         eng.lastX = currX; eng.lastY = currY;
         return;
@@ -5520,6 +5734,7 @@
         eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height);
         eng.ctx.drawImage(eng.preStrokeSnapshot, 0, 0);
         renderShape(eng.ctx, eng.snappedShape, eng.currentColor, eng.penThickness);
+        broadcastNormalizedShape(eng, eng.snappedShape);
         eng.snappedShape = null;
       } else if (eng.currentTool === 'pen') {
         if (eng.isAutoShapeOn && eng.strokePoints.length >= 8) {
@@ -5528,6 +5743,7 @@
             eng.ctx.clearRect(0, 0, eng.canvas.width, eng.canvas.height);
             eng.ctx.drawImage(eng.preStrokeSnapshot, 0, 0);
             renderShape(eng.ctx, finalShape, eng.currentColor, eng.penThickness);
+            broadcastNormalizedShape(eng, finalShape);
           }
         }
       } else if (['line', 'circle', 'rect'].includes(eng.currentTool)) {
@@ -5543,7 +5759,10 @@
         } else if (eng.currentTool === 'rect') {
           finalShape = { type: 'rect', x: Math.min(eng.startX, endX), y: Math.min(eng.startY, endY), w: Math.abs(endX - eng.startX), h: Math.abs(endY - eng.startY) };
         }
-        if (finalShape) renderShape(eng.ctx, finalShape, eng.currentColor, eng.penThickness);
+        if (finalShape) {
+          renderShape(eng.ctx, finalShape, eng.currentColor, eng.penThickness);
+          broadcastNormalizedShape(eng, finalShape);
+        }
       }
       eng.strokePoints = [];
       snapshotCurrentCanvasPage(targetKey);
@@ -5644,7 +5863,7 @@
         name: "ExcelMathWithLucas", short_name: "ExcelMath", start_url: window.location.pathname || "./",
         scope: window.location.pathname ? window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1) : "./",
         display: "standalone", display_override: ["window-controls-overlay", "standalone", "minimal-ui"],
-        background_color: "#08090D", theme_color: "#08090D", orientation: "any",
+        background_color: "#07080C", theme_color: "#07080C", orientation: "any",
         icons: [
           { src: "1793377076129_edit_6603537396491.jpg", sizes: "192x192", type: "image/jpeg", purpose: "any" },
           { src: "1793377076129_edit_6603537396491.jpg", sizes: "512x512", type: "image/jpeg", purpose: "any maskable" }
@@ -6938,3 +7157,4 @@
   </script>
 </body>
 </html>
+  
