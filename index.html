@@ -29,10 +29,10 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           boxShadow: {
-            'sturdy': '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
-            'ember': '0 8px 28px -4px rgba(249, 115, 22, 0.38)',
-            'emerald-glow': '0 8px 28px -4px rgba(16, 185, 129, 0.34)',
-            'gold-glow': '0 10px 36px -4px rgba(245, 158, 11, 0.48)',
+            'sturdy': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.03)',
+            'ember': '0 12px 34px -4px rgba(249, 115, 22, 0.38)',
+            'emerald-glow': '0 8px 26px -4px rgba(16, 185, 129, 0.32)',
+            'gold-glow': '0 10px 36px -4px rgba(245, 158, 11, 0.45)',
           }
         }
       }
@@ -48,15 +48,15 @@
   <style>
     :root {
       --sanctuary-accent: #f97316;
-      --sanctuary-accent-soft: rgba(249, 115, 22, 0.13);
+      --sanctuary-accent-soft: rgba(249, 115, 22, 0.11);
     }
     body.theme-blueprint {
       --sanctuary-accent: #3b82f6;
-      --sanctuary-accent-soft: rgba(59, 130, 246, 0.13);
+      --sanctuary-accent-soft: rgba(59, 130, 246, 0.11);
     }
     body.theme-emerald {
       --sanctuary-accent: #10b981;
-      --sanctuary-accent-soft: rgba(16, 185, 129, 0.13);
+      --sanctuary-accent-soft: rgba(16, 185, 129, 0.11);
     }
 
     * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
@@ -79,22 +79,20 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Architectural Math Grid Backdrop */
+    /* Clean Architectural Grid Backdrop */
     .studio-blueprint-bg {
       background-image:
-        radial-gradient(circle at 12% 0%, var(--sanctuary-accent-soft) 0%, transparent 45%),
-        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.05) 0%, transparent 45%),
-        linear-gradient(to right, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        radial-gradient(circle at 15% 0%, var(--sanctuary-accent-soft) 0%, transparent 45%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
     }
     .dark .studio-blueprint-bg {
       background-image:
-        radial-gradient(circle at 12% 0%, var(--sanctuary-accent-soft) 0%, transparent 48%),
-        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        radial-gradient(circle at 15% 0%, var(--sanctuary-accent-soft) 0%, transparent 48%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
     }
 
     /* Universal Text Edit Mode */
@@ -122,9 +120,9 @@
 
     /* Collapsible Syllabus Sidebar */
     #sidebar {
-      width: 284px;
-      min-width: 284px;
-      max-width: 284px;
+      width: 280px;
+      min-width: 280px;
+      max-width: 280px;
       transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.25s cubic-bezier(0.4, 0, 0.2, 1), max-width 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
       overflow: hidden;
     }
@@ -430,7 +428,7 @@
     </div>
   </div>
 
-  <!-- 8-DIGIT STUDENT & TEACHER FORGE LOGIN GATE -->
+  <!-- 8-DIGIT STUDENT & TEACHER FORGE LOGIN GATE (WITH LARGE LOGO CREST) -->
   <div id="authGateOverlay" class="fixed inset-0 z-50 bg-[#07080B]/95 backdrop-blur-2xl flex items-center justify-center p-4 overflow-hidden">
     <svg class="absolute inset-0 w-full h-full opacity-[0.07] pointer-events-none" viewBox="0 0 1200 800" fill="none">
       <path d="M0 400 H1200 M600 0 V800" stroke="#F97316" stroke-width="1.5"/>
@@ -440,12 +438,12 @@
     </svg>
 
     <div class="relative bg-[#0E1117] border-2 border-zinc-800 rounded-3xl w-full max-w-md p-8 sm:p-9 shadow-2xl text-center flex flex-col">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-orange-500/20 to-amber-500/10 border-2 border-orange-500/40 flex items-center justify-center text-orange-400 mb-5 shadow-ember">
-        <svg id="gateIconBadge" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg>
+      <div class="w-32 h-32 mx-auto rounded-3xl p-1 bg-gradient-to-br from-orange-500 via-amber-400 to-emerald-500 shadow-ember mb-5">
+        <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Logo" class="w-full h-full rounded-[20px] object-cover bg-zinc-950 block" onerror="this.style.display='none'" />
       </div>
-      <span class="text-[11px] font-mono-code uppercase tracking-[0.24em] text-orange-400 font-extrabold mb-1.5">ExcelMathWithLucas</span>
+      <span class="text-[11px] font-mono-code uppercase tracking-[0.24em] text-orange-400 font-extrabold mb-1">ExcelMathWithLucas</span>
       <h2 id="gateTitleText" class="font-display-heading text-2xl font-bold tracking-tight mb-2 text-white">SEC G3 A-Math Studio</h2>
-      <p id="gateSubtitleText" class="text-xs text-zinc-400 mb-7 leading-relaxed">Enter your personal 8-digit access code to ignite your SEC G3 Additional Mathematics workspace.</p>
+      <p id="gateSubtitleText" class="text-xs text-zinc-400 mb-6 leading-relaxed">Enter your personal 8-digit access code to ignite your SEC G3 Additional Mathematics workspace.</p>
 
       <div id="gateStudentForm" class="space-y-4 text-left">
         <div>
@@ -469,7 +467,7 @@
         <p class="text-xs text-red-300 font-semibold" id="authErrorMsg">Invalid 8-digit code. Please verify or WhatsApp Lucas.</p>
       </div>
 
-      <div class="mt-7 pt-5 border-t border-zinc-800/90 flex flex-col gap-3">
+      <div class="mt-6 pt-4 border-t border-zinc-800/90 flex flex-col gap-2.5">
         <button type="button" id="toggleGateRoleBtn" onclick="toggleGateLoginMode()" class="w-full py-2.5 px-3 rounded-xl border border-zinc-700/90 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs font-bold transition cursor-pointer">Teacher Login (Master Access)</button>
         <p class="text-[11px] text-zinc-500">Need your code? WhatsApp Lucas: <a href="https://wa.me/6581980012?text=Hi%20Lucas,%20I%20need%20my%208-digit%20portal%20access%20code." target="_blank" class="font-bold underline text-orange-400 hover:text-orange-300">81980012</a></p>
       </div>
@@ -577,7 +575,6 @@
         In the zone? Push into <strong>Unstoppable Flow Overtime</strong> to earn the <em>Overtime Beast</em> badge—or take a 5-minute eye rest.
       </p>
 
-      <!-- Unstoppable Flow Overtime Bonus Buttons -->
       <div class="grid grid-cols-2 gap-2 mb-4">
         <button type="button" onclick="startOvertimeSprint(10)"
           class="py-3 px-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-zinc-950 text-xs font-extrabold shadow-ember cursor-pointer transition active:scale-95">
@@ -627,7 +624,7 @@
     </div>
   </div>
 
-  <!-- STURDY ARCHITECTURAL TOP NAVIGATION HEADER -->
+  <!-- STREAMLINED TOP NAVIGATION HEADER -->
   <header id="mainHeader" class="h-[3.75rem] bg-white/95 dark:bg-[#0B0D13]/95 backdrop-blur-xl border-b-2 border-slate-200/90 dark:border-zinc-800/90 flex items-center justify-between px-3 sm:px-6 sticky top-0 z-30 shrink-0 gap-3">
     <div class="flex items-center gap-3 min-w-0 flex-1">
       <button type="button" id="toggleSidebarBtn" onclick="toggleSidebar()" title="Toggle Syllabus Rail"
@@ -636,18 +633,17 @@
         <span id="sidebarBtnText" class="hidden sm:inline">Syllabus</span>
       </button>
 
-      <div class="flex items-center gap-2.5 min-w-0 cursor-pointer select-none group" onclick="if(!isEditingText) selectHomeView()" title="Return to Overview">
+      <div class="flex items-center gap-2.5 min-w-0 cursor-pointer select-none" onclick="if(!isEditingText) selectHomeView()" title="Return to Overview">
         <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMath Logo" class="w-8 h-8 rounded-xl border-2 border-orange-500/60 object-cover shadow-xs shrink-0" onerror="this.style.display='none'" />
         <span class="font-display-heading font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white shrink-0">
           ExcelMath<span class="text-orange-600 dark:text-orange-400">WithLucas</span>
         </span>
-        <span class="hidden xl:inline text-slate-300 dark:text-zinc-700 font-bold">/</span>
-        <span id="pinnedChapterBadge" class="hidden xl:inline text-[10px] font-mono-code font-extrabold bg-zinc-900 dark:bg-zinc-800 border border-zinc-700 text-orange-400 px-2.5 py-0.5 rounded-md shrink-0">HOME</span>
-        <span id="pinnedChapterTitle" class="hidden 2xl:inline text-xs font-bold text-slate-500 dark:text-zinc-400 truncate max-w-[150px]">Overview</span>
+        <span id="pinnedChapterBadge" class="hidden xl:inline text-[10px] font-mono-code font-extrabold bg-zinc-900 dark:bg-zinc-800 border border-zinc-700 text-orange-400 px-2 py-0.5 rounded-md shrink-0">HOME</span>
+        <span id="pinnedChapterTitle" class="hidden">Overview</span>
       </div>
     </div>
 
-    <!-- Center: Sturdy Segmented Workspace Tool Dock (Exact names: Whiteboard, Graph, Formulas) -->
+    <!-- Center: Segmented Workspace Tool Dock (Exact names: Whiteboard, Graph, Formulas) -->
     <div class="hidden md:flex items-center bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl border-2 border-slate-200/80 dark:border-zinc-800 gap-1 shrink-0">
       <button type="button" onclick="if(!isEditingText) selectHomeView()"
         class="px-3.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">
@@ -667,7 +663,7 @@
       </button>
     </div>
 
-    <!-- Right: Mastery Tier, Evolving Streak Flame, Ignite Focus, Chat, Submit Work & Settings -->
+    <!-- Right: Streak, Ignite Focus, Chat, Submit Work & Settings -->
     <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
       <button type="button" id="headerOnlineStudentsBadge" data-no-text-edit="true" onclick="selectHomeView()" title="View Live Student Presence & Help Pings"
         class="hidden items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/90 text-emerald-700 dark:text-emerald-300 px-2.5 py-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 text-[11px] font-mono-code font-extrabold cursor-pointer transition">
@@ -675,14 +671,12 @@
         <span id="headerOnlineStudentsText">0 ONLINE</span>
       </button>
 
-      <!-- Live Mastery Tier Pill -->
       <div id="headerMasteryTierPill" data-no-text-edit="true" onclick="selectHomeView(); switchDashboardTab('vault');" title="Your Current SEC G3 Mastery Tier"
         class="hidden xl:flex items-center gap-1.5 bg-zinc-900 text-amber-300 px-2.5 py-1.5 rounded-xl border border-amber-400/40 text-[11px] font-mono-code font-extrabold cursor-pointer">
         <span id="headerMasteryTierIcon">⚔️</span>
         <span id="headerMasteryTierLabel">INITIATE</span>
       </div>
 
-      <!-- Evolving Streak Flame Pill -->
       <div id="streakBadge" title="Daily Study Streak" class="hidden sm:flex items-center gap-1.5 bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 px-2.5 py-1.5 rounded-xl border-2 border-orange-200 dark:border-orange-800/70 text-xs font-mono-code font-extrabold">
         <span id="streakFlameIcon" class="text-xs leading-none">🔥</span>
         <span id="streakCountText">1 DAY</span>
@@ -730,7 +724,6 @@
             <button type="button" onclick="closeHeaderMenu(); toggleFormulaDrawer();" class="p-2 rounded-lg bg-slate-100 dark:bg-zinc-800 font-bold text-center">Formulas</button>
           </div>
 
-          <!-- Atmospheric Sanctuary Theme Picker -->
           <div class="px-2 py-1">
             <span class="text-[10px] font-mono-code font-extrabold text-slate-400 uppercase block mb-1.5">Sanctuary Mood</span>
             <div class="grid grid-cols-3 gap-1">
@@ -823,20 +816,16 @@
     <!-- MAIN CONTENT VIEWPORT -->
     <main id="mainContainer" class="flex-1 flex flex-col min-w-0 overflow-y-auto">
 
-      <!-- ================= VIEW 1: CLEAN 3-ZONE DASHBOARD OVERVIEW ================= -->
-      <section id="homeViewContainer" class="w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-6 pb-32">
+      <!-- ================= VIEW 1: MONUMENTAL CREST & UNCLUTTERED DASHBOARD ================= -->
+      <section id="homeViewContainer" class="w-full max-w-5xl mx-auto p-4 sm:p-8 flex flex-col gap-7 pb-32">
 
-        <!-- Class Announcement Banner -->
+        <!-- Class Announcement Banner (Only visible when posted by Lucas) -->
         <div id="broadcastNoticeBanner" data-no-text-edit="true" class="hidden w-full rounded-2xl border-2 border-orange-300/90 dark:border-orange-700/70 border-l-[6px] border-l-orange-500 bg-white dark:bg-[#0D1017] px-5 py-3.5 shadow-sturdy">
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 flex-wrap mb-0.5">
-                <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">Instructor Directive</span>
-                <span id="broadcastNoticeTimestamp" class="text-[11px] font-mono-code text-slate-400"></span>
-              </div>
-              <p id="broadcastNoticeText" class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-zinc-100 leading-relaxed whitespace-pre-wrap"></p>
-            </div>
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">Instructor Directive</span>
+            <span id="broadcastNoticeTimestamp" class="text-[11px] font-mono-code text-slate-400"></span>
           </div>
+          <p id="broadcastNoticeText" class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-zinc-100 leading-relaxed whitespace-pre-wrap"></p>
         </div>
 
         <!-- Teacher Studio Toolbar (HIDDEN for students) -->
@@ -905,16 +894,13 @@
             </div>
           </div>
 
-          <!-- Live Raise Hand Alerts Box -->
           <div id="teacherRaiseHandAlertsBox" class="hidden mb-4 p-4 rounded-2xl border-2 border-red-400 dark:border-red-800 bg-red-50/80 dark:bg-red-950/40 space-y-2">
             <div class="text-xs font-extrabold text-red-700 dark:text-red-300">Live Student Help Requests</div>
             <div id="teacherRaiseHandList" class="space-y-2"></div>
           </div>
 
-          <!-- Student Telemetry Cards (Includes Lucas's Personal Coaching Spotlight Editor per Student) -->
           <div id="teacherStudentTelemetryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5"></div>
 
-          <!-- Broadcast & Walkthrough Settings Accordion -->
           <details class="rounded-2xl border-2 border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4">
             <summary class="text-xs font-extrabold text-slate-800 dark:text-zinc-200 cursor-pointer select-none">Class Announcement Banner &amp; Portal Walkthrough Video Settings</summary>
             <div class="mt-4 space-y-4">
@@ -962,189 +948,105 @@
           </details>
         </div>
 
-        <!-- ZONE 1: COMMAND HERO (8 COLS) + LUCAS'S PERSONAL COACHING SPOTLIGHT (4 COLS) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- 1. MONUMENTAL CREST & CLEAN HERO CARD -->
+        <div class="relative rounded-3xl bg-[#0B0E14] text-white p-8 sm:p-11 shadow-xl border-2 border-zinc-800 overflow-hidden">
+          <div class="absolute -left-24 -top-24 w-96 h-96 rounded-full bg-orange-500/15 blur-3xl pointer-events-none"></div>
+          <div class="absolute -right-24 -bottom-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
 
-          <!-- Hero Arena (8 Cols) -->
-          <div class="lg:col-span-8 relative rounded-3xl bg-[#0B0E14] text-white p-6 sm:p-8 shadow-xl border-2 border-zinc-800 overflow-hidden flex flex-col justify-between gap-5">
-            <svg class="absolute right-0 top-0 h-full w-2/3 opacity-[0.13] pointer-events-none" viewBox="0 0 600 320" fill="none">
-              <path d="M40 280 Q300 -60 560 280" stroke="#F97316" stroke-width="3"/>
-              <line x1="120" y1="240" x2="480" y2="40" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 6"/>
-              <circle cx="300" cy="110" r="6" fill="#F97316"/>
-            </svg>
-
-            <div class="relative z-10">
-              <div class="flex items-center gap-2 flex-wrap mb-3">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/35">
-                  <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
-                  <span class="text-[10px] font-mono-code uppercase tracking-[0.2em] text-orange-300 font-extrabold">SEC G3 Additional Mathematics</span>
-                </div>
-                <div id="heroHomeworkStatusBadge" data-no-text-edit="true" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono-code font-extrabold text-zinc-300">
-                  <span id="heroHomeworkStatusText">WORK: READY TO SUBMIT</span>
-                </div>
-              </div>
-
-              <h1 id="personalizedWelcomeHeader" class="font-display-heading text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2.5 leading-tight">Welcome <span class="text-emerald-400">to ExcelMathWithLucas</span></h1>
-
-              <div class="flex items-start gap-2.5 text-xs text-zinc-300 bg-white/[0.04] border border-white/10 rounded-2xl px-3.5 py-2.5">
-                <span class="text-orange-400 font-extrabold text-sm leading-none mt-0.5">⚡</span>
-                <p id="dailyMotivationQuote" class="leading-relaxed text-zinc-200 font-medium flex-1">"Speed in SEC G3 A-Math is a byproduct of precision. Master every algebraic foundation, and speed follows."</p>
-                <button type="button" onclick="generateNewMotivationQuote()" title="Refresh Spark Quote" class="text-zinc-400 hover:text-orange-400 shrink-0 cursor-pointer p-1 rounded-lg hover:bg-white/10 transition">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                </button>
+          <div class="relative z-10 flex flex-col md:flex-row items-center gap-8 sm:gap-10 text-center md:text-left">
+            <!-- HUGE PROMINENT LOGO CREST -->
+            <div class="shrink-0">
+              <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-[2rem] p-1.5 bg-gradient-to-br from-orange-500 via-amber-400 to-emerald-500 shadow-ember">
+                <img id="portalLogoImage" src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Crest"
+                  class="w-full h-full rounded-[1.65rem] object-cover bg-zinc-950 block" onerror="this.style.display='none';" />
               </div>
             </div>
 
-            <!-- Pre-Session Energy Check-In + Primary Action Buttons -->
-            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/10">
-              <div data-no-text-edit="true" class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[10px] font-mono-code uppercase font-bold text-zinc-400 mr-1">Check-In:</span>
-                <button type="button" onclick="selectDailyEnergyCheckIn('fired')" data-energy-btn="fired"
-                  class="energy-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-orange-500/25 border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer transition">
-                  🔥 Fired Up
-                </button>
-                <button type="button" onclick="selectDailyEnergyCheckIn('grind')" data-energy-btn="grind"
-                  class="energy-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-emerald-500/25 border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer transition">
-                  🧠 Ready to Grind
-                </button>
-                <button type="button" onclick="selectDailyEnergyCheckIn('tired')" data-energy-btn="tired"
-                  class="energy-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-500/25 border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer transition">
-                  😴 Tired but Showing Up
-                </button>
+            <!-- SPACIOUS, UNCLUTTERED CONTENT -->
+            <div class="flex-1 min-w-0 flex flex-col gap-4">
+              <div class="flex items-center justify-center md:justify-start gap-2.5 flex-wrap">
+                <span class="px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/35 text-[11px] font-mono-code uppercase tracking-[0.2em] text-orange-300 font-extrabold">
+                  SEC G3 Additional Mathematics
+                </span>
+                <span id="heroHomeworkStatusBadge" data-no-text-edit="true" class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono-code font-extrabold text-zinc-300">
+                  <span id="heroHomeworkStatusText">WORK: READY TO SUBMIT</span>
+                </span>
               </div>
 
-              <div class="flex items-center gap-2 shrink-0">
+              <h1 id="personalizedWelcomeHeader" class="font-display-heading text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+                Welcome <span class="text-emerald-400">to ExcelMathWithLucas</span>
+              </h1>
+
+              <p id="lucasPersonalSpotlightNote" data-no-text-edit="true" class="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-xl">
+                "Ask me lots of questions in Chat or WhatsApp whenever you're stuck, and submit all completed worksheets so I can mark your steps!"
+              </p>
+
+              <!-- Primary Action Buttons -->
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+                <button type="button" onclick="if(!isEditingText) selectChapter(0)"
+                  class="py-3.5 px-7 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition shadow-ember active:scale-95">
+                  Start Chapter 01 →
+                </button>
                 <div id="resumeLessonCard" class="hidden">
-                  <button type="button" onclick="resumeLastLesson()" class="py-2.5 px-3.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold cursor-pointer transition">
+                  <button type="button" onclick="resumeLastLesson()"
+                    class="py-3.5 px-5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold cursor-pointer transition">
                     Resume <span id="resumeLessonLabel">CH 01</span> →
                   </button>
                 </div>
-                <button type="button" onclick="if(!isEditingText) selectChapter(0)" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition shadow-ember active:scale-95">
-                  Start CH 01 →
+                <button type="button" onclick="openFocusSetupModal()"
+                  class="py-3.5 px-5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold cursor-pointer transition">
+                  🔥 Ignite Focus
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Lucas's Personal Coaching Spotlight Card (4 Cols) -->
-          <div data-no-text-edit="true" class="lg:col-span-4 rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 border-t-[5px] border-t-orange-500 bg-white dark:bg-[#0D1017] p-6 shadow-sturdy text-left flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">LUCAS'S COACHING SPOTLIGHT</span>
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <!-- Minimal Bottom Progress & Energy Strip -->
+          <div class="relative z-10 mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between text-xs font-mono-code font-bold mb-2">
+                <span id="progressStudentTitle" class="text-zinc-400 uppercase">SYLLABUS MASTERY</span>
+                <span id="overallPercentageText" class="text-orange-400 font-extrabold">0% COMPLETE</span>
               </div>
-              <h3 class="font-display-heading text-base font-bold text-slate-900 dark:text-white mb-2">Personal Note &amp; Work Submission</h3>
-              <div class="p-3.5 rounded-2xl bg-orange-50/70 dark:bg-orange-950/25 border border-orange-200/80 dark:border-orange-800/60">
-                <p id="lucasPersonalSpotlightNote" class="text-xs font-semibold text-slate-800 dark:text-zinc-200 leading-relaxed">
-                  "Ask me lots of questions in Chat or WhatsApp whenever you're stuck, and submit all completed worksheets so I can mark your steps!"
-                </p>
+              <div class="w-full bg-zinc-900 rounded-full h-2.5 overflow-hidden">
+                <div id="overallProgressBar" class="bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
+              <span id="completedItemsCountText" class="hidden">0 of 68 modules</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" onclick="toggleMessagesDrawer()"
-                class="py-2.5 px-3 rounded-xl bg-zinc-950 dark:bg-zinc-800 hover:bg-zinc-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
-                <span>In-App Chat</span>
+            <div data-no-text-edit="true" class="flex items-center justify-center sm:justify-end gap-1.5 shrink-0">
+              <button type="button" onclick="selectDailyEnergyCheckIn('fired')" data-energy-btn="fired"
+                class="energy-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-orange-500/25 border border-white/15 text-xs font-bold text-zinc-200 cursor-pointer transition">
+                🔥 Fired Up
               </button>
-              <a href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20work%20to%20be%20marked%20and%20have%20some%20questions." target="_blank"
-                class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-xs active:scale-95">
-                <span>WhatsApp Lucas</span>
-              </a>
+              <button type="button" onclick="selectDailyEnergyCheckIn('grind')" data-energy-btn="grind"
+                class="energy-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-emerald-500/25 border border-white/15 text-xs font-bold text-zinc-200 cursor-pointer transition">
+                🧠 Grind
+              </button>
+              <button type="button" onclick="selectDailyEnergyCheckIn('tired')" data-energy-btn="tired"
+                class="energy-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-500/25 border border-white/15 text-xs font-bold text-zinc-200 cursor-pointer transition">
+                😴 Showing Up
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- ZONE 2: UNIFIED 3-CARD TELEMETRY STRIP -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-
-          <!-- Card 1: Syllabus Mastery -->
-          <div class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-5 sm:p-6 bg-white dark:bg-[#0D1017] shadow-sturdy text-left flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400" id="progressStudentTitle">SYLLABUS MASTERY</span>
-                <span id="overallPercentageText" class="text-[11px] font-mono-code font-extrabold text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/80 border border-orange-200 dark:border-orange-800 px-2.5 py-0.5 rounded-lg">0% COMPLETE</span>
-              </div>
-              <div class="w-full bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-full h-3.5 p-0.5 overflow-hidden mb-2.5">
-                <div id="overallProgressBar" class="bg-gradient-to-r from-orange-500 via-amber-500 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-              </div>
-              <div class="flex justify-between text-xs text-slate-600 dark:text-zinc-400 font-medium">
-                <span id="completedItemsCountText">0 of 68 modules</span>
-                <span class="font-extrabold text-emerald-700 dark:text-emerald-400 font-mono-code">TARGET: G3 A1</span>
-              </div>
-            </div>
-            <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[11px]">
-              <span class="text-slate-400 font-semibold">17 SEC G3 A-Math Topics</span>
-              <button type="button" onclick="switchDashboardTab('matrix')" class="text-orange-600 dark:text-orange-400 font-extrabold hover:underline cursor-pointer">View Matrix →</button>
-            </div>
-          </div>
-
-          <!-- Card 2: Weekly Focus Forge -->
-          <div data-no-text-edit="true" class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-5 sm:p-6 bg-white dark:bg-[#0D1017] shadow-sturdy text-left flex flex-col justify-between gap-3">
-            <div class="flex items-center gap-3.5">
-              <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
-                <svg class="w-16 h-16" viewBox="0 0 80 80">
-                  <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="7" fill="transparent" class="text-slate-100 dark:text-zinc-800" />
-                  <circle id="weeklyFocusRingCircle" cx="40" cy="40" r="32" stroke="#059669" stroke-width="7" stroke-linecap="round" fill="transparent" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span id="weeklyFocusRingPct" class="text-[11px] font-mono-code font-extrabold text-slate-900 dark:text-white leading-none">0%</span>
-                </div>
-              </div>
-
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 mb-0.5">
-                  <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Weekly Focus</span>
-                  <span id="weeklyGoalReachedBadge" class="hidden text-[9px] font-extrabold bg-orange-500 text-zinc-950 px-1.5 py-0.5 rounded">Goal Met!</span>
-                </div>
-                <p id="weeklyFocusProgressText" class="text-sm font-mono-code font-extrabold text-slate-900 dark:text-white mb-1.5 truncate">0 / 120 mins</p>
-                <div class="flex items-center gap-1">
-                  <input type="number" id="weeklyFocusGoalInput" min="15" max="1200" step="15" value="120"
-                    onkeydown="if(event.key === 'Enter') saveCustomWeeklyFocusGoal()"
-                    class="w-14 bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 rounded-lg px-1.5 py-0.5 text-[11px] font-mono-code font-extrabold text-slate-900 dark:text-white" />
-                  <button type="button" onclick="saveCustomWeeklyFocusGoal()" class="px-2 py-0.5 rounded-lg bg-zinc-950 dark:bg-orange-500 text-white dark:text-zinc-950 text-[10px] font-extrabold cursor-pointer">Set</button>
-                  <span class="text-[10px] font-mono-code text-slate-400 ml-auto">PB: <strong id="pbLongestSprintText" class="text-orange-600 dark:text-orange-400">0m</strong></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[11px]">
-              <span class="text-slate-400 font-semibold">Best Week: <strong id="pbBestWeekText" class="text-emerald-600 dark:text-emerald-400 font-mono-code">0m</strong></span>
-              <button type="button" onclick="openFocusSetupModal()" class="text-orange-600 dark:text-orange-400 font-extrabold hover:underline cursor-pointer">Ignite Sprint →</button>
-            </div>
-          </div>
-
-          <!-- Card 3: Champions' Pedestal Compact Spotlight -->
-          <div data-no-text-edit="true" class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-5 sm:p-6 bg-white dark:bg-[#0D1017] shadow-sturdy text-left flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Champions' Pedestal</span>
-                <span id="totalVaultBadgesCount" class="text-[11px] font-mono-code font-extrabold text-orange-600 dark:text-orange-400">0 UNLOCKED</span>
-              </div>
-              <div id="compactPedestalPreview" class="flex items-center gap-2"></div>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-[11px]">
-              <button type="button" onclick="triggerTrophyChargeRitual()" class="font-extrabold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer">⚡ Charge Up</button>
-              <button type="button" onclick="switchDashboardTab('vault')" class="text-orange-600 dark:text-orange-400 font-extrabold hover:underline cursor-pointer">Open Vault →</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ZONE 3: CLEAN 3-TAB DASHBOARD WORKSPACE SWITCHER -->
+        <!-- 2. CLEAN 3-TAB WORKSPACE SWITCHER -->
         <div data-no-text-edit="true" class="flex flex-col gap-5">
           <div class="rounded-2xl bg-white dark:bg-[#0D1017] border-2 border-slate-200/90 dark:border-zinc-800 p-1.5 flex flex-wrap items-center justify-between gap-2 shadow-sturdy">
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" id="dashTabBtn_matrix" onclick="switchDashboardTab('matrix')"
                 class="px-4 py-2 rounded-xl bg-zinc-950 text-white dark:bg-orange-500 dark:text-zinc-950 text-xs font-extrabold cursor-pointer transition">
-                📚 Syllabus &amp; Confidence Matrix (17)
+                📚 17 Syllabus Topics
               </button>
               <button type="button" id="dashTabBtn_vault" onclick="switchDashboardTab('vault')"
-                class="px-4 py-2 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-extrabold cursor-pointer transition">
-                🏆 A1 Champions' Vault &amp; Trophies
+                class="px-4 py-2 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-extrabold cursor-pointer transition flex items-center gap-1.5">
+                <span>🏆 Champions' Vault</span>
+                <span id="totalVaultBadgesCount" class="text-[10px] font-mono-code bg-orange-500/15 text-orange-600 dark:text-orange-300 px-1.5 py-0.5 rounded">0</span>
               </button>
               <button type="button" id="dashTabBtn_guide" onclick="switchDashboardTab('guide')"
                 class="px-4 py-2 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-extrabold cursor-pointer transition">
-                🎬 Portal Walkthrough &amp; App
+                🎬 Walkthrough &amp; Focus Goal
               </button>
             </div>
 
@@ -1155,9 +1057,9 @@
             </div>
           </div>
 
-          <!-- TAB 1: 17-CHAPTER SYLLABUS & CONFIDENCE MATRIX -->
-          <div id="dashTabPanel_matrix" class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-6 bg-white dark:bg-[#0D1017] shadow-sturdy text-left">
-            <div id="studentTrafficHeatmapGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          <!-- TAB 1: CLEAN 17-CHAPTER GRID -->
+          <div id="dashTabPanel_matrix" class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 p-6 sm:p-7 bg-white dark:bg-[#0D1017] shadow-sturdy text-left">
+            <div id="studentTrafficHeatmapGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
           </div>
 
           <!-- TAB 2: THE A1 CHAMPIONS' VAULT & PEDESTAL -->
@@ -1201,13 +1103,13 @@
             </div>
           </div>
 
-          <!-- TAB 3: PORTAL WALKTHROUGH & APP INSTALL -->
+          <!-- TAB 3: WALKTHROUGH VIDEO, WEEKLY FOCUS TARGET & APP INSTALL -->
           <div id="dashTabPanel_guide" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-8 rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0D1017] shadow-sturdy text-left overflow-hidden">
+            <div class="lg:col-span-7 rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0D1017] shadow-sturdy text-left overflow-hidden">
               <div class="px-6 py-4 border-b-2 border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2">
                 <div>
                   <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Portal Walkthrough Video</h3>
-                  <p class="text-xs text-slate-500 dark:text-zinc-400">How to use Split Screen, Multi-Page Whiteboard &amp; Practice Worksheets</p>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400">How to use Split Screen, Multi-Page Whiteboard &amp; Worksheets</p>
                 </div>
                 <span class="text-[10px] font-mono-code font-extrabold bg-orange-50 dark:bg-orange-950/70 text-orange-600 dark:text-orange-400 border border-orange-200 dark:border-orange-800 px-2.5 py-1 rounded-lg">GUIDE</span>
               </div>
@@ -1221,11 +1123,46 @@
               </div>
             </div>
 
-            <div class="lg:col-span-4 rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-6 shadow-sturdy text-left flex flex-col gap-4">
-              <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">FULL-SCREEN STUDY APP</span>
-              <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white">Install on iPad, Phone or Laptop</h3>
-              <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">Add ExcelMathWithLucas to your Home Screen or Desktop Dock for distraction-free, full-screen problem solving.</p>
-              <button type="button" onclick="triggerUniversalInstall()" class="w-full py-3 rounded-xl bg-zinc-950 dark:bg-orange-500 text-white dark:text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition">Install Studio App →</button>
+            <div class="lg:col-span-5 flex flex-col gap-5">
+              <!-- Weekly Focus Target Card -->
+              <div class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-6 shadow-sturdy text-left flex flex-col gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                    <svg class="w-16 h-16" viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="7" fill="transparent" class="text-slate-100 dark:text-zinc-800" />
+                      <circle id="weeklyFocusRingCircle" cx="40" cy="40" r="32" stroke="#059669" stroke-width="7" stroke-linecap="round" fill="transparent" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span id="weeklyFocusRingPct" class="text-xs font-mono-code font-extrabold text-slate-900 dark:text-white">0%</span>
+                    </div>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[11px] font-mono-code font-extrabold uppercase text-slate-500">Weekly Focus Goal</span>
+                      <span id="weeklyGoalReachedBadge" class="hidden text-[9px] font-extrabold bg-orange-500 text-zinc-950 px-1.5 py-0.5 rounded">Goal Met!</span>
+                    </div>
+                    <p id="weeklyFocusProgressText" class="text-base font-mono-code font-extrabold text-slate-900 dark:text-white mt-0.5">0 / 120 mins</p>
+                    <div class="flex items-center gap-1.5 mt-2">
+                      <input type="number" id="weeklyFocusGoalInput" min="15" max="1200" step="15" value="120"
+                        onkeydown="if(event.key === 'Enter') saveCustomWeeklyFocusGoal()"
+                        class="w-16 bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 rounded-lg px-2 py-1 text-xs font-mono-code font-extrabold text-slate-900 dark:text-white" />
+                      <button type="button" onclick="saveCustomWeeklyFocusGoal()" class="px-2.5 py-1 rounded-lg bg-zinc-950 dark:bg-orange-500 text-white dark:text-zinc-950 text-[10px] font-extrabold cursor-pointer">Save</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex justify-between text-xs font-mono-code">
+                  <span class="text-slate-500">Best Sprint: <strong id="pbLongestSprintText" class="text-orange-600 dark:text-orange-400">0m</strong></span>
+                  <span class="text-slate-500">Best Week: <strong id="pbBestWeekText" class="text-emerald-600 dark:text-emerald-400">0m</strong></span>
+                </div>
+              </div>
+
+              <!-- Install App Card -->
+              <div class="rounded-3xl border-2 border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0D1017] p-6 shadow-sturdy text-left flex flex-col gap-3">
+                <span class="text-[10px] font-mono-code font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">FULL-SCREEN STUDY APP</span>
+                <h3 class="font-display-heading text-base font-bold text-slate-900 dark:text-white">Install on iPad, Phone or Laptop</h3>
+                <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">Add ExcelMathWithLucas to your Home Screen or Desktop Dock for distraction-free study.</p>
+                <button type="button" onclick="triggerUniversalInstall()" class="w-full py-2.5 rounded-xl bg-zinc-950 dark:bg-orange-500 text-white dark:text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition">Install Studio App →</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1453,7 +1390,6 @@
                     <option value="notepad">Whiteboard</option>
                   </select>
                 </div>
-                <!-- Multi-Page Foolscap Booklet Switcher (Split) -->
                 <div id="splitPageTabsGroup" class="flex items-center bg-zinc-800 rounded-lg p-0.5 border border-zinc-700 text-[10px] font-extrabold">
                   <button type="button" onclick="switchCanvasPage('split', 0)" data-page-btn="split_0" class="px-2 py-0.5 bg-orange-500 text-zinc-950 rounded-md">P1</button>
                   <button type="button" onclick="switchCanvasPage('split', 1)" data-page-btn="split_1" class="px-2 py-0.5 text-zinc-300 hover:text-white rounded-md">P2</button>
@@ -1576,7 +1512,6 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 pt-2">
-          <!-- Multi-Page Foolscap Booklet Switcher -->
           <div class="flex items-center bg-zinc-950 rounded-lg p-0.5 border border-zinc-700 text-[10px] font-extrabold gap-0.5">
             <button type="button" onclick="switchCanvasPage('drawer', 0)" data-page-btn="drawer_0" class="px-2.5 py-0.5 bg-orange-500 text-zinc-950 rounded-md transition">Page 1</button>
             <button type="button" onclick="switchCanvasPage('drawer', 1)" data-page-btn="drawer_1" class="px-2.5 py-0.5 text-zinc-300 hover:text-white rounded-md transition">Page 2</button>
@@ -1916,8 +1851,8 @@
 
         if (btn) {
           btn.className = isActive
-            ? "px-4 py-2 rounded-xl bg-zinc-950 text-white dark:bg-orange-500 dark:text-zinc-950 text-xs font-extrabold cursor-pointer transition"
-            : "px-4 py-2 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-extrabold cursor-pointer transition";
+            ? "px-4 py-2 rounded-xl bg-zinc-950 text-white dark:bg-orange-500 dark:text-zinc-950 text-xs font-extrabold cursor-pointer transition flex items-center gap-1.5"
+            : "px-4 py-2 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-extrabold cursor-pointer transition flex items-center gap-1.5";
         }
         if (panel) {
           if (isActive) {
@@ -1978,9 +1913,9 @@
         const mood = btn.getAttribute('data-energy-btn');
         const isMatch = mood === selectedMood;
         if (isMatch) {
-          btn.className = "energy-btn px-2.5 py-1.5 rounded-xl bg-orange-500 border border-orange-400 text-[11px] font-extrabold text-zinc-950 cursor-pointer transition shadow-xs";
+          btn.className = "energy-btn px-3 py-1.5 rounded-xl bg-orange-500 border border-orange-400 text-xs font-extrabold text-zinc-950 cursor-pointer transition shadow-xs";
         } else {
-          btn.className = "energy-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-zinc-200 cursor-pointer transition";
+          btn.className = "energy-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-zinc-200 cursor-pointer transition";
         }
       });
     }
@@ -2380,7 +2315,6 @@
 
     function renderChampionsVault() {
       const pedestalGrid = document.getElementById('championsPedestalGrid');
-      const compactPreview = document.getElementById('compactPedestalPreview');
       const shelfGrid = document.getElementById('championsVaultShelf');
       const countEl = document.getElementById('totalVaultBadgesCount');
       const inquiryPill = document.getElementById('inquiryHonorsPill');
@@ -2390,31 +2324,11 @@
       const itemMap = {};
       allItems.forEach(it => { itemMap[it.id] = it; });
 
-      if (countEl) countEl.textContent = `${allItems.length} UNLOCKED`;
+      if (countEl) countEl.textContent = `${allItems.length}`;
       if (inquiryPill) inquiryPill.textContent = `${vault.inquiryCount || 0} INQUIRIES`;
-
-      // Render Compact 3-Slot Pedestal Preview in Zone 2
-      if (compactPreview) {
-        compactPreview.innerHTML = '';
-        for (let i = 0; i < 3; i++) {
-          const pinnedId = vault.pedestalPins[i];
-          const item = pinnedId ? itemMap[pinnedId] : null;
-          const badge = document.createElement('div');
-          if (item) {
-            badge.title = `${item.title}: ${item.subtitle}`;
-            badge.className = "flex-1 min-w-0 rounded-xl border border-amber-400/70 bg-amber-50/70 dark:bg-amber-950/30 px-2 py-2 flex flex-col items-center text-center";
-            badge.innerHTML = `<span class="text-lg leading-none mb-1">${item.icon}</span><span class="text-[10px] font-extrabold text-slate-900 dark:text-white truncate w-full">${escapeHtml(item.title)}</span>`;
-          } else {
-            badge.className = "flex-1 min-w-0 rounded-xl border border-dashed border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-950/40 px-2 py-2 flex flex-col items-center text-center text-slate-400";
-            badge.innerHTML = `<span class="text-xs font-mono-code font-bold leading-none mb-1">0${i + 1}</span><span class="text-[9px] font-semibold truncate w-full">Empty</span>`;
-          }
-          compactPreview.appendChild(badge);
-        }
-      }
 
       if (!pedestalGrid || !shelfGrid) return;
 
-      // Render Full 3 Pedestal Slots in Tab 2
       pedestalGrid.innerHTML = '';
       for (let slotIdx = 0; slotIdx < 3; slotIdx++) {
         const pinnedId = vault.pedestalPins[slotIdx];
@@ -2445,7 +2359,6 @@
         pedestalGrid.appendChild(slotEl);
       }
 
-      // Render Full Shelf
       shelfGrid.innerHTML = '';
       if (allItems.length === 0) {
         shelfGrid.innerHTML = `
@@ -2475,11 +2388,11 @@
     }
 
     function triggerTrophyChargeRitual() {
-      const compact = document.getElementById('compactPedestalPreview');
+      switchDashboardTab('vault');
       const pedestal = document.getElementById('championsPedestalGrid');
       const shelf = document.getElementById('championsVaultShelf');
       playCelebrationFanfare('charge');
-      [compact, pedestal, shelf].forEach(el => {
+      [pedestal, shelf].forEach(el => {
         if (!el) return;
         el.classList.remove('trophy-charging');
         void el.offsetWidth;
@@ -2541,16 +2454,16 @@
       const momentumSuffix = (vault.momentumCount || 0) > 0 ? ` · ⚡ ${vault.momentumCount}x MOMENTUM` : '';
 
       if (status === 'submitted') {
-        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-[10px] font-mono-code font-extrabold text-amber-200";
+        badge.className = "px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-[11px] font-mono-code font-extrabold text-amber-200";
         textEl.textContent = `WORK: SUBMITTED TO LUCAS${momentumSuffix}`;
       } else if (status === 'marking') {
-        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/25 border border-orange-400/60 text-[10px] font-mono-code font-extrabold text-orange-200 animate-pulse";
+        badge.className = "px-3 py-1 rounded-full bg-orange-500/25 border border-orange-400/60 text-[11px] font-mono-code font-extrabold text-orange-200 animate-pulse";
         textEl.textContent = `WORK: LUCAS IS MARKING${momentumSuffix}`;
       } else if (status === 'marked') {
-        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/60 text-[10px] font-mono-code font-extrabold text-emerald-200";
+        badge.className = "px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/60 text-[11px] font-mono-code font-extrabold text-emerald-200";
         textEl.textContent = `WORK: MARKED & REVIEWED ✓${momentumSuffix}`;
       } else {
-        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono-code font-extrabold text-zinc-300";
+        badge.className = "px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono-code font-extrabold text-zinc-300";
         textEl.textContent = `WORK: READY TO SUBMIT${momentumSuffix}`;
       }
     }
@@ -4193,17 +4106,17 @@
         tile.type = 'button';
         tile.onclick = () => selectChapter(idx);
         tile.title = `Chapter ${ch.id}: ${ch.title} (${badgeText})`;
-        tile.className = `p-3.5 rounded-2xl text-left transition-all cursor-pointer flex items-start justify-between gap-2.5 ${cardCls}`;
+        tile.className = `p-4 rounded-2xl text-left transition-all cursor-pointer flex items-start justify-between gap-2.5 ${cardCls}`;
         tile.innerHTML = `
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 mb-1">
-              <span class="font-mono-code font-extrabold text-[10px] text-orange-600 dark:text-orange-400">CH ${ch.id}</span>
+              <span class="font-mono-code font-extrabold text-[11px] text-orange-600 dark:text-orange-400">CH ${ch.id}</span>
               <span class="text-[10px] font-extrabold ${badgeClass}">${badgeText}</span>
-              ${isForged ? '<span class="text-[10px]" title="Chapter Shield Forged">🛡️</span>' : ''}
+              ${isForged ? '<span class="text-[11px]" title="Chapter Shield Forged">🛡️</span>' : ''}
             </div>
-            <span class="text-xs font-bold text-slate-900 dark:text-zinc-100 leading-snug line-clamp-2 block">${escapeHtml(ch.title)}</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-zinc-100 leading-snug line-clamp-2 block">${escapeHtml(ch.title)}</span>
           </div>
-          <span class="w-2.5 h-2.5 rounded-full ${dotClass} shrink-0 mt-1"></span>
+          <span class="w-2.5 h-2.5 rounded-full ${dotClass} shrink-0 mt-1.5"></span>
         `;
         grid.appendChild(tile);
       });
@@ -4378,7 +4291,6 @@
                 <span class="font-bold">${onlineNow ? 'Viewing:' : 'Last on:'}</span> ${escapeHtml(activityLabel)}
               </div>
 
-              <!-- Live Hype Spark & Inquiry Quick Controls -->
               <div class="grid grid-cols-2 gap-1.5 mb-2.5">
                 <button type="button" onclick="teacherSendHypeSpark('${student.code}')"
                   class="py-1.5 px-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 text-[10px] font-extrabold cursor-pointer transition active:scale-95">
@@ -4390,18 +4302,16 @@
                 </button>
               </div>
 
-              <!-- Personal Coaching Spotlight Editor -->
               <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 mb-2.5 space-y-1.5">
-                <span class="text-[9px] font-mono-code font-extrabold uppercase text-orange-600 dark:text-orange-400 block">Lucas's Coaching Spotlight Note</span>
+                <span class="text-[9px] font-mono-code font-extrabold uppercase text-orange-600 dark:text-orange-400 block">Hero Personal Note for ${student.name}</span>
                 <div class="flex items-center gap-1">
-                  <input type="text" id="teacherSpotlightInput_${student.code}" value="${escapeHtml(spotlightVal)}" placeholder="Personal focus note for ${student.name}..."
+                  <input type="text" id="teacherSpotlightInput_${student.code}" value="${escapeHtml(spotlightVal)}" placeholder="Personal focus note..."
                     onkeydown="if(event.key === 'Enter') teacherSaveStudentSpotlight('${student.code}')"
                     class="flex-1 min-w-0 bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 rounded-lg px-2 py-1 text-[10px] text-slate-900 dark:text-white" />
                   <button type="button" onclick="teacherSaveStudentSpotlight('${student.code}')" class="px-2 py-1 rounded-lg bg-zinc-950 dark:bg-orange-500 text-white dark:text-zinc-950 text-[10px] font-extrabold cursor-pointer shrink-0">Save</button>
                 </div>
               </div>
 
-              <!-- Live Homework Marking Status Selector -->
               <div class="flex items-center justify-between gap-1.5 p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 mb-2.5 text-[10px]">
                 <span class="font-extrabold text-slate-500">Homework:</span>
                 <select onchange="teacherSetHomeworkStatus('${student.code}', this.value)" class="bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 rounded-lg px-2 py-0.5 font-extrabold text-slate-900 dark:text-white cursor-pointer">
