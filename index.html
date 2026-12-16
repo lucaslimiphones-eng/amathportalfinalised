@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#090A0F" />
+  <meta name="theme-color" content="#08090D" />
   <link rel="apple-touch-icon" href="1793377076129_edit_6603537396491.jpg" />
   <link rel="icon" type="image/jpeg" href="1793377076129_edit_6603537396491.jpg" />
 
@@ -26,9 +26,8 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           boxShadow: {
-            'soft': '0 2px 16px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.03)',
-            'elevated': '0 12px 32px -8px rgba(15, 23, 42, 0.14)',
-            'amber-glow': '0 8px 28px -6px rgba(245, 158, 11, 0.35)',
+            'studio': '0 1px 2px 0 rgba(0, 0, 0, 0.04), 0 8px 24px -4px rgba(0, 0, 0, 0.08)',
+            'cockpit': '0 20px 50px -12px rgba(0, 0, 0, 0.65)',
           }
         }
       }
@@ -43,16 +42,16 @@
 
   <style>
     :root {
-      --accent-primary: #d97706;
-      --accent-soft: rgba(217, 119, 6, 0.08);
+      --accent-primary: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.09);
     }
     body.theme-blueprint {
-      --accent-primary: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-primary: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.09);
     }
     body.theme-emerald {
-      --accent-primary: #059669;
-      --accent-soft: rgba(5, 150, 105, 0.08);
+      --accent-primary: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.09);
     }
 
     * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
@@ -75,9 +74,20 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Subtle Studio Surface */
-    .studio-surface {
-      background-image: radial-gradient(circle at 20% 0%, var(--accent-soft) 0%, transparent 52%);
+    /* Precision Architectural Grid */
+    .cockpit-grid {
+      background-image:
+        radial-gradient(circle at 25% 0%, var(--accent-glow) 0%, transparent 50%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+    .dark .cockpit-grid {
+      background-image:
+        radial-gradient(circle at 25% 0%, var(--accent-glow) 0%, transparent 52%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
     }
 
     /* Universal Text Edit Mode */
@@ -85,12 +95,12 @@
       -webkit-user-select: text !important;
       user-select: text !important;
       cursor: text !important;
-      outline: 1.5px dashed rgba(217, 119, 6, 0.9);
+      outline: 1.5px dashed rgba(245, 158, 11, 0.9);
       outline-offset: 2px;
       border-radius: 4px;
     }
     body.universal-edit-active [data-editable-text="true"]:focus {
-      outline: 2px solid #059669;
+      outline: 2px solid #10b981;
       background-color: rgba(16, 185, 129, 0.14);
     }
 
@@ -100,9 +110,9 @@
 
     /* Collapsible Syllabus Sidebar */
     #sidebar {
-      width: 276px;
-      min-width: 276px;
-      max-width: 276px;
+      width: 272px;
+      min-width: 272px;
+      max-width: 272px;
       transition: width 0.24s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.24s cubic-bezier(0.4, 0, 0.2, 1), max-width 0.24s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
       overflow: hidden;
     }
@@ -119,17 +129,17 @@
       #sidebar {
         position: fixed;
         left: 0;
-        top: 3.75rem;
+        top: 3.5rem;
         bottom: 0;
         z-index: 35;
-        box-shadow: 20px 0 48px rgba(0, 0, 0, 0.28);
+        box-shadow: 24px 0 60px rgba(0, 0, 0, 0.45);
       }
     }
 
     /* Slide-over Studio Drawers */
     .studio-drawer {
       position: fixed;
-      top: 3.75rem;
+      top: 3.5rem;
       right: 0;
       bottom: 0;
       z-index: 40;
@@ -180,20 +190,19 @@
       transform-origin: 50% 50%;
     }
 
-    /* Clean Animations */
     @keyframes lockInZoom {
-      0% { opacity: 0; transform: scale(0.84) translateY(12px); }
-      18% { opacity: 1; transform: scale(1.02) translateY(0); }
+      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+      18% { opacity: 1; transform: scale(1.01) translateY(0); }
       82% { opacity: 1; transform: scale(1) translateY(0); }
-      100% { opacity: 0; transform: scale(1.04) translateY(-6px); }
+      100% { opacity: 0; transform: scale(1.03) translateY(-6px); }
     }
     .animate-lock-in-banner {
-      animation: lockInZoom 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: lockInZoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes ovationSpotlight {
-      0% { opacity: 0; transform: scale(0.88) translateY(16px); }
-      15% { opacity: 1; transform: scale(1.01) translateY(0); }
+      0% { opacity: 0; transform: scale(0.9) translateY(14px); }
+      15% { opacity: 1; transform: scale(1) translateY(0); }
       85% { opacity: 1; transform: scale(1) translateY(0); }
       100% { opacity: 0; transform: scale(0.97) translateY(-10px); }
     }
@@ -202,19 +211,19 @@
     }
 
     @keyframes shieldPop {
-      0% { opacity: 0; transform: scale(0.6); }
-      70% { opacity: 1; transform: scale(1.05); }
+      0% { opacity: 0; transform: scale(0.65); }
+      70% { opacity: 1; transform: scale(1.04); }
       100% { opacity: 1; transform: scale(1); }
     }
     .animate-shield-pop {
-      animation: shieldPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation: shieldPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
     @keyframes hypeSlideDown {
-      0% { opacity: 0; transform: translate(-50%, -24px); }
+      0% { opacity: 0; transform: translate(-50%, -22px); }
       15% { opacity: 1; transform: translate(-50%, 0); }
       85% { opacity: 1; transform: translate(-50%, 0); }
-      100% { opacity: 0; transform: translate(-50%, -18px); }
+      100% { opacity: 0; transform: translate(-50%, -16px); }
     }
     .animate-hype-toast {
       animation: hypeSlideDown 5.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -222,45 +231,83 @@
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(217, 119, 6, 0.65); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.6); }
   </style>
 </head>
-<body class="bg-[#FAFAF9] dark:bg-[#090A0F] text-slate-900 dark:text-zinc-100 min-h-screen flex flex-col antialiased transition-colors duration-200 select-none">
+<body class="bg-[#F8F8F7] dark:bg-[#08090D] text-slate-900 dark:text-zinc-100 min-h-screen flex flex-col antialiased transition-colors duration-200 select-none">
 
   <!-- "YOU CAN DO IT! LOCK IN!" SPRINT IGNITION OVERLAY -->
-  <div id="lockInIgnitionOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[80] bg-zinc-950/90 backdrop-blur-xl flex items-center justify-center p-4 pointer-events-none">
-    <div id="lockInIgnitionCard" class="max-w-md w-full rounded-3xl border border-amber-500/50 bg-zinc-900 p-8 sm:p-10 text-center shadow-2xl">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500 text-zinc-950 flex items-center justify-center text-2xl font-extrabold mb-4">🔥</div>
-      <span class="text-[11px] font-mono-code font-bold uppercase tracking-[0.22em] text-amber-400 block mb-2">DEEP FOCUS IGNITION</span>
+  <div id="lockInIgnitionOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[80] bg-zinc-950/92 backdrop-blur-xl flex items-center justify-center p-4 pointer-events-none">
+    <div id="lockInIgnitionCard" class="max-w-md w-full rounded-3xl border border-amber-500/40 bg-[#0F1117] p-8 sm:p-10 text-center shadow-cockpit">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500 text-zinc-950 flex items-center justify-center text-xl font-extrabold mb-4">🔥</div>
+      <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.24em] text-amber-400 block mb-2">DEEP FOCUS IGNITION</span>
       <h2 class="font-display-heading text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight mb-2">You can do it!<br/><span class="text-amber-400">Lock In!</span></h2>
-      <p id="lockInSubtitleText" class="text-xs sm:text-sm text-zinc-300 mt-1">25-Minute Sprint · Zero Distractions</p>
+      <p id="lockInSubtitleText" class="text-xs sm:text-sm text-zinc-400 mt-1">25-Minute Sprint · Zero Distractions</p>
     </div>
   </div>
 
   <!-- LIVE "STANDING OVATION" OVERLAY FROM LUCAS -->
-  <div id="standingOvationOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[82] bg-zinc-950/90 backdrop-blur-xl flex items-center justify-center p-4 pointer-events-none">
-    <div id="standingOvationCard" class="max-w-lg w-full rounded-3xl border border-amber-400/60 bg-zinc-900 p-8 sm:p-10 text-center shadow-2xl">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-400 text-zinc-950 flex items-center justify-center text-3xl font-extrabold mb-4">👏</div>
-      <span class="text-[11px] font-mono-code font-bold uppercase tracking-[0.24em] text-amber-300 block mb-2">STANDING OVATION FROM LUCAS</span>
+  <div id="standingOvationOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[82] bg-zinc-950/92 backdrop-blur-xl flex items-center justify-center p-4 pointer-events-none">
+    <div id="standingOvationCard" class="max-w-lg w-full rounded-3xl border border-amber-400/50 bg-[#0F1117] p-8 sm:p-10 text-center shadow-cockpit">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400 text-zinc-950 flex items-center justify-center text-2xl font-extrabold mb-4">👏</div>
+      <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.24em] text-amber-300 block mb-2">STANDING OVATION FROM LUCAS</span>
       <h2 id="standingOvationHeadline" class="font-display-heading text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">Phenomenal Work!</h2>
       <p id="standingOvationSubtext" class="text-xs sm:text-sm text-zinc-300 max-w-md mx-auto leading-relaxed">Lucas recognized your SEC G3 A-Math effort and precision!</p>
     </div>
   </div>
 
   <!-- LIVE CHEER FLOATING BANNER FROM LUCAS -->
-  <div id="liveHypeSparkBanner" data-no-text-edit="true" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[75] w-[92vw] max-w-md rounded-2xl border border-amber-400/60 bg-zinc-950 text-white px-5 py-3.5 shadow-2xl flex items-center gap-3.5">
-    <div class="w-10 h-10 rounded-xl bg-amber-500 text-zinc-950 flex items-center justify-center text-lg shrink-0">🔥</div>
+  <div id="liveHypeSparkBanner" data-no-text-edit="true" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[75] w-[92vw] max-w-md rounded-2xl border border-amber-400/50 bg-[#0F1117] text-white px-5 py-3.5 shadow-cockpit flex items-center gap-3.5">
+    <div class="w-9 h-9 rounded-xl bg-amber-500 text-zinc-950 flex items-center justify-center text-base shrink-0">🔥</div>
     <div class="min-w-0 flex-1">
       <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-amber-400 block">LIVE CHEER FROM LUCAS</span>
       <p id="liveHypeSparkMessage" class="text-xs sm:text-sm font-semibold text-white leading-snug">Lucas is cheering you on — keep crushing your SEC G3 A-Math!</p>
     </div>
   </div>
 
+  <!-- STUDENT LIVE SCREEN & WEBCAM PERMISSION REQUEST MODAL -->
+  <div id="studentLiveShareRequestModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[78] bg-zinc-950/85 backdrop-blur-lg flex items-center justify-center p-4">
+    <div class="bg-[#0F1117] border border-zinc-700 rounded-3xl w-full max-w-md p-6 sm:p-7 shadow-cockpit text-white space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-lg shrink-0">🎥</div>
+        <div>
+          <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-emerald-400 block">1-ON-1 LIVE COACHING</span>
+          <h3 class="font-display-heading text-lg font-bold text-white">Lucas Requested a Live View</h3>
+        </div>
+      </div>
+      <p id="studentLiveShareRequesterText" class="text-xs text-zinc-300 leading-relaxed">
+        Share your screen and webcam so Lucas can see your working steps and guide you live. On iPad, your Whiteboard strokes will also mirror automatically.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="studentAcceptLiveShare(true)"
+          class="py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition">
+          Share Screen &amp; Cam
+        </button>
+        <button type="button" onclick="studentAcceptLiveShare(false)"
+          class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold cursor-pointer transition">
+          Webcam &amp; Board Only
+        </button>
+      </div>
+      <button type="button" onclick="studentDeclineLiveShare()" class="w-full py-2 text-xs text-zinc-400 hover:text-white font-semibold cursor-pointer">
+        Not Right Now
+      </button>
+    </div>
+  </div>
+
+  <!-- ACTIVE LIVE SHARING STATUS BAR (STUDENT) -->
+  <div id="studentActiveLiveBar" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-40 bg-emerald-950 text-emerald-100 border-b border-emerald-500/50 px-4 py-1.5 flex items-center justify-between gap-2 text-xs">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+      <span class="font-mono-code font-bold uppercase tracking-wider text-[11px]">Live Coaching Active · Lucas Can See Your Study Session</span>
+    </div>
+    <button type="button" onclick="stopStudentLiveShare()" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold cursor-pointer">Stop Sharing</button>
+  </div>
+
   <!-- CLEAN MILESTONE / AWARD CELEBRATION MODAL -->
   <div id="celebrationModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[70] bg-zinc-950/88 backdrop-blur-lg flex items-center justify-center p-4 overflow-y-auto">
     <canvas id="celebrationParticlesCanvas" class="fixed inset-0 w-full h-full pointer-events-none"></canvas>
-    <div class="relative z-10 bg-zinc-900 border border-zinc-700 rounded-3xl w-full max-w-sm p-7 shadow-2xl text-center text-white flex flex-col items-center">
+    <div class="relative z-10 bg-[#0F1117] border border-zinc-700 rounded-3xl w-full max-w-sm p-7 shadow-cockpit text-center text-white flex flex-col items-center">
       <span id="celebrationCategoryTag" class="text-[10px] font-mono-code font-bold uppercase tracking-[0.2em] text-amber-400 bg-amber-500/10 border border-amber-400/30 px-3 py-1 rounded-full mb-4">UNLOCKED</span>
 
       <div id="celebrationEmblemBox" class="w-20 h-20 rounded-2xl bg-zinc-950 border border-amber-400/50 flex items-center justify-center text-4xl mb-4 animate-shield-pop">
@@ -314,12 +361,12 @@
   </div>
 
   <!-- 8-DIGIT STUDENT & TEACHER LOGIN GATE -->
-  <div id="authGateOverlay" class="fixed inset-0 z-50 bg-[#090A0F]/96 backdrop-blur-2xl flex items-center justify-center p-4 overflow-hidden">
-    <div class="relative bg-[#11131A] border border-zinc-800 rounded-3xl w-full max-w-md p-8 sm:p-10 shadow-2xl text-center flex flex-col">
-      <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Logo" class="w-28 h-28 mx-auto rounded-2xl border border-zinc-700 object-cover shadow-lg mb-5" onerror="this.style.display='none'" />
-      <span class="text-[11px] font-mono-code uppercase tracking-[0.22em] text-amber-400 font-bold mb-1">ExcelMathWithLucas</span>
+  <div id="authGateOverlay" class="fixed inset-0 z-50 bg-[#08090D]/98 backdrop-blur-2xl flex items-center justify-center p-4 overflow-hidden">
+    <div class="relative bg-[#0F1117] border border-zinc-800 rounded-3xl w-full max-w-md p-8 sm:p-10 shadow-cockpit text-center flex flex-col">
+      <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Logo" class="w-32 h-32 mx-auto rounded-2xl border border-zinc-700/80 object-cover shadow-xl mb-5" onerror="this.style.display='none'" />
+      <span class="text-[11px] font-mono-code uppercase tracking-[0.24em] text-amber-400 font-bold mb-1">ExcelMathWithLucas</span>
       <h2 id="gateTitleText" class="font-display-heading text-2xl font-bold tracking-tight mb-2 text-white">SEC G3 A-Math Studio</h2>
-      <p id="gateSubtitleText" class="text-xs text-zinc-400 mb-6 leading-relaxed">Enter your personal 8-digit access code to open your SEC G3 Additional Mathematics portal.</p>
+      <p id="gateSubtitleText" class="text-xs text-zinc-400 mb-6 leading-relaxed">Enter your personal 8-digit access code to lock into your SEC G3 Additional Mathematics workspace.</p>
 
       <div id="gateStudentForm" class="space-y-4 text-left">
         <div>
@@ -352,7 +399,7 @@
 
   <!-- UNIVERSAL INSTALL APP MODAL -->
   <div id="installAppModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl relative">
+    <div class="bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl relative">
       <button type="button" onclick="closeInstallModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 flex items-center justify-center text-xs font-bold cursor-pointer">✕</button>
       <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white">Install ExcelMath Studio</h3>
       <p class="text-xs text-slate-500 dark:text-zinc-400 mb-4">Add to your Home Screen or Desktop for full-screen study.</p>
@@ -382,7 +429,7 @@
 
   <!-- DEEP FOCUS SPRINT SETUP MODAL -->
   <div id="focusSetupModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+    <div class="bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl">
       <h3 class="font-display-heading text-xl font-bold text-slate-900 dark:text-white mb-1">Start Focus Sprint</h3>
       <p class="text-xs text-slate-500 dark:text-zinc-400 mb-5">Lock into distraction-free SEC G3 A-Math practice.</p>
 
@@ -419,7 +466,7 @@
 
   <!-- SPRINT COMPLETE & OVERTIME MODAL -->
   <div id="smartBreakModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl text-center">
+    <div class="bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl text-center">
       <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-full">Sprint Complete</span>
       <h3 class="font-display-heading text-2xl font-bold text-slate-900 dark:text-white mt-3 mb-1.5" id="smartBreakSummaryHeading">25 Minutes Logged</h3>
       <p class="text-xs text-slate-500 dark:text-zinc-400 mb-4">Keep going with an overtime block or take a 5-minute rest.</p>
@@ -457,8 +504,8 @@
     </div>
   </div>
 
-  <!-- ULTRA-CLEAN MINIMAL TOP NAVIGATION HEADER -->
-  <header id="mainHeader" class="h-[3.75rem] bg-white/95 dark:bg-[#0D0F15]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30 shrink-0 gap-3">
+  <!-- RAZOR-CLEAN TOP NAVIGATION BAR -->
+  <header id="mainHeader" class="h-[3.5rem] bg-white/95 dark:bg-[#0B0D12]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30 shrink-0 gap-3">
     <div class="flex items-center gap-3 min-w-0">
       <button type="button" id="toggleSidebarBtn" onclick="toggleSidebar()" title="Toggle Syllabus"
         class="p-2 rounded-xl border border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer transition">
@@ -467,31 +514,38 @@
       </button>
 
       <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="if(!isEditingText) selectHomeView()">
-        <img src="1793377076129_edit_6603537396491.jpg" alt="Logo" class="w-8 h-8 rounded-lg object-cover shrink-0" onerror="this.style.display='none'" />
+        <img src="1793377076129_edit_6603537396491.jpg" alt="Logo" class="w-7 h-7 rounded-lg object-cover shrink-0" onerror="this.style.display='none'" />
         <span class="font-display-heading font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white truncate">
-          ExcelMath<span class="text-amber-600 dark:text-amber-400">WithLucas</span>
+          ExcelMath<span class="text-amber-500">WithLucas</span>
         </span>
       </div>
     </div>
 
-    <!-- Center: Clean Tool Switcher -->
-    <div class="hidden md:flex items-center bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl border border-slate-200/70 dark:border-zinc-800 gap-1">
+    <!-- Center: Clean Workspace Tool Switcher -->
+    <div class="hidden md:flex items-center bg-slate-100 dark:bg-zinc-900/90 p-1 rounded-xl border border-slate-200/70 dark:border-zinc-800 gap-1">
       <button type="button" onclick="if(!isEditingText) selectHomeView()" class="px-3.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">Overview</button>
       <button type="button" id="scratchpadToggleBtn" onclick="toggleScratchpadDrawer()" class="px-3.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">Whiteboard</button>
       <button type="button" id="graphToggleBtn" onclick="toggleGraphDrawer()" class="px-3.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">Graph</button>
       <button type="button" id="formulaToggleBtn" onclick="toggleFormulaDrawer()" class="px-3.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition cursor-pointer">Formulas</button>
     </div>
 
-    <!-- Right: Focused Action Buttons -->
+    <!-- Right: Focused Actions -->
     <div class="flex items-center gap-2 shrink-0">
       <button type="button" id="headerOnlineStudentsBadge" data-no-text-edit="true" onclick="selectHomeView()"
-        class="hidden items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2.5 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 text-[11px] font-mono-code font-bold cursor-pointer">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+        class="hidden items-center gap-1.5 bg-emerald-500/10 text-emerald-400 px-2.5 py-1.5 rounded-xl border border-emerald-500/30 text-[11px] font-mono-code font-bold cursor-pointer">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
         <span id="headerOnlineStudentsText">0 ONLINE</span>
       </button>
 
+      <!-- Student Live Share Trigger -->
+      <button type="button" id="studentShareLiveBtn" data-no-text-edit="true" onclick="studentAcceptLiveShare(true)" title="Share your screen & webcam live with Lucas"
+        class="hidden items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl border border-zinc-800 text-xs font-semibold cursor-pointer transition">
+        <span class="text-emerald-400">●</span>
+        <span class="hidden lg:inline">Live Share</span>
+      </button>
+
       <button type="button" id="focusLockdownBtn" onclick="openFocusSetupModal()"
-        class="flex items-center gap-1.5 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 text-white px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition">
+        class="flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-white px-3 py-1.5 rounded-xl border border-zinc-800 text-xs font-semibold cursor-pointer transition">
         <span class="text-amber-400">🔥</span>
         <span class="hidden sm:inline">Focus</span>
       </button>
@@ -499,7 +553,7 @@
       <button type="button" id="messagesToggleBtn" data-no-text-edit="true" onclick="toggleMessagesDrawer()"
         class="relative flex items-center gap-1.5 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-200 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-800 text-xs font-semibold cursor-pointer transition">
         <span>Chat</span>
-        <span id="unreadMessagesBadge" class="hidden w-2 h-2 rounded-full bg-red-600"></span>
+        <span id="unreadMessagesBadge" class="hidden w-2 h-2 rounded-full bg-red-500"></span>
       </button>
 
       <a id="topNavWhatsAppBtn" href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20SEC%20G3%20A-Math%20work%20to%20be%20marked%20and%20have%20some%20questions." target="_blank"
@@ -514,10 +568,10 @@
           <span id="teacherActiveIndicator" class="hidden w-2 h-2 rounded-full bg-amber-500"></span>
         </button>
 
-        <div id="headerMenuDropdown" class="hidden absolute right-0 top-full mt-2 w-60 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl p-2 z-50 flex flex-col gap-1 text-xs">
+        <div id="headerMenuDropdown" class="hidden absolute right-0 top-full mt-2 w-60 bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1 text-xs">
           <div id="studentChip" class="hidden items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-950 mb-1">
             <span id="studentChipName" class="font-bold text-slate-900 dark:text-white truncate">STUDENT</span>
-            <button type="button" onclick="studentSignOut()" class="text-[11px] text-red-600 font-semibold hover:underline cursor-pointer">Sign Out</button>
+            <button type="button" onclick="studentSignOut()" class="text-[11px] text-red-500 font-semibold hover:underline cursor-pointer">Sign Out</button>
           </div>
 
           <div class="md:hidden grid grid-cols-3 gap-1 pb-1.5 mb-1 border-b border-slate-100 dark:border-zinc-800">
@@ -536,36 +590,36 @@
           </div>
 
           <button type="button" id="darkModeToggleBtn" onclick="toggleDarkMode(); closeHeaderMenu();" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 font-semibold cursor-pointer">
-            <span><span id="darkModeIcon">🌙</span> Appearance</span>
-            <span id="darkModeText" class="text-[10px] font-mono-code text-slate-400">NIGHT</span>
+            <span><span id="darkModeIcon">☀️</span> Appearance</span>
+            <span id="darkModeText" class="text-[10px] font-mono-code text-slate-400">DAY</span>
           </button>
 
           <button type="button" id="topNavInstallBtn" onclick="closeHeaderMenu(); triggerUniversalInstall();" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 font-semibold cursor-pointer">
             <span>Install Studio App</span>
-            <span class="text-[10px] font-mono-code text-amber-600">APP</span>
+            <span class="text-[10px] font-mono-code text-amber-500">APP</span>
           </button>
 
           <button type="button" id="expandMediaBtn" onclick="toggleMediaFullscreen(); closeHeaderMenu();" class="hidden w-full items-center p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 font-semibold cursor-pointer">Fullscreen Media</button>
 
           <div class="border-t border-slate-100 dark:border-zinc-800 my-1"></div>
-          <button type="button" id="teacherAuthBtn" onclick="closeHeaderMenu(); handleTeacherAuthClick();" class="w-full text-left p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 font-bold text-amber-600 dark:text-amber-400 cursor-pointer">TEACHER LOGIN</button>
+          <button type="button" id="teacherAuthBtn" onclick="closeHeaderMenu(); handleTeacherAuthClick();" class="w-full text-left p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 font-bold text-amber-500 cursor-pointer">TEACHER LOGIN</button>
 
-          <button type="button" id="editTextToggle" onclick="toggleEditTextMode(); closeHeaderMenu();" class="hidden w-full items-center justify-between p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 font-bold text-amber-900 dark:text-amber-200 cursor-pointer">
+          <button type="button" id="editTextToggle" onclick="toggleEditTextMode(); closeHeaderMenu();" class="hidden w-full items-center justify-between p-2 rounded-xl bg-amber-500/10 font-bold text-amber-400 cursor-pointer">
             <span>Edit Page Text</span>
-            <span id="editTextStatus" class="text-red-600">OFF</span>
+            <span id="editTextStatus" class="text-red-500">OFF</span>
           </button>
 
-          <button type="button" id="resetTextHeaderBtn" onclick="resetAllTextOverrides(); closeHeaderMenu();" class="hidden w-full items-center p-2 rounded-xl hover:bg-red-50 font-semibold text-red-600 cursor-pointer">Reset Custom Text</button>
-          <button type="button" id="teacherExportBtn" onclick="exportPortalConfiguration(); closeHeaderMenu();" class="hidden w-full items-center p-2 rounded-xl hover:bg-emerald-50 font-semibold text-emerald-700 cursor-pointer">Export Backup JSON</button>
+          <button type="button" id="resetTextHeaderBtn" onclick="resetAllTextOverrides(); closeHeaderMenu();" class="hidden w-full items-center p-2 rounded-xl hover:bg-red-500/10 font-semibold text-red-500 cursor-pointer">Reset Custom Text</button>
+          <button type="button" id="teacherExportBtn" onclick="exportPortalConfiguration(); closeHeaderMenu();" class="hidden w-full items-center p-2 rounded-xl hover:bg-emerald-500/10 font-semibold text-emerald-400 cursor-pointer">Export Backup JSON</button>
         </div>
       </div>
     </div>
   </header>
 
   <!-- BODY WORKSPACE -->
-  <div class="flex-1 flex relative min-w-0 studio-surface">
+  <div class="flex-1 flex relative min-w-0 cockpit-grid">
     <!-- CLEAN SYLLABUS SIDEBAR -->
-    <aside id="sidebar" class="bg-white/95 dark:bg-[#0D0F15]/95 backdrop-blur-md border-r border-slate-200/80 dark:border-zinc-800/80 flex flex-col shrink-0 z-20 sticky top-[3.75rem] h-[calc(100vh-3.75rem)]">
+    <aside id="sidebar" class="bg-white/95 dark:bg-[#0B0D12]/95 backdrop-blur-md border-r border-slate-200/80 dark:border-zinc-800/80 flex flex-col shrink-0 z-20 sticky top-[3.5rem] h-[calc(100vh-3.5rem)]">
       <div class="p-3.5 space-y-2 border-b border-slate-100 dark:border-zinc-800/80 shrink-0">
         <button type="button" id="sidebarHomeBtn" onclick="if(!isEditingText) selectHomeView()"
           class="w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-bold bg-zinc-900 text-white dark:bg-amber-500 dark:text-zinc-950 transition cursor-pointer">
@@ -592,41 +646,85 @@
     <!-- MAIN CONTENT VIEWPORT -->
     <main id="mainContainer" class="flex-1 flex flex-col min-w-0 overflow-y-auto">
 
-      <!-- ================= VIEW 1: CLEAN, SPACIOUS HOMEPAGE ================= -->
+      <!-- ================= VIEW 1: LOCKED-IN STUDIO HOMEPAGE ================= -->
       <section id="homeViewContainer" class="w-full max-w-5xl mx-auto p-4 sm:p-8 flex flex-col gap-7 pb-28">
 
-        <!-- Class Announcement Banner (Only visible when Lucas posts one) -->
-        <div id="broadcastNoticeBanner" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-amber-300 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 px-5 py-3.5">
+        <!-- Class Announcement Banner -->
+        <div id="broadcastNoticeBanner" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-amber-500/30 bg-amber-500/10 px-5 py-3.5">
           <div class="flex items-center gap-2 mb-0.5">
-            <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Notice from Lucas</span>
-            <span id="broadcastNoticeTimestamp" class="text-[11px] font-mono-code text-slate-400"></span>
+            <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-amber-400">Notice from Lucas</span>
+            <span id="broadcastNoticeTimestamp" class="text-[11px] font-mono-code text-zinc-400"></span>
           </div>
           <p id="broadcastNoticeText" class="text-xs sm:text-sm font-medium text-slate-800 dark:text-zinc-100 leading-relaxed whitespace-pre-wrap"></p>
         </div>
 
         <!-- Teacher Quick Bar (HIDDEN for students) -->
-        <div id="homeTeacherStudioBar" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-amber-400/70 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-bold text-amber-950 dark:text-amber-200">Teacher Studio Active</span>
+        <div id="homeTeacherStudioBar" data-no-text-edit="true" class="hidden w-full rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-amber-600 dark:text-amber-300">Teacher Studio Active</span>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" onclick="forceSyncFourTabStructure()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold cursor-pointer">Sync 4-Tab Layout</button>
-            <button type="button" onclick="addNewChapter()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">+ Chapter</button>
+            <button type="button" onclick="addNewChapter()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">+ Chapter</button>
             <button type="button" onclick="toggleEditTextMode()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-zinc-950 text-xs font-bold cursor-pointer">Edit Text: <span id="homeEditTextStatus">OFF</span></button>
-            <button type="button" onclick="exportPortalConfiguration()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">Export JSON</button>
+            <button type="button" onclick="exportPortalConfiguration()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">Export JSON</button>
             <button type="button" onclick="lockTeacherMode()" class="px-3 py-1.5 rounded-lg bg-zinc-900 text-white text-xs font-semibold cursor-pointer">Lock</button>
           </div>
         </div>
 
-        <!-- TEACHER COMMAND CENTER: STUDENT ROSTER, MULTI-DEVICE FRAUD GUARD & AWARDS (HIDDEN for students) -->
-        <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-3xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#11131A] p-6 shadow-soft text-left space-y-6">
+        <!-- TEACHER COMMAND CENTER (HIDDEN for students) -->
+        <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-3xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-6 shadow-studio text-left space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-zinc-800">
             <div>
               <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white">Teacher Command Center</h3>
-              <p class="text-xs text-slate-500 dark:text-zinc-400">Manage student logins, detect multi-device passcode sharing, force logout &amp; send recognition</p>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Live screen/webcam monitor, per-tab confidence alerts, student roster &amp; awards</p>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" onclick="toggleMessagesDrawer()" class="px-3.5 py-1.5 rounded-xl bg-zinc-900 dark:bg-zinc-800 text-white text-xs font-semibold cursor-pointer">Student Chat</button>
-              <span id="activeNowSummaryText" class="text-[11px] font-mono-code font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800">0 Online</span>
+              <span id="activeNowSummaryText" class="text-[11px] font-mono-code font-bold bg-emerald-500/10 text-emerald-500 px-3 py-1.5 rounded-xl border border-emerald-500/30">0 Online</span>
             </div>
+          </div>
+
+          <!-- LIVE STUDENT SCREEN, WEBCAM & WHITEBOARD MONITOR (Appears when connected) -->
+          <div id="teacherLiveMonitorBox" class="hidden rounded-2xl border-2 border-emerald-500/60 bg-zinc-950 p-4 text-white space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+                <span id="teacherLiveMonitorTitle" class="text-xs font-mono-code font-bold uppercase tracking-wider text-emerald-400">LIVE STUDENT MONITOR</span>
+                <span id="teacherLiveMonitorStatus" class="text-[11px] text-zinc-400">Connecting...</span>
+              </div>
+              <button type="button" onclick="teacherStopLiveMonitor()" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">End Live View</button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+              <!-- Live Screen Share -->
+              <div class="lg:col-span-6 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col">
+                <span class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-zinc-400 uppercase">Student Screen</span>
+                <video id="teacherRemoteScreenVideo" class="w-full aspect-video object-contain bg-black" autoplay playsinline muted></video>
+              </div>
+              <!-- Live Webcam -->
+              <div class="lg:col-span-3 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col">
+                <span class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-zinc-400 uppercase">Student Webcam</span>
+                <video id="teacherRemoteCamVideo" class="w-full aspect-video object-cover bg-black" autoplay playsinline></video>
+              </div>
+              <!-- Live Whiteboard Mirror (Works on iPad & Desktop) -->
+              <div class="lg:col-span-3 rounded-xl bg-white border border-zinc-800 overflow-hidden flex flex-col">
+                <span class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-amber-400 uppercase">Live Whiteboard</span>
+                <img id="teacherRemoteWhiteboardImg" src="" alt="Live Whiteboard" class="w-full aspect-video object-contain bg-white" />
+              </div>
+            </div>
+          </div>
+
+          <!-- INSTANT PER-TAB CONFIDENCE ALERTS (SHAKY / NEED HELP) -->
+          <div id="teacherConfidenceAlertsBox" class="hidden p-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-500 dark:text-amber-300">⚠️ Live Tab Confidence Alerts (Shaky / Need Help)</span>
+              <span class="text-[10px] font-mono-code text-zinc-400">Triggered when student rates any tab</span>
+            </div>
+            <div id="teacherConfidenceAlertsList" class="space-y-2"></div>
+          </div>
+
+          <!-- Live Raise Hand Alerts -->
+          <div id="teacherRaiseHandAlertsBox" class="hidden p-4 rounded-2xl border border-red-500/40 bg-red-500/10 space-y-2">
+            <div class="text-xs font-bold text-red-400">Live Raise Hand Pings</div>
+            <div id="teacherRaiseHandList" class="space-y-2"></div>
           </div>
 
           <!-- ADD NEW STUDENT & PASSCODE GENERATOR -->
@@ -651,8 +749,8 @@
             </div>
           </div>
 
-          <!-- SEND CLEAR AWARD OR STANDING OVATION -->
-          <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60 space-y-3">
+          <!-- SEND CLEAR AWARD OR STANDING OVATION (8 TEACHER AWARDS) -->
+          <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/50 space-y-3">
             <span class="text-xs font-bold text-amber-950 dark:text-amber-200 block">Send Recognition Award or Standing Ovation</span>
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
               <select id="awardTargetStudentSelect" class="sm:col-span-3 border border-amber-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs font-bold bg-white dark:bg-zinc-900 text-slate-900 dark:text-white"></select>
@@ -661,6 +759,10 @@
                 <option value="A1 Standard|💎">💎 A1 Standard</option>
                 <option value="Great Effort|🔥">🔥 Great Effort</option>
                 <option value="Sharp Question|💡">💡 Sharp Question</option>
+                <option value="Fast Progress|⚡">⚡ Fast Progress</option>
+                <option value="Zero Slips|🎯">🎯 Zero Slips</option>
+                <option value="Comeback Win|🦅">🦅 Comeback Win</option>
+                <option value="Exam Ready|🏅">🏅 Exam Ready</option>
               </select>
               <input type="text" id="awardPersonalNoteInput" placeholder="Short note (optional)..."
                 class="sm:col-span-3 border border-amber-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs bg-white dark:bg-zinc-900 text-slate-900 dark:text-white" />
@@ -669,13 +771,7 @@
             </div>
           </div>
 
-          <!-- Live Help Requests -->
-          <div id="teacherRaiseHandAlertsBox" class="hidden p-4 rounded-2xl border border-red-300 dark:border-red-800 bg-red-50/70 dark:bg-red-950/30 space-y-2">
-            <div class="text-xs font-bold text-red-700 dark:text-red-300">Live Help Requests</div>
-            <div id="teacherRaiseHandList" class="space-y-2"></div>
-          </div>
-
-          <!-- STUDENT CARDS GRID (Roster Edit, Passcode Change, Device Count Fraud Guard, Force Logout) -->
+          <!-- STUDENT CARDS GRID (Roster Edit, Passcode Change, Fraud Guard, 17x4 Tab Matrix, Live Screen/Cam Request) -->
           <div id="teacherStudentTelemetryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
           <!-- Class Notice & Walkthrough Settings -->
@@ -705,16 +801,16 @@
           </details>
         </div>
 
-        <!-- 1. MONUMENTAL LOGO HERO (CLEAN, AIRY & UNCLUTTERED) -->
-        <div class="rounded-3xl bg-[#11131A] text-white p-7 sm:p-10 border border-zinc-800/90 shadow-elevated">
+        <!-- 1. MONUMENTAL CREST & LOCKED-IN HERO STAGE -->
+        <div class="rounded-3xl bg-[#0F1117] text-white p-7 sm:p-10 border border-zinc-800/90 shadow-cockpit">
           <div class="flex flex-col md:flex-row items-center gap-7 sm:gap-10 text-center md:text-left">
-            <!-- LARGE LOGO DISPLAY -->
+            <!-- LARGE AUTHORITATIVE LOGO -->
             <div class="shrink-0">
               <img id="portalLogoImage" src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Logo"
-                class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl border-2 border-amber-500/40 object-cover shadow-2xl bg-zinc-950 block" onerror="this.style.display='none';" />
+                class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl border border-amber-500/40 object-cover shadow-2xl bg-zinc-950 block" onerror="this.style.display='none';" />
             </div>
 
-            <!-- FOCUSED WELCOME & SINGLE ACTION -->
+            <!-- FOCUSED WELCOME & SINGLE PRIMARY ACTION -->
             <div class="flex-1 min-w-0 flex flex-col gap-3.5">
               <div class="flex items-center justify-center md:justify-start gap-2 flex-wrap">
                 <span class="text-[11px] font-mono-code font-bold uppercase tracking-[0.2em] text-amber-400">SEC G3 Additional Mathematics</span>
@@ -749,7 +845,7 @@
             </div>
           </div>
 
-          <!-- Clean Syllabus Progress Bar -->
+          <!-- Sleek Syllabus Progress Bar -->
           <div class="mt-8 pt-5 border-t border-white/10">
             <div class="flex items-center justify-between text-xs font-mono-code mb-2">
               <span id="progressStudentTitle" class="text-zinc-400">SYLLABUS PROGRESS</span>
@@ -765,7 +861,7 @@
           </div>
         </div>
 
-        <!-- 2. CLEAN 2-TAB CONTENT WORKSPACE -->
+        <!-- 2. CLEAN WORKSPACE TABS -->
         <div data-no-text-edit="true" class="flex flex-col gap-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-zinc-800 pb-3">
             <div class="flex items-center gap-2">
@@ -776,7 +872,7 @@
               <button type="button" id="dashTabBtn_vault" onclick="switchDashboardTab('vault')"
                 class="px-4 py-2 rounded-xl text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-900 text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
                 <span>Milestones &amp; Awards</span>
-                <span id="totalVaultBadgesCount" class="text-[10px] font-mono-code bg-amber-500/15 text-amber-600 dark:text-amber-300 px-1.5 py-0.5 rounded">0</span>
+                <span id="totalVaultBadgesCount" class="text-[10px] font-mono-code bg-amber-500/15 text-amber-500 px-1.5 py-0.5 rounded">0</span>
               </button>
               <button type="button" id="dashTabBtn_guide" onclick="switchDashboardTab('guide')"
                 class="px-4 py-2 rounded-xl text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-900 text-xs font-bold cursor-pointer transition">
@@ -791,26 +887,34 @@
             </div>
           </div>
 
-          <!-- TAB 1: CLEAN 17-CHAPTER SYLLABUS GRID -->
+          <!-- TAB 1: 17-CHAPTER GRID WITH PER-TAB CONFIDENCE INDICATORS -->
           <div id="dashTabPanel_matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
 
-          <!-- TAB 2: CRYSTAL-CLEAR MILESTONES & AWARDS (SHORT NAMES + HOW TO EARN) -->
+          <!-- TAB 2: 16 CRYSTAL-CLEAR MILESTONES & AWARDS -->
           <div id="dashTabPanel_vault" class="hidden flex-col gap-6">
-            <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#11131A] p-6 shadow-soft">
+            <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-6 shadow-studio">
               <div class="mb-4">
-                <h3 class="font-display-heading text-base font-bold text-slate-900 dark:text-white">Milestones &amp; Teacher Awards</h3>
-                <p class="text-xs text-slate-500 dark:text-zinc-400">Every badge shows the exact requirement to unlock it.</p>
+                <h3 class="font-display-heading text-base font-bold text-slate-900 dark:text-white">Milestones (Auto-Unlocked)</h3>
+                <p class="text-xs text-slate-500 dark:text-zinc-400">Unlock these 8 milestones automatically as you complete tabs, focus sprints, and streaks.</p>
               </div>
-              <div id="milestonesAndAwardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+              <div id="autoMilestonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#11131A] p-6 shadow-soft">
+            <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-6 shadow-studio">
+              <div class="mb-4">
+                <h3 class="font-display-heading text-base font-bold text-slate-900 dark:text-white">Teacher Awards (Bestowed by Lucas)</h3>
+                <p class="text-xs text-slate-500 dark:text-zinc-400">Special commendations awarded directly by Lucas for standout work and discipline.</p>
+              </div>
+              <div id="teacherAwardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-6 shadow-studio">
               <div class="flex items-center justify-between mb-4">
                 <div>
                   <h3 class="font-display-heading text-base font-bold text-slate-900 dark:text-white">Chapter Completion Badges (17 Topics)</h3>
-                  <p class="text-xs text-slate-500 dark:text-zinc-400">Complete all 4 tabs inside any chapter to unlock its badge.</p>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400">Complete all 4 tabs inside any chapter to unlock its shield.</p>
                 </div>
-                <span id="chapterBadgesCountLabel" class="text-xs font-mono-code font-bold text-emerald-600 dark:text-emerald-400">0 / 17 EARNED</span>
+                <span id="chapterBadgesCountLabel" class="text-xs font-mono-code font-bold text-emerald-500">0 / 17 EARNED</span>
               </div>
               <div id="chapterBadgesGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
             </div>
@@ -818,7 +922,7 @@
 
           <!-- TAB 3: WALKTHROUGH VIDEO & WEEKLY FOCUS GOAL -->
           <div id="dashTabPanel_guide" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#11131A] shadow-soft overflow-hidden">
+            <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] shadow-studio overflow-hidden">
               <div class="px-5 py-3.5 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-900 dark:text-white">Portal Walkthrough Video</span>
                 <span class="text-[10px] font-mono-code text-slate-400">GUIDE</span>
@@ -832,12 +936,12 @@
               </div>
             </div>
 
-            <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#11131A] p-6 shadow-soft space-y-4">
+            <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-6 shadow-studio space-y-4">
               <div class="flex items-center gap-4">
                 <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
                   <svg class="w-16 h-16" viewBox="0 0 80 80">
                     <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="7" fill="transparent" class="text-slate-100 dark:text-zinc-800" />
-                    <circle id="weeklyFocusRingCircle" cx="40" cy="40" r="32" stroke="#059669" stroke-width="7" stroke-linecap="round" fill="transparent" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+                    <circle id="weeklyFocusRingCircle" cx="40" cy="40" r="32" stroke="#10b981" stroke-width="7" stroke-linecap="round" fill="transparent" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
                   </svg>
                   <span id="weeklyFocusRingPct" class="absolute text-xs font-mono-code font-bold">0%</span>
                 </div>
@@ -853,24 +957,24 @@
               </div>
               <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex justify-between text-xs font-mono-code text-slate-500">
                 <span>Best Sprint: <strong id="pbLongestSprintText" class="text-slate-900 dark:text-white">0m</strong></span>
-                <span>Best Week: <strong id="pbBestWeekText" class="text-emerald-600">0m</strong></span>
+                <span>Best Week: <strong id="pbBestWeekText" class="text-emerald-500">0m</strong></span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= VIEW 2: CLEAN CHAPTER LESSON STUDIO ================= -->
+      <!-- ================= VIEW 2: LOCKED-IN CHAPTER LESSON STUDIO ================= -->
       <section id="chapterViewContainer" class="hidden w-full max-w-6xl mx-auto p-3 sm:p-6 lg:p-8 flex-col gap-5 pb-32">
 
         <!-- Chapter Header Card -->
-        <div class="rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-[#11131A] p-5 sm:p-6 shadow-soft flex flex-col gap-3.5">
+        <div class="rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-[#0F1117] p-5 sm:p-6 shadow-studio flex flex-col gap-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="min-w-0">
               <div class="flex items-center gap-2 mb-1">
-                <button type="button" onclick="if(!isEditingText) selectHomeView()" class="text-xs font-semibold text-slate-500 hover:text-amber-600 cursor-pointer">← Overview</button>
+                <button type="button" onclick="if(!isEditingText) selectHomeView()" class="text-xs font-semibold text-slate-500 hover:text-amber-500 cursor-pointer">← Overview</button>
                 <span class="text-slate-300 dark:text-zinc-700">/</span>
-                <span id="currentChapterIndexText" class="text-[11px] font-mono-code font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">CHAPTER 01</span>
+                <span id="currentChapterIndexText" class="text-[11px] font-mono-code font-bold uppercase tracking-wider text-amber-500">CHAPTER 01</span>
               </div>
               <h2 id="currentChapterTitle" class="font-display-heading text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white" contenteditable="false" onblur="handleChapterTitleEdit(this.innerText)">Quadratic Functions</h2>
             </div>
@@ -883,7 +987,7 @@
 
               <button type="button" id="teacherPreviewGateBtn" data-no-text-edit="true" onclick="toggleTeacherPreviewStudentGate()"
                 class="hidden px-3.5 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-xs font-bold cursor-pointer">
-                <span>Lock Preview: </span><span id="teacherPreviewGateStatus" class="text-red-600">OFF</span>
+                <span>Lock Preview: </span><span id="teacherPreviewGateStatus" class="text-red-500">OFF</span>
               </button>
 
               <button type="button" id="teacherManageTabsBtn" data-no-text-edit="true" onclick="openTeacherTabsModal()"
@@ -898,15 +1002,15 @@
             </div>
           </div>
 
-          <div id="chapterExamTrapBanner" class="rounded-xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/60 dark:bg-amber-950/20 px-4 py-2.5 text-xs">
-            <span class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mr-2">SEC G3 Exam Caution:</span>
+          <div id="chapterExamTrapBanner" class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs">
+            <span class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-amber-500 mr-2">SEC G3 Exam Caution:</span>
             <span id="chapterExamTrapText" class="text-slate-700 dark:text-amber-100/90 leading-relaxed"></span>
           </div>
         </div>
 
         <!-- SINGLE-PANE VIEW CONTROLS -->
         <div id="singlePaneControls" class="space-y-4">
-          <div class="rounded-2xl bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-zinc-800 p-2 flex flex-wrap items-center justify-between gap-2 shadow-soft">
+          <div class="rounded-2xl bg-white dark:bg-[#0F1117] border border-slate-200/80 dark:border-zinc-800 p-2 flex flex-wrap items-center justify-between gap-2 shadow-studio">
             <div class="flex flex-wrap items-center gap-1.5" id="tabsBar"></div>
             <a id="quickWorksheetDownloadBtn" href="#" download target="_blank"
               class="hidden items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs px-3.5 py-2 transition cursor-pointer shrink-0">
@@ -914,7 +1018,7 @@
             </a>
           </div>
 
-          <div id="worksheetActionToolbar" class="hidden rounded-2xl bg-white dark:bg-[#11131A] border border-slate-200/80 dark:border-zinc-800 px-5 py-3 flex-wrap items-center justify-between gap-3 text-xs shadow-soft">
+          <div id="worksheetActionToolbar" class="hidden rounded-2xl bg-white dark:bg-[#0F1117] border border-slate-200/80 dark:border-zinc-800 px-5 py-3 flex-wrap items-center justify-between gap-3 text-xs shadow-studio">
             <div>
               <span class="font-bold text-slate-900 dark:text-white block" id="worksheetToolbarTitle">Practice Worksheet Ready</span>
               <span class="text-[11px] text-slate-500 dark:text-zinc-400">Watch Tab 2 for content &amp; first 5 Qs, then complete the full worksheet before unlocking Tab 3.</span>
@@ -925,8 +1029,8 @@
             </div>
           </div>
 
-          <!-- Media Player with Strict Manual Checkbox Gate for Tabs 3 & 4 -->
-          <section id="mediaContainer" class="rounded-2xl bg-black border border-zinc-800 shadow-lg overflow-hidden flex flex-col">
+          <!-- Media Player with Strict Manual Checkbox Gate -->
+          <section id="mediaContainer" class="rounded-2xl bg-black border border-zinc-800 shadow-xl overflow-hidden flex flex-col">
             <div class="bg-zinc-950 border-b border-zinc-800 px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white text-xs shrink-0">
               <span id="mediaStatusLabel" class="flex items-center gap-2 font-semibold text-zinc-200"><span class="w-2 h-2 rounded-full bg-amber-500"></span>MEDIA PLAYER</span>
               <div class="flex items-center gap-2 flex-wrap">
@@ -966,7 +1070,7 @@
                 </div>
               </div>
 
-              <!-- STRICT MANUAL CHECKBOX GATE OVERLAY FOR TAB 3 & TAB 4 -->
+              <!-- STRICT MANUAL CHECKBOX GATE OVERLAY -->
               <div id="sequentialLockOverlay" data-no-text-edit="true" class="hidden absolute inset-0 z-20 bg-zinc-950/92 backdrop-blur-xl flex items-center justify-center p-4">
                 <div class="w-full max-w-md rounded-2xl border border-zinc-700 bg-zinc-900 text-white p-6 shadow-2xl text-left space-y-4">
                   <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono-code font-bold text-center">
@@ -981,13 +1085,11 @@
                     <p id="gateOverlayReason" class="text-xs text-zinc-300 mt-1.5 leading-relaxed"></p>
                   </div>
 
-                  <!-- Checkbox 1: Fully Completed Worksheet -->
                   <label class="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-950 border border-zinc-800 cursor-pointer select-none">
                     <input type="checkbox" id="gateConfirmWorksheetCheckbox" onchange="handleManualGateCheckboxesChange()" class="w-4 h-4 mt-0.5 rounded accent-amber-500 cursor-pointer shrink-0" />
                     <span class="text-xs text-zinc-200 font-semibold leading-snug">I confirm I have fully completed the Practice Worksheet on my own.</span>
                   </label>
 
-                  <!-- Checkbox 2 (Shown only for Tab 4 Handwritten Solutions): Watched Full 15-Q Video -->
                   <label id="gateConfirmVideoBox" class="hidden items-start gap-2.5 p-3 rounded-xl bg-zinc-950 border border-zinc-800 cursor-pointer select-none">
                     <input type="checkbox" id="gateConfirmVideoCheckbox" onchange="handleManualGateCheckboxesChange()" class="w-4 h-4 mt-0.5 rounded accent-amber-500 cursor-pointer shrink-0" />
                     <span class="text-xs text-zinc-200 font-semibold leading-snug">I confirm I have watched the full Remaining 15 Questions Walkthrough video.</span>
@@ -1013,8 +1115,8 @@
             </div>
           </section>
 
-          <!-- Unified Bottom Completion & Topic Confidence Bar -->
-          <div class="rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-[#11131A] px-5 py-3.5 shadow-soft flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+          <!-- Unified Bottom Completion & PER-TAB Confidence Bar -->
+          <div class="rounded-2xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-[#0F1117] px-5 py-3.5 shadow-studio flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
             <div class="flex items-center justify-between sm:justify-start gap-3 flex-wrap">
               <label class="flex items-center gap-2.5 cursor-pointer select-none font-bold text-slate-800 dark:text-zinc-200">
                 <input type="checkbox" id="tabCompletionCheckbox" onchange="toggleCurrentTabCompletion(this.checked)" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
@@ -1023,23 +1125,23 @@
               <span id="tabCompletionStatusTag" class="text-[10px] font-mono-code font-bold px-2.5 py-0.5 rounded border border-slate-200 bg-slate-50 text-slate-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-400 uppercase">NOT COMPLETED</span>
 
               <button type="button" data-no-text-edit="true" onclick="resetCurrentChapterCheckmarks()"
-                class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-slate-500 hover:text-red-600 text-[11px] font-semibold cursor-pointer">
+                class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-slate-500 hover:text-red-500 text-[11px] font-semibold cursor-pointer">
                 Reset Chapter
               </button>
             </div>
 
             <div id="chapterConfidenceGroup" data-no-text-edit="true" class="flex items-center gap-1.5 flex-wrap pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-zinc-800">
-              <span class="text-[11px] font-semibold text-slate-400 mr-1">Confidence:</span>
-              <button type="button" onclick="setCurrentChapterConfidence('solid')" data-conf-btn="solid" class="conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-[11px] font-bold cursor-pointer">Solid</button>
-              <button type="button" onclick="setCurrentChapterConfidence('shaky')" data-conf-btn="shaky" class="conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-[11px] font-bold cursor-pointer">Shaky</button>
-              <button type="button" onclick="setCurrentChapterConfidence('help')" data-conf-btn="help" class="conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-[11px] font-bold cursor-pointer">Need Help</button>
+              <span id="activeTabConfidenceLabel" class="text-[11px] font-semibold text-slate-400 mr-1">This Tab Confidence:</span>
+              <button type="button" onclick="setCurrentTabConfidence('solid')" data-conf-btn="solid" class="conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-[11px] font-bold cursor-pointer">Solid</button>
+              <button type="button" onclick="setCurrentTabConfidence('shaky')" data-conf-btn="shaky" class="conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-[11px] font-bold cursor-pointer">Shaky</button>
+              <button type="button" onclick="setCurrentTabConfidence('help')" data-conf-btn="help" class="conf-btn px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-[11px] font-bold cursor-pointer">Need Help</button>
             </div>
           </div>
         </div>
 
         <!-- SPLIT SCREEN VIEW CONTAINER -->
         <div id="splitScreenContainer" class="hidden flex-col gap-3">
-          <div class="rounded-2xl bg-white dark:bg-[#11131A] border border-slate-200 dark:border-zinc-800 px-4 py-2.5 flex items-center justify-between text-xs font-bold shadow-soft">
+          <div class="rounded-2xl bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 px-4 py-2.5 flex items-center justify-between text-xs font-bold shadow-studio">
             <span>Split Screen Workspace</span>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="setSplitPaneRatio('equal')" id="splitRatioEqualBtn" class="px-2.5 py-1 rounded-lg bg-zinc-900 text-white dark:bg-amber-500 dark:text-zinc-950 font-bold text-[11px] cursor-pointer">1:1 Equal</button>
@@ -1048,7 +1150,7 @@
           </div>
 
           <div id="splitGridWrapper" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div id="splitLeftPaneContainer" class="rounded-2xl bg-white dark:bg-[#11131A] border border-slate-200 dark:border-zinc-800 shadow-soft flex flex-col h-[700px] overflow-hidden">
+            <div id="splitLeftPaneContainer" class="rounded-2xl bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 shadow-studio flex flex-col h-[700px] overflow-hidden">
               <div class="px-4 py-2 bg-zinc-950 text-white flex items-center justify-between text-xs font-semibold shrink-0">
                 <select id="splitLeftTabSelect" onchange="switchSplitLeftTab(this.value)" class="bg-zinc-800 text-white border border-zinc-700 px-2.5 py-1 text-xs rounded-lg max-w-[240px]"></select>
                 <a id="splitLeftOpenBtn" href="#" target="_blank" class="text-[11px] text-amber-400 font-bold hover:underline">Open ↗</a>
@@ -1064,7 +1166,7 @@
               </div>
             </div>
 
-            <div id="splitRightPaneContainer" class="rounded-2xl bg-white dark:bg-[#11131A] border border-slate-200 dark:border-zinc-800 shadow-soft flex flex-col h-[700px] overflow-hidden">
+            <div id="splitRightPaneContainer" class="rounded-2xl bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 shadow-studio flex flex-col h-[700px] overflow-hidden">
               <div class="px-4 py-2 bg-zinc-950 text-white flex items-center justify-between text-xs font-semibold shrink-0 gap-2">
                 <select id="splitRightTabSelect" onchange="switchSplitRightTab(this.value)" class="bg-zinc-800 text-white border border-zinc-700 px-2.5 py-1 text-xs rounded-lg max-w-[180px]">
                   <option value="notepad">Whiteboard</option>
@@ -1124,7 +1226,7 @@
     </main>
 
     <!-- DRAWER 1: PRIVATE MESSAGES -->
-    <aside id="messagesDrawer" data-no-text-edit="true" class="studio-drawer bg-white dark:bg-[#11131A] border-l border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
+    <aside id="messagesDrawer" data-no-text-edit="true" class="studio-drawer bg-white dark:bg-[#0F1117] border-l border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
       <div class="px-4 py-3 bg-zinc-950 text-white border-b border-zinc-800 flex items-center justify-between shrink-0">
         <div>
           <h3 class="font-bold text-xs">Direct Messages</h3>
@@ -1134,7 +1236,7 @@
       </div>
       <div id="messagesTeacherStudentTabs" class="hidden p-2 bg-slate-50 dark:bg-zinc-950 border-b border-slate-200 dark:border-zinc-800 flex flex-wrap gap-1 shrink-0 text-xs font-bold"></div>
       <div id="messagesThreadContainer" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50 dark:bg-zinc-950"></div>
-      <div class="p-3 bg-white dark:bg-[#11131A] border-t border-slate-200 dark:border-zinc-800 flex items-center gap-2 shrink-0">
+      <div class="p-3 bg-white dark:bg-[#0F1117] border-t border-slate-200 dark:border-zinc-800 flex items-center gap-2 shrink-0">
         <input type="text" id="privateMessageInput" placeholder="Ask Lucas a question..." onkeydown="if(event.key === 'Enter') sendPrivateTextMessage()"
           class="flex-1 bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500" />
         <button type="button" onclick="sendPrivateTextMessage()" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 text-xs font-bold cursor-pointer">Send</button>
@@ -1142,7 +1244,7 @@
     </aside>
 
     <!-- DRAWER 2: MULTI-PAGE WHITEBOARD -->
-    <aside id="scratchpadDrawer" class="studio-drawer size-standard bg-slate-100 dark:bg-[#11131A] border-l border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
+    <aside id="scratchpadDrawer" class="studio-drawer size-standard bg-slate-100 dark:bg-[#0F1117] border-l border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
       <div class="px-3.5 py-2.5 bg-zinc-950 text-white border-b border-zinc-800 flex items-center justify-between shrink-0 gap-2">
         <h3 class="font-bold text-xs">Whiteboard</h3>
         <div class="flex items-center gap-1.5">
@@ -1198,7 +1300,7 @@
         </div>
       </div>
 
-      <div class="px-3.5 py-2.5 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#11131A] flex items-center justify-between gap-2 text-xs shrink-0">
+      <div class="px-3.5 py-2.5 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0F1117] flex items-center justify-between gap-2 text-xs shrink-0">
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="downloadScratchpadPNG()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-zinc-800 font-bold text-[11px] cursor-pointer">Save Page</button>
           <button type="button" onclick="exportAllWhiteboardPagesPNG()" class="px-3 py-1.5 rounded-xl bg-zinc-900 text-amber-300 font-bold text-[11px] cursor-pointer">Export All 3</button>
@@ -1251,7 +1353,7 @@
 
   <!-- PASSWORD PIN MODAL -->
   <div id="authModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-sm shadow-2xl p-6 flex flex-col">
+    <div class="bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-sm shadow-2xl p-6 flex flex-col">
       <h3 class="font-display-heading text-lg font-bold mb-1">Teacher Login</h3>
       <p class="text-xs text-slate-500 mb-4">Enter master PIN to manage students, tabs &amp; uploads.</p>
       <input type="password" id="passwordInput" placeholder="Enter PIN" onkeydown="if(event.key === 'Enter') { event.target.blur(); verifyPassword(); }" class="border border-slate-300 dark:border-zinc-700 rounded-xl p-3 text-sm font-mono-code font-bold bg-slate-50 dark:bg-zinc-950 mb-4 focus:outline-none focus:border-amber-500" />
@@ -1264,11 +1366,11 @@
 
   <!-- TEACHER TAB & RESOURCE MANAGEMENT MODAL -->
   <div id="teacherTabsModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-2xl shadow-2xl p-5 sm:p-6 flex flex-col max-h-[90vh]">
+    <div class="bg-white dark:bg-[#0F1117] border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-2xl shadow-2xl p-5 sm:p-6 flex flex-col max-h-[90vh]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
         <div>
           <h3 class="font-display-heading text-base font-bold">Manage Chapter Tabs &amp; Files</h3>
-          <span id="teacherModalChapterLabel" class="text-xs font-mono-code font-bold text-amber-600 uppercase">CHAPTER 01</span>
+          <span id="teacherModalChapterLabel" class="text-xs font-mono-code font-bold text-amber-500 uppercase">CHAPTER 01</span>
         </div>
         <button type="button" onclick="closeTeacherTabsModal()" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 text-xs font-bold cursor-pointer">✕</button>
       </div>
@@ -1284,7 +1386,7 @@
   </div>
 
   <div id="toast" data-no-text-edit="true" class="fixed bottom-5 left-5 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 text-xs font-bold px-4 py-2.5 rounded-xl border border-amber-500/50 shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">Changes saved!</div>
-  <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC -->
+  <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC (INCLUDING LIVE WEBRTC SIGNALING) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
@@ -1471,6 +1573,34 @@
         updateUnreadMessagesIndicator();
       }
     }, (error) => console.error("Students telemetry listener error:", error));
+
+    /* Live WebRTC & Whiteboard Mirror Signaling Collection */
+    window.syncLiveSessionSignal = async function(studentCode, payload) {
+      if (!studentCode) return;
+      try {
+        await setDoc(doc(db, "liveSessions", studentCode), {
+          ...payload,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (err) {
+        console.error("Live session signaling error:", err);
+      }
+    };
+
+    onSnapshot(collection(db, "liveSessions"), (querySnapshot) => {
+      const signalsMap = {};
+      querySnapshot.forEach((docSnap) => {
+        signalsMap[docSnap.id] = docSnap.data();
+      });
+      window.remoteLiveSignals = signalsMap;
+
+      if (currentStudent && signalsMap[currentStudent.code] && typeof window.handleStudentLiveSignal === 'function') {
+        window.handleStudentLiveSignal(signalsMap[currentStudent.code]);
+      }
+      if (isTeacherUnlocked && typeof window.handleTeacherLiveSignal === 'function') {
+        window.handleTeacherLiveSignal(signalsMap);
+      }
+    }, (error) => console.error("LiveSessions listener error:", error));
   </script>
 
   <script>
@@ -1488,6 +1618,7 @@
     let currentSessionStartedAt = null;
     let isPreviewingStudentLock = false;
     window.remoteStudentsTelemetry = {};
+    window.remoteLiveSignals = {};
 
     /* ================= STUDENT ROSTER MANAGEMENT (ADD, EDIT NAME/PIN, REMOVE) ================= */
     function loadStudentRosterFromStorage() {
@@ -1517,7 +1648,6 @@
       populateAwardStudentDropdown();
       renderTeacherCommandCenter();
 
-      // If the currently logged-in student was removed or had their passcode changed, sign them out immediately
       if (currentStudent) {
         const stillValid = studentRoster.find(s => s.code === currentStudent.code);
         if (!stillValid) {
@@ -1622,7 +1752,6 @@
       studentRoster[idx] = { code: newPin, name: newName };
       saveStudentRosterToStorage(true);
 
-      // Migrate telemetry & force logout old PIN if passcode was changed
       const oldTelemetry = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[oldCode]) || {};
       if (typeof window.syncStudentTelemetryToFirebase === 'function') {
         if (newPin !== oldCode) {
@@ -1732,6 +1861,335 @@
       showToast(`Force-logged out all devices for ${st ? st.name : 'student'}.`);
     }
 
+    /* ================= LIVE SCREEN, WEBCAM & WHITEBOARD MIRROR (WEBRTC + FIRESTORE) ================= */
+    const rtcIceServers = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
+    let studentPeerConnection = null;
+    let studentLocalScreenStream = null;
+    let studentLocalCamStream = null;
+    let studentLiveBoardTimer = null;
+    let isStudentLiveSharing = false;
+    let lastHandledRequestId = null;
+
+    let teacherPeerConnection = null;
+    let activeMonitoredStudentCode = null;
+    let activeLiveSessionId = null;
+    let teacherProcessedIceKeys = new Set();
+    let studentProcessedIceKeys = new Set();
+
+    function teacherRequestLiveMonitor(studentCode) {
+      if (!isTeacherUnlocked || !studentCode) return;
+      const st = studentRoster.find(s => s.code === studentCode);
+      teacherStopLiveMonitor(false);
+
+      const sessionId = `live_${Date.now()}`;
+      activeMonitoredStudentCode = studentCode;
+      activeLiveSessionId = sessionId;
+      teacherProcessedIceKeys.clear();
+
+      const monitorBox = document.getElementById('teacherLiveMonitorBox');
+      const titleEl = document.getElementById('teacherLiveMonitorTitle');
+      const statusEl = document.getElementById('teacherLiveMonitorStatus');
+      const boardImg = document.getElementById('teacherRemoteWhiteboardImg');
+
+      monitorBox?.classList.remove('hidden');
+      if (titleEl) titleEl.textContent = `LIVE MONITOR · ${st ? st.name.toUpperCase() : 'STUDENT'}`;
+      if (statusEl) statusEl.textContent = "Waiting for student to approve screen & webcam...";
+      if (boardImg) boardImg.src = '';
+
+      if (typeof window.syncLiveSessionSignal === 'function') {
+        window.syncLiveSessionSignal(studentCode, {
+          sessionId,
+          status: 'requested',
+          requestedAt: new Date().toISOString(),
+          offer: null,
+          answer: null,
+          teacherCandidates: [],
+          studentCandidates: [],
+          whiteboardSnapshot: ''
+        });
+      }
+      showToast(`Sent Live View request to ${st ? st.name : 'student'}.`);
+    }
+
+    function teacherStopLiveMonitor(notifyCloud = true) {
+      const codeToClose = activeMonitoredStudentCode;
+      if (teacherPeerConnection) {
+        try { teacherPeerConnection.close(); } catch (e) {}
+        teacherPeerConnection = null;
+      }
+      activeMonitoredStudentCode = null;
+      activeLiveSessionId = null;
+      teacherProcessedIceKeys.clear();
+
+      const screenVid = document.getElementById('teacherRemoteScreenVideo');
+      const camVid = document.getElementById('teacherRemoteCamVideo');
+      if (screenVid) screenVid.srcObject = null;
+      if (camVid) camVid.srcObject = null;
+      document.getElementById('teacherLiveMonitorBox')?.classList.add('hidden');
+
+      if (notifyCloud && codeToClose && typeof window.syncLiveSessionSignal === 'function') {
+        window.syncLiveSessionSignal(codeToClose, {
+          status: 'ended',
+          endedAt: new Date().toISOString()
+        });
+      }
+    }
+
+    window.handleTeacherLiveSignal = async function(signalsMap) {
+      if (!isTeacherUnlocked || !activeMonitoredStudentCode || !signalsMap) return;
+      const sig = signalsMap[activeMonitoredStudentCode];
+      if (!sig || sig.sessionId !== activeLiveSessionId) return;
+
+      const statusEl = document.getElementById('teacherLiveMonitorStatus');
+      const boardImg = document.getElementById('teacherRemoteWhiteboardImg');
+
+      if (sig.whiteboardSnapshot && boardImg && boardImg.src !== sig.whiteboardSnapshot) {
+        boardImg.src = sig.whiteboardSnapshot;
+      }
+
+      if (sig.status === 'declined') {
+        if (statusEl) statusEl.textContent = "Student declined screen/cam request.";
+        showToast("Student declined the live view request.");
+        return;
+      }
+
+      if (sig.status === 'ended') {
+        if (statusEl) statusEl.textContent = "Student ended live sharing.";
+        return;
+      }
+
+      if (sig.offer && !teacherPeerConnection) {
+        if (statusEl) statusEl.textContent = "Connecting live streams...";
+        const pc = new RTCPeerConnection(rtcIceServers);
+        teacherPeerConnection = pc;
+
+        let remoteStreamCount = 0;
+        pc.ontrack = (event) => {
+          const stream = event.streams && event.streams[0];
+          if (!stream) return;
+          const screenVid = document.getElementById('teacherRemoteScreenVideo');
+          const camVid = document.getElementById('teacherRemoteCamVideo');
+          if (remoteStreamCount === 0 && screenVid) {
+            screenVid.srcObject = stream;
+          } else if (camVid) {
+            camVid.srcObject = stream;
+          }
+          remoteStreamCount++;
+          if (statusEl) statusEl.textContent = "Connected · Live";
+        };
+
+        const collectedTeacherCandidates = [];
+        pc.onicecandidate = (event) => {
+          if (event.candidate && activeMonitoredStudentCode) {
+            collectedTeacherCandidates.push(JSON.stringify(event.candidate.toJSON()));
+            window.syncLiveSessionSignal(activeMonitoredStudentCode, {
+              sessionId: activeLiveSessionId,
+              teacherCandidates: collectedTeacherCandidates
+            });
+          }
+        };
+
+        try {
+          await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(sig.offer)));
+          const answer = await pc.createAnswer();
+          await pc.setLocalDescription(answer);
+          await window.syncLiveSessionSignal(activeMonitoredStudentCode, {
+            sessionId: activeLiveSessionId,
+            status: 'connected',
+            answer: JSON.stringify(pc.localDescription)
+          });
+        } catch (err) {
+          console.error("Teacher WebRTC answer error:", err);
+        }
+      }
+
+      if (teacherPeerConnection && Array.isArray(sig.studentCandidates)) {
+        for (const candStr of sig.studentCandidates) {
+          if (!teacherProcessedIceKeys.has(candStr)) {
+            teacherProcessedIceKeys.add(candStr);
+            try {
+              await teacherPeerConnection.addIceCandidate(new RTCIceCandidate(JSON.parse(candStr)));
+            } catch (e) {}
+          }
+        }
+      }
+    };
+
+    window.handleStudentLiveSignal = async function(sig) {
+      if (!currentStudent || !sig) return;
+
+      if (sig.status === 'ended' && isStudentLiveSharing) {
+        stopStudentLiveShare(false);
+        showToast("Lucas ended the live view session.");
+        return;
+      }
+
+      if (sig.status === 'requested' && sig.sessionId && sig.sessionId !== lastHandledRequestId) {
+        lastHandledRequestId = sig.sessionId;
+        activeLiveSessionId = sig.sessionId;
+        document.getElementById('studentLiveShareRequestModal')?.classList.remove('hidden');
+        playCelebrationFanfare('hype');
+      }
+
+      if (studentPeerConnection && sig.answer && !studentPeerConnection.currentRemoteDescription) {
+        try {
+          await studentPeerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(sig.answer)));
+        } catch (e) {}
+      }
+
+      if (studentPeerConnection && Array.isArray(sig.teacherCandidates)) {
+        for (const candStr of sig.teacherCandidates) {
+          if (!studentProcessedIceKeys.has(candStr)) {
+            studentProcessedIceKeys.add(candStr);
+            try {
+              await studentPeerConnection.addIceCandidate(new RTCIceCandidate(JSON.parse(candStr)));
+            } catch (e) {}
+          }
+        }
+      }
+    };
+
+    function studentDeclineLiveShare() {
+      document.getElementById('studentLiveShareRequestModal')?.classList.add('hidden');
+      if (currentStudent && activeLiveSessionId && typeof window.syncLiveSessionSignal === 'function') {
+        window.syncLiveSessionSignal(currentStudent.code, {
+          sessionId: activeLiveSessionId,
+          status: 'declined'
+        });
+      }
+    }
+
+    async function studentAcceptLiveShare(includeScreen = true) {
+      document.getElementById('studentLiveShareRequestModal')?.classList.add('hidden');
+      if (!currentStudent) return;
+
+      stopStudentLiveShare(false);
+      if (!activeLiveSessionId) activeLiveSessionId = `live_${Date.now()}`;
+      studentProcessedIceKeys.clear();
+
+      try {
+        if (includeScreen && navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+          try {
+            studentLocalScreenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+          } catch (screenErr) {
+            studentLocalScreenStream = null;
+          }
+        }
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            studentLocalCamStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          } catch (camErr) {
+            studentLocalCamStream = null;
+          }
+        }
+
+        const pc = new RTCPeerConnection(rtcIceServers);
+        studentPeerConnection = pc;
+
+        if (studentLocalScreenStream) {
+          studentLocalScreenStream.getTracks().forEach(track => {
+            pc.addTrack(track, studentLocalScreenStream);
+            track.onended = () => stopStudentLiveShare(true);
+          });
+        }
+        if (studentLocalCamStream) {
+          studentLocalCamStream.getTracks().forEach(track => {
+            pc.addTrack(track, studentLocalCamStream);
+          });
+        }
+
+        const collectedStudentCandidates = [];
+        pc.onicecandidate = (event) => {
+          if (event.candidate && currentStudent) {
+            collectedStudentCandidates.push(JSON.stringify(event.candidate.toJSON()));
+            window.syncLiveSessionSignal(currentStudent.code, {
+              sessionId: activeLiveSessionId,
+              studentCandidates: collectedStudentCandidates
+            });
+          }
+        };
+
+        if (studentLocalScreenStream || studentLocalCamStream) {
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          await window.syncLiveSessionSignal(currentStudent.code, {
+            sessionId: activeLiveSessionId,
+            status: 'offering',
+            offer: JSON.stringify(pc.localDescription),
+            studentCandidates: []
+          });
+        } else {
+          await window.syncLiveSessionSignal(currentStudent.code, {
+            sessionId: activeLiveSessionId,
+            status: 'whiteboard_only'
+          });
+        }
+
+        isStudentLiveSharing = true;
+        document.getElementById('studentActiveLiveBar')?.classList.remove('hidden');
+        startLiveWhiteboardMirror();
+        showToast("Live View active — Lucas can now see your session.");
+      } catch (err) {
+        console.error("Live share start error:", err);
+        showToast("Could not start live share. Check browser permissions.");
+      }
+    }
+
+    function startLiveWhiteboardMirror() {
+      clearInterval(studentLiveBoardTimer);
+      const sendSnapshot = () => {
+        if (!isStudentLiveSharing || !currentStudent) return;
+        const activeCanvas = (isSplitScreenActive && canvasEngines.split.canvas)
+          ? canvasEngines.split.canvas
+          : canvasEngines.drawer.canvas;
+        if (!activeCanvas || activeCanvas.width === 0) return;
+
+        const thumb = document.createElement('canvas');
+        thumb.width = 420;
+        thumb.height = Math.round((activeCanvas.height / activeCanvas.width) * 420) || 300;
+        const tCtx = thumb.getContext('2d');
+        tCtx.fillStyle = '#ffffff';
+        tCtx.fillRect(0, 0, thumb.width, thumb.height);
+        tCtx.drawImage(activeCanvas, 0, 0, thumb.width, thumb.height);
+
+        const dataUrl = thumb.toDataURL('image/jpeg', 0.65);
+        if (typeof window.syncLiveSessionSignal === 'function') {
+          window.syncLiveSessionSignal(currentStudent.code, {
+            sessionId: activeLiveSessionId,
+            whiteboardSnapshot: dataUrl
+          });
+        }
+      };
+      sendSnapshot();
+      studentLiveBoardTimer = setInterval(sendSnapshot, 3500);
+    }
+
+    function stopStudentLiveShare(notifyCloud = true) {
+      clearInterval(studentLiveBoardTimer);
+      if (studentLocalScreenStream) {
+        studentLocalScreenStream.getTracks().forEach(t => t.stop());
+        studentLocalScreenStream = null;
+      }
+      if (studentLocalCamStream) {
+        studentLocalCamStream.getTracks().forEach(t => t.stop());
+        studentLocalCamStream = null;
+      }
+      if (studentPeerConnection) {
+        try { studentPeerConnection.close(); } catch (e) {}
+        studentPeerConnection = null;
+      }
+      isStudentLiveSharing = false;
+      document.getElementById('studentActiveLiveBar')?.classList.add('hidden');
+
+      if (notifyCloud && currentStudent && typeof window.syncLiveSessionSignal === 'function') {
+        window.syncLiveSessionSignal(currentStudent.code, {
+          status: 'ended',
+          endedAt: new Date().toISOString()
+        });
+      }
+    }
+
     /* ================= CLEAN 3-TAB DASHBOARD SWITCHER ================= */
     let activeDashboardTab = 'matrix';
 
@@ -1773,39 +2231,27 @@
         : `"Ask me lots of questions in Chat or WhatsApp whenever you're stuck, and submit all completed worksheets so I can mark your steps!"`;
     }
 
-    /* ================= CRYSTAL-CLEAR MILESTONES & AWARDS (SHORT NAMES + HOW TO EARN) ================= */
-    const CORE_MILESTONES = [
-      {
-        id: 'ms_first_step',
-        title: 'First Step',
-        icon: '🚀',
-        howToEarn: 'Complete any 1 tab in any chapter.'
-      },
-      {
-        id: 'ms_focus_60',
-        title: 'Focus 60m',
-        icon: '⏱️',
-        howToEarn: 'Log 60 total minutes in Focus Sprints.'
-      },
-      {
-        id: 'ms_streak_5',
-        title: '5-Day Streak',
-        icon: '🔥',
-        howToEarn: 'Log in and study 5 days in a row.'
-      },
-      {
-        id: 'ms_all_17',
-        title: 'All 17 Clear',
-        icon: '👑',
-        howToEarn: 'Complete all 4 tabs in all 17 chapters.'
-      }
+    /* ================= 16 CRYSTAL-CLEAR MILESTONES & AWARDS ================= */
+    const AUTO_MILESTONES = [
+      { id: 'ms_first_step', title: 'First Step', icon: '🚀', howToEarn: 'Complete any 1 tab in any chapter.' },
+      { id: 'ms_chapter_clear', title: 'Chapter Clear', icon: '🛡️', howToEarn: 'Complete all 4 tabs in any 1 chapter.' },
+      { id: 'ms_halfway', title: 'Halfway Mark', icon: '⚡', howToEarn: 'Complete 9 out of 17 SEC G3 chapters.' },
+      { id: 'ms_all_17', title: 'All 17 Clear', icon: '👑', howToEarn: 'Complete all 4 tabs in all 17 chapters.' },
+      { id: 'ms_focus_60', title: 'Focus 60m', icon: '⏱️', howToEarn: 'Log 60 total minutes in Focus Sprints.' },
+      { id: 'ms_focus_300', title: 'Focus 300m', icon: '🔥', howToEarn: 'Log 300 total minutes (5 hrs) in Focus Sprints.' },
+      { id: 'ms_streak_5', title: '5-Day Streak', icon: '📅', howToEarn: 'Log in and study 5 days in a row.' },
+      { id: 'ms_streak_14', title: '14-Day Streak', icon: '💎', howToEarn: 'Log in and study 14 days in a row.' }
     ];
 
     const TEACHER_AWARD_CATALOG = [
       { title: 'Top Work', icon: '🏆', howToEarn: 'Awarded by Lucas for standout worksheet quality.' },
-      { title: 'A1 Standard', icon: '💎', howToEarn: 'Awarded by Lucas for exam-ready method & accuracy.' },
-      { title: 'Great Effort', icon: '🔥', howToEarn: 'Awarded by Lucas for strong persistence & grit.' },
-      { title: 'Sharp Question', icon: '💡', howToEarn: 'Awarded by Lucas for asking insightful questions.' }
+      { title: 'A1 Standard', icon: '💎', howToEarn: 'Awarded by Lucas for exam-grade method & accuracy.' },
+      { title: 'Great Effort', icon: '🔥', howToEarn: 'Awarded by Lucas for strong persistence on a tough topic.' },
+      { title: 'Sharp Question', icon: '💡', howToEarn: 'Awarded by Lucas for asking an insightful question.' },
+      { title: 'Fast Progress', icon: '⚡', howToEarn: 'Awarded by Lucas for rapid improvement across chapters.' },
+      { title: 'Zero Slips', icon: '🎯', howToEarn: 'Awarded by Lucas for zero careless algebra or sign errors.' },
+      { title: 'Comeback Win', icon: '🦅', howToEarn: 'Awarded by Lucas for turning a Need Help topic into Solid.' },
+      { title: 'Exam Ready', icon: '🏅', howToEarn: 'Awarded by Lucas for strong timed practice performance.' }
     ];
 
     let celebrationQueue = [];
@@ -1849,9 +2295,11 @@
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
-        const notes = style === 'charge'
-          ? [392.00, 493.88, 587.33, 783.99]
-          : (style === 'hype' ? [523.25, 659.25, 783.99] : [440.00, 554.37, 659.25, 880.00]);
+        const notes = style === 'alert'
+          ? [587.33, 880.00]
+          : (style === 'charge'
+            ? [392.00, 493.88, 587.33, 783.99]
+            : (style === 'hype' ? [523.25, 659.25, 783.99] : [440.00, 554.37, 659.25, 880.00]));
 
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
@@ -1859,12 +2307,12 @@
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now + idx * 0.09);
           gain.gain.setValueAtTime(0.001, now + idx * 0.09);
-          gain.gain.linearRampToValueAtTime(0.07, now + idx * 0.09 + 0.025);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.09 + 0.8);
+          gain.gain.linearRampToValueAtTime(0.065, now + idx * 0.09 + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.09 + 0.75);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now + idx * 0.09);
-          osc.stop(now + idx * 0.09 + 0.85);
+          osc.stop(now + idx * 0.09 + 0.8);
         });
       } catch (e) {}
     }
@@ -1995,15 +2443,19 @@
 
       const checks = [
         { id: 'ms_first_step', met: completedTabsCount >= 1 },
+        { id: 'ms_chapter_clear', met: forgedCount >= 1 },
+        { id: 'ms_halfway', met: forgedCount >= 9 },
+        { id: 'ms_all_17', met: forgedCount >= 17 },
         { id: 'ms_focus_60', met: totalFocusMins >= 60 },
+        { id: 'ms_focus_300', met: totalFocusMins >= 300 },
         { id: 'ms_streak_5', met: streak >= 5 },
-        { id: 'ms_all_17', met: forgedCount >= 17 }
+        { id: 'ms_streak_14', met: streak >= 14 }
       ];
 
       let changed = false;
       checks.forEach(c => {
         if (c.met && !vault.earnedBadges[c.id]) {
-          const def = CORE_MILESTONES.find(m => m.id === c.id);
+          const def = AUTO_MILESTONES.find(m => m.id === c.id);
           if (def) {
             vault.earnedBadges[c.id] = { earnedAt: new Date().toISOString() };
             changed = true;
@@ -2047,34 +2499,33 @@
     }
 
     function renderChampionsVault() {
-      const msGrid = document.getElementById('milestonesAndAwardsGrid');
+      const autoGrid = document.getElementById('autoMilestonesGrid');
+      const teacherGrid = document.getElementById('teacherAwardsGrid');
       const chGrid = document.getElementById('chapterBadgesGrid');
       const chLabel = document.getElementById('chapterBadgesCountLabel');
       const totalPill = document.getElementById('totalVaultBadgesCount');
 
       const vault = getStudentVaultState();
       const forgedCount = Object.keys(vault.forgedShields || {}).length;
-      const earnedCoreCount = CORE_MILESTONES.filter(m => Boolean(vault.earnedBadges && vault.earnedBadges[m.id])).length;
+      const earnedAutoCount = AUTO_MILESTONES.filter(m => Boolean(vault.earnedBadges && vault.earnedBadges[m.id])).length;
       const teacherAwardsList = Array.isArray(vault.teacherAwards) ? vault.teacherAwards : [];
-      const totalUnlocked = forgedCount + earnedCoreCount + teacherAwardsList.length;
+      const totalUnlocked = forgedCount + earnedAutoCount + teacherAwardsList.length;
 
       if (totalPill) totalPill.textContent = `${totalUnlocked}`;
       if (chLabel) chLabel.textContent = `${forgedCount} / ${chapters.length} EARNED`;
 
-      if (msGrid) {
-        msGrid.innerHTML = '';
-
-        // 1. Core Milestones (Always visible with clear "How to Earn")
-        CORE_MILESTONES.forEach(m => {
+      if (autoGrid) {
+        autoGrid.innerHTML = '';
+        AUTO_MILESTONES.forEach(m => {
           const isUnlocked = Boolean(vault.earnedBadges && vault.earnedBadges[m.id]);
           const card = document.createElement('div');
           card.className = isUnlocked
             ? "rounded-2xl border border-amber-400/70 bg-amber-50/50 dark:bg-amber-950/20 p-4 flex flex-col justify-between gap-2"
-            : "rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4 flex flex-col justify-between gap-2 opacity-75";
+            : "rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4 flex flex-col justify-between gap-2 opacity-70";
           card.innerHTML = `
             <div class="flex items-center justify-between">
               <span class="text-2xl">${m.icon}</span>
-              <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded ${isUnlocked ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-slate-200 dark:bg-zinc-800 text-slate-500'}">
+              <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded ${isUnlocked ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-slate-200 dark:bg-zinc-800 text-slate-500'}">
                 ${isUnlocked ? 'UNLOCKED' : 'LOCKED'}
               </span>
             </div>
@@ -2083,10 +2534,12 @@
               <p class="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-snug">${escapeHtml(m.howToEarn)}</p>
             </div>
           `;
-          msGrid.appendChild(card);
+          autoGrid.appendChild(card);
         });
+      }
 
-        // 2. Teacher Awards (Shows earned awards with Lucas's note, plus locked preview so students know how to earn them)
+      if (teacherGrid) {
+        teacherGrid.innerHTML = '';
         TEACHER_AWARD_CATALOG.forEach(cat => {
           const matchedEarned = teacherAwardsList.filter(a => a.title === cat.title);
           const isUnlocked = matchedEarned.length > 0;
@@ -2096,11 +2549,11 @@
           const card = document.createElement('div');
           card.className = isUnlocked
             ? "rounded-2xl border border-emerald-400/70 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 flex flex-col justify-between gap-2"
-            : "rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4 flex flex-col justify-between gap-2 opacity-75";
+            : "rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-4 flex flex-col justify-between gap-2 opacity-70";
           card.innerHTML = `
             <div class="flex items-center justify-between">
               <span class="text-2xl">${cat.icon}</span>
-              <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded ${isUnlocked ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'bg-slate-200 dark:bg-zinc-800 text-slate-500'}">
+              <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded ${isUnlocked ? 'bg-amber-500/20 text-amber-600 dark:text-amber-300' : 'bg-slate-200 dark:bg-zinc-800 text-slate-500'}">
                 ${isUnlocked ? 'EARNED' + countLabel : 'TEACHER AWARD'}
               </span>
             </div>
@@ -2111,7 +2564,7 @@
               </p>
             </div>
           `;
-          msGrid.appendChild(card);
+          teacherGrid.appendChild(card);
         });
       }
 
@@ -2128,7 +2581,7 @@
             : "rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-950/50 p-3 text-left flex flex-col gap-1 opacity-65 hover:opacity-100 cursor-pointer transition";
           item.innerHTML = `
             <div class="flex items-center justify-between">
-              <span class="font-mono-code text-[11px] font-bold ${isEarned ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-400'}">CH ${ch.id}</span>
+              <span class="font-mono-code text-[11px] font-bold ${isEarned ? 'text-emerald-600 dark:text-emerald-300' : 'text-slate-400'}">CH ${ch.id}</span>
               <span class="text-sm">${isEarned ? '🛡️' : '🔒'}</span>
             </div>
             <span class="text-[11px] font-bold text-slate-900 dark:text-white truncate w-full">${escapeHtml(ch.title)}</span>
@@ -2412,8 +2865,6 @@
         else if (role === 'solutions') solutionTabs.push(t);
       });
 
-      // STRICT MANUAL CONFIRMATION ONLY:
-      // Tab 3 & Tab 4 ONLY unlock when the student explicitly ticks the manual confirmation checkbox on the lock screen!
       const unlocks = getStudentSequenceUnlocks();
       const worksheetConfirmed = Boolean(unlocks[`manual_ws_${ch.id}`]);
       const videoConfirmed = Boolean(unlocks[`manual_vid_${ch.id}`]);
@@ -2790,7 +3241,7 @@
 
       if (circleEl) {
         circleEl.style.strokeDashoffset = offset;
-        circleEl.setAttribute('stroke', done >= goal ? '#f59e0b' : '#059669');
+        circleEl.setAttribute('stroke', done >= goal ? '#f59e0b' : '#10b981');
       }
       if (pctEl) pctEl.textContent = `${pct}%`;
       if (textEl) textEl.textContent = `${done} / ${goal} mins`;
@@ -3307,47 +3758,81 @@
       showToast(`Chapter ${ch.id} reset.`);
     }
 
-    /* ================= 17-CHAPTER CONFIDENCE MATRIX ================= */
-    function getStudentConfidenceKey() {
-      return currentStudent ? `confidence_${currentStudent.code}` : 'confidence_guest';
+    /* ================= PER-TAB CONFIDENCE TRACKING & INSTANT TEACHER ALERTS ================= */
+    function getStudentTabConfidenceKey() {
+      return currentStudent ? `tab_confidence_${currentStudent.code}` : 'tab_confidence_guest';
     }
 
-    function getStudentConfidenceMap() {
+    function getStudentTabConfidenceMap() {
       try {
-        return JSON.parse(localStorage.getItem(getStudentConfidenceKey())) || {};
+        return JSON.parse(localStorage.getItem(getStudentTabConfidenceKey())) || {};
       } catch (e) {
         return {};
       }
     }
 
-    function setStudentConfidenceMap(mapObj) {
-      localStorage.setItem(getStudentConfidenceKey(), JSON.stringify(mapObj));
+    function getChapterRolledUpConfidence(ch, tabMap) {
+      if (!ch || !Array.isArray(ch.tabs)) return 'unrated';
+      let hasHelp = false, hasShaky = false, hasSolid = false;
+      ch.tabs.forEach(t => {
+        const entry = tabMap[`${ch.id}_${t.id}`];
+        const lvl = entry ? entry.level : null;
+        if (lvl === 'help') hasHelp = true;
+        else if (lvl === 'shaky') hasShaky = true;
+        else if (lvl === 'solid') hasSolid = true;
+      });
+      if (hasHelp) return 'help';
+      if (hasShaky) return 'shaky';
+      if (hasSolid) return 'solid';
+      return 'unrated';
+    }
+
+    function setCurrentTabConfidence(level) {
+      if (currentChapterIndex === null || !chapters[currentChapterIndex] || !activeTabId) return;
+      const ch = chapters[currentChapterIndex];
+      const tab = (ch.tabs || []).find(t => t.id === activeTabId);
+      if (!tab) return;
+
+      const map = getStudentTabConfidenceMap();
+      const key = `${ch.id}_${tab.id}`;
+      const existing = map[key];
+
+      if (existing && existing.level === level) {
+        delete map[key];
+        showToast(`Cleared confidence rating for ${tab.title}`);
+      } else {
+        map[key] = {
+          level,
+          chapterId: ch.id,
+          chapterTitle: ch.title,
+          tabId: tab.id,
+          tabTitle: tab.title,
+          updatedAt: new Date().toISOString()
+        };
+        const labels = { solid: 'Solid', shaky: 'Shaky', help: 'Need Help' };
+        showToast(`${tab.title} marked ${labels[level]}`);
+      }
+
+      localStorage.setItem(getStudentTabConfidenceKey(), JSON.stringify(map));
       renderTrafficLightHeatmap();
-      updateChapterConfidenceButtonsUI();
+      renderChapterTabsBar();
+      updateTabConfidenceButtonsUI();
       if (currentStudent) pushCurrentStudentTelemetry(true);
     }
 
-    function setCurrentChapterConfidence(level) {
-      if (currentChapterIndex === null || !chapters[currentChapterIndex]) return;
-      const chId = chapters[currentChapterIndex].id;
-      const map = getStudentConfidenceMap();
-      if (map[chId] === level) {
-        delete map[chId];
-        showToast(`Cleared confidence rating for CH ${chId}`);
-      } else {
-        map[chId] = level;
-        const labels = { solid: 'Solid', shaky: 'Shaky', help: 'Need Help' };
-        showToast(`Chapter ${chId} marked ${labels[level]}`);
-      }
-      setStudentConfidenceMap(map);
-    }
-
-    function updateChapterConfidenceButtonsUI() {
+    function updateTabConfidenceButtonsUI() {
       const buttons = document.querySelectorAll('.conf-btn');
+      const labelEl = document.getElementById('activeTabConfidenceLabel');
       if (!buttons.length) return;
-      const activeLevel = (currentChapterIndex !== null && chapters[currentChapterIndex])
-        ? getStudentConfidenceMap()[chapters[currentChapterIndex].id]
-        : null;
+
+      let activeLevel = null;
+      if (currentChapterIndex !== null && chapters[currentChapterIndex] && activeTabId) {
+        const ch = chapters[currentChapterIndex];
+        const tab = (ch.tabs || []).find(t => t.id === activeTabId);
+        if (labelEl && tab) labelEl.textContent = `${tab.title}:`;
+        const entry = getStudentTabConfidenceMap()[`${ch.id}_${activeTabId}`];
+        activeLevel = entry ? entry.level : null;
+      }
 
       buttons.forEach(btn => {
         const lvl = btn.getAttribute('data-conf-btn');
@@ -3373,13 +3858,13 @@
       const legend = document.getElementById('heatmapLegendCounts');
       if (!grid) return;
 
-      const map = getStudentConfidenceMap();
+      const tabMap = getStudentTabConfidenceMap();
       const vault = getStudentVaultState();
       let solidCount = 0, shakyCount = 0, helpCount = 0;
 
       grid.innerHTML = '';
       chapters.forEach((ch, idx) => {
-        const status = map[ch.id] || 'unrated';
+        const status = getChapterRolledUpConfidence(ch, tabMap);
         const isForged = Boolean(vault.forgedShields && vault.forgedShields[ch.id]);
         if (status === 'solid') solidCount++;
         else if (status === 'shaky') shakyCount++;
@@ -3387,32 +3872,42 @@
 
         let dotClass = "bg-slate-300 dark:bg-zinc-700";
         let badgeText = "Unrated";
-        let cardCls = "border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#11131A] hover:border-amber-500/70";
+        let cardCls = "border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-[#0F1117] hover:border-amber-500/70";
 
         if (status === 'solid') {
           dotClass = "bg-emerald-500";
           badgeText = "Solid";
-          cardCls = "border border-emerald-300 dark:border-emerald-900/80 bg-emerald-50/40 dark:bg-emerald-950/20 hover:border-emerald-500";
+          cardCls = "border border-emerald-400/50 bg-emerald-500/5 hover:border-emerald-500";
         } else if (status === 'shaky') {
           dotClass = "bg-amber-500";
           badgeText = "Shaky";
-          cardCls = "border border-amber-300 dark:border-amber-900/80 bg-amber-50/40 dark:bg-amber-950/20 hover:border-amber-500";
+          cardCls = "border border-amber-400/50 bg-amber-500/5 hover:border-amber-500";
         } else if (status === 'help') {
           dotClass = "bg-red-500";
           badgeText = "Need Help";
-          cardCls = "border border-red-300 dark:border-red-900/80 bg-red-50/40 dark:bg-red-950/20 hover:border-red-500";
+          cardCls = "border border-red-400/50 bg-red-500/5 hover:border-red-500";
         }
+
+        const miniTabDots = (ch.tabs || []).map(t => {
+          const entry = tabMap[`${ch.id}_${t.id}`];
+          const lvl = entry ? entry.level : 'unrated';
+          const c = lvl === 'solid' ? 'bg-emerald-500' : lvl === 'shaky' ? 'bg-amber-500' : lvl === 'help' ? 'bg-red-500' : 'bg-zinc-300 dark:bg-zinc-700';
+          return `<span title="${escapeHtml(t.title)}: ${lvl.toUpperCase()}" class="w-2 h-1.5 rounded-full ${c}"></span>`;
+        }).join('');
 
         const tile = document.createElement('button');
         tile.type = 'button';
         tile.onclick = () => selectChapter(idx);
-        tile.className = `p-4 rounded-2xl text-left transition cursor-pointer flex items-start justify-between gap-3 shadow-soft ${cardCls}`;
+        tile.className = `p-4 rounded-2xl text-left transition cursor-pointer flex items-start justify-between gap-3 shadow-studio ${cardCls}`;
         tile.innerHTML = `
           <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="font-mono-code font-bold text-[11px] text-amber-600 dark:text-amber-400">CH ${ch.id}</span>
-              <span class="text-[10px] font-semibold text-slate-400">${badgeText}</span>
-              ${isForged ? '<span class="text-[11px]" title="Completed">🛡️</span>' : ''}
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center gap-2">
+                <span class="font-mono-code font-bold text-[11px] text-amber-500">CH ${ch.id}</span>
+                <span class="text-[10px] font-semibold text-slate-400">${badgeText}</span>
+                ${isForged ? '<span class="text-[11px]" title="Completed">🛡️</span>' : ''}
+              </div>
+              <div class="flex items-center gap-1">${miniTabDots}</div>
             </div>
             <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-zinc-100 leading-snug line-clamp-2 block">${escapeHtml(ch.title)}</span>
           </div>
@@ -3430,8 +3925,20 @@
       }
     }
 
-    /* ================= TEACHER COMMAND CENTER (WITH MULTI-DEVICE FRAUD GUARD & FORCE LOGOUT) ================= */
+    function teacherDismissTabConfidenceAlert(studentCode, tabKey) {
+      if (!isTeacherUnlocked || !studentCode || !tabKey) return;
+      const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[studentCode]) || {};
+      const dismissed = Array.isArray(data.dismissedConfidenceAlerts) ? [...data.dismissedConfidenceAlerts] : [];
+      if (!dismissed.includes(tabKey)) dismissed.push(tabKey);
+      if (typeof window.syncStudentTelemetryToFirebase === 'function') {
+        window.syncStudentTelemetryToFirebase(studentCode, { dismissedConfidenceAlerts: dismissed });
+      }
+      showToast("Alert dismissed.");
+    }
+
+    /* ================= TEACHER COMMAND CENTER ================= */
     let studentHeartbeatInterval = null;
+    let lastKnownAlertCount = 0;
 
     function getCurrentStudentActivityLabel() {
       if (currentChapterIndex !== null && chapters[currentChapterIndex]) {
@@ -3476,7 +3983,10 @@
     });
 
     window.addEventListener('beforeunload', () => {
-      if (currentStudent) pushCurrentStudentTelemetry(false);
+      if (currentStudent) {
+        stopStudentLiveShare(true);
+        pushCurrentStudentTelemetry(false);
+      }
     });
 
     setInterval(() => {
@@ -3493,6 +4003,8 @@
       const summaryText = document.getElementById('activeNowSummaryText');
       const raiseHandBox = document.getElementById('teacherRaiseHandAlertsBox');
       const raiseHandList = document.getElementById('teacherRaiseHandList');
+      const confAlertsBox = document.getElementById('teacherConfidenceAlertsBox');
+      const confAlertsList = document.getElementById('teacherConfidenceAlertsList');
 
       if (!isTeacherUnlocked) {
         panel?.classList.add('hidden');
@@ -3511,6 +4023,7 @@
       chapters.forEach(ch => { totalTabs += (ch.tabs ? ch.tabs.length : 0); });
       const onlineNames = [];
       const activeHands = [];
+      const tabConfidenceAlerts = [];
 
       if (grid) grid.innerHTML = '';
 
@@ -3532,6 +4045,27 @@
           });
         }
 
+        const tabConfMap = data.tabConfidenceMap || {};
+        const dismissedAlerts = Array.isArray(data.dismissedConfidenceAlerts) ? data.dismissedConfidenceAlerts : [];
+
+        Object.entries(tabConfMap).forEach(([tKey, entry]) => {
+          if (entry && (entry.level === 'help' || entry.level === 'shaky')) {
+            const alertSig = `${tKey}_${entry.level}_${entry.updatedAt || ''}`;
+            if (!dismissedAlerts.includes(alertSig)) {
+              tabConfidenceAlerts.push({
+                studentCode: student.code,
+                studentName: student.name,
+                alertSig,
+                level: entry.level,
+                chapterId: entry.chapterId,
+                chapterTitle: entry.chapterTitle,
+                tabTitle: entry.tabTitle,
+                updatedAt: entry.updatedAt
+              });
+            }
+          }
+        });
+
         const completedArr = Array.isArray(data.completedTabs) ? data.completedTabs : [];
         const pct = totalTabs > 0 ? Math.round((completedArr.length / totalTabs) * 100) : 0;
         const stVault = data.vaultState || {};
@@ -3542,55 +4076,76 @@
           ? activeDevices.map(d => escapeHtml(d.label)).join(' · ')
           : 'No active devices';
 
+        // Build 17x4 Per-Tab Confidence Matrix for this Student
+        const matrixCellsHtml = chapters.map(ch => {
+          const dots = (ch.tabs || []).map(t => {
+            const ent = tabConfMap[`${ch.id}_${t.id}`];
+            const lvl = ent ? ent.level : 'unrated';
+            const color = lvl === 'solid' ? 'bg-emerald-500' : lvl === 'shaky' ? 'bg-amber-400' : lvl === 'help' ? 'bg-red-500' : 'bg-zinc-700';
+            return `<span title="CH ${ch.id} · ${escapeHtml(t.title)}: ${lvl.toUpperCase()}" class="w-1.5 h-1.5 rounded-xs ${color}"></span>`;
+          }).join('');
+          return `<div class="flex flex-col gap-0.5 items-center" title="CH ${ch.id}: ${escapeHtml(ch.title)}">${dots}</div>`;
+        }).join('');
+
         if (grid) {
           const card = document.createElement('div');
-          card.className = `rounded-2xl border ${isMultiDeviceFraudAlert ? 'border-red-500 ring-2 ring-red-500/20' : (onlineNow ? 'border-emerald-500/70' : 'border-slate-200 dark:border-zinc-800')} bg-slate-50/70 dark:bg-zinc-950/70 p-4 flex flex-col justify-between gap-3`;
+          card.className = `rounded-2xl border ${isMultiDeviceFraudAlert ? 'border-red-500 ring-2 ring-red-500/20' : (onlineNow ? 'border-emerald-500/60' : 'border-slate-200 dark:border-zinc-800')} bg-slate-50/70 dark:bg-zinc-950/70 p-4 flex flex-col justify-between gap-3`;
           card.innerHTML = `
             <div class="space-y-2.5">
-              <!-- Top Status & Multi-Device Fraud Badge -->
-              <div class="flex items-center justify-between gap-2">
+              <!-- Top Status, Live Screen/Cam & Force Logout -->
+              <div class="flex items-center justify-between gap-1.5 flex-wrap">
                 <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded ${onlineNow ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300'}">
-                  ${onlineNow ? `ONLINE (${deviceCount || 1} DEVICE${deviceCount > 1 ? 'S' : ''})` : formatRelativeSeenTime(data.lastActiveAt || data.updatedAt)}
+                  ${onlineNow ? `ONLINE (${deviceCount || 1})` : formatRelativeSeenTime(data.lastActiveAt || data.updatedAt)}
                 </span>
-                <button type="button" onclick="teacherForceLogoutStudent('${student.code}')" title="Immediately log out all devices using this student's passcode"
-                  class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold cursor-pointer transition">
-                  Force Log Out
-                </button>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="teacherRequestLiveMonitor('${student.code}')" title="View student's screen, webcam & whiteboard live"
+                    class="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-emerald-400 text-[10px] font-bold cursor-pointer">
+                    🎥 Live View
+                  </button>
+                  <button type="button" onclick="teacherForceLogoutStudent('${student.code}')" title="Force log out all devices"
+                    class="px-2 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold cursor-pointer">
+                    Log Out
+                  </button>
+                </div>
               </div>
 
-              <!-- Multi-Device Sharing Alert -->
               ${isMultiDeviceFraudAlert ? `
-                <div class="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 text-[11px] text-red-700 dark:text-red-300 font-bold">
-                  ⚠️ ${deviceCount} Devices Logged In Simultaneously (${deviceSummaryHtml}) — Possible Passcode Sharing!
+                <div class="p-2 rounded-xl bg-red-500/15 border border-red-500/40 text-[11px] text-red-400 font-bold">
+                  ⚠️ ${deviceCount} Devices Online (${deviceSummaryHtml}) — Possible Passcode Sharing!
                 </div>
               ` : `
-                <div class="text-[11px] font-mono-code text-slate-500 dark:text-zinc-400 truncate">
-                  Devices: ${deviceSummaryHtml}
-                </div>
+                <div class="text-[10px] font-mono-code text-zinc-400 truncate">Devices: ${deviceSummaryHtml}</div>
               `}
 
-              <!-- Edit Student Name & 8-Digit Passcode -->
-              <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-2">
+              <!-- Edit Name & 8-Digit PIN -->
+              <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
                 <div class="grid grid-cols-12 gap-1.5">
                   <input type="text" id="editStudentName_${student.code}" value="${escapeHtml(student.name)}" placeholder="Name"
                     class="col-span-5 bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 rounded-lg px-2 py-1 text-xs font-bold" />
                   <input type="text" id="editStudentPin_${student.code}" maxlength="8" value="${escapeHtml(student.code)}" placeholder="8-Digit PIN"
                     class="col-span-5 bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 rounded-lg px-2 py-1 text-xs font-mono-code font-bold" />
                   <button type="button" onclick="teacherUpdateStudentAccount('${student.code}')"
-                    class="col-span-2 rounded-lg bg-zinc-900 dark:bg-amber-500 text-white dark:text-zinc-950 text-[10px] font-bold cursor-pointer">
-                    Save
-                  </button>
+                    class="col-span-2 rounded-lg bg-amber-500 text-zinc-950 text-[10px] font-bold cursor-pointer">Save</button>
                 </div>
+              </div>
+
+              <!-- 17x4 Per-Tab Confidence Matrix (68 Tabs) -->
+              <div class="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+                <div class="flex items-center justify-between text-[10px] font-mono-code text-zinc-400 mb-1.5">
+                  <span>17×4 TAB CONFIDENCE</span>
+                  <span>CH 01 → 17</span>
+                </div>
+                <div class="flex items-center justify-between gap-0.5">${matrixCellsHtml}</div>
               </div>
 
               <!-- Personal Hero Note -->
               <div class="flex items-center gap-1">
-                <input type="text" id="teacherSpotlightInput_${student.code}" value="${escapeHtml(spotlightVal)}" placeholder="Hero note for ${escapeHtml(student.name)}..."
+                <input type="text" id="teacherSpotlightInput_${student.code}" value="${escapeHtml(spotlightVal)}" placeholder="Personal note for ${escapeHtml(student.name)}..."
                   class="flex-1 min-w-0 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg px-2.5 py-1.5 text-[11px]" />
-                <button type="button" onclick="teacherSaveStudentSpotlight('${student.code}')" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 text-white text-[10px] font-bold cursor-pointer">Set Note</button>
+                <button type="button" onclick="teacherSaveStudentSpotlight('${student.code}')" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 text-white text-[10px] font-bold cursor-pointer">Note</button>
               </div>
 
-              <!-- Homework Status & Live Cheer -->
+              <!-- Homework & Cheer -->
               <div class="flex items-center justify-between gap-1.5">
                 <select onchange="teacherSetHomeworkStatus('${student.code}', this.value)" class="flex-1 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] font-semibold cursor-pointer">
                   <option value="ready" ${hwStatus === 'ready' ? 'selected' : ''}>Work: Ready</option>
@@ -3601,10 +4156,9 @@
                 <button type="button" onclick="teacherSendHypeSpark('${student.code}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-zinc-950 text-[11px] font-bold cursor-pointer">🔥 Cheer</button>
               </div>
 
-              <!-- Progress Bar -->
               <div>
                 <div class="flex justify-between text-[11px] font-semibold mb-1">
-                  <span>Progress</span>
+                  <span>Syllabus Progress</span>
                   <span class="font-mono-code">${pct}% (${completedArr.length}/${totalTabs})</span>
                 </div>
                 <div class="w-full h-1.5 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden">
@@ -3613,18 +4167,54 @@
               </div>
             </div>
 
-            <!-- Footer Actions: Chat, WhatsApp & Remove Student -->
             <div class="flex items-center gap-1.5 pt-2 border-t border-slate-200 dark:border-zinc-800">
               <button type="button" onclick="toggleMessagesDrawer('${student.code}')" class="flex-1 py-1.5 rounded-lg bg-zinc-900 text-white text-[11px] font-bold cursor-pointer">Chat</button>
               <a href="https://wa.me/6581980012?text=${encodeURIComponent(`Hi ${student.name}, checking in on your SEC G3 A-Math progress (${pct}% complete).`)}" target="_blank"
                 class="flex-1 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold text-center cursor-pointer">WhatsApp</a>
-              <button type="button" onclick="teacherRemoveStudent('${student.code}')" title="Remove Student"
-                class="px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900 text-red-600 text-[11px] font-bold hover:bg-red-50 cursor-pointer">Remove</button>
+              <button type="button" onclick="teacherRemoveStudent('${student.code}')"
+                class="px-2.5 py-1.5 rounded-lg border border-red-500/30 text-red-500 text-[11px] font-bold hover:bg-red-500/10 cursor-pointer">Remove</button>
             </div>
           `;
           grid.appendChild(card);
         }
       });
+
+      // Render Per-Tab Confidence Alerts (Shaky / Need Help)
+      if (confAlertsBox && confAlertsList) {
+        if (tabConfidenceAlerts.length > lastKnownAlertCount) {
+          playCelebrationFanfare('alert');
+        }
+        lastKnownAlertCount = tabConfidenceAlerts.length;
+
+        if (tabConfidenceAlerts.length > 0) {
+          confAlertsBox.classList.remove('hidden');
+          confAlertsList.innerHTML = '';
+          tabConfidenceAlerts.forEach(al => {
+            const isHelp = al.level === 'help';
+            const row = document.createElement('div');
+            row.className = `p-3 rounded-xl bg-white dark:bg-zinc-900 border ${isHelp ? 'border-red-500/60' : 'border-amber-500/60'} flex flex-wrap items-center justify-between gap-2 text-xs`;
+            row.innerHTML = `
+              <div class="min-w-0 flex-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono-code font-bold uppercase mr-1.5 ${isHelp ? 'bg-red-600 text-white' : 'bg-amber-400 text-zinc-950'}">
+                  ${isHelp ? 'NEED HELP' : 'SHAKY'}
+                </span>
+                <strong class="text-slate-900 dark:text-white">${escapeHtml(al.studentName)}</strong>
+                <span class="text-slate-500 dark:text-zinc-400"> flagged <strong>CH ${al.chapterId} · ${escapeHtml(al.tabTitle)}</strong></span>
+                <span class="text-[10px] font-mono-code text-zinc-500 ml-1">(${formatRelativeSeenTime(al.updatedAt)})</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="teacherRequestLiveMonitor('${al.studentCode}')" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-emerald-400 text-[11px] font-bold cursor-pointer">🎥 Live View</button>
+                <button type="button" onclick="toggleMessagesDrawer('${al.studentCode}')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-zinc-950 text-[11px] font-bold cursor-pointer">Reply</button>
+                <button type="button" onclick="teacherDismissTabConfidenceAlert('${al.studentCode}', '${escapeHtml(al.alertSig)}')" class="px-2 py-1 rounded-lg border border-zinc-700 text-zinc-400 text-[11px] cursor-pointer">Dismiss</button>
+              </div>
+            `;
+            confAlertsList.appendChild(row);
+          });
+        } else {
+          confAlertsBox.classList.add('hidden');
+          confAlertsList.innerHTML = '';
+        }
+      }
 
       if (raiseHandBox && raiseHandList) {
         if (activeHands.length > 0) {
@@ -3632,10 +4222,11 @@
           raiseHandList.innerHTML = '';
           activeHands.forEach(item => {
             const row = document.createElement('div');
-            row.className = "p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-red-200 flex items-center justify-between gap-2 text-xs";
+            row.className = "p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-red-500/40 flex items-center justify-between gap-2 text-xs";
             row.innerHTML = `
-              <span><strong>${escapeHtml(item.name)}</strong> needs help on <strong>${escapeHtml(item.location)}</strong></span>
+              <span><strong>${escapeHtml(item.name)}</strong> raised hand on <strong>${escapeHtml(item.location)}</strong></span>
               <div class="flex gap-1.5">
+                <button type="button" onclick="teacherRequestLiveMonitor('${item.code}')" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-emerald-400 text-[11px] font-bold cursor-pointer">🎥 Live View</button>
                 <button type="button" onclick="toggleMessagesDrawer('${item.code}')" class="px-2.5 py-1 rounded-lg bg-zinc-900 text-white text-[11px] font-bold cursor-pointer">Reply</button>
                 <button type="button" onclick="resolveStudentRaiseHand('${item.code}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">Resolve</button>
               </div>
@@ -3656,7 +4247,6 @@
     window.applyRemoteStudentUpdates = function(cloudData) {
       if (!cloudData || !currentStudent) return;
 
-      // Check Force Log Out from Lucas
       if (cloudData.forceLogoutAt && currentSessionStartedAt) {
         const forceTime = new Date(cloudData.forceLogoutAt).getTime();
         if (forceTime > currentSessionStartedAt) {
@@ -3738,7 +4328,7 @@
       }
 
       const completedTabs = getStudentCompletedTabs();
-      const confidenceMap = getStudentConfidenceMap();
+      const tabConfidenceMap = getStudentTabConfidenceMap();
       const sequenceUnlocks = getStudentSequenceUnlocks();
       const focusStats = getStudentFocusStats();
       const vaultState = getStudentVaultState();
@@ -3758,7 +4348,7 @@
         lastActiveAt: new Date().toISOString(),
         currentActivity: getCurrentStudentActivityLabel(),
         completedTabs,
-        confidenceMap,
+        tabConfidenceMap,
         sequenceUnlocks,
         focusStats,
         vaultState,
@@ -4153,7 +4743,7 @@
           zoomButtons: true,
           keypad: true
         });
-        desmosCalculator.setExpression({ id: 'init1', latex: 'y = x^2 - 4x + 3', color: '#d97706' });
+        desmosCalculator.setExpression({ id: 'init1', latex: 'y = x^2 - 4x + 3', color: '#f59e0b' });
         setTimeout(() => { try { desmosCalculator.resize(); } catch (e) {} }, 100);
       } else {
         container.innerHTML = `<div class="p-6 text-center text-xs text-slate-700"><p class="font-bold uppercase mb-2">Graphing Engine Offline</p><p>Connect to the internet to load Desmos.</p></div>`;
@@ -4200,17 +4790,17 @@
       if (!desmosCalculator) return;
       desmosCalculator.setBlank();
       if (presetKey === 'quadratic') {
-        desmosCalculator.setExpression({ id: 'q1', latex: 'y = x^2 - 4x + 3', color: '#d97706' });
-        desmosCalculator.setExpression({ id: 'q2', latex: 'x = 2', lineStyle: Desmos.Styles.DASHED, color: '#059669' });
+        desmosCalculator.setExpression({ id: 'q1', latex: 'y = x^2 - 4x + 3', color: '#f59e0b' });
+        desmosCalculator.setExpression({ id: 'q2', latex: 'x = 2', lineStyle: Desmos.Styles.DASHED, color: '#10b981' });
       } else if (presetKey === 'modulus') {
-        desmosCalculator.setExpression({ id: 'm1', latex: 'y = |2x - 3|', color: '#d97706' });
-        desmosCalculator.setExpression({ id: 'm2', latex: 'y = x + 1', color: '#059669' });
+        desmosCalculator.setExpression({ id: 'm1', latex: 'y = |2x - 3|', color: '#f59e0b' });
+        desmosCalculator.setExpression({ id: 'm2', latex: 'y = x + 1', color: '#10b981' });
       } else if (presetKey === 'trig') {
-        desmosCalculator.setExpression({ id: 't1', latex: 'y = 2\\sin(2x) + 1', color: '#dc2626' });
-        desmosCalculator.setExpression({ id: 't2', latex: 'y = \\cos(x)', color: '#2563eb' });
+        desmosCalculator.setExpression({ id: 't1', latex: 'y = 2\\sin(2x) + 1', color: '#ef4444' });
+        desmosCalculator.setExpression({ id: 't2', latex: 'y = \\cos(x)', color: '#3b82f6' });
       } else if (presetKey === 'explog') {
-        desmosCalculator.setExpression({ id: 'e1', latex: 'y = e^x', color: '#d97706' });
-        desmosCalculator.setExpression({ id: 'e2', latex: 'y = \\ln(x)', color: '#059669' });
+        desmosCalculator.setExpression({ id: 'e1', latex: 'y = e^x', color: '#f59e0b' });
+        desmosCalculator.setExpression({ id: 'e2', latex: 'y = \\ln(x)', color: '#10b981' });
         desmosCalculator.setExpression({ id: 'e3', latex: 'y = x', lineStyle: Desmos.Styles.DASHED, color: '#64748b' });
       }
     }
@@ -5054,7 +5644,7 @@
         name: "ExcelMathWithLucas", short_name: "ExcelMath", start_url: window.location.pathname || "./",
         scope: window.location.pathname ? window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1) : "./",
         display: "standalone", display_override: ["window-controls-overlay", "standalone", "minimal-ui"],
-        background_color: "#090A0F", theme_color: "#090A0F", orientation: "any",
+        background_color: "#08090D", theme_color: "#08090D", orientation: "any",
         icons: [
           { src: "1793377076129_edit_6603537396491.jpg", sizes: "192x192", type: "image/jpeg", purpose: "any" },
           { src: "1793377076129_edit_6603537396491.jpg", sizes: "512x512", type: "image/jpeg", purpose: "any maskable" }
@@ -5277,7 +5867,7 @@
       setTimeout(() => {
         overlay.classList.add('hidden');
         card.classList.remove('animate-lock-in-banner');
-      }, 2500);
+      }, 2400);
     }
 
     function startFocusLockdown(overtimeMins = null) {
@@ -5365,12 +5955,15 @@
     }
 
     function initDarkMode() {
-      const savedTheme = localStorage.getItem('portal_theme'), isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      document.documentElement.classList.toggle('dark', isDark); updateDarkModeButtonUI(isDark);
+      const savedTheme = localStorage.getItem('portal_theme');
+      const isDark = savedTheme !== 'light';
+      document.documentElement.classList.toggle('dark', isDark);
+      updateDarkModeButtonUI(isDark);
     }
     function toggleDarkMode() {
       const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('portal_theme', isDark ? 'dark' : 'light'); updateDarkModeButtonUI(isDark);
+      localStorage.setItem('portal_theme', isDark ? 'dark' : 'light');
+      updateDarkModeButtonUI(isDark);
     }
     function updateDarkModeButtonUI(isDark) {
       const icon = document.getElementById('darkModeIcon'), text = document.getElementById('darkModeText');
@@ -5473,7 +6066,7 @@
       } else {
         teacherForm?.classList.add('hidden'); studentForm?.classList.remove('hidden');
         if (titleText) titleText.textContent = "SEC G3 A-Math Studio";
-        if (subtitleText) subtitleText.textContent = "Enter your personal 8-digit access code to open your SEC G3 Additional Mathematics portal.";
+        if (subtitleText) subtitleText.textContent = "Enter your personal 8-digit access code to lock into your SEC G3 Additional Mathematics workspace.";
         if (toggleBtn) toggleBtn.textContent = "Teacher Login (Master Access)";
         setTimeout(() => document.getElementById('studentPasscodeInput')?.focus(), 50);
       }
@@ -5510,9 +6103,10 @@
       currentStudent = student;
       currentSessionStartedAt = Date.now();
       document.getElementById('authGateOverlay')?.classList.add('hidden');
-      const chip = document.getElementById('studentChip'), chipName = document.getElementById('studentChipName'), welcomeHeader = document.getElementById('personalizedWelcomeHeader'), progressTitle = document.getElementById('progressStudentTitle');
+      const chip = document.getElementById('studentChip'), chipName = document.getElementById('studentChipName'), welcomeHeader = document.getElementById('personalizedWelcomeHeader'), progressTitle = document.getElementById('progressStudentTitle'), liveShareBtn = document.getElementById('studentShareLiveBtn');
       if (chip) { chip.classList.remove('hidden'); chip.classList.add('flex'); }
       if (chipName) chipName.textContent = student.name;
+      if (liveShareBtn) { liveShareBtn.classList.remove('hidden'); liveShareBtn.classList.add('flex'); }
       if (welcomeHeader) welcomeHeader.innerHTML = `Welcome ${escapeHtml(student.name)} <span class="text-emerald-400">to ExcelMathWithLucas</span>`;
       if (progressTitle) progressTitle.textContent = `${student.name.toUpperCase()}'S SYLLABUS PROGRESS`;
 
@@ -5529,10 +6123,10 @@
             const mergedUnlocks = { ...cloudData.sequenceUnlocks, ...localUnlocks };
             localStorage.setItem(`sequence_unlocks_${student.code}`, JSON.stringify(mergedUnlocks));
           }
-          if (cloudData.confidenceMap && typeof cloudData.confidenceMap === 'object') {
-            const localConf = getStudentConfidenceMap();
-            const mergedConf = { ...cloudData.confidenceMap, ...localConf };
-            localStorage.setItem(`confidence_${student.code}`, JSON.stringify(mergedConf));
+          if (cloudData.tabConfidenceMap && typeof cloudData.tabConfidenceMap === 'object') {
+            const localConf = getStudentTabConfidenceMap();
+            const mergedConf = { ...cloudData.tabConfidenceMap, ...localConf };
+            localStorage.setItem(`tab_confidence_${student.code}`, JSON.stringify(mergedConf));
           }
           if (cloudData.focusStats && typeof cloudData.focusStats === 'object') {
             const localStats = getStudentFocusStats();
@@ -5578,7 +6172,7 @@
       updateHomeworkStatusUI();
       renderWeeklyFocusGoalRing();
       renderTrafficLightHeatmap();
-      updateChapterConfidenceButtonsUI();
+      updateTabConfidenceButtonsUI();
       updateDynamicWhatsAppLinks();
       checkLastLessonResume();
       startStudentPresenceHeartbeat();
@@ -5594,7 +6188,10 @@
     }
 
     function studentSignOut(silent = false) {
-      if (currentStudent) pushCurrentStudentTelemetry(false);
+      if (currentStudent) {
+        stopStudentLiveShare(true);
+        pushCurrentStudentTelemetry(false);
+      }
       clearInterval(studentHeartbeatInterval);
       localStorage.removeItem('portal_student_code');
       window.location.reload();
@@ -5866,7 +6463,7 @@
           const ch = chapters[currentChapterIndex], chTitle = document.getElementById('currentChapterTitle');
           if (chTitle) { chTitle.innerHTML = ''; chTitle.textContent = ch.title; }
           if (!ch.tabs.some(t => t.id === activeTabId)) activeTabId = ch.tabs.length > 0 ? ch.tabs[0].id : null;
-          renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner();
+          renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateTabConfidenceButtonsUI(); renderChapterExamTrapBanner();
           if (isSplitScreenActive) setupSplitScreenPanes();
         }
       }
@@ -5908,7 +6505,7 @@
       if (chTitle) { chTitle.innerHTML = ''; chTitle.textContent = ch.title; chTitle.contentEditable = isEditingText ? "true" : "false"; }
       const searchInput = document.getElementById('chapterSearchInput');
       renderChapterNav(searchInput ? searchInput.value : '');
-      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateChapterConfidenceButtonsUI(); renderChapterExamTrapBanner(); updateDynamicWhatsAppLinks();
+      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateTabConfidenceButtonsUI(); renderChapterExamTrapBanner(); updateDynamicWhatsAppLinks();
       if (isSplitScreenActive) setupSplitScreenPanes();
       scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5919,13 +6516,13 @@
       if (!container) return;
       container.innerHTML = '';
       const filterLower = filter.trim().toLowerCase();
-      const confMap = getStudentConfidenceMap();
+      const tabMap = getStudentTabConfidenceMap();
       let visibleCount = 0;
       chapters.forEach((ch, idx) => {
         if (!ch.title.toLowerCase().includes(filterLower) && !ch.id.toLowerCase().includes(filterLower)) return;
         visibleCount++;
         const isCurrent = currentChapterIndex === idx, item = document.createElement('div');
-        const st = confMap[ch.id];
+        const st = getChapterRolledUpConfidence(ch, tabMap);
         const dotHtml = st === 'solid' ? '<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>' : st === 'shaky' ? '<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>' : st === 'help' ? '<span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span>' : '';
 
         item.setAttribute('data-chapter-idx', idx);
@@ -5933,7 +6530,7 @@
           isCurrent ? 'bg-amber-500 text-zinc-950 font-bold' : 'text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/70 font-medium'
         }`;
         item.onclick = () => { if (!isEditingText) selectChapter(idx); };
-        item.innerHTML = `<div class="flex items-center gap-2 truncate min-w-0 flex-1 mr-2"><span class="font-mono-code ${isCurrent ? 'text-zinc-950' : 'text-amber-600 dark:text-amber-400'} font-bold shrink-0 text-[11px]">${ch.id}</span>${dotHtml}<span class="truncate" data-chapter-field="title">${ch.title}</span></div><span class="text-xs opacity-60 shrink-0">→</span>`;
+        item.innerHTML = `<div class="flex items-center gap-2 truncate min-w-0 flex-1 mr-2"><span class="font-mono-code ${isCurrent ? 'text-zinc-950' : 'text-amber-500'} font-bold shrink-0 text-[11px]">${ch.id}</span>${dotHtml}<span class="truncate" data-chapter-field="title">${ch.title}</span></div><span class="text-xs opacity-60 shrink-0">→</span>`;
         container.appendChild(item);
       });
       const countEl = document.getElementById('activeChapterCount');
@@ -5948,9 +6545,17 @@
       tabsBar.innerHTML = '';
       const ch = chapters[currentChapterIndex];
       if (!ch.tabs || ch.tabs.length === 0) return;
+      const tabMap = getStudentTabConfidenceMap();
+
       ch.tabs.forEach(tab => {
         const isActive = activeTabId === tab.id, isDone = isTabCompleted(tab.id), btn = document.createElement('button');
         const gateEval = evaluateTabGateState(ch, tab);
+        const confEntry = tabMap[`${ch.id}_${tab.id}`];
+        const confLvl = confEntry ? confEntry.level : null;
+        const confDot = confLvl === 'solid'
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>'
+          : (confLvl === 'shaky' ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>' : (confLvl === 'help' ? '<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>' : ''));
+
         btn.type = 'button'; btn.setAttribute('data-tab-id', tab.id);
         btn.onclick = () => { if (!isEditingText) switchTab(tab.id); };
         btn.className = `tab-btn px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-2 cursor-pointer ${
@@ -5961,9 +6566,9 @@
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-zinc-300 dark:hover:bg-zinc-800 font-semibold')
         }`;
         const statusIcon = isDone
-          ? `<span class="${isActive ? 'text-emerald-400 dark:text-zinc-950' : 'text-emerald-600 dark:text-emerald-400'} font-bold">✓</span>`
+          ? `<span class="${isActive ? 'text-emerald-400 dark:text-zinc-950' : 'text-emerald-500'} font-bold">✓</span>`
           : (gateEval.isLocked ? '<span class="text-[10px] opacity-75">🔒</span>' : '');
-        btn.innerHTML = `<span data-tab-field="title">${tab.title}</span>${statusIcon}`;
+        btn.innerHTML = `${confDot}<span data-tab-field="title">${tab.title}</span>${statusIcon}`;
         tabsBar.appendChild(btn);
       });
       scheduleTextScan();
@@ -5972,7 +6577,7 @@
     function switchTab(tabId) {
       activeTabId = tabId;
       if (currentChapterIndex !== null) recordLastLesson(currentChapterIndex, activeTabId);
-      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateDynamicWhatsAppLinks();
+      renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateTabConfidenceButtonsUI(); updateDynamicWhatsAppLinks();
       if (isSplitScreenActive) {
         const leftSelect = document.getElementById('splitLeftTabSelect');
         if (leftSelect) { leftSelect.value = tabId; switchSplitLeftTab(tabId); }
@@ -6049,7 +6654,7 @@
       const statusEl = document.getElementById('teacherPreviewGateStatus');
       if (statusEl) {
         statusEl.textContent = isPreviewingStudentLock ? 'ON' : 'OFF';
-        statusEl.className = isPreviewingStudentLock ? 'text-amber-600 font-bold' : 'text-red-600';
+        statusEl.className = isPreviewingStudentLock ? 'text-amber-500 font-bold' : 'text-red-500';
       }
       if (currentChapterIndex !== null) {
         renderChapterTabsBar();
@@ -6099,6 +6704,7 @@
 
     function lockTeacherMode() {
       if (isEditingText) toggleEditTextMode();
+      teacherStopLiveMonitor(true);
       isTeacherUnlocked = false; isEditingText = false; isPreviewingStudentLock = false;
       const studioBar = document.getElementById('homeTeacherStudioBar');
       if (studioBar) { studioBar.classList.add('hidden'); studioBar.classList.remove('flex'); }
@@ -6194,7 +6800,7 @@
         card.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase">Tab ${tIdx + 1}</span>
-            <button type="button" onclick="deleteTabFromCurrentChapter(${tIdx})" class="text-[11px] text-red-600 font-bold cursor-pointer">Delete</button>
+            <button type="button" onclick="deleteTabFromCurrentChapter(${tIdx})" class="text-[11px] text-red-500 font-bold cursor-pointer">Delete</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <div>
