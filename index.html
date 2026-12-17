@@ -40,6 +40,8 @@
 
   <!-- Desmos Interactive Graphing Calculator API -->
   <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+  <!-- html2canvas for Full-Page Portal Capture on iOS/iPadOS/Android browsers without getDisplayMedia -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 
   <style>
     :root {
@@ -177,9 +179,24 @@
       flex: 1 1 auto !important; height: 100% !important; max-height: 100% !important; aspect-ratio: auto !important;
     }
 
+    #teacherScreenMonitorStage:fullscreen, #teacherScreenMonitorStage:-webkit-full-screen {
+      width: 100vw !important; height: 100vh !important; background: #000 !important;
+      display: flex !important; flex-direction: column !important; justify-content: center !important;
+      border-radius: 0 !important; border: none !important;
+    }
+    #teacherScreenMonitorStage:fullscreen video,
+    #teacherScreenMonitorStage:fullscreen img,
+    #teacherScreenMonitorStage:-webkit-full-screen video,
+    #teacherScreenMonitorStage:-webkit-full-screen img {
+      aspect-ratio: auto !important; width: 100% !important; height: calc(100% - 28px) !important; object-fit: contain !important;
+    }
+
     #floatingVideoPipWindow { touch-action: none; }
     #floatingVideoPipWindow.pip-small { width: 330px; max-width: 92vw; }
     #floatingVideoPipWindow.pip-large { width: 490px; max-width: 95vw; }
+
+    #studentSelfCamPip { touch-action: none; width: 204px; max-width: 56vw; }
+    #studentSelfCamVideo.mirrored { transform: scaleX(-1); }
 
     .a4-portrait-sheet { width: 100%; max-width: 390px; aspect-ratio: 210 / 297; }
 
@@ -265,27 +282,51 @@
     </div>
   </div>
 
-  <!-- STUDENT LIVE SCREEN & WEBCAM PERMISSION REQUEST MODAL -->
+  <!-- STUDENT LIVE SCREEN & WEBCAM CONSENT / LAUNCH MODAL -->
   <div id="studentLiveShareRequestModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[78] bg-zinc-950/85 backdrop-blur-lg flex items-center justify-center p-4">
     <div class="bg-[#0D1017] border border-zinc-700 rounded-3xl w-full max-w-md p-6 sm:p-7 shadow-cockpit text-white space-y-4">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-lg shrink-0">🎥</div>
         <div>
           <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-emerald-400 block">1-ON-1 LIVE COACHING</span>
-          <h3 class="font-display-heading text-lg font-bold text-white">Lucas Requested a Live View</h3>
+          <h3 id="studentLiveShareModalHeading" class="font-display-heading text-lg font-bold text-white">Lucas Requested a Live View</h3>
         </div>
       </div>
+
       <p id="studentLiveShareRequesterText" class="text-xs text-zinc-300 leading-relaxed">
-        Allow screen/workspace view and webcam so Lucas can see your working steps live. Works across Android, iPhone, iPad, Windows &amp; Mac.
+        Share your full screen (Windows, Mac, ChromeOS) or full portal screen (iPhone, iPad, Android) so Lucas can guide your steps live. You can turn your webcam on or off anytime.
       </p>
+
+      <div id="mobileScreenLimitNote" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-[11px] text-amber-200 leading-snug">
+        Note: Mobile browsers generally restrict web pages from capturing other apps outside this browser. Your full portal screen will stream live — switch to the <strong>Back Camera</strong> below if you want to show paper working.
+      </div>
+
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-950/90 p-3.5 space-y-2.5">
+        <label class="flex items-center justify-between gap-3 cursor-pointer select-none">
+          <div>
+            <span class="text-xs font-bold text-white block">Include Webcam</span>
+            <span class="text-[10px] text-zinc-400">You can switch it ON or OFF anytime while live</span>
+          </div>
+          <input type="checkbox" id="modalWebcamToggleCheckbox" checked class="w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0" />
+        </label>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-zinc-800/80">
+          <label for="modalCameraFacingSelect" class="text-[11px] font-semibold text-zinc-300">Camera Lens</label>
+          <select id="modalCameraFacingSelect" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer">
+            <option value="user">Front Camera (Face)</option>
+            <option value="environment">Back Camera (Desk / Paper)</option>
+          </select>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-        <button type="button" onclick="studentAcceptLiveShare(true)"
+        <button type="button" onclick="studentStartLiveSessionFromModal(true)"
           class="py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition">
-          Share Screen &amp; Cam
+          Share Full Screen
         </button>
-        <button type="button" onclick="studentAcceptLiveShare(false)"
+        <button type="button" onclick="studentStartLiveSessionFromModal(false)"
           class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold cursor-pointer transition">
-          Webcam &amp; Board Only
+          Cam &amp; Board Only
         </button>
       </div>
       <button type="button" onclick="studentDeclineLiveShare()" class="w-full py-2 text-xs text-zinc-400 hover:text-white font-semibold cursor-pointer">
@@ -294,13 +335,52 @@
     </div>
   </div>
 
-  <!-- ACTIVE LIVE SHARING STATUS BAR (STUDENT) -->
-  <div id="studentActiveLiveBar" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-40 bg-emerald-950 text-emerald-100 border-b border-emerald-500/50 px-4 py-1.5 flex items-center justify-between gap-2 text-xs">
-    <div class="flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-      <span id="studentActiveLiveLabel" class="font-mono-code font-bold uppercase tracking-wider text-[11px]">Live View Active · Streaming to Lucas</span>
+  <!-- ACTIVE LIVE SHARING STATUS BAR (STUDENT) WITH FULL CAMERA & SCREEN CONTROLS -->
+  <div id="studentActiveLiveBar" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-40 bg-emerald-950 text-emerald-100 border-b border-emerald-500/50 px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="w-2 h-2 rounded-full bg-red-500 animate-ping shrink-0"></span>
+      <span id="studentActiveLiveLabel" class="font-mono-code font-bold uppercase tracking-wider text-[10px] sm:text-[11px] truncate">Live · Streaming to Lucas</span>
     </div>
-    <button type="button" onclick="stopStudentLiveShare()" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold cursor-pointer">Stop Sharing</button>
+    <div class="flex items-center flex-wrap gap-1.5 shrink-0">
+      <button type="button" id="studentToggleScreenBtn" onclick="toggleStudentScreenShare()"
+        class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-[11px] font-bold cursor-pointer transition">
+        Screen: ON
+      </button>
+      <button type="button" id="studentToggleCamBtn" onclick="toggleStudentWebcam()"
+        class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[10px] sm:text-[11px] font-bold cursor-pointer transition">
+        Cam: OFF
+      </button>
+      <button type="button" id="studentFlipCamBtn" onclick="flipStudentCamera()" title="Switch Front / Rear Camera"
+        class="hidden px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[10px] sm:text-[11px] font-bold cursor-pointer transition">
+        Flip Cam
+      </button>
+      <button type="button" id="studentToggleSelfPreviewBtn" onclick="toggleStudentSelfPreview()" title="Show or hide your webcam preview"
+        class="hidden px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-300 text-[10px] sm:text-[11px] font-bold cursor-pointer transition">
+        Self View
+      </button>
+      <button type="button" onclick="stopStudentLiveShare(true)"
+        class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[10px] sm:text-[11px] font-bold cursor-pointer transition">
+        Stop Sharing
+      </button>
+    </div>
+  </div>
+
+  <!-- DRAGGABLE STUDENT SELF-PREVIEW WEBCAM BUBBLE -->
+  <div id="studentSelfCamPip" data-no-text-edit="true" class="hidden fixed bottom-20 left-4 z-50 bg-zinc-950 border border-emerald-500/60 rounded-2xl shadow-2xl flex-col overflow-hidden">
+    <div id="selfCamDragHandle" class="bg-zinc-900 border-b border-zinc-800 px-2.5 py-1.5 flex items-center justify-between gap-1 cursor-move select-none">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <span class="text-[10px] font-mono-code font-bold text-emerald-300 truncate">YOUR CAM</span>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="flipStudentCamera()" title="Flip Camera" class="px-1.5 py-0.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded text-[9px] font-bold cursor-pointer">Flip</button>
+        <button type="button" onclick="toggleStudentWebcam()" title="Turn Camera Off" class="px-1.5 py-0.5 bg-red-600/80 hover:bg-red-500 text-white rounded text-[9px] font-bold cursor-pointer">Off</button>
+        <button type="button" onclick="toggleStudentSelfPreview()" title="Hide Preview" class="px-1.5 py-0.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded text-[9px] font-bold cursor-pointer">✕</button>
+      </div>
+    </div>
+    <div class="w-full aspect-[4/3] bg-black relative">
+      <video id="studentSelfCamVideo" class="w-full h-full object-cover mirrored" autoplay playsinline muted></video>
+    </div>
   </div>
 
   <!-- CLEAN MILESTONE / AWARD CELEBRATION MODAL -->
@@ -545,10 +625,10 @@
         <span id="headerOnlineStudentsText">0 ONLINE</span>
       </button>
 
-      <!-- Student Live Share Trigger -->
-      <button type="button" id="studentShareLiveBtn" data-no-text-edit="true" onclick="studentAcceptLiveShare(true)" title="Share your screen/view, webcam & whiteboard live with Lucas"
+      <!-- Student Live Share Trigger (opens consent/camera options modal) -->
+      <button type="button" id="studentShareLiveBtn" data-no-text-edit="true" onclick="openStudentLiveShareModal()" title="Share your screen and/or webcam live with Lucas"
         class="hidden items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl border border-zinc-800 text-xs font-semibold cursor-pointer transition">
-        <span class="text-emerald-400">●</span>
+        <span id="studentShareLiveBtnDot" class="text-emerald-400">●</span>
         <span class="hidden lg:inline">Live Share</span>
       </button>
 
@@ -683,7 +763,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-zinc-800">
             <div>
               <h3 class="font-display-heading text-lg font-bold text-slate-900 dark:text-white">Teacher Command Center</h3>
-              <p class="text-xs text-slate-500 dark:text-zinc-400">Live screen &amp; webcam monitor, lag-free whiteboard sync, per-tab alerts, roster &amp; awards</p>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Live full-screen &amp; webcam monitor, lag-free whiteboard sync, per-tab alerts, roster &amp; awards</p>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" onclick="toggleMessagesDrawer()" class="px-3.5 py-1.5 rounded-xl bg-zinc-900 dark:bg-zinc-800 text-white text-xs font-semibold cursor-pointer">Student Chat</button>
@@ -691,30 +771,72 @@
             </div>
           </div>
 
+          <!-- INCOMING STUDENT-INITIATED LIVE SHARE ALERT -->
+          <div id="teacherIncomingLiveBanner" class="hidden rounded-2xl border border-emerald-500/60 bg-emerald-500/15 p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+              <span id="teacherIncomingLiveText" class="text-xs font-bold text-emerald-300">A student started Live Share</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="teacherIncomingWatchBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold cursor-pointer">Watch Live View</button>
+              <button type="button" onclick="teacherDismissIncomingLiveBanner()" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 text-xs font-semibold cursor-pointer">Dismiss</button>
+            </div>
+          </div>
+
           <!-- LIVE STUDENT SCREEN, WEBCAM & WHITEBOARD MONITOR -->
           <div id="teacherLiveMonitorBox" class="hidden rounded-2xl border-2 border-emerald-500/60 bg-zinc-950 p-4 text-white space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
-                <span id="teacherLiveMonitorTitle" class="text-xs font-mono-code font-bold uppercase tracking-wider text-emerald-400">LIVE STUDENT MONITOR</span>
-                <span id="teacherLiveMonitorStatus" class="text-[11px] text-zinc-400">Connecting...</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping shrink-0"></span>
+                <span id="teacherLiveMonitorTitle" class="text-xs font-mono-code font-bold uppercase tracking-wider text-emerald-400 truncate">LIVE STUDENT MONITOR</span>
+                <span id="teacherLiveMonitorStatus" class="text-[11px] text-zinc-400 truncate">Connecting...</span>
               </div>
-              <button type="button" onclick="teacherStopLiveMonitor()" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">End Live View</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="teacherToggleBoardPaneBtn" onclick="toggleTeacherMonitorBoardPane()"
+                  class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-300 text-[11px] font-bold cursor-pointer">
+                  Hide Board
+                </button>
+                <button type="button" onclick="toggleTeacherScreenFullscreen()"
+                  class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-[11px] font-bold cursor-pointer">
+                  Fullscreen Screen
+                </button>
+                <button type="button" onclick="teacherStopLiveMonitor(true)"
+                  class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">
+                  End Live View
+                </button>
+              </div>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-              <!-- Live Screen Share / Mobile Viewport Stream -->
-              <div class="lg:col-span-6 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col">
-                <span id="teacherRemoteScreenLabel" class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-zinc-300 uppercase">Student Screen</span>
+
+            <div id="teacherMonitorGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+              <!-- Live Screen Share / Mobile Full-Portal View Stream -->
+              <div id="teacherScreenMonitorStage" class="lg:col-span-6 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col relative">
+                <div class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-zinc-300 uppercase flex items-center justify-between gap-2">
+                  <span id="teacherRemoteScreenLabel">Student Screen</span>
+                  <span id="teacherRemoteScreenModeBadge" class="text-emerald-400 font-bold">WAITING</span>
+                </div>
                 <video id="teacherRemoteScreenVideo" class="w-full aspect-video object-contain bg-black" autoplay playsinline muted></video>
-                <img id="teacherRemoteScreenFallbackImg" src="" alt="Student View" class="hidden w-full aspect-video object-contain bg-black" />
+                <img id="teacherRemoteScreenFallbackImg" src="" alt="Student Full Screen View" class="hidden w-full aspect-video object-contain bg-black" />
+                <div id="teacherScreenOfflineOverlay" class="hidden w-full aspect-video bg-zinc-950 flex flex-col items-center justify-center p-4 text-center text-zinc-400 text-xs">
+                  <span class="text-lg mb-1">🖥️</span>
+                  <span id="teacherScreenOfflineText">Screen share paused or not started.</span>
+                </div>
               </div>
+
               <!-- Live Webcam -->
-              <div class="lg:col-span-3 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col">
-                <span id="teacherRemoteCamLabel" class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-zinc-300 uppercase">Student Webcam</span>
-                <video id="teacherRemoteCamVideo" class="w-full aspect-video object-cover bg-black" autoplay playsinline></video>
+              <div id="teacherCamMonitorCol" class="lg:col-span-3 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col relative">
+                <div class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-zinc-300 uppercase flex items-center justify-between gap-1">
+                  <span id="teacherRemoteCamLabel">Webcam</span>
+                  <span id="teacherRemoteCamStatusBadge" class="text-zinc-400 font-bold">OFF</span>
+                </div>
+                <video id="teacherRemoteCamVideo" class="w-full aspect-video object-cover bg-black hidden" autoplay playsinline muted></video>
+                <div id="teacherRemoteCamOffOverlay" class="w-full aspect-video bg-zinc-950 flex flex-col items-center justify-center p-3 text-center text-zinc-400 text-[11px]">
+                  <span class="text-lg mb-1">📷</span>
+                  <span id="teacherRemoteCamOffText">Webcam turned off</span>
+                </div>
               </div>
+
               <!-- Instant Zero-Lag Whiteboard Mirror -->
-              <div class="lg:col-span-3 rounded-xl bg-white border border-zinc-800 overflow-hidden flex flex-col">
+              <div id="teacherBoardMonitorCol" class="lg:col-span-3 rounded-xl bg-white border border-zinc-800 overflow-hidden flex flex-col">
                 <span class="px-3 py-1 bg-zinc-900 text-[10px] font-mono-code text-amber-400 uppercase flex items-center justify-between">
                   <span>Live Whiteboard</span>
                   <span id="teacherLiveBoardPageTag">P1</span>
@@ -1396,11 +1518,11 @@
   </div>
 
   <div id="toast" data-no-text-edit="true" class="fixed bottom-5 left-5 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 text-xs font-bold px-4 py-2.5 rounded-xl border border-amber-500/50 shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none z-50">Changes saved!</div>
-  <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC (DUAL WEBRTC + INSTANT WHITEBOARD) -->
+  <!-- FIREBASE SDK, STORAGE UPLOAD & REAL-TIME FIRESTORE SYNC (DUAL WEBRTC + FULL-PAGE FALLBACK + WHITEBOARD) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, arrayUnion } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
     import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-storage.js";
 
     const firebaseConfig = {
@@ -1566,7 +1688,7 @@
       });
       window.remoteStudentsTelemetry = telemetryMap;
 
-      if (currentStudent && telemetryMap[currentStudent.code]) {
+      if (typeof currentStudent !== 'undefined' && currentStudent && telemetryMap[currentStudent.code]) {
         const myCloud = telemetryMap[currentStudent.code];
         if (typeof window.applyRemoteStudentUpdates === 'function') {
           window.applyRemoteStudentUpdates(myCloud);
@@ -1584,7 +1706,19 @@
       }
     }, (error) => console.error("Students telemetry listener error:", error));
 
-    /* Dual WebRTC (Separate Screen + Webcam) & Instant Whiteboard Signaling */
+    /* Live Session Signaling (Clean Reset + Atomic ICE Candidate Appends via arrayUnion) */
+    window.resetLiveSessionDoc = async function(studentCode, initialPayload) {
+      if (!studentCode) return;
+      try {
+        await setDoc(doc(db, "liveSessions", studentCode), {
+          ...initialPayload,
+          updatedAt: new Date().toISOString()
+        });
+      } catch (err) {
+        console.error("Live session reset error:", err);
+      }
+    };
+
     window.syncLiveSessionSignal = async function(studentCode, payload) {
       if (!studentCode) return;
       try {
@@ -1597,6 +1731,19 @@
       }
     };
 
+    window.appendLiveIceCandidate = async function(studentCode, sessionId, fieldName, candidateJsonStr) {
+      if (!studentCode || !fieldName || !candidateJsonStr) return;
+      try {
+        await setDoc(doc(db, "liveSessions", studentCode), {
+          sessionId,
+          [fieldName]: arrayUnion(candidateJsonStr),
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (err) {
+        console.error("ICE candidate append error:", err);
+      }
+    };
+
     onSnapshot(collection(db, "liveSessions"), (querySnapshot) => {
       const signalsMap = {};
       querySnapshot.forEach((docSnap) => {
@@ -1604,10 +1751,10 @@
       });
       window.remoteLiveSignals = signalsMap;
 
-      if (currentStudent && signalsMap[currentStudent.code] && typeof window.handleStudentLiveSignal === 'function') {
+      if (typeof currentStudent !== 'undefined' && currentStudent && signalsMap[currentStudent.code] && typeof window.handleStudentLiveSignal === 'function') {
         window.handleStudentLiveSignal(signalsMap[currentStudent.code]);
       }
-      if (isTeacherUnlocked && typeof window.handleTeacherLiveSignal === 'function') {
+      if (typeof isTeacherUnlocked !== 'undefined' && isTeacherUnlocked && typeof window.handleTeacherLiveSignal === 'function') {
         window.handleTeacherLiveSignal(signalsMap);
       }
     }, (error) => console.error("LiveSessions listener error:", error));
@@ -1871,31 +2018,105 @@
       showToast(`Force-logged out all devices for ${st ? st.name : 'student'}.`);
     }
 
-    /* ================= CROSS-DEVICE LIVE SCREEN, WEBCAM & ZERO-LAG WHITEBOARD ================= */
-    const rtcIceServers = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
+    /* ================= REBUILT CROSS-DEVICE FULL-SCREEN, WEBCAM & WHITEBOARD ENGINE ================= */
+    const rtcIceServers = {
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:stun2.l.google.com:19302' }
+      ],
+      iceCandidatePoolSize: 4
+    };
 
-    // Student side state (separate peer connections for Screen & Webcam so neither drops)
+    // Student side state (separate PeerConnections + senders for Screen & Webcam)
     let studentScreenPc = null;
     let studentCamPc = null;
+    let studentScreenVideoSender = null;
+    let studentCamVideoSender = null;
     let studentWbChannel = null;
     let studentLocalScreenStream = null;
     let studentLocalCamStream = null;
-    let studentMobileViewTimer = null;
+    let studentScreenMode = 'none';       // 'webrtc' | 'portal' | 'none'
+    let studentWebcamEnabled = false;
+    let studentCameraFacing = 'user';     // 'user' | 'environment'
+    let studentSelfPreviewVisible = true;
+    let studentPortalCaptureTimer = null;
+    let isCapturingPortalFrame = false;
     let studentBoardFallbackTimer = null;
     let lastSentBoardSignature = '';
     let isStudentLiveSharing = false;
+    let isModalTeacherRequest = false;
     let lastHandledRequestId = null;
+    let activeLiveSessionId = null;
+    let currentScreenOfferId = null;
+    let currentCamOfferId = null;
+    let studentAppliedScreenAnswerId = null;
+    let studentAppliedCamAnswerId = null;
     let studentProcessedScreenIce = new Set();
     let studentProcessedCamIce = new Set();
+    let studentPendingScreenIce = [];
+    let studentPendingCamIce = [];
 
     // Teacher side state
     let teacherScreenPc = null;
     let teacherCamPc = null;
     let teacherWbChannel = null;
     let activeMonitoredStudentCode = null;
-    let activeLiveSessionId = null;
+    let teacherConnectedScreenOfferId = null;
+    let teacherConnectedCamOfferId = null;
     let teacherProcessedScreenIce = new Set();
     let teacherProcessedCamIce = new Set();
+    let teacherPendingScreenIce = [];
+    let teacherPendingCamIce = [];
+    let isTeacherBoardPaneVisible = true;
+    let dismissedIncomingSessionIds = new Set();
+
+    function detectLiveScreenCapabilities() {
+      const hasDisplayMedia = Boolean(
+        navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function'
+      );
+      const hasGetUserMedia = Boolean(
+        navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function'
+      );
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+      const isAndroid = /Android/.test(ua);
+      return {
+        hasDisplayMedia,
+        hasGetUserMedia,
+        isMobileLike: isIOS || isAndroid,
+        isIOS,
+        isAndroid
+      };
+    }
+
+    async function flushPendingIceCandidates(pc, pendingQueue, processedSet) {
+      if (!pc || !pc.remoteDescription) return;
+      while (pendingQueue.length > 0) {
+        const candStr = pendingQueue.shift();
+        if (!processedSet.has(candStr)) {
+          processedSet.add(candStr);
+          try {
+            await pc.addIceCandidate(new RTCIceCandidate(JSON.parse(candStr)));
+          } catch (e) {}
+        }
+      }
+    }
+
+    async function addOrQueueRemoteIceCandidates(pc, candidatesList, pendingQueue, processedSet) {
+      if (!Array.isArray(candidatesList) || !pc) return;
+      for (const cStr of candidatesList) {
+        if (!cStr || processedSet.has(cStr)) continue;
+        if (pc.remoteDescription && pc.remoteDescription.type) {
+          processedSet.add(cStr);
+          try {
+            await pc.addIceCandidate(new RTCIceCandidate(JSON.parse(cStr)));
+          } catch (e) {}
+        } else if (!pendingQueue.includes(cStr)) {
+          pendingQueue.push(cStr);
+        }
+      }
+    }
 
     function getActiveWhiteboardEngine() {
       if (isSplitScreenActive && canvasEngines.split && canvasEngines.split.canvas) return canvasEngines.split;
@@ -1933,7 +2154,6 @@
       if (studentWbChannel && studentWbChannel.readyState === 'open') {
         try { studentWbChannel.send(JSON.stringify(evtObj)); } catch (e) {}
       }
-      // Also schedule rapid cloud frame sync so iPhone/iPad/mobile networks never lag
       clearTimeout(studentBoardFallbackTimer);
       studentBoardFallbackTimer = setTimeout(() => pushWhiteboardFrameToCloud(), 220);
     };
@@ -2027,22 +2247,888 @@
       }
     }
 
-    function teacherRequestLiveMonitor(studentCode) {
-      if (!isTeacherUnlocked || !studentCode) return;
-      const st = studentRoster.find(s => s.code === studentCode);
-      teacherStopLiveMonitor(false);
+    /* ================= FULL-PAGE PORTAL CAPTURE FALLBACK (MOBILE / NO getDisplayMedia) ================= */
+    function renderFallbackPortalSummaryCanvas(targetLabel) {
+      const snap = document.createElement('canvas');
+      snap.width = 640;
+      snap.height = 360;
+      const ctx = snap.getContext('2d');
+      ctx.fillStyle = '#09090b';
+      ctx.fillRect(0, 0, snap.width, snap.height);
 
-      const sessionId = `live_${Date.now()}`;
-      activeMonitoredStudentCode = studentCode;
-      activeLiveSessionId = sessionId;
-      teacherProcessedScreenIce.clear();
-      teacherProcessedCamIce.clear();
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'bold 14px monospace';
+      ctx.fillText(`PORTAL VIEW · ${currentStudent ? currentStudent.name : 'Student'}`, 24, 30);
 
+      ctx.fillStyle = '#e4e4e7';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(targetLabel.slice(0, 68), 24, 52);
+
+      const eng = getActiveWhiteboardEngine();
+      if (eng && eng.canvas && eng.canvas.width > 0) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(24, 68, 592, 268);
+        ctx.drawImage(eng.canvas, 24, 68, 592, 268);
+      }
+      return snap.toDataURL('image/jpeg', 0.56);
+    }
+
+    async function pushPortalViewportSnapshot() {
+      if (!isStudentLiveSharing || studentScreenMode !== 'portal' || !currentStudent || isCapturingPortalFrame) return;
+      if (typeof window.syncLiveSessionSignal !== 'function') return;
+      isCapturingPortalFrame = true;
+
+      try {
+        let dataUrl = '';
+        if (typeof window.html2canvas === 'function') {
+          const vw = Math.max(320, window.innerWidth);
+          const vh = Math.max(320, window.innerHeight);
+          const scale = Math.min(0.65, 640 / vw);
+          const captured = await window.html2canvas(document.body, {
+            scale,
+            x: window.scrollX,
+            y: window.scrollY,
+            width: vw,
+            height: vh,
+            windowWidth: vw,
+            windowHeight: vh,
+            useCORS: true,
+            allowTaint: false,
+            logging: false,
+            backgroundColor: document.documentElement.classList.contains('dark') ? '#07080C' : '#F7F6F2',
+            ignoreElements: (el) => {
+              return el.id === 'studentSelfCamPip' || el.id === 'toast' || el.id === 'celebrationParticlesCanvas';
+            }
+          });
+
+          const outW = Math.min(640, captured.width || 640);
+          const outH = Math.max(200, Math.round(((captured.height || vh) / Math.max(1, captured.width || vw)) * outW));
+          const outCanvas = document.createElement('canvas');
+          outCanvas.width = outW;
+          outCanvas.height = outH;
+          outCanvas.getContext('2d').drawImage(captured, 0, 0, outW, outH);
+
+          dataUrl = outCanvas.toDataURL('image/jpeg', 0.55);
+          if (dataUrl.length > 420000) {
+            dataUrl = outCanvas.toDataURL('image/jpeg', 0.36);
+          }
+        } else {
+          dataUrl = renderFallbackPortalSummaryCanvas(getCurrentStudentActivityLabel());
+        }
+
+        await window.syncLiveSessionSignal(currentStudent.code, {
+          sessionId: activeLiveSessionId,
+          studentName: currentStudent.name,
+          deviceLabel: getFriendlyDeviceLabel(),
+          screenMode: 'portal',
+          portalScreenFrame: dataUrl
+        });
+      } catch (err) {
+        try {
+          const fallbackUrl = renderFallbackPortalSummaryCanvas(getCurrentStudentActivityLabel());
+          await window.syncLiveSessionSignal(currentStudent.code, {
+            sessionId: activeLiveSessionId,
+            deviceLabel: getFriendlyDeviceLabel(),
+            screenMode: 'portal',
+            portalScreenFrame: fallbackUrl
+          });
+        } catch (e) {}
+      } finally {
+        isCapturingPortalFrame = false;
+      }
+    }
+
+    function startPortalCaptureLoop() {
+      stopPortalCaptureLoop();
+      pushPortalViewportSnapshot();
+      studentPortalCaptureTimer = setInterval(pushPortalViewportSnapshot, 1400);
+    }
+
+    function stopPortalCaptureLoop() {
+      if (studentPortalCaptureTimer) {
+        clearInterval(studentPortalCaptureTimer);
+        studentPortalCaptureTimer = null;
+      }
+      isCapturingPortalFrame = false;
+    }
+
+    /* ================= STUDENT SELF-PREVIEW & LIVE CONTROLS UI ================= */
+    function initDraggableSelfCamPip() {
+      const pip = document.getElementById('studentSelfCamPip');
+      const handle = document.getElementById('selfCamDragHandle');
+      if (!pip || !handle || handle.dataset.dragReady === 'true') return;
+      handle.dataset.dragReady = 'true';
+
+      let dragging = false, offsetX = 0, offsetY = 0;
+      handle.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragging = true;
+        const rect = pip.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        pip.style.right = 'auto';
+        pip.style.bottom = 'auto';
+        pip.style.left = `${rect.left}px`;
+        pip.style.top = `${rect.top}px`;
+        try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      handle.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const maxLeft = Math.max(8, window.innerWidth - pip.offsetWidth - 8);
+        const maxTop = Math.max(8, window.innerHeight - pip.offsetHeight - 8);
+        pip.style.left = `${Math.min(maxLeft, Math.max(8, e.clientX - offsetX))}px`;
+        pip.style.top = `${Math.min(maxTop, Math.max(8, e.clientY - offsetY))}px`;
+      });
+      const stopDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      handle.addEventListener('pointerup', stopDrag);
+      handle.addEventListener('pointercancel', stopDrag);
+    }
+
+    function updateStudentSelfCamPreviewUI() {
+      const pip = document.getElementById('studentSelfCamPip');
+      const vid = document.getElementById('studentSelfCamVideo');
+      if (!pip || !vid) return;
+
+      const shouldShow = isStudentLiveSharing && studentWebcamEnabled && studentLocalCamStream && studentSelfPreviewVisible;
+      if (shouldShow) {
+        vid.srcObject = studentLocalCamStream;
+        vid.classList.toggle('mirrored', studentCameraFacing === 'user');
+        vid.play().catch(() => {});
+        pip.classList.remove('hidden');
+        pip.classList.add('flex');
+      } else {
+        vid.srcObject = null;
+        pip.classList.add('hidden');
+        pip.classList.remove('flex');
+      }
+    }
+
+    function updateStudentLiveControlsUI() {
+      const bar = document.getElementById('studentActiveLiveBar');
+      const label = document.getElementById('studentActiveLiveLabel');
+      const screenBtn = document.getElementById('studentToggleScreenBtn');
+      const camBtn = document.getElementById('studentToggleCamBtn');
+      const flipBtn = document.getElementById('studentFlipCamBtn');
+      const selfBtn = document.getElementById('studentToggleSelfPreviewBtn');
+      const headerDot = document.getElementById('studentShareLiveBtnDot');
+
+      if (!isStudentLiveSharing) {
+        bar?.classList.add('hidden');
+        headerDot?.classList.remove('text-red-500', 'animate-ping');
+        headerDot?.classList.add('text-emerald-400');
+        updateStudentSelfCamPreviewUI();
+        return;
+      }
+
+      bar?.classList.remove('hidden');
+      headerDot?.classList.remove('text-emerald-400');
+      headerDot?.classList.add('text-red-500', 'animate-ping');
+
+      const screenText = studentScreenMode === 'webrtc'
+        ? 'Screen: LIVE'
+        : (studentScreenMode === 'portal' ? 'Portal: LIVE' : 'Screen: OFF');
+
+      if (label) {
+        const modeDesc = studentScreenMode === 'webrtc'
+          ? 'Full Screen'
+          : (studentScreenMode === 'portal' ? 'Portal View' : 'Cam/Board');
+        label.textContent = `Live · ${modeDesc} · Cam ${studentWebcamEnabled ? 'ON' : 'OFF'}`;
+      }
+
+      if (screenBtn) {
+        screenBtn.textContent = screenText;
+        screenBtn.className = studentScreenMode !== 'none'
+          ? "px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-[11px] font-bold cursor-pointer transition"
+          : "px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[10px] sm:text-[11px] font-bold cursor-pointer transition";
+      }
+
+      if (camBtn) {
+        camBtn.textContent = studentWebcamEnabled ? 'Cam: ON' : 'Cam: OFF';
+        camBtn.className = studentWebcamEnabled
+          ? "px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-[11px] font-bold cursor-pointer transition"
+          : "px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[10px] sm:text-[11px] font-bold cursor-pointer transition";
+      }
+
+      if (flipBtn) {
+        flipBtn.classList.toggle('hidden', !studentWebcamEnabled);
+      }
+      if (selfBtn) {
+        selfBtn.classList.toggle('hidden', !studentWebcamEnabled);
+        selfBtn.textContent = studentSelfPreviewVisible ? 'Hide Self' : 'Self View';
+      }
+
+      updateStudentSelfCamPreviewUI();
+    }
+
+    function openStudentLiveShareModal(triggeredByTeacher = false, requestedSessionId = null) {
+      if (!currentStudent) {
+        showToast("Log in with your 8-digit student code first.");
+        return;
+      }
+      isModalTeacherRequest = triggeredByTeacher;
+      if (triggeredByTeacher && requestedSessionId) {
+        activeLiveSessionId = requestedSessionId;
+      }
+
+      const caps = detectLiveScreenCapabilities();
+      const heading = document.getElementById('studentLiveShareModalHeading');
+      const desc = document.getElementById('studentLiveShareRequesterText');
+      const mobileNote = document.getElementById('mobileScreenLimitNote');
+
+      if (heading) {
+        heading.textContent = triggeredByTeacher ? "Lucas Requested a Live View" : "Start Live Share with Lucas";
+      }
+      if (desc) {
+        desc.textContent = caps.hasDisplayMedia
+          ? "Share your full screen, window, or browser tab so Lucas can guide your steps live. You can turn your webcam ON or OFF anytime."
+          : "Your browser doesn't expose OS-level screen capture, so the portal will stream your full ExcelMath screen live. Turn on your Back Camera below if you want to show paper working.";
+      }
+      if (mobileNote) {
+        mobileNote.classList.toggle('hidden', caps.hasDisplayMedia);
+      }
+
+      document.getElementById('studentLiveShareRequestModal')?.classList.remove('hidden');
+    }
+
+    function studentDeclineLiveShare() {
+      document.getElementById('studentLiveShareRequestModal')?.classList.add('hidden');
+      if (isModalTeacherRequest && currentStudent && activeLiveSessionId && typeof window.syncLiveSessionSignal === 'function') {
+        window.syncLiveSessionSignal(currentStudent.code, {
+          sessionId: activeLiveSessionId,
+          status: 'declined'
+        });
+      }
+      isModalTeacherRequest = false;
+    }
+
+    /* ================= STUDENT WEBCAM & SCREEN NEGOTIATION ================= */
+    async function negotiateNewStudentScreenOffer(stream) {
+      if (!stream || !currentStudent || !activeLiveSessionId) return;
+      if (studentScreenPc) { try { studentScreenPc.close(); } catch (e) {} studentScreenPc = null; }
+      studentScreenVideoSender = null;
+      studentWbChannel = null;
+      studentProcessedScreenIce.clear();
+      studentPendingScreenIce = [];
+      studentAppliedScreenAnswerId = null;
+
+      const offerId = `scr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      currentScreenOfferId = offerId;
+
+      await window.syncLiveSessionSignal(currentStudent.code, {
+        sessionId: activeLiveSessionId,
+        screenOffer: null,
+        screenOfferId: null,
+        screenAnswer: null,
+        screenAnswerForId: null,
+        screenCandidates: [],
+        teacherScreenCandidates: []
+      });
+
+      const spc = new RTCPeerConnection(rtcIceServers);
+      studentScreenPc = spc;
+
+      studentWbChannel = spc.createDataChannel('whiteboard', { ordered: true });
+      studentWbChannel.onopen = () => sendInitialWhiteboardSnapshot();
+
+      stream.getVideoTracks().forEach(track => {
+        studentScreenVideoSender = spc.addTrack(track, stream);
+        track.onended = () => {
+          if (studentLocalScreenStream === stream) {
+            studentLocalScreenStream = null;
+            studentScreenMode = 'none';
+            updateStudentLiveControlsUI();
+            if (currentStudent && activeLiveSessionId) {
+              window.syncLiveSessionSignal(currentStudent.code, {
+                sessionId: activeLiveSessionId,
+                screenMode: 'none'
+              });
+            }
+            showToast("Screen sharing ended.");
+          }
+        };
+      });
+
+      spc.onicecandidate = (event) => {
+        if (event.candidate && currentStudent && currentScreenOfferId === offerId) {
+          window.appendLiveIceCandidate(
+            currentStudent.code,
+            activeLiveSessionId,
+            'screenCandidates',
+            JSON.stringify(event.candidate.toJSON())
+          );
+        }
+      };
+
+      const offer = await spc.createOffer();
+      await spc.setLocalDescription(offer);
+
+      await window.syncLiveSessionSignal(currentStudent.code, {
+        sessionId: activeLiveSessionId,
+        status: 'offering',
+        screenMode: 'webrtc',
+        screenOfferId: offerId,
+        screenOffer: JSON.stringify(spc.localDescription)
+      });
+    }
+
+    async function negotiateNewStudentCamOffer(stream) {
+      if (!stream || !currentStudent || !activeLiveSessionId) return;
+      if (studentCamPc) { try { studentCamPc.close(); } catch (e) {} studentCamPc = null; }
+      studentCamVideoSender = null;
+      studentProcessedCamIce.clear();
+      studentPendingCamIce = [];
+      studentAppliedCamAnswerId = null;
+
+      const offerId = `cam_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      currentCamOfferId = offerId;
+
+      await window.syncLiveSessionSignal(currentStudent.code, {
+        sessionId: activeLiveSessionId,
+        camOffer: null,
+        camOfferId: null,
+        camAnswer: null,
+        camAnswerForId: null,
+        camCandidates: [],
+        teacherCamCandidates: []
+      });
+
+      const cpc = new RTCPeerConnection(rtcIceServers);
+      studentCamPc = cpc;
+
+      stream.getVideoTracks().forEach(track => {
+        studentCamVideoSender = cpc.addTrack(track, stream);
+      });
+
+      cpc.onicecandidate = (event) => {
+        if (event.candidate && currentStudent && currentCamOfferId === offerId) {
+          window.appendLiveIceCandidate(
+            currentStudent.code,
+            activeLiveSessionId,
+            'camCandidates',
+            JSON.stringify(event.candidate.toJSON())
+          );
+        }
+      };
+
+      const offer = await cpc.createOffer();
+      await cpc.setLocalDescription(offer);
+
+      await window.syncLiveSessionSignal(currentStudent.code, {
+        sessionId: activeLiveSessionId,
+        status: 'offering',
+        webcamOn: true,
+        cameraFacing: studentCameraFacing,
+        camOfferId: offerId,
+        camOffer: JSON.stringify(cpc.localDescription)
+      });
+    }
+
+    async function studentStartLiveSessionFromModal(includeScreen = true) {
+      document.getElementById('studentLiveShareRequestModal')?.classList.add('hidden');
+      if (!currentStudent) return;
+
+      const wantWebcam = Boolean(document.getElementById('modalWebcamToggleCheckbox')?.checked);
+      const chosenFacing = document.getElementById('modalCameraFacingSelect')?.value || 'user';
+      const caps = detectLiveScreenCapabilities();
+
+      // CRITICAL: Kick off getDisplayMedia() synchronously inside this click handler BEFORE any await!
+      let screenPromise = null;
+      if (includeScreen && caps.hasDisplayMedia) {
+        try {
+          screenPromise = navigator.mediaDevices.getDisplayMedia({
+            video: {
+              displaySurface: 'monitor',
+              frameRate: { ideal: 24, max: 30 }
+            },
+            audio: false
+          });
+        } catch (err) {
+          screenPromise = null;
+        }
+      }
+
+      let camPromise = null;
+      if (wantWebcam && caps.hasGetUserMedia) {
+        try {
+          camPromise = navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: chosenFacing },
+              width: { ideal: 640 },
+              height: { ideal: 480 }
+            },
+            audio: false
+          });
+        } catch (err) {
+          camPromise = null;
+        }
+      }
+
+      const [screenResult, camResult] = await Promise.allSettled([
+        screenPromise || Promise.resolve(null),
+        camPromise || Promise.resolve(null)
+      ]);
+
+      const capturedScreen = screenResult.status === 'fulfilled' ? screenResult.value : null;
+      const capturedCam = camResult.status === 'fulfilled' ? camResult.value : null;
+
+      // Determine new sessionId (preserve teacher's requested sessionId if triggered by Lucas)
+      const sessionIdToUse = (isModalTeacherRequest && activeLiveSessionId)
+        ? activeLiveSessionId
+        : `live_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const wasTeacherInitiated = isModalTeacherRequest;
+      isModalTeacherRequest = false;
+
+      // Stop any previous streams WITHOUT wiping the freshly captured ones
+      stopStudentLiveShare(false, true);
+
+      activeLiveSessionId = sessionIdToUse;
+      studentCameraFacing = chosenFacing;
+      studentLocalScreenStream = capturedScreen;
+      studentLocalCamStream = capturedCam;
+      studentWebcamEnabled = Boolean(capturedCam);
+      studentSelfPreviewVisible = Boolean(capturedCam);
+
+      if (includeScreen) {
+        if (capturedScreen) {
+          studentScreenMode = 'webrtc';
+        } else {
+          studentScreenMode = 'portal';
+          if (screenPromise && screenResult.status === 'rejected') {
+            showToast("OS screen picker closed — streaming full portal screen instead.");
+          } else if (!caps.hasDisplayMedia) {
+            showToast("Streaming full portal screen (browser doesn't support OS capture).");
+          }
+        }
+      } else {
+        studentScreenMode = 'none';
+      }
+
+      if (wantWebcam && !capturedCam) {
+        showToast("Webcam permission denied or unavailable — continuing without camera.");
+      }
+
+      isStudentLiveSharing = true;
+      updateStudentLiveControlsUI();
+
+      // Cleanly reset the Firestore signaling doc BEFORE creating any PeerConnection offers
+      await window.resetLiveSessionDoc(currentStudent.code, {
+        sessionId: activeLiveSessionId,
+        status: 'offering',
+        initiatedBy: wasTeacherInitiated ? 'teacher' : 'student',
+        studentName: currentStudent.name,
+        deviceLabel: getFriendlyDeviceLabel(),
+        screenMode: studentScreenMode,
+        webcamOn: studentWebcamEnabled,
+        cameraFacing: studentCameraFacing,
+        screenOffer: null,
+        screenOfferId: null,
+        screenAnswer: null,
+        screenAnswerForId: null,
+        camOffer: null,
+        camOfferId: null,
+        camAnswer: null,
+        camAnswerForId: null,
+        screenCandidates: [],
+        camCandidates: [],
+        teacherScreenCandidates: [],
+        teacherCamCandidates: [],
+        portalScreenFrame: '',
+        boardFrame: ''
+      });
+
+      if (studentScreenMode === 'webrtc' && studentLocalScreenStream) {
+        await negotiateNewStudentScreenOffer(studentLocalScreenStream);
+      } else if (studentScreenMode === 'portal') {
+        startPortalCaptureLoop();
+      }
+
+      if (studentWebcamEnabled && studentLocalCamStream) {
+        await negotiateNewStudentCamOffer(studentLocalCamStream);
+      }
+
+      pushWhiteboardFrameToCloud();
+      showToast(wasTeacherInitiated ? "Live View started with Lucas." : "Live Share active — Lucas can now click Watch.");
+    }
+
+    async function toggleStudentScreenShare() {
+      if (!isStudentLiveSharing || !currentStudent) return;
+
+      if (studentScreenMode !== 'none') {
+        stopPortalCaptureLoop();
+        if (studentLocalScreenStream) {
+          studentLocalScreenStream.getTracks().forEach(t => t.stop());
+          studentLocalScreenStream = null;
+        }
+        if (studentScreenVideoSender) {
+          try { await studentScreenVideoSender.replaceTrack(null); } catch (e) {}
+        }
+        studentScreenMode = 'none';
+        updateStudentLiveControlsUI();
+        await window.syncLiveSessionSignal(currentStudent.code, {
+          sessionId: activeLiveSessionId,
+          screenMode: 'none'
+        });
+        showToast("Screen share paused.");
+        return;
+      }
+
+      // Turning screen share back ON — invoke getDisplayMedia() synchronously before any await
+      const caps = detectLiveScreenCapabilities();
+      if (caps.hasDisplayMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getDisplayMedia({
+            video: { displaySurface: 'monitor', frameRate: { ideal: 24, max: 30 } },
+            audio: false
+          });
+          studentLocalScreenStream = stream;
+          studentScreenMode = 'webrtc';
+          updateStudentLiveControlsUI();
+          await negotiateNewStudentScreenOffer(stream);
+          showToast("Full screen sharing resumed.");
+          return;
+        } catch (err) {
+          studentScreenMode = 'portal';
+          updateStudentLiveControlsUI();
+          startPortalCaptureLoop();
+          showToast("OS screen picker closed — streaming full portal screen instead.");
+          return;
+        }
+      }
+
+      studentScreenMode = 'portal';
+      updateStudentLiveControlsUI();
+      startPortalCaptureLoop();
+      showToast("Full portal screen sharing resumed.");
+    }
+
+    async function toggleStudentWebcam() {
+      if (!isStudentLiveSharing || !currentStudent) return;
+
+      if (studentWebcamEnabled) {
+        studentWebcamEnabled = false;
+        if (studentLocalCamStream) {
+          studentLocalCamStream.getTracks().forEach(t => t.stop());
+          studentLocalCamStream = null;
+        }
+        if (studentCamVideoSender) {
+          try { await studentCamVideoSender.replaceTrack(null); } catch (e) {}
+        }
+        updateStudentLiveControlsUI();
+        await window.syncLiveSessionSignal(currentStudent.code, {
+          sessionId: activeLiveSessionId,
+          webcamOn: false
+        });
+        showToast("Webcam turned off.");
+        return;
+      }
+
+      // Turning webcam back ON
+      const caps = detectLiveScreenCapabilities();
+      if (!caps.hasGetUserMedia) {
+        showToast("Camera API unavailable on this browser.");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: studentCameraFacing },
+            width: { ideal: 640 },
+            height: { ideal: 480 }
+          },
+          audio: false
+        });
+        studentLocalCamStream = stream;
+        studentWebcamEnabled = true;
+        studentSelfPreviewVisible = true;
+        updateStudentLiveControlsUI();
+
+        const newTrack = stream.getVideoTracks()[0];
+        let replacedOk = false;
+        if (studentCamVideoSender && studentCamPc && studentCamPc.connectionState !== 'closed' && studentCamPc.connectionState !== 'failed') {
+          try {
+            await studentCamVideoSender.replaceTrack(newTrack);
+            replacedOk = true;
+          } catch (e) {
+            replacedOk = false;
+          }
+        }
+
+        if (replacedOk) {
+          await window.syncLiveSessionSignal(currentStudent.code, {
+            sessionId: activeLiveSessionId,
+            webcamOn: true,
+            cameraFacing: studentCameraFacing
+          });
+        } else {
+          await negotiateNewStudentCamOffer(stream);
+        }
+        showToast("Webcam turned on.");
+      } catch (err) {
+        studentWebcamEnabled = false;
+        updateStudentLiveControlsUI();
+        showToast("Could not access camera — check browser permissions.");
+      }
+    }
+
+    async function flipStudentCamera() {
+      if (!isStudentLiveSharing || !studentWebcamEnabled || !currentStudent) return;
+      const caps = detectLiveScreenCapabilities();
+      if (!caps.hasGetUserMedia) return;
+
+      const nextFacing = studentCameraFacing === 'user' ? 'environment' : 'user';
+
+      // Stop current camera first (many Android phones require releasing the active lens before opening the other)
+      if (studentLocalCamStream) {
+        studentLocalCamStream.getTracks().forEach(t => t.stop());
+        studentLocalCamStream = null;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: nextFacing },
+            width: { ideal: 640 },
+            height: { ideal: 480 }
+          },
+          audio: false
+        });
+        studentLocalCamStream = stream;
+        studentCameraFacing = nextFacing;
+        updateStudentLiveControlsUI();
+
+        const newTrack = stream.getVideoTracks()[0];
+        let replacedOk = false;
+        if (studentCamVideoSender && studentCamPc && studentCamPc.connectionState !== 'closed' && studentCamPc.connectionState !== 'failed') {
+          try {
+            await studentCamVideoSender.replaceTrack(newTrack);
+            replacedOk = true;
+          } catch (e) {
+            replacedOk = false;
+          }
+        }
+
+        if (replacedOk) {
+          await window.syncLiveSessionSignal(currentStudent.code, {
+            sessionId: activeLiveSessionId,
+            webcamOn: true,
+            cameraFacing: nextFacing
+          });
+        } else {
+          await negotiateNewStudentCamOffer(stream);
+        }
+        showToast(nextFacing === 'environment' ? "Switched to back camera (desk / paper)." : "Switched to front camera.");
+      } catch (err) {
+        studentWebcamEnabled = false;
+        updateStudentLiveControlsUI();
+        showToast("Could not switch camera lens.");
+      }
+    }
+
+    function toggleStudentSelfPreview() {
+      studentSelfPreviewVisible = !studentSelfPreviewVisible;
+      updateStudentLiveControlsUI();
+    }
+
+    function stopStudentLiveShare(notifyCloud = true, keepSessionId = false) {
+      stopPortalCaptureLoop();
+      clearTimeout(studentBoardFallbackTimer);
+      studentBoardFallbackTimer = null;
+
+      if (studentWbChannel) { try { studentWbChannel.close(); } catch (e) {} studentWbChannel = null; }
+      if (studentLocalScreenStream) { studentLocalScreenStream.getTracks().forEach(t => t.stop()); studentLocalScreenStream = null; }
+      if (studentLocalCamStream) { studentLocalCamStream.getTracks().forEach(t => t.stop()); studentLocalCamStream = null; }
+      if (studentScreenPc) { try { studentScreenPc.close(); } catch (e) {} studentScreenPc = null; }
+      if (studentCamPc) { try { studentCamPc.close(); } catch (e) {} studentCamPc = null; }
+
+      studentScreenVideoSender = null;
+      studentCamVideoSender = null;
+      studentScreenMode = 'none';
+      studentWebcamEnabled = false;
+      isStudentLiveSharing = false;
+      currentScreenOfferId = null;
+      currentCamOfferId = null;
+      studentAppliedScreenAnswerId = null;
+      studentAppliedCamAnswerId = null;
+      studentProcessedScreenIce.clear();
+      studentProcessedCamIce.clear();
+      studentPendingScreenIce = [];
+      studentPendingCamIce = [];
+
+      const closedSessionId = activeLiveSessionId;
+      if (!keepSessionId) activeLiveSessionId = null;
+
+      updateStudentLiveControlsUI();
+
+      if (notifyCloud && currentStudent && typeof window.syncLiveSessionSignal === 'function') {
+        window.syncLiveSessionSignal(currentStudent.code, {
+          sessionId: closedSessionId || `ended_${Date.now()}`,
+          status: 'ended',
+          screenMode: 'none',
+          webcamOn: false,
+          endedAt: new Date().toISOString()
+        });
+      }
+    }
+
+    window.handleStudentLiveSignal = async function(sig) {
+      if (!currentStudent || !sig) return;
+
+      if (sig.status === 'ended' && isStudentLiveSharing && sig.sessionId === activeLiveSessionId) {
+        stopStudentLiveShare(false);
+        showToast("Lucas ended the live view session.");
+        return;
+      }
+
+      if (sig.status === 'requested' && sig.sessionId && sig.sessionId !== lastHandledRequestId) {
+        lastHandledRequestId = sig.sessionId;
+        openStudentLiveShareModal(true, sig.sessionId);
+        if (typeof playCelebrationFanfare === 'function') playCelebrationFanfare('hype');
+        return;
+      }
+
+      if (!activeLiveSessionId || sig.sessionId !== activeLiveSessionId) return;
+
+      // Apply Screen Answer matching currentScreenOfferId
+      if (
+        studentScreenPc &&
+        sig.screenAnswer &&
+        sig.screenAnswerForId === currentScreenOfferId &&
+        studentAppliedScreenAnswerId !== currentScreenOfferId
+      ) {
+        studentAppliedScreenAnswerId = currentScreenOfferId;
+        try {
+          await studentScreenPc.setRemoteDescription(new RTCSessionDescription(JSON.parse(sig.screenAnswer)));
+          await flushPendingIceCandidates(studentScreenPc, studentPendingScreenIce, studentProcessedScreenIce);
+        } catch (e) {
+          studentAppliedScreenAnswerId = null;
+        }
+      }
+
+      if (studentScreenPc && Array.isArray(sig.teacherScreenCandidates)) {
+        await addOrQueueRemoteIceCandidates(
+          studentScreenPc,
+          sig.teacherScreenCandidates,
+          studentPendingScreenIce,
+          studentProcessedScreenIce
+        );
+      }
+
+      // Apply Cam Answer matching currentCamOfferId
+      if (
+        studentCamPc &&
+        sig.camAnswer &&
+        sig.camAnswerForId === currentCamOfferId &&
+        studentAppliedCamAnswerId !== currentCamOfferId
+      ) {
+        studentAppliedCamAnswerId = currentCamOfferId;
+        try {
+          await studentCamPc.setRemoteDescription(new RTCSessionDescription(JSON.parse(sig.camAnswer)));
+          await flushPendingIceCandidates(studentCamPc, studentPendingCamIce, studentProcessedCamIce);
+        } catch (e) {
+          studentAppliedCamAnswerId = null;
+        }
+      }
+
+      if (studentCamPc && Array.isArray(sig.teacherCamCandidates)) {
+        await addOrQueueRemoteIceCandidates(
+          studentCamPc,
+          sig.teacherCamCandidates,
+          studentPendingCamIce,
+          studentProcessedCamIce
+        );
+      }
+    };
+
+    /* ================= TEACHER LIVE MONITOR CONTROLS ================= */
+    function applyTeacherMonitorGridLayout() {
+      const screenCol = document.getElementById('teacherScreenMonitorStage');
+      const camCol = document.getElementById('teacherCamMonitorCol');
+      const boardCol = document.getElementById('teacherBoardMonitorCol');
+      const btn = document.getElementById('teacherToggleBoardPaneBtn');
+
+      if (!screenCol || !camCol || !boardCol) return;
+      if (isTeacherBoardPaneVisible) {
+        screenCol.className = "lg:col-span-6 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col relative";
+        camCol.className = "lg:col-span-3 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col relative";
+        boardCol.classList.remove('hidden');
+        if (btn) btn.textContent = "Hide Board";
+      } else {
+        screenCol.className = "lg:col-span-9 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col relative";
+        camCol.className = "lg:col-span-3 rounded-xl bg-black border border-zinc-800 overflow-hidden flex flex-col relative";
+        boardCol.classList.add('hidden');
+        if (btn) btn.textContent = "Show Board";
+      }
+    }
+
+    function toggleTeacherMonitorBoardPane() {
+      isTeacherBoardPaneVisible = !isTeacherBoardPaneVisible;
+      applyTeacherMonitorGridLayout();
+    }
+
+    async function toggleTeacherScreenFullscreen() {
+      const stage = document.getElementById('teacherScreenMonitorStage');
+      const vid = document.getElementById('teacherRemoteScreenVideo');
+      if (!stage) return;
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      try {
+        if (!isFs) {
+          if (stage.requestFullscreen) await stage.requestFullscreen();
+          else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+          else if (vid && vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
+        } else {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        }
+      } catch (e) {}
+    }
+
+    function updateTeacherCamMonitorState(isOn, facing = 'user') {
+      const camVid = document.getElementById('teacherRemoteCamVideo');
+      const offOverlay = document.getElementById('teacherRemoteCamOffOverlay');
+      const badge = document.getElementById('teacherRemoteCamStatusBadge');
+      const label = document.getElementById('teacherRemoteCamLabel');
+
+      if (label) label.textContent = facing === 'environment' ? 'Back Cam (Paper)' : 'Webcam (Front)';
+      if (isOn) {
+        camVid?.classList.remove('hidden');
+        offOverlay?.classList.add('hidden');
+        if (badge) {
+          badge.textContent = 'ON';
+          badge.className = 'text-emerald-400 font-bold';
+        }
+      } else {
+        if (camVid) {
+          camVid.classList.add('hidden');
+        }
+        offOverlay?.classList.remove('hidden');
+        if (badge) {
+          badge.textContent = 'OFF';
+          badge.className = 'text-zinc-400 font-bold';
+        }
+      }
+    }
+
+    function teacherDismissIncomingLiveBanner() {
+      const banner = document.getElementById('teacherIncomingLiveBanner');
+      if (banner && banner.dataset.sessionId) {
+        dismissedIncomingSessionIds.add(banner.dataset.sessionId);
+      }
+      banner?.classList.add('hidden');
+    }
+
+    function resetTeacherMonitorVisuals(titleText, statusText) {
       const monitorBox = document.getElementById('teacherLiveMonitorBox');
       const titleEl = document.getElementById('teacherLiveMonitorTitle');
       const statusEl = document.getElementById('teacherLiveMonitorStatus');
       const screenVid = document.getElementById('teacherRemoteScreenVideo');
       const screenImg = document.getElementById('teacherRemoteScreenFallbackImg');
+      const screenOffline = document.getElementById('teacherScreenOfflineOverlay');
+      const screenBadge = document.getElementById('teacherRemoteScreenModeBadge');
       const boardCanvas = document.getElementById('teacherRemoteWhiteboardCanvas');
 
       if (boardCanvas) {
@@ -2052,41 +3138,94 @@
       }
       if (screenVid) { screenVid.classList.remove('hidden'); screenVid.srcObject = null; }
       if (screenImg) { screenImg.classList.add('hidden'); screenImg.src = ''; }
+      if (screenOffline) screenOffline.classList.add('hidden');
+      if (screenBadge) { screenBadge.textContent = 'WAITING'; screenBadge.className = 'text-amber-400 font-bold'; }
 
+      updateTeacherCamMonitorState(false, 'user');
+      applyTeacherMonitorGridLayout();
       monitorBox?.classList.remove('hidden');
-      if (titleEl) titleEl.textContent = `LIVE MONITOR · ${st ? st.name.toUpperCase() : 'STUDENT'}`;
-      if (statusEl) statusEl.textContent = "Requesting screen & webcam from student...";
+      if (titleEl) titleEl.textContent = titleText;
+      if (statusEl) statusEl.textContent = statusText;
+    }
 
-      if (typeof window.syncLiveSessionSignal === 'function') {
-        window.syncLiveSessionSignal(studentCode, {
+    function teacherWatchIncomingLive(studentCode, sessionId) {
+      if (!isTeacherUnlocked || !studentCode || !sessionId) return;
+      const st = studentRoster.find(s => s.code === studentCode);
+      teacherStopLiveMonitor(false);
+
+      activeMonitoredStudentCode = studentCode;
+      activeLiveSessionId = sessionId;
+      document.getElementById('teacherIncomingLiveBanner')?.classList.add('hidden');
+
+      resetTeacherMonitorVisuals(
+        `LIVE MONITOR · ${st ? st.name.toUpperCase() : 'STUDENT'}`,
+        "Connecting to student's live stream..."
+      );
+
+      if (window.remoteLiveSignals) {
+        window.handleTeacherLiveSignal(window.remoteLiveSignals);
+      }
+      document.getElementById('teacherLiveMonitorBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function teacherRequestLiveMonitor(studentCode) {
+      if (!isTeacherUnlocked || !studentCode) return;
+      const st = studentRoster.find(s => s.code === studentCode);
+      teacherStopLiveMonitor(false);
+
+      const sessionId = `live_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      activeMonitoredStudentCode = studentCode;
+      activeLiveSessionId = sessionId;
+
+      resetTeacherMonitorVisuals(
+        `LIVE MONITOR · ${st ? st.name.toUpperCase() : 'STUDENT'}`,
+        "Waiting for student to allow live view..."
+      );
+
+      if (typeof window.resetLiveSessionDoc === 'function') {
+        window.resetLiveSessionDoc(studentCode, {
           sessionId,
           status: 'requested',
+          initiatedBy: 'teacher',
           requestedAt: new Date().toISOString(),
+          screenMode: 'none',
+          webcamOn: false,
           screenOffer: null,
+          screenOfferId: null,
           screenAnswer: null,
+          screenAnswerForId: null,
           camOffer: null,
+          camOfferId: null,
           camAnswer: null,
+          camAnswerForId: null,
           screenCandidates: [],
           camCandidates: [],
           teacherScreenCandidates: [],
           teacherCamCandidates: [],
-          boardFrame: '',
-          mobileScreenFrame: ''
+          portalScreenFrame: '',
+          boardFrame: ''
         });
       }
+      document.getElementById('teacherLiveMonitorBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       showToast(`Sent Live View request to ${st ? st.name : 'student'}.`);
     }
 
     function teacherStopLiveMonitor(notifyCloud = true) {
       const codeToClose = activeMonitoredStudentCode;
+      const sessionToClose = activeLiveSessionId;
+
       if (teacherWbChannel) { try { teacherWbChannel.close(); } catch (e) {} teacherWbChannel = null; }
       if (teacherScreenPc) { try { teacherScreenPc.close(); } catch (e) {} teacherScreenPc = null; }
       if (teacherCamPc) { try { teacherCamPc.close(); } catch (e) {} teacherCamPc = null; }
 
       activeMonitoredStudentCode = null;
       activeLiveSessionId = null;
+      teacherConnectedScreenOfferId = null;
+      teacherConnectedCamOfferId = null;
       teacherProcessedScreenIce.clear();
       teacherProcessedCamIce.clear();
+      teacherPendingScreenIce = [];
+      teacherPendingCamIce = [];
 
       const screenVid = document.getElementById('teacherRemoteScreenVideo');
       const camVid = document.getElementById('teacherRemoteCamVideo');
@@ -2098,6 +3237,7 @@
 
       if (notifyCloud && codeToClose && typeof window.syncLiveSessionSignal === 'function') {
         window.syncLiveSessionSignal(codeToClose, {
+          sessionId: sessionToClose || `ended_${Date.now()}`,
           status: 'ended',
           endedAt: new Date().toISOString()
         });
@@ -2105,18 +3245,52 @@
     }
 
     window.handleTeacherLiveSignal = async function(signalsMap) {
-      if (!isTeacherUnlocked || !activeMonitoredStudentCode || !signalsMap) return;
+      if (!isTeacherUnlocked || !signalsMap) return;
+
+      // 1. Surface any fresh student-initiated live shares
+      const incomingBanner = document.getElementById('teacherIncomingLiveBanner');
+      const incomingText = document.getElementById('teacherIncomingLiveText');
+      const incomingBtn = document.getElementById('teacherIncomingWatchBtn');
+      if (incomingBanner && incomingText && incomingBtn) {
+        let foundIncoming = null;
+        for (const [code, sDoc] of Object.entries(signalsMap)) {
+          if (!sDoc || !sDoc.sessionId) continue;
+          if (sDoc.sessionId === activeLiveSessionId && code === activeMonitoredStudentCode) continue;
+          if (dismissedIncomingSessionIds.has(sDoc.sessionId)) continue;
+          if (sDoc.initiatedBy === 'student' && (sDoc.status === 'offering' || sDoc.status === 'connected')) {
+            const ageMs = sDoc.updatedAt ? (Date.now() - new Date(sDoc.updatedAt).getTime()) : 999999;
+            if (ageMs < 120000) {
+              foundIncoming = { code, sDoc };
+              break;
+            }
+          }
+        }
+        if (foundIncoming) {
+          const stObj = studentRoster.find(s => s.code === foundIncoming.code);
+          const nameLabel = stObj ? stObj.name : (foundIncoming.sDoc.studentName || 'Student');
+          incomingBanner.dataset.sessionId = foundIncoming.sDoc.sessionId;
+          incomingText.textContent = `${nameLabel} started Live Share (${foundIncoming.sDoc.deviceLabel || 'Device'})`;
+          incomingBtn.onclick = () => teacherWatchIncomingLive(foundIncoming.code, foundIncoming.sDoc.sessionId);
+          incomingBanner.classList.remove('hidden');
+        } else {
+          incomingBanner.classList.add('hidden');
+        }
+      }
+
+      if (!activeMonitoredStudentCode) return;
       const sig = signalsMap[activeMonitoredStudentCode];
       if (!sig || sig.sessionId !== activeLiveSessionId) return;
 
       const statusEl = document.getElementById('teacherLiveMonitorStatus');
       const screenLabel = document.getElementById('teacherRemoteScreenLabel');
+      const screenBadge = document.getElementById('teacherRemoteScreenModeBadge');
       const screenVid = document.getElementById('teacherRemoteScreenVideo');
       const screenImg = document.getElementById('teacherRemoteScreenFallbackImg');
+      const screenOffline = document.getElementById('teacherScreenOfflineOverlay');
       const camVid = document.getElementById('teacherRemoteCamVideo');
       const boardCanvas = document.getElementById('teacherRemoteWhiteboardCanvas');
 
-      // Render instant whiteboard frame fallback if received
+      // Whiteboard mirror update
       if (sig.boardFrame && boardCanvas) {
         const img = new Image();
         img.onload = () => {
@@ -2127,14 +3301,9 @@
         };
         img.src = sig.boardFrame;
       }
-
-      // Render iPhone/iPad live workspace mirror if getDisplayMedia is not supported on iOS
-      if (sig.mobileScreenFrame && screenImg && screenVid) {
-        screenVid.classList.add('hidden');
-        screenImg.classList.remove('hidden');
-        screenImg.src = sig.mobileScreenFrame;
-        if (screenLabel) screenLabel.textContent = `Student View (${sig.deviceLabel || 'iOS/Mobile'})`;
-        if (statusEl) statusEl.textContent = "Live View Connected";
+      if (sig.boardPage) {
+        const pageTag = document.getElementById('teacherLiveBoardPageTag');
+        if (pageTag) pageTag.textContent = `P${sig.boardPage}`;
       }
 
       if (sig.status === 'declined') {
@@ -2145,14 +3314,52 @@
 
       if (sig.status === 'ended') {
         if (statusEl) statusEl.textContent = "Student stopped sharing.";
+        updateTeacherCamMonitorState(false, sig.cameraFacing || 'user');
+        if (screenVid) screenVid.srcObject = null;
+        if (camVid) camVid.srcObject = null;
+        screenVid?.classList.add('hidden');
+        screenImg?.classList.add('hidden');
+        screenOffline?.classList.remove('hidden');
+        if (screenBadge) { screenBadge.textContent = 'ENDED'; screenBadge.className = 'text-red-400 font-bold'; }
         return;
       }
 
-      // 1. Connect Dedicated Screen PeerConnection
-      if (sig.screenOffer && !teacherScreenPc) {
-        if (screenLabel) screenLabel.textContent = "Student Screen (Live)";
-        if (screenVid) screenVid.classList.remove('hidden');
-        if (screenImg) screenImg.classList.add('hidden');
+      // Sync Screen display mode
+      if (sig.screenMode === 'portal') {
+        screenVid?.classList.add('hidden');
+        screenOffline?.classList.add('hidden');
+        if (screenImg && sig.portalScreenFrame) {
+          screenImg.src = sig.portalScreenFrame;
+          screenImg.classList.remove('hidden');
+        }
+        if (screenLabel) screenLabel.textContent = `Full Portal (${sig.deviceLabel || 'Mobile'})`;
+        if (screenBadge) { screenBadge.textContent = 'PORTAL VIEW'; screenBadge.className = 'text-amber-400 font-bold'; }
+        if (statusEl) statusEl.textContent = "Connected · Full Portal View";
+      } else if (sig.screenMode === 'none') {
+        screenVid?.classList.add('hidden');
+        screenImg?.classList.add('hidden');
+        screenOffline?.classList.remove('hidden');
+        if (screenBadge) { screenBadge.textContent = 'PAUSED'; screenBadge.className = 'text-zinc-400 font-bold'; }
+      } else if (sig.screenMode === 'webrtc') {
+        screenImg?.classList.add('hidden');
+        screenOffline?.classList.add('hidden');
+        screenVid?.classList.remove('hidden');
+        if (screenLabel) screenLabel.textContent = `Full Screen (${sig.deviceLabel || 'Desktop'})`;
+        if (screenBadge) { screenBadge.textContent = 'LIVE SCREEN'; screenBadge.className = 'text-emerald-400 font-bold'; }
+      }
+
+      // Sync Webcam ON/OFF state cleanly
+      updateTeacherCamMonitorState(Boolean(sig.webcamOn), sig.cameraFacing || 'user');
+
+      // 2. Connect / Renegotiate Dedicated Screen PeerConnection by screenOfferId
+      if (sig.screenOffer && sig.screenOfferId && sig.screenOfferId !== teacherConnectedScreenOfferId) {
+        const offerId = sig.screenOfferId;
+        teacherConnectedScreenOfferId = offerId;
+
+        if (teacherWbChannel) { try { teacherWbChannel.close(); } catch (e) {} teacherWbChannel = null; }
+        if (teacherScreenPc) { try { teacherScreenPc.close(); } catch (e) {} teacherScreenPc = null; }
+        teacherProcessedScreenIce.clear();
+        teacherPendingScreenIce = [];
 
         const spc = new RTCPeerConnection(rtcIceServers);
         teacherScreenPc = spc;
@@ -2172,47 +3379,58 @@
           const stream = (event.streams && event.streams[0]) ? event.streams[0] : new MediaStream([event.track]);
           if (screenVid) {
             screenVid.srcObject = stream;
+            screenVid.classList.remove('hidden');
             screenVid.play().catch(() => {});
           }
-          if (statusEl) statusEl.textContent = "Screen & Cam Connected";
+          if (statusEl) statusEl.textContent = "Connected · Live Full Screen";
         };
 
-        const tScreenCands = [];
         spc.onicecandidate = (event) => {
-          if (event.candidate && activeMonitoredStudentCode) {
-            tScreenCands.push(JSON.stringify(event.candidate.toJSON()));
-            window.syncLiveSessionSignal(activeMonitoredStudentCode, {
-              sessionId: activeLiveSessionId,
-              teacherScreenCandidates: tScreenCands
-            });
+          if (event.candidate && activeMonitoredStudentCode && teacherConnectedScreenOfferId === offerId) {
+            window.appendLiveIceCandidate(
+              activeMonitoredStudentCode,
+              activeLiveSessionId,
+              'teacherScreenCandidates',
+              JSON.stringify(event.candidate.toJSON())
+            );
           }
         };
 
         try {
           await spc.setRemoteDescription(new RTCSessionDescription(JSON.parse(sig.screenOffer)));
+          await flushPendingIceCandidates(spc, teacherPendingScreenIce, teacherProcessedScreenIce);
           const ans = await spc.createAnswer();
           await spc.setLocalDescription(ans);
           await window.syncLiveSessionSignal(activeMonitoredStudentCode, {
             sessionId: activeLiveSessionId,
             status: 'connected',
+            screenAnswerForId: offerId,
             screenAnswer: JSON.stringify(spc.localDescription)
           });
         } catch (err) {
           console.error("Teacher screen answer failed:", err);
+          teacherConnectedScreenOfferId = null;
         }
       }
 
       if (teacherScreenPc && Array.isArray(sig.screenCandidates)) {
-        for (const cStr of sig.screenCandidates) {
-          if (!teacherProcessedScreenIce.has(cStr)) {
-            teacherProcessedScreenIce.add(cStr);
-            try { await teacherScreenPc.addIceCandidate(new RTCIceCandidate(JSON.parse(cStr))); } catch (e) {}
-          }
-        }
+        await addOrQueueRemoteIceCandidates(
+          teacherScreenPc,
+          sig.screenCandidates,
+          teacherPendingScreenIce,
+          teacherProcessedScreenIce
+        );
       }
 
-      // 2. Connect Dedicated Webcam PeerConnection
-      if (sig.camOffer && !teacherCamPc) {
+      // 3. Connect / Renegotiate Dedicated Webcam PeerConnection by camOfferId
+      if (sig.camOffer && sig.camOfferId && sig.camOfferId !== teacherConnectedCamOfferId) {
+        const offerId = sig.camOfferId;
+        teacherConnectedCamOfferId = offerId;
+
+        if (teacherCamPc) { try { teacherCamPc.close(); } catch (e) {} teacherCamPc = null; }
+        teacherProcessedCamIce.clear();
+        teacherPendingCamIce = [];
+
         const cpc = new RTCPeerConnection(rtcIceServers);
         teacherCamPc = cpc;
 
@@ -2220,262 +3438,49 @@
           const stream = (event.streams && event.streams[0]) ? event.streams[0] : new MediaStream([event.track]);
           if (camVid) {
             camVid.srcObject = stream;
+            if (sig.webcamOn) camVid.classList.remove('hidden');
             camVid.play().catch(() => {});
           }
-          if (statusEl) statusEl.textContent = "Connected · Live";
+          if (statusEl && sig.screenMode !== 'webrtc') statusEl.textContent = "Connected · Live";
         };
 
-        const tCamCands = [];
         cpc.onicecandidate = (event) => {
-          if (event.candidate && activeMonitoredStudentCode) {
-            tCamCands.push(JSON.stringify(event.candidate.toJSON()));
-            window.syncLiveSessionSignal(activeMonitoredStudentCode, {
-              sessionId: activeLiveSessionId,
-              teacherCamCandidates: tCamCands
-            });
+          if (event.candidate && activeMonitoredStudentCode && teacherConnectedCamOfferId === offerId) {
+            window.appendLiveIceCandidate(
+              activeMonitoredStudentCode,
+              activeLiveSessionId,
+              'teacherCamCandidates',
+              JSON.stringify(event.candidate.toJSON())
+            );
           }
         };
 
         try {
           await cpc.setRemoteDescription(new RTCSessionDescription(JSON.parse(sig.camOffer)));
+          await flushPendingIceCandidates(cpc, teacherPendingCamIce, teacherProcessedCamIce);
           const ans = await cpc.createAnswer();
           await cpc.setLocalDescription(ans);
           await window.syncLiveSessionSignal(activeMonitoredStudentCode, {
             sessionId: activeLiveSessionId,
             status: 'connected',
+            camAnswerForId: offerId,
             camAnswer: JSON.stringify(cpc.localDescription)
           });
         } catch (err) {
           console.error("Teacher cam answer failed:", err);
+          teacherConnectedCamOfferId = null;
         }
       }
 
       if (teacherCamPc && Array.isArray(sig.camCandidates)) {
-        for (const cStr of sig.camCandidates) {
-          if (!teacherProcessedCamIce.has(cStr)) {
-            teacherProcessedCamIce.add(cStr);
-            try { await teacherCamPc.addIceCandidate(new RTCIceCandidate(JSON.parse(cStr))); } catch (e) {}
-          }
-        }
+        await addOrQueueRemoteIceCandidates(
+          teacherCamPc,
+          sig.camCandidates,
+          teacherPendingCamIce,
+          teacherProcessedCamIce
+        );
       }
     };
-
-    window.handleStudentLiveSignal = async function(sig) {
-      if (!currentStudent || !sig) return;
-
-      if (sig.status === 'ended' && isStudentLiveSharing) {
-        stopStudentLiveShare(false);
-        showToast("Lucas ended the live view session.");
-        return;
-      }
-
-      if (sig.status === 'requested' && sig.sessionId && sig.sessionId !== lastHandledRequestId) {
-        lastHandledRequestId = sig.sessionId;
-        activeLiveSessionId = sig.sessionId;
-        document.getElementById('studentLiveShareRequestModal')?.classList.remove('hidden');
-        playCelebrationFanfare('hype');
-      }
-
-      if (studentScreenPc && sig.screenAnswer && !studentScreenPc.currentRemoteDescription) {
-        try { await studentScreenPc.setRemoteDescription(new RTCSessionDescription(JSON.parse(sig.screenAnswer))); } catch (e) {}
-      }
-      if (studentScreenPc && Array.isArray(sig.teacherScreenCandidates)) {
-        for (const cStr of sig.teacherScreenCandidates) {
-          if (!studentProcessedScreenIce.has(cStr)) {
-            studentProcessedScreenIce.add(cStr);
-            try { await studentScreenPc.addIceCandidate(new RTCIceCandidate(JSON.parse(cStr))); } catch (e) {}
-          }
-        }
-      }
-
-      if (studentCamPc && sig.camAnswer && !studentCamPc.currentRemoteDescription) {
-        try { await studentCamPc.setRemoteDescription(new RTCSessionDescription(JSON.parse(sig.camAnswer))); } catch (e) {}
-      }
-      if (studentCamPc && Array.isArray(sig.teacherCamCandidates)) {
-        for (const cStr of sig.teacherCamCandidates) {
-          if (!studentProcessedCamIce.has(cStr)) {
-            studentProcessedCamIce.add(cStr);
-            try { await studentCamPc.addIceCandidate(new RTCIceCandidate(JSON.parse(cStr))); } catch (e) {}
-          }
-        }
-      }
-    };
-
-    function studentDeclineLiveShare() {
-      document.getElementById('studentLiveShareRequestModal')?.classList.add('hidden');
-      if (currentStudent && activeLiveSessionId && typeof window.syncLiveSessionSignal === 'function') {
-        window.syncLiveSessionSignal(currentStudent.code, {
-          sessionId: activeLiveSessionId,
-          status: 'declined'
-        });
-      }
-    }
-
-    function pushMobileViewportSnapshot() {
-      if (!isStudentLiveSharing || !currentStudent || typeof window.syncLiveSessionSignal !== 'function') return;
-      const eng = getActiveWhiteboardEngine();
-      if (!eng || !eng.canvas || eng.canvas.width === 0) return;
-      try {
-        const snap = document.createElement('canvas');
-        snap.width = 480;
-        snap.height = 270;
-        const sCtx = snap.getContext('2d');
-        sCtx.fillStyle = '#09090b';
-        sCtx.fillRect(0, 0, snap.width, snap.height);
-
-        // Draw active whiteboard inside the mobile viewport stream
-        sCtx.fillStyle = '#ffffff';
-        sCtx.fillRect(24, 34, 432, 212);
-        sCtx.drawImage(eng.canvas, 24, 34, 432, 212);
-
-        sCtx.fillStyle = '#fbbf24';
-        sCtx.font = 'bold 11px monospace';
-        const locText = getCurrentStudentActivityLabel().slice(0, 56);
-        sCtx.fillText(`${currentStudent.name} · ${locText}`, 24, 22);
-
-        window.syncLiveSessionSignal(currentStudent.code, {
-          sessionId: activeLiveSessionId,
-          deviceLabel: getFriendlyDeviceLabel(),
-          mobileScreenFrame: snap.toDataURL('image/jpeg', 0.62)
-        });
-      } catch (e) {}
-    }
-
-    async function studentAcceptLiveShare(includeScreen = true) {
-      document.getElementById('studentLiveShareRequestModal')?.classList.add('hidden');
-      if (!currentStudent) return;
-
-      stopStudentLiveShare(false);
-      if (!activeLiveSessionId) activeLiveSessionId = `live_${Date.now()}`;
-      studentProcessedScreenIce.clear();
-      studentProcessedCamIce.clear();
-
-      const supportsDisplayMedia = Boolean(includeScreen && navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function');
-
-      if (supportsDisplayMedia) {
-        try {
-          studentLocalScreenStream = await navigator.mediaDevices.getDisplayMedia({
-            video: { frameRate: { ideal: 24, max: 30 } },
-            audio: false
-          });
-        } catch (screenErr) {
-          studentLocalScreenStream = null;
-        }
-      }
-
-      if (navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function') {
-        try {
-          studentLocalCamStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 360 } },
-            audio: false
-          });
-        } catch (camErr) {
-          studentLocalCamStream = null;
-        }
-      }
-
-      let screenOfferJson = null;
-      let camOfferJson = null;
-
-      // PeerConnection 1: Dedicated Screen Share + Whiteboard DataChannel
-      if (studentLocalScreenStream) {
-        const spc = new RTCPeerConnection(rtcIceServers);
-        studentScreenPc = spc;
-
-        studentWbChannel = spc.createDataChannel('whiteboard', { ordered: true });
-        studentWbChannel.onopen = () => sendInitialWhiteboardSnapshot();
-
-        studentLocalScreenStream.getTracks().forEach(track => {
-          spc.addTrack(track, studentLocalScreenStream);
-          track.onended = () => stopStudentLiveShare(true);
-        });
-
-        const sCands = [];
-        spc.onicecandidate = (event) => {
-          if (event.candidate && currentStudent) {
-            sCands.push(JSON.stringify(event.candidate.toJSON()));
-            window.syncLiveSessionSignal(currentStudent.code, {
-              sessionId: activeLiveSessionId,
-              screenCandidates: sCands
-            });
-          }
-        };
-
-        const offer = await spc.createOffer();
-        await spc.setLocalDescription(offer);
-        screenOfferJson = JSON.stringify(spc.localDescription);
-      }
-
-      // PeerConnection 2: Dedicated Webcam Stream
-      if (studentLocalCamStream) {
-        const cpc = new RTCPeerConnection(rtcIceServers);
-        studentCamPc = cpc;
-
-        studentLocalCamStream.getTracks().forEach(track => {
-          cpc.addTrack(track, studentLocalCamStream);
-        });
-
-        const cCands = [];
-        cpc.onicecandidate = (event) => {
-          if (event.candidate && currentStudent) {
-            cCands.push(JSON.stringify(event.candidate.toJSON()));
-            window.syncLiveSessionSignal(currentStudent.code, {
-              sessionId: activeLiveSessionId,
-              camCandidates: cCands
-            });
-          }
-        };
-
-        const camOffer = await cpc.createOffer();
-        await cpc.setLocalDescription(camOffer);
-        camOfferJson = JSON.stringify(cpc.localDescription);
-      }
-
-      isStudentLiveSharing = true;
-      document.getElementById('studentActiveLiveBar')?.classList.remove('hidden');
-
-      // If on iPhone/iPad (no getDisplayMedia), stream live viewport & whiteboard frames smoothly
-      if (!studentLocalScreenStream) {
-        pushMobileViewportSnapshot();
-        studentMobileViewTimer = setInterval(pushMobileViewportSnapshot, 800);
-      }
-      pushWhiteboardFrameToCloud();
-
-      await window.syncLiveSessionSignal(currentStudent.code, {
-        sessionId: activeLiveSessionId,
-        status: 'offering',
-        deviceLabel: getFriendlyDeviceLabel(),
-        screenOffer: screenOfferJson,
-        camOffer: camOfferJson,
-        screenCandidates: [],
-        camCandidates: []
-      });
-
-      showToast("Live View active — streaming to Lucas.");
-    }
-
-    function stopStudentLiveShare(notifyCloud = true) {
-      clearInterval(studentMobileViewTimer);
-      clearTimeout(studentBoardFallbackTimer);
-      studentMobileViewTimer = null;
-      studentBoardFallbackTimer = null;
-
-      if (studentWbChannel) { try { studentWbChannel.close(); } catch (e) {} studentWbChannel = null; }
-      if (studentLocalScreenStream) { studentLocalScreenStream.getTracks().forEach(t => t.stop()); studentLocalScreenStream = null; }
-      if (studentLocalCamStream) { studentLocalCamStream.getTracks().forEach(t => t.stop()); studentLocalCamStream = null; }
-      if (studentScreenPc) { try { studentScreenPc.close(); } catch (e) {} studentScreenPc = null; }
-      if (studentCamPc) { try { studentCamPc.close(); } catch (e) {} studentCamPc = null; }
-
-      isStudentLiveSharing = false;
-      document.getElementById('studentActiveLiveBar')?.classList.add('hidden');
-
-      if (notifyCloud && currentStudent && typeof window.syncLiveSessionSignal === 'function') {
-        window.syncLiveSessionSignal(currentStudent.code, {
-          status: 'ended',
-          endedAt: new Date().toISOString()
-        });
-      }
-    }
     /* ================= CLEAN 3-TAB DASHBOARD SWITCHER ================= */
     let activeDashboardTab = 'matrix';
 
@@ -4312,6 +5317,10 @@
         const deviceCount = activeDevices.length;
         const isMultiDeviceFraudAlert = deviceCount > 1;
 
+        const liveSig = window.remoteLiveSignals && window.remoteLiveSignals[student.code];
+        const liveAgeMs = (liveSig && liveSig.updatedAt) ? (Date.now() - new Date(liveSig.updatedAt).getTime()) : 999999;
+        const isStudentSharingNow = Boolean(liveSig && (liveSig.status === 'offering' || liveSig.status === 'connected') && liveAgeMs < 120000);
+
         if (onlineNow) onlineNames.push(student.name);
 
         if (data.raiseHand && data.raiseHand.active) {
@@ -4364,6 +5373,16 @@
           return `<div class="flex flex-col gap-0.5 items-center" title="CH ${ch.id}: ${escapeHtml(ch.title)}">${dots}</div>`;
         }).join('');
 
+        const liveBtnHtml = isStudentSharingNow
+          ? `<button type="button" onclick="teacherWatchIncomingLive('${student.code}', '${escapeHtml(liveSig.sessionId || '')}')" title="Student is actively sharing — click to watch live"
+               class="px-2 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-[10px] font-extrabold cursor-pointer animate-pulse">
+               ● Watch Live
+             </button>`
+          : `<button type="button" onclick="teacherRequestLiveMonitor('${student.code}')" title="View student's full screen, webcam & whiteboard live"
+               class="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-emerald-400 text-[10px] font-bold cursor-pointer">
+               🎥 Live View
+             </button>`;
+
         if (grid) {
           const card = document.createElement('div');
           card.className = `rounded-2xl border ${isMultiDeviceFraudAlert ? 'border-red-500 ring-2 ring-red-500/20' : (onlineNow ? 'border-emerald-500/60' : 'border-slate-200 dark:border-zinc-800')} bg-slate-50/70 dark:bg-zinc-950/70 p-4 flex flex-col justify-between gap-3`;
@@ -4374,10 +5393,7 @@
                   ${onlineNow ? `ONLINE (${deviceCount || 1})` : formatRelativeSeenTime(data.lastActiveAt || data.updatedAt)}
                 </span>
                 <div class="flex items-center gap-1">
-                  <button type="button" onclick="teacherRequestLiveMonitor('${student.code}')" title="View student's screen, webcam & whiteboard live"
-                    class="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-emerald-400 text-[10px] font-bold cursor-pointer">
-                    🎥 Live View
-                  </button>
+                  ${liveBtnHtml}
                   <button type="button" onclick="teacherForceLogoutStudent('${student.code}')" title="Force log out all devices"
                     class="px-2 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold cursor-pointer">
                     Log Out
@@ -4632,7 +5648,6 @@
         lastLesson
       });
     }
-
     /* ================= SANCTUARY ACCENTS & STUDIO SHORTCUTS ================= */
     function initSanctuaryTheme() {
       const savedMood = localStorage.getItem('portal_sanctuary_theme') || 'ember';
@@ -5051,7 +6066,10 @@
       if (willOpen) {
         drawer.classList.add('open');
         btn?.classList.add('bg-white', 'dark:bg-zinc-800', 'shadow-2xs');
-        setTimeout(() => initDesmosCalculator(), 310);
+        setTimeout(() => {
+          initDesmosCalculator();
+          if (isStudentLiveSharing && studentScreenMode === 'portal') pushPortalViewportSnapshot();
+        }, 310);
       }
     }
 
@@ -5896,7 +6914,10 @@
       if (willOpen) {
         drawer.classList.add('open');
         btn?.classList.add('bg-white', 'dark:bg-zinc-800', 'shadow-2xs');
-        setTimeout(() => resizeCanvasSmoothly('drawer'), 320);
+        setTimeout(() => {
+          resizeCanvasSmoothly('drawer');
+          if (isStudentLiveSharing && studentScreenMode === 'portal') pushPortalViewportSnapshot();
+        }, 320);
       }
     }
 
@@ -6032,6 +7053,9 @@
         singlePane?.classList.remove('hidden');
         if (btnText) btnText.textContent = "Split Screen";
         if (toggleBtn) toggleBtn.className = "px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-900 hover:border-amber-500 text-xs font-semibold cursor-pointer";
+      }
+      if (isStudentLiveSharing && studentScreenMode === 'portal') {
+        setTimeout(() => pushPortalViewportSnapshot(), 300);
       }
       scheduleTextScan();
     }
@@ -6309,6 +7333,9 @@
         btn?.classList.add('bg-white', 'dark:bg-zinc-800', 'shadow-2xs');
         const img = document.getElementById('formulaSheetImg'), placeholder = document.getElementById('formulaSheetPlaceholder');
         if (img && FORMULA_SHEET_IMAGE_SRC) { img.src = FORMULA_SHEET_IMAGE_SRC; img.style.display = 'block'; if (placeholder) placeholder.style.display = 'none'; }
+        if (isStudentLiveSharing && studentScreenMode === 'portal') {
+          setTimeout(() => pushPortalViewportSnapshot(), 320);
+        }
       }
     }
 
@@ -6511,6 +7538,14 @@
         renderChapterTabsBar();
         loadActiveMedia();
         updateTabCheckboxUI();
+      }
+      // Check for a fresh live-share request sent right before student signed in
+      if (window.remoteLiveSignals && window.remoteLiveSignals[student.code] && typeof window.handleStudentLiveSignal === 'function') {
+        const pendingSig = window.remoteLiveSignals[student.code];
+        const ageMs = pendingSig.updatedAt ? (Date.now() - new Date(pendingSig.updatedAt).getTime()) : 999999;
+        if (pendingSig.status === 'requested' && ageMs < 120000) {
+          window.handleStudentLiveSignal(pendingSig);
+        }
       }
       scheduleTextScan();
       showToast(`Welcome back, ${student.name}.`);
@@ -6758,6 +7793,7 @@
       renderChapterNav(); switchDashboardTab('matrix'); selectHomeView(); checkActiveStudentSession();
       initUnifiedCanvas('drawer'); initUnifiedCanvas('split');
       initDraggablePipWindow();
+      initDraggableSelfCamPip();
       initKeyboardAndPencilShortcuts();
       checkAndUpdateDailyStreak(); loadHomepageGuideVideo();
       renderChampionsVault();
@@ -6808,6 +7844,9 @@
       renderChapterNav(searchInput ? searchInput.value : '');
       updateProgressDisplay(); renderChampionsVault(); renderLucasCoachingSpotlight(); updateHomeworkStatusUI(); renderWeeklyFocusGoalRing(); renderTrafficLightHeatmap(); renderBroadcastNoticeBanner(); syncWalkthroughInputUI(); updateDynamicWhatsAppLinks(); checkLastLessonResume(); loadHomepageGuideVideo(); renderTeacherCommandCenter();
       if (currentStudent) pushCurrentStudentTelemetry(true);
+      if (isStudentLiveSharing && studentScreenMode === 'portal') {
+        setTimeout(() => pushPortalViewportSnapshot(), 320);
+      }
       scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -6832,6 +7871,9 @@
       renderChapterNav(searchInput ? searchInput.value : '');
       renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI(); updateTabConfidenceButtonsUI(); renderChapterExamTrapBanner(); updateDynamicWhatsAppLinks();
       if (isSplitScreenActive) setupSplitScreenPanes();
+      if (isStudentLiveSharing && studentScreenMode === 'portal') {
+        setTimeout(() => pushPortalViewportSnapshot(), 320);
+      }
       scheduleTextScan();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -6906,6 +7948,9 @@
       if (isSplitScreenActive) {
         const leftSelect = document.getElementById('splitLeftTabSelect');
         if (leftSelect) { leftSelect.value = tabId; switchSplitLeftTab(tabId); }
+      }
+      if (isStudentLiveSharing && studentScreenMode === 'portal') {
+        setTimeout(() => pushPortalViewportSnapshot(), 320);
       }
     }
 
@@ -7020,6 +8065,9 @@
       renderTeacherCommandCenter();
       renderMessagesDrawer();
       updateUnreadMessagesIndicator();
+      if (window.remoteLiveSignals && typeof window.handleTeacherLiveSignal === 'function') {
+        window.handleTeacherLiveSignal(window.remoteLiveSignals);
+      }
       if (currentChapterIndex !== null) {
         renderChapterTabsBar();
         loadActiveMedia();
@@ -7030,6 +8078,7 @@
     function lockTeacherMode() {
       if (isEditingText) toggleEditTextMode();
       teacherStopLiveMonitor(true);
+      document.getElementById('teacherIncomingLiveBanner')?.classList.add('hidden');
       isTeacherUnlocked = false; isEditingText = false; isPreviewingStudentLock = false;
       const studioBar = document.getElementById('homeTeacherStudioBar');
       if (studioBar) { studioBar.classList.add('hidden'); studioBar.classList.remove('flex'); }
