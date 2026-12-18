@@ -43,24 +43,24 @@
             }
           },
           boxShadow: {
-            'prism-sm': '0 4px 16px -4px rgba(2, 6, 23, 0.25), 0 0 0 1px rgba(148, 163, 184, 0.08)',
-            'prism-lg': '0 24px 64px -16px rgba(2, 6, 23, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.06)',
-            'prism-glow': '0 0 42px -10px var(--accent-glow)',
-            'dock': '0 16px 40px -12px rgba(2, 6, 23, 0.55)',
+            'prism-sm': '0 4px 14px -4px rgba(2, 6, 23, 0.25), 0 0 0 1px rgba(148, 163, 184, 0.08)',
+            'prism-lg': '0 20px 48px -16px rgba(2, 6, 23, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.06)',
+            'prism-glow': '0 0 28px -8px var(--accent-glow)',
+            'dock': '0 10px 28px -12px rgba(2, 6, 23, 0.5)',
           }
         }
       }
     };
   </script>
 
-  <!-- Signature Typography: Bricolage Grotesque + Outfit + Fira Code -->
+  <!-- Typography: Bricolage Grotesque + Outfit + Fira Code -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Desmos Interactive Graphing Calculator API -->
   <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
-  <!-- html2canvas for Full-Page Portal Screen Fallback (iOS / iPadOS / Android) -->
+  <!-- html2canvas for Full-Page Portal Screen Fallback -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 
   <style>
@@ -68,101 +68,95 @@
        1. DESIGN TOKENS & SWITCHABLE ACCENT THEMES
        ===================================================================== */
     :root {
-      /* Default Theme: PRISM OBSERVATORY (Cyan × Indigo × Mint) */
       --accent-1: #0891b2;
       --accent-2: #4f46e5;
       --accent-3: #059669;
       --accent-bright: #06b6d4;
       --accent-on: #ffffff;
-      --accent-glow: rgba(6, 182, 212, 0.28);
-      --accent-glow-2: rgba(99, 102, 241, 0.22);
+      --accent-glow: rgba(6, 182, 212, 0.25);
+      --accent-glow-2: rgba(99, 102, 241, 0.18);
       --accent-soft: rgba(6, 182, 212, 0.10);
-      --accent-grad: linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #8b5cf6 100%);
-      --accent-grad-vivid: linear-gradient(120deg, #06b6d4, #6366f1, #10b981, #06b6d4);
+      --accent-grad: linear-gradient(135deg, #06b6d4 0%, #6366f1 60%, #8b5cf6 100%);
+      --accent-grad-vivid: linear-gradient(120deg, #06b6d4, #6366f1, #10b981);
 
-      /* Light Mode: Architectural Graph-Paper Drafting Sheet */
       --bg-canvas: #eef3fb;
-      --bg-surface: rgba(255, 255, 255, 0.86);
+      --bg-surface: #ffffff;
       --bg-surface-solid: #ffffff;
-      --bg-elevated: rgba(241, 246, 255, 0.92);
+      --bg-elevated: #f3f7ff;
       --border-hairline: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.16);
+      --border-strong: rgba(15, 23, 42, 0.15);
       --ink-1: #0a1128;
       --ink-2: #334155;
       --ink-3: #64748b;
-      --grid-minor: rgba(30, 64, 175, 0.045);
-      --grid-major: rgba(30, 64, 175, 0.095);
-      --card-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12), 0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+      --grid-minor: rgba(30, 64, 175, 0.04);
+      --grid-major: rgba(30, 64, 175, 0.085);
+      --card-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.14);
     }
 
     html.dark {
-      /* Dark Mode: Cosmic Sapphire Math Observatory */
       --accent-1: #22d3ee;
       --accent-2: #818cf8;
       --accent-3: #34d399;
       --accent-bright: #22d3ee;
       --accent-on: #030712;
-      --accent-glow: rgba(34, 211, 238, 0.34);
-      --accent-glow-2: rgba(139, 92, 246, 0.28);
+      --accent-glow: rgba(34, 211, 238, 0.28);
+      --accent-glow-2: rgba(139, 92, 246, 0.22);
       --accent-soft: rgba(34, 211, 238, 0.12);
-      --accent-grad: linear-gradient(135deg, #22d3ee 0%, #818cf8 55%, #c084fc 100%);
-      --accent-grad-vivid: linear-gradient(120deg, #22d3ee, #818cf8, #34d399, #22d3ee);
+      --accent-grad: linear-gradient(135deg, #22d3ee 0%, #818cf8 60%, #a78bfa 100%);
+      --accent-grad-vivid: linear-gradient(120deg, #22d3ee, #818cf8, #34d399);
 
       --bg-canvas: #030712;
-      --bg-surface: rgba(10, 18, 38, 0.72);
+      --bg-surface: #0a1226;
       --bg-surface-solid: #0a1226;
-      --bg-elevated: rgba(15, 27, 56, 0.82);
-      --border-hairline: rgba(148, 163, 184, 0.12);
+      --bg-elevated: #0f1b38;
+      --border-hairline: rgba(148, 163, 184, 0.13);
       --border-strong: rgba(148, 163, 184, 0.24);
       --ink-1: #f8fafc;
       --ink-2: #cbd5e1;
       --ink-3: #7c8da8;
-      --grid-minor: rgba(56, 189, 248, 0.032);
-      --grid-major: rgba(129, 140, 248, 0.075);
-      --card-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.85), 0 1px 0 0 rgba(255, 255, 255, 0.06) inset;
+      --grid-minor: rgba(56, 189, 248, 0.028);
+      --grid-major: rgba(129, 140, 248, 0.065);
+      --card-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.78);
     }
 
-    /* Theme Variant 2: Cobalt Blueprint (compatible with theme-blueprint class) */
     body.theme-blueprint {
       --accent-1: #3b82f6;
       --accent-2: #0ea5e9;
       --accent-3: #6366f1;
       --accent-bright: #60a5fa;
-      --accent-glow: rgba(59, 130, 246, 0.36);
-      --accent-glow-2: rgba(14, 165, 233, 0.28);
+      --accent-glow: rgba(59, 130, 246, 0.30);
+      --accent-glow-2: rgba(14, 165, 233, 0.22);
       --accent-soft: rgba(59, 130, 246, 0.12);
-      --accent-grad: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #6366f1 100%);
-      --accent-grad-vivid: linear-gradient(120deg, #38bdf8, #3b82f6, #818cf8, #38bdf8);
+      --accent-grad: linear-gradient(135deg, #60a5fa 0%, #3b82f6 55%, #6366f1 100%);
+      --accent-grad-vivid: linear-gradient(120deg, #38bdf8, #3b82f6, #818cf8);
     }
 
-    /* Theme Variant 3: Matrix Calculus Lab (compatible with theme-emerald class) */
     body.theme-emerald {
       --accent-1: #10b981;
       --accent-2: #14b8a6;
       --accent-3: #22d3ee;
       --accent-bright: #34d399;
-      --accent-glow: rgba(16, 185, 129, 0.34);
-      --accent-glow-2: rgba(20, 184, 166, 0.26);
+      --accent-glow: rgba(16, 185, 129, 0.30);
+      --accent-glow-2: rgba(20, 184, 166, 0.22);
       --accent-soft: rgba(16, 185, 129, 0.12);
-      --accent-grad: linear-gradient(135deg, #34d399 0%, #10b981 50%, #06b6d4 100%);
-      --accent-grad-vivid: linear-gradient(120deg, #34d399, #2dd4bf, #22d3ee, #34d399);
+      --accent-grad: linear-gradient(135deg, #34d399 0%, #10b981 55%, #06b6d4 100%);
+      --accent-grad-vivid: linear-gradient(120deg, #34d399, #2dd4bf, #22d3ee);
     }
 
-    /* Theme Variant 4: Solar A1 Distinction */
     body.theme-solar {
       --accent-1: #f59e0b;
       --accent-2: #f97316;
       --accent-3: #facc15;
       --accent-bright: #fbbf24;
-      --accent-glow: rgba(245, 158, 11, 0.36);
-      --accent-glow-2: rgba(249, 115, 22, 0.26);
+      --accent-glow: rgba(245, 158, 11, 0.30);
+      --accent-glow-2: rgba(249, 115, 22, 0.22);
       --accent-soft: rgba(245, 158, 11, 0.13);
-      --accent-grad: linear-gradient(135deg, #facc15 0%, #f59e0b 52%, #fb7185 100%);
-      --accent-grad-vivid: linear-gradient(120deg, #facc15, #f59e0b, #fb7185, #facc15);
+      --accent-grad: linear-gradient(135deg, #facc15 0%, #f59e0b 55%, #fb7185 100%);
+      --accent-grad-vivid: linear-gradient(120deg, #facc15, #f59e0b, #fb7185);
     }
 
     /* =====================================================================
-       2. BASE RESET, TYPOGRAPHY & ACCESSIBILITY
+       2. BASE RESET, VIEWPORT STABILITY & TYPOGRAPHY
        ===================================================================== */
     * {
       box-sizing: border-box;
@@ -177,23 +171,24 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
+      min-height: 100dvh;
       font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-canvas);
       color: var(--ink-1);
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-      transition: background-color 0.35s ease, color 0.3s ease;
       overflow-x: hidden;
     }
 
     .font-display-heading {
       font-family: 'Bricolage Grotesque', 'Outfit', sans-serif;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.025em;
     }
 
     .font-mono-code {
@@ -203,41 +198,34 @@
 
     .text-prism-gradient {
       background: var(--accent-grad-vivid);
-      background-size: 260% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: gradientTextFlow 7s linear infinite;
     }
 
     .text-a1-gold {
-      background: linear-gradient(120deg, #fde047, #f59e0b, #fef08a, #f59e0b);
-      background-size: 240% auto;
+      background: linear-gradient(120deg, #fde047, #f59e0b);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: gradientTextFlow 5s linear infinite;
     }
 
     /* =====================================================================
-       3. LIVE COORDINATE CANVAS, AURORA NEBULA & FLOATING MATH SYMBOLS
+       3. LIGHTWEIGHT COORDINATE GRID & GPU-SAFE BACKDROP
        ===================================================================== */
     .observatory-canvas {
       position: relative;
       background-color: var(--bg-canvas);
       background-image:
-        radial-gradient(ellipse 70% 48% at 14% 0%, var(--accent-glow) 0%, transparent 62%),
-        radial-gradient(ellipse 55% 44% at 88% 12%, var(--accent-glow-2) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 45% at 50% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 42% at 15% 0%, var(--accent-glow) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 38% at 88% 8%, var(--accent-glow-2) 0%, transparent 62%),
         linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
         linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-      background-attachment: fixed;
+      background-size: 100% 100%, 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
     }
 
-    /* Ambient floating math layer (sits behind workspace content) */
     .math-ambient-layer {
       position: fixed;
       inset: 0;
@@ -246,219 +234,160 @@
       z-index: 0;
     }
 
-    .aurora-orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(85px);
-      opacity: 0.42;
-      will-change: transform;
-      animation: auroraDrift 18s ease-in-out infinite alternate;
-    }
-    html:not(.dark) .aurora-orb {
-      opacity: 0.22;
-    }
-    .aurora-orb-1 {
-      width: 460px; height: 460px;
-      top: -140px; left: -120px;
-      background: var(--accent-1);
-    }
-    .aurora-orb-2 {
-      width: 420px; height: 420px;
-      top: 22%; right: -150px;
-      background: var(--accent-2);
-      animation-duration: 23s;
-      animation-delay: -6s;
-    }
-    .aurora-orb-3 {
-      width: 360px; height: 360px;
-      bottom: -140px; left: 32%;
-      background: var(--accent-3);
-      animation-duration: 26s;
-      animation-delay: -11s;
-    }
-
     .math-glyph {
       position: absolute;
       font-family: 'Fira Code', monospace;
       font-weight: 700;
       color: var(--accent-1);
-      opacity: 0.085;
+      opacity: 0.055;
       white-space: nowrap;
-      will-change: transform, opacity;
-      animation: mathGlyphFloat var(--glyph-dur, 18s) ease-in-out infinite;
-      animation-delay: var(--glyph-delay, 0s);
+      pointer-events: none;
     }
-    html:not(.dark) .math-glyph {
-      opacity: 0.075;
-    }
+    html:not(.dark) .math-glyph { opacity: 0.05; }
 
-    .math-trace {
-      stroke-dasharray: 1400;
-      stroke-dashoffset: 1400;
-      animation: svgTraceLoop 12s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-    }
     .math-trace-once {
       stroke-dasharray: 900;
       stroke-dashoffset: 900;
-      animation: svgTraceDrawOnce 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .math-trace-delay {
-      animation-delay: -4s;
-    }
-    .math-orbit-spin {
-      transform-origin: center;
-      animation: slowSpin 38s linear infinite;
-    }
-    .math-orbit-spin-rev {
-      transform-origin: center;
-      animation: slowSpin 28s linear infinite reverse;
+      animation: svgTraceDrawOnce 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* =====================================================================
-       4. GLASSMORPHIC SURFACES, FLOATING COMMAND DOCK & HOLOGRAPHIC CARDS
+       4. CRISP SURFACES, ANTI-OVERLAP HEADER & ACTION CONTROLS
        ===================================================================== */
     .glass-surface {
       background: var(--bg-surface);
-      backdrop-filter: blur(22px) saturate(145%);
-      -webkit-backdrop-filter: blur(22px) saturate(145%);
       border: 1px solid var(--border-hairline);
       box-shadow: var(--card-shadow);
+      contain: layout style;
     }
 
     .glass-elevated {
       background: var(--bg-elevated);
-      backdrop-filter: blur(24px) saturate(155%);
-      -webkit-backdrop-filter: blur(24px) saturate(155%);
       border: 1px solid var(--border-strong);
       box-shadow: var(--card-shadow);
     }
 
-    /* Floating Command Dock Header */
-    .command-dock {
-      background: var(--bg-surface);
-      backdrop-filter: blur(26px) saturate(170%);
-      -webkit-backdrop-filter: blur(26px) saturate(170%);
-      border-bottom: 1px solid var(--border-hairline);
-      box-shadow: 0 12px 36px -18px rgba(2, 6, 23, 0.55);
-      transition: background-color 0.3s ease, border-color 0.3s ease;
+    .chapter-header-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    @media (min-width: 1024px) {
+      .chapter-header-row {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+    }
+    .chapter-title-zone {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .chapter-actions-zone {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    #raiseHandToggleBtn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      position: relative;
+      z-index: 3;
     }
 
-    /* Pill Nav Switcher */
+    .command-dock {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-hairline);
+      box-shadow: 0 8px 24px -16px rgba(2, 6, 23, 0.35);
+      transform: translateZ(0);
+    }
+    html.dark .command-dock {
+      background: rgba(7, 14, 30, 0.96);
+    }
+
     .pill-rail {
       background: rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border-hairline);
       padding: 4px;
-      border-radius: 16px;
+      border-radius: 14px;
     }
     html.dark .pill-rail {
-      background: rgba(3, 7, 18, 0.58);
+      background: rgba(3, 7, 18, 0.65);
     }
 
     .pill-nav-btn {
       position: relative;
       padding: 7px 14px;
-      border-radius: 12px;
+      border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-2);
-      transition: color 0.22s ease, background-color 0.22s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+      transition: color 0.16s ease, background-color 0.16s ease;
       cursor: pointer;
     }
     .pill-nav-btn:hover {
       color: var(--ink-1);
       background: var(--accent-soft);
-      transform: translateY(-1px);
     }
     .pill-nav-btn.active {
       color: var(--accent-on);
       background: var(--accent-grad);
-      box-shadow: 0 8px 20px -8px var(--accent-glow);
+      box-shadow: 0 6px 16px -8px var(--accent-glow);
     }
 
-    /* Animated Luminous Border Wrapper */
     .prism-border-frame {
       position: relative;
-      border-radius: 28px;
+      border-radius: 26px;
       padding: 1.5px;
-      background: linear-gradient(125deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
-      background-size: 280% 280%;
-      animation: prismBorderShift 8s ease infinite;
-      box-shadow: 0 30px 70px -24px rgba(2, 6, 23, 0.8), 0 0 56px -18px var(--accent-glow);
+      background: linear-gradient(125deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      box-shadow: 0 22px 52px -22px rgba(2, 6, 23, 0.72);
     }
 
     .hero-observatory-inner {
       position: relative;
-      border-radius: 26.5px;
+      border-radius: 24.5px;
       overflow: hidden;
-      background: linear-gradient(145deg, #060d1f 0%, #091532 52%, #050a18 100%);
+      background: linear-gradient(145deg, #060d1f 0%, #0a1735 55%, #050a18 100%);
     }
     html:not(.dark) .hero-observatory-inner {
       background: linear-gradient(145deg, #0a1633 0%, #102452 55%, #0c1b3e 100%);
     }
 
-    /* Specular glass sheen on hover */
     .sheen-card {
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
-    }
-    .sheen-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.10) 48%, transparent 65%);
-      transform: translateX(-120%);
-      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-      z-index: 2;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .sheen-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-2px);
       border-color: var(--accent-bright);
-      box-shadow: 0 18px 40px -16px rgba(2, 6, 23, 0.55), 0 0 28px -12px var(--accent-glow);
-    }
-    .sheen-card:hover::before {
-      transform: translateX(120%);
+      box-shadow: 0 14px 28px -16px rgba(2, 6, 23, 0.55);
     }
 
-    /* Interactive Logo Frame */
     .logo-prism-halo {
       position: relative;
-      padding: 4px;
-      border-radius: 28px;
-      background: var(--accent-grad-vivid);
-      background-size: 240% 240%;
-      animation: prismBorderShift 6s linear infinite, emblemLevitate 5.5s ease-in-out infinite;
-      box-shadow: 0 18px 44px -10px var(--accent-glow), 0 0 36px -12px var(--accent-glow-2);
+      padding: 3.5px;
+      border-radius: 26px;
+      background: var(--accent-grad);
+      box-shadow: 0 14px 32px -12px var(--accent-glow);
     }
 
-    /* Primary & Accent Kinetic Buttons */
     .btn-prism {
-      position: relative;
-      overflow: hidden;
       background: var(--accent-grad);
-      background-size: 180% 180%;
       color: var(--accent-on);
       font-weight: 800;
-      box-shadow: 0 12px 28px -10px var(--accent-glow);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-position 0.4s ease;
+      box-shadow: 0 8px 20px -10px var(--accent-glow);
+      transition: transform 0.15s ease, filter 0.15s ease;
       cursor: pointer;
     }
-    .btn-prism::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
-      transform: translateX(-130%);
-      transition: transform 0.55s ease;
-    }
     .btn-prism:hover {
-      transform: translateY(-2px) scale(1.015);
-      background-position: right center;
-      box-shadow: 0 16px 34px -10px var(--accent-glow);
-    }
-    .btn-prism:hover::after {
-      transform: translateX(130%);
+      transform: translateY(-1px);
+      filter: brightness(1.06);
     }
     .btn-prism:active {
       transform: translateY(0) scale(0.985);
@@ -468,82 +397,50 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       color: var(--ink-1);
-      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
       cursor: pointer;
     }
     .btn-glass:hover {
-      transform: translateY(-1px);
       border-color: var(--accent-bright);
       background: var(--accent-soft);
     }
 
-    /* Animated Shimmer Progress Bar */
     .progress-prism-track {
       position: relative;
       height: 10px;
       border-radius: 9999px;
       overflow: hidden;
       background: rgba(148, 163, 184, 0.18);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
     }
     .progress-prism-fill {
-      position: relative;
       height: 100%;
       border-radius: 9999px;
       background: var(--accent-grad-vivid);
-      background-size: 220% 100%;
-      animation: gradientTextFlow 5s linear infinite;
-      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 0 18px var(--accent-glow);
-    }
-    .progress-prism-fill::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.22) 25%,
-        transparent 25%,
-        transparent 50%,
-        rgba(255, 255, 255, 0.22) 50%,
-        rgba(255, 255, 255, 0.22) 75%,
-        transparent 75%,
-        transparent
-      );
-      background-size: 24px 24px;
-      animation: progressStripeMove 1.4s linear infinite;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Formula Marquee Strip */
-    .formula-marquee-wrap {
-      overflow: hidden;
-      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    }
-    .formula-marquee-track {
+    .formula-strip {
       display: flex;
-      gap: 2.5rem;
-      width: max-content;
-      animation: marqueeScroll 36s linear infinite;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .formula-marquee-wrap:hover .formula-marquee-track {
-      animation-play-state: paused;
-    }
+    .formula-strip::-webkit-scrollbar { display: none; }
 
     /* =====================================================================
-       5. FLOATING SYLLABUS RAIL, CHAPTER REMOVAL & DRAWER WORKSPACES
+       5. SIDEBAR, CHAPTER REMOVAL & SLIDE DRAWERS
        ===================================================================== */
     #sidebar {
-      width: 296px;
-      min-width: 296px;
-      max-width: 296px;
-      height: calc(100vh - 4rem);
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  min-width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.22s ease,
-                  transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 292px;
+      min-width: 292px;
+      max-width: 292px;
+      height: calc(100dvh - 4rem);
+      transition: width 0.22s ease, min-width 0.22s ease, max-width 0.22s ease, opacity 0.18s ease, transform 0.22s ease;
       overflow: hidden;
+      transform: translateZ(0);
+      overscroll-behavior: contain;
     }
     #sidebar.collapsed {
       width: 0px !important;
@@ -562,81 +459,63 @@
         bottom: 0;
         height: calc(100dvh - 4rem);
         z-index: 38;
-        box-shadow: 24px 0 64px rgba(2, 6, 23, 0.72);
+        box-shadow: 20px 0 48px rgba(2, 6, 23, 0.65);
       }
-      #sidebar.collapsed {
-        transform: translateX(-100%);
-      }
+      #sidebar.collapsed { transform: translateX(-100%); }
     }
 
-    /* Chapter Row & Remove-Chapter Controls (Sidebar + Dashboard Matrix) */
     .chapter-nav-item {
-      position: relative;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.2s ease,
-                  border-color 0.2s ease,
-                  box-shadow 0.2s ease;
-    }
-    .chapter-nav-item:hover {
-      transform: translateX(3px);
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
     .chapter-nav-item.active-chapter {
       background: var(--accent-grad);
       color: var(--accent-on);
-      box-shadow: 0 10px 26px -12px var(--accent-glow);
+      box-shadow: 0 8px 20px -12px var(--accent-glow);
     }
 
     .chapter-delete-btn {
       opacity: 0.85;
-      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, color 0.18s ease;
+      transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
       cursor: pointer;
     }
     @media (hover: hover) and (pointer: fine) {
       .chapter-nav-item .chapter-delete-btn,
       .topic-matrix-card .chapter-delete-btn {
         opacity: 0;
-        transform: scale(0.85);
       }
       .chapter-nav-item:hover .chapter-delete-btn,
       .chapter-nav-item:focus-within .chapter-delete-btn,
       .topic-matrix-card:hover .chapter-delete-btn,
       .topic-matrix-card:focus-within .chapter-delete-btn {
         opacity: 1;
-        transform: scale(1);
       }
     }
     .chapter-delete-btn:hover {
       background-color: rgba(239, 68, 68, 0.18) !important;
       color: #ef4444 !important;
-      transform: scale(1.12) !important;
     }
 
-    /* Smooth animated chapter deletion & insertion */
     .chapter-removing {
-      animation: chapterCollapseOut 0.36s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+      opacity: 0 !important;
+      transform: scale(0.94) !important;
+      transition: opacity 0.22s ease, transform 0.22s ease !important;
       pointer-events: none;
     }
-    .chapter-card-enter {
-      animation: staggerRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--stagger, 0) * 32ms);
-    }
 
-    /* Slide-over Studio Drawers (Whiteboard / Graph / Formulas / Chat) */
     .studio-drawer {
       position: fixed;
       top: 4rem;
       right: 0;
       bottom: 0;
       z-index: 42;
-      transform: translateX(104%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(104%, 0, 0);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), width 0.24s ease;
       pointer-events: none;
-      backdrop-filter: blur(26px) saturate(160%);
-      -webkit-backdrop-filter: blur(26px) saturate(160%);
-      box-shadow: -24px 0 64px -16px rgba(2, 6, 23, 0.65);
+      box-shadow: -20px 0 48px -16px rgba(2, 6, 23, 0.65);
+      overscroll-behavior: contain;
     }
     .studio-drawer.open {
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
       pointer-events: auto;
     }
 
@@ -653,7 +532,6 @@
       cursor: crosshair;
     }
 
-    /* High-Precision Engineering Graph Grid for Whiteboard */
     .math-grid {
       background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px !important;
       background-image:
@@ -664,7 +542,7 @@
     }
 
     /* =====================================================================
-       6. UNIVERSAL TEXT EDIT MODE, HIDE NETLIFY, FULLSCREEN & PIP
+       6. UNIVERSAL TEXT EDIT MODE, FULLSCREEN, PIP & INPUTS
        ===================================================================== */
     body.universal-edit-active [data-editable-text="true"] {
       -webkit-user-select: text !important;
@@ -673,7 +551,6 @@
       outline: 1.5px dashed rgba(34, 211, 238, 0.9);
       outline-offset: 2px;
       border-radius: 5px;
-      transition: background-color 0.15s ease, outline-color 0.15s ease;
     }
     body.universal-edit-active [data-editable-text="true"]:focus {
       outline: 2px solid #34d399;
@@ -748,12 +625,11 @@
     }
 
     #weeklyFocusRingCircle {
-      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
       transform: rotate(-90deg);
       transform-origin: 50% 50%;
     }
 
-    /* Live Radar Pulse Dot */
     .live-radar-dot {
       position: relative;
       display: inline-flex;
@@ -770,172 +646,86 @@
       animation: radarRipple 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
 
-    /* Custom Glass Input Focus */
     .input-prism {
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       color: var(--ink-1);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .input-prism:focus {
       outline: none;
       border-color: var(--accent-bright);
-      box-shadow: 0 0 0 3px var(--accent-soft), 0 0 20px -6px var(--accent-glow);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     /* =====================================================================
-       7. KEYFRAME ANIMATIONS (KINETIC, FUN & SUPER SMOOTH)
+       7. CRISP LOCK-IN MESSAGE (NEVER BLURRED) & LIGHTWEIGHT ANIMATIONS
        ===================================================================== */
-    @keyframes auroraDrift {
-      0%   { transform: translate(0, 0) scale(1); }
-      50%  { transform: translate(48px, 34px) scale(1.1); }
-      100% { transform: translate(-34px, -28px) scale(0.95); }
+    @keyframes svgTraceDrawOnce { to { stroke-dashoffset: 0; } }
+    @keyframes radarRipple {
+      0%   { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.4); opacity: 0; }
     }
-
-    @keyframes mathGlyphFloat {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      35%      { transform: translateY(-20px) rotate(4deg); }
-      70%      { transform: translateY(14px) rotate(-3deg); }
-    }
-
-    @keyframes svgTraceLoop {
-      0%   { stroke-dashoffset: 1400; opacity: 0; }
-      12%  { opacity: 0.9; }
-      58%  { stroke-dashoffset: 0; opacity: 0.9; }
-      82%  { stroke-dashoffset: 0; opacity: 0.55; }
-      100% { stroke-dashoffset: -1400; opacity: 0; }
-    }
-
-    @keyframes svgTraceDrawOnce {
-      to { stroke-dashoffset: 0; }
-    }
-
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-
-    @keyframes prismBorderShift {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes gradientTextFlow {
-      0%   { background-position: 0% center; }
-      100% { background-position: 260% center; }
-    }
-
-    @keyframes progressStripeMove {
-      0%   { background-position: 0 0; }
-      100% { background-position: 24px 0; }
-    }
-
-    @keyframes marqueeScroll {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    @keyframes emblemLevitate {
-      0%, 100% { transform: translateY(0px); }
-      50%      { transform: translateY(-6px); }
-    }
-
-    @keyframes staggerRise {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.975);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
     @keyframes panelReveal {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
     .animate-panel-reveal {
-      animation: panelReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: panelReveal 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    @keyframes chapterCollapseOut {
-      0%   { opacity: 1; transform: scale(1) translateX(0); max-height: 160px; }
-      50%  { opacity: 0.15; transform: scale(0.92) translateX(-18px); }
-      100% { opacity: 0; transform: scale(0.84) translateX(-30px); max-height: 0; margin: 0; padding-top: 0; padding-bottom: 0; border-width: 0; overflow: hidden; }
+    /* Focus Sprint encouraging message: crystal-clear, zero blur */
+    #lockInIgnitionOverlay,
+    #lockInIgnitionOverlay *,
+    #lockInIgnitionCard,
+    #lockInIgnitionCard * {
+      filter: none !important;
+      -webkit-filter: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
 
-    @keyframes radarRipple {
-      0%   { transform: scale(1); opacity: 0.85; }
-      100% { transform: scale(2.8); opacity: 0; }
-    }
-
-    @keyframes lockInZoom {
-      0%   { opacity: 0; transform: scale(0.8) translateY(20px); filter: blur(8px); }
-      16%  { opacity: 1; transform: scale(1.03) translateY(0); filter: blur(0); }
-      82%  { opacity: 1; transform: scale(1) translateY(0); }
-      100% { opacity: 0; transform: scale(1.06) translateY(-10px); filter: blur(6px); }
+    @keyframes lockInSharpPop {
+      0%   { opacity: 0; transform: scale(0.92) translateY(10px); }
+      16%  { opacity: 1; transform: scale(1) translateY(0); }
+      84%  { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.98) translateY(-6px); }
     }
     .animate-lock-in-banner {
-      animation: lockInZoom 2.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: lockInSharpPop 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes shockwaveRing {
-      0%   { transform: scale(0.5); opacity: 0.8; }
-      100% { transform: scale(2.2); opacity: 0; }
+      0%   { transform: scale(0.55); opacity: 0.7; }
+      100% { transform: scale(2.1); opacity: 0; }
     }
-    .animate-shockwave {
-      animation: shockwaveRing 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-    }
-
+    .animate-shockwave { animation: shockwaveRing 1.4s ease-out infinite; }
     @keyframes ovationSpotlight {
-      0%   { opacity: 0; transform: scale(0.86) translateY(22px); }
-      14%  { opacity: 1; transform: scale(1.02) translateY(0); }
+      0%   { opacity: 0; transform: scale(0.9) translateY(16px); }
+      14%  { opacity: 1; transform: scale(1.01) translateY(0); }
       85%  { opacity: 1; transform: scale(1) translateY(0); }
-      100% { opacity: 0; transform: scale(0.95) translateY(-12px); }
+      100% { opacity: 0; transform: scale(0.96) translateY(-10px); }
     }
-    .animate-ovation-takeover {
-      animation: ovationSpotlight 4.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
+    .animate-ovation-takeover { animation: ovationSpotlight 4.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes shieldPop {
-      0%   { opacity: 0; transform: scale(0.55) rotate(-12deg); }
-      68%  { opacity: 1; transform: scale(1.08) rotate(3deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+      0%   { opacity: 0; transform: scale(0.6); }
+      70%  { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
     }
-    .animate-shield-pop {
-      animation: shieldPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-
+    .animate-shield-pop { animation: shieldPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
     @keyframes hypeSlideDown {
-      0%   { opacity: 0; transform: translate(-50%, -28px) scale(0.92); }
-      14%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      86%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -18px) scale(0.96); }
+      0%   { opacity: 0; transform: translate(-50%, -22px); }
+      14%  { opacity: 1; transform: translate(-50%, 0); }
+      86%  { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, -14px); }
     }
-    .animate-hype-toast {
-      animation: hypeSlideDown 5.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .animate-hype-toast { animation: hypeSlideDown 5.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Ultra-clean custom scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(124, 141, 168, 0.28);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent-bright);
-    }
+    ::-webkit-scrollbar-thumb { background: rgba(124, 141, 168, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-bright); }
 
-    /* Respect user reduced-motion preferences */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -949,49 +739,36 @@
 
   <!-- ==================== AMBIENT MATH BACKDROP LAYER ==================== -->
   <div class="math-ambient-layer" data-no-text-edit="true" aria-hidden="true">
-    <div class="aurora-orb aurora-orb-1"></div>
-    <div class="aurora-orb aurora-orb-2"></div>
-    <div class="aurora-orb aurora-orb-3"></div>
-
-    <!-- Floating Mathematical Glyphs -->
-    <span class="math-glyph text-2xl sm:text-4xl" style="top: 9%; left: 5%; --glyph-dur: 19s; --glyph-delay: -2s;">∫ f(x) dx</span>
-    <span class="math-glyph text-xl sm:text-3xl" style="top: 18%; right: 8%; --glyph-dur: 22s; --glyph-delay: -7s;">dy/dx</span>
-    <span class="math-glyph text-lg sm:text-2xl" style="top: 42%; left: 3%; --glyph-dur: 25s; --glyph-delay: -4s;">e^(iπ) + 1 = 0</span>
-    <span class="math-glyph text-3xl sm:text-5xl" style="top: 56%; right: 5%; --glyph-dur: 21s; --glyph-delay: -11s;">∑</span>
-    <span class="math-glyph text-lg sm:text-2xl" style="top: 76%; left: 10%; --glyph-dur: 24s; --glyph-delay: -9s;">sin²θ + cos²θ = 1</span>
-    <span class="math-glyph text-xl sm:text-3xl" style="top: 84%; right: 14%; --glyph-dur: 20s; --glyph-delay: -5s;">lim x→0</span>
-    <span class="math-glyph text-xl sm:text-2xl" style="top: 31%; right: 24%; --glyph-dur: 26s; --glyph-delay: -14s;">b² − 4ac ≥ 0</span>
-    <span class="math-glyph text-2xl sm:text-4xl" style="top: 66%; left: 48%; --glyph-dur: 23s; --glyph-delay: -3s;">∇ · π · φ</span>
+    <span class="math-glyph text-2xl sm:text-4xl" style="top: 9%; left: 5%;">∫ f(x) dx</span>
+    <span class="math-glyph text-xl sm:text-3xl" style="top: 18%; right: 8%;">dy/dx</span>
+    <span class="math-glyph text-lg sm:text-2xl" style="top: 42%; left: 3%;">e^(iπ) + 1 = 0</span>
+    <span class="math-glyph text-3xl sm:text-5xl" style="top: 56%; right: 5%;">∑</span>
+    <span class="math-glyph text-lg sm:text-2xl" style="top: 76%; left: 10%;">sin²θ + cos²θ = 1</span>
+    <span class="math-glyph text-xl sm:text-3xl" style="top: 84%; right: 14%;">lim x→0</span>
+    <span class="math-glyph text-xl sm:text-2xl" style="top: 31%; right: 24%;">b² − 4ac ≥ 0</span>
+    <span class="math-glyph text-2xl sm:text-4xl" style="top: 66%; left: 48%;">∇ · π · φ</span>
   </div>
 
-  <!-- ==================== "YOU CAN DO IT! LOCK IN!" OVERLAY ==================== -->
-  <div id="lockInIgnitionOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[80] bg-[#030712]/90 backdrop-blur-2xl flex items-center justify-center p-4 pointer-events-none">
+  <!-- ==================== "YOU CAN DO IT! LOCK IN!" OVERLAY (SHARP, UNBLURRED) ==================== -->
+  <div id="lockInIgnitionOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[80] bg-[#030712]/95 flex items-center justify-center p-4 pointer-events-none">
     <div id="lockInIgnitionCard" class="relative prism-border-frame max-w-md w-full">
       <div class="relative hero-observatory-inner p-9 sm:p-11 text-center overflow-hidden">
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <span class="w-44 h-44 rounded-full border border-cyan-400/50 animate-shockwave"></span>
-          <span class="w-44 h-44 rounded-full border border-indigo-400/40 animate-shockwave" style="animation-delay: 0.45s;"></span>
-        </div>
         <div class="relative z-10">
           <div class="w-16 h-16 mx-auto rounded-2xl btn-prism flex items-center justify-center text-2xl mb-5 shadow-prism-glow">∫</div>
           <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.28em] text-cyan-300 block mb-2">DEEP FOCUS · A1 PROTOCOL</span>
           <h2 class="font-display-heading text-3xl sm:text-4xl font-extrabold text-white leading-[1.08] mb-2">
             You can do it!<br/><span class="text-prism-gradient">Lock In.</span>
           </h2>
-          <p id="lockInSubtitleText" class="text-xs sm:text-sm font-mono-code text-slate-300 mt-2">25-Minute Sprint · Zero Distractions</p>
+          <p id="lockInSubtitleText" class="text-xs sm:text-sm font-mono-code text-slate-200 mt-2">25-Minute Sprint · Zero Distractions</p>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== LIVE "STANDING OVATION" OVERLAY ==================== -->
-  <div id="standingOvationOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[82] bg-[#030712]/92 backdrop-blur-2xl flex items-center justify-center p-4 pointer-events-none">
+  <div id="standingOvationOverlay" data-no-text-edit="true" class="hidden fixed inset-0 z-[82] bg-[#030712]/92 flex items-center justify-center p-4 pointer-events-none">
     <div id="standingOvationCard" class="prism-border-frame max-w-lg w-full">
       <div class="hero-observatory-inner p-9 sm:p-11 text-center relative overflow-hidden">
-        <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none math-orbit-spin" viewBox="0 0 400 400" fill="none">
-          <circle cx="200" cy="200" r="150" stroke="#22D3EE" stroke-width="1" stroke-dasharray="8 8"/>
-          <circle cx="200" cy="200" r="110" stroke="#FACC15" stroke-width="1" stroke-dasharray="4 10"/>
-        </svg>
         <div class="relative z-10">
           <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-3xl mb-5 shadow-prism-glow">👏</div>
           <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.26em] text-yellow-300 block mb-2">STANDING OVATION FROM LUCAS</span>
@@ -1014,11 +791,11 @@
   </div>
 
   <!-- ==================== STUDENT LIVE SCREEN & WEBCAM MODAL ==================== -->
-  <div id="studentLiveShareRequestModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[78] bg-[#030712]/82 backdrop-blur-xl flex items-center justify-center p-4">
-    <div class="glass-elevated rounded-3xl w-full max-w-md p-6 sm:p-7 space-y-4 animate-panel-reveal" style="background: rgba(8, 15, 34, 0.96); color: #f8fafc;">
+  <div id="studentLiveShareRequestModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[78] bg-[#030712]/82 flex items-center justify-center p-4">
+    <div class="glass-elevated rounded-3xl w-full max-w-md p-6 sm:p-7 space-y-4 animate-panel-reveal" style="background: rgba(8, 15, 34, 0.98); color: #f8fafc;">
       <div class="flex items-center gap-3.5">
         <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 flex items-center justify-center text-xl shrink-0">🎥</div>
-        <div>
+        <div class="min-w-0 flex-1">
           <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.22em] text-emerald-300 block">1-ON-1 LIVE OBSERVATORY</span>
           <h3 id="studentLiveShareModalHeading" class="font-display-heading text-lg font-bold text-white">Lucas Requested a Live View</h3>
         </div>
@@ -1060,7 +837,7 @@
 
   <!-- ==================== ACTIVE LIVE SHARING STATUS BAR (STUDENT) ==================== -->
   <div id="studentActiveLiveBar" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-50 bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-950 text-emerald-100 border-b border-emerald-400/40 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-    <div class="flex items-center gap-2.5 min-w-0">
+    <div class="flex items-center gap-2.5 min-w-0 flex-1">
       <span class="live-radar-dot bg-rose-500 shrink-0"></span>
       <span id="studentActiveLiveLabel" class="font-mono-code font-bold uppercase tracking-wider text-[10px] sm:text-[11px] truncate">Live · Streaming to Lucas</span>
     </div>
@@ -1092,13 +869,13 @@
   </div>
 
   <!-- ==================== MILESTONE / AWARD CELEBRATION MODAL ==================== -->
-  <div id="celebrationModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[70] bg-[#030712]/88 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+  <div id="celebrationModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[70] bg-[#030712]/88 flex items-center justify-center p-4 overflow-y-auto">
     <canvas id="celebrationParticlesCanvas" class="fixed inset-0 w-full h-full pointer-events-none"></canvas>
     <div class="relative z-10 prism-border-frame w-full max-w-sm">
       <div class="hero-observatory-inner p-8 text-center text-white flex flex-col items-center">
         <span id="celebrationCategoryTag" class="text-[10px] font-mono-code font-bold uppercase tracking-[0.22em] text-cyan-300 bg-cyan-500/15 border border-cyan-400/35 px-3 py-1 rounded-full mb-5">UNLOCKED</span>
 
-        <div id="celebrationEmblemBox" class="w-22 h-22 p-5 rounded-3xl bg-slate-950/90 border border-cyan-400/50 shadow-prism-glow flex items-center justify-center text-4xl mb-4 animate-shield-pop">
+        <div id="celebrationEmblemBox" class="p-5 rounded-3xl bg-slate-950/90 border border-cyan-400/50 shadow-prism-glow flex items-center justify-center text-4xl mb-4 animate-shield-pop">
           <span id="celebrationEmblemIcon">🏆</span>
         </div>
 
@@ -1117,12 +894,12 @@
 
   <!-- ==================== UNIVERSAL TEXT EDIT MODE BAR ==================== -->
   <div id="universalEditBanner" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-50 text-slate-950 px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow-lg" style="background: linear-gradient(90deg, #22d3ee, #34d399);">
-    <div class="flex items-center gap-2.5">
-      <span class="live-radar-dot bg-slate-950"></span>
-      <span class="text-xs font-extrabold uppercase tracking-wider font-mono-code">Text Edit Mode</span>
-      <span class="hidden sm:inline text-xs font-semibold">— Click any text on screen to edit &amp; sync live</span>
+    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+      <span class="live-radar-dot bg-slate-950 shrink-0"></span>
+      <span class="text-xs font-extrabold uppercase tracking-wider font-mono-code shrink-0">Text Edit Mode</span>
+      <span class="hidden sm:inline text-xs font-semibold truncate">— Click any text on screen to edit &amp; sync live</span>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2 shrink-0">
       <button type="button" onclick="resetAllTextOverrides()" class="text-xs font-bold bg-white text-rose-700 px-3 py-1 rounded-lg cursor-pointer shadow-sm">Reset All</button>
       <button type="button" onclick="toggleEditTextMode()" class="text-xs font-extrabold bg-slate-950 text-white px-4 py-1 rounded-lg cursor-pointer shadow-sm">Done</button>
     </div>
@@ -1131,8 +908,8 @@
   <!-- ==================== FLOATING PICTURE-IN-PICTURE VIDEO PLAYER ==================== -->
   <div id="floatingVideoPipWindow" data-no-text-edit="true" class="hidden fixed bottom-5 right-5 z-50 bg-slate-950 border border-cyan-400/40 rounded-2xl shadow-prism-lg flex-col overflow-hidden pip-small">
     <div id="pipDragHandle" class="bg-slate-900/95 border-b border-slate-800 px-3.5 py-2 flex items-center justify-between gap-2 cursor-move select-none">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="live-radar-dot bg-cyan-400" style="width:7px;height:7px;"></span>
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <span class="live-radar-dot bg-cyan-400 shrink-0" style="width:7px;height:7px;"></span>
         <span id="pipWindowTitle" class="text-[11px] font-bold tracking-wide text-slate-100 truncate">Floating Lesson</span>
       </div>
       <div class="flex items-center gap-1 shrink-0">
@@ -1148,27 +925,17 @@
   </div>
 
   <!-- ==================== SPLIT OBSERVATORY LOGIN GATE ==================== -->
-  <div id="authGateOverlay" class="fixed inset-0 z-50 bg-[#030712]/96 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto">
-    <!-- Background Polar/Parametric Grid SVG -->
-    <svg class="fixed inset-0 w-full h-full opacity-[0.14] pointer-events-none" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-      <path d="M0 450 H1440 M720 0 V900" stroke="#22D3EE" stroke-width="0.9"/>
-      <circle cx="720" cy="450" r="320" stroke="#6366F1" stroke-width="1" stroke-dasharray="6 10" class="math-orbit-spin"/>
-      <circle cx="720" cy="450" r="210" stroke="#22D3EE" stroke-width="1" stroke-dasharray="3 8" class="math-orbit-spin-rev"/>
-      <path class="math-trace" d="M80 820 Q720 -180 1360 820" stroke="#22D3EE" stroke-width="2.2"/>
-      <path class="math-trace math-trace-delay" d="M0 540 C260 220, 480 680, 720 380 S1180 640, 1440 260" stroke="#34D399" stroke-width="1.8"/>
-    </svg>
-
+  <div id="authGateOverlay" class="fixed inset-0 z-50 bg-[#030712]/96 flex items-center justify-center p-4 overflow-y-auto">
     <div class="relative z-10 prism-border-frame w-full max-w-4xl">
       <div class="hero-observatory-inner grid grid-cols-1 lg:grid-cols-12">
 
         <!-- Left Mathematical Art Showcase -->
         <div class="hidden lg:flex lg:col-span-6 p-9 flex-col justify-between relative overflow-hidden border-r border-white/10">
-          <div class="relative z-10 flex items-center gap-2.5">
+          <div class="relative z-10 flex items-center gap-2.5 flex-wrap">
             <span class="px-2.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/35 text-[10px] font-mono-code font-bold tracking-[0.2em] text-cyan-300">SEC G3 · A-MATH</span>
             <span class="px-2.5 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-[10px] font-mono-code font-bold text-emerald-300">A1 OBSERVATORY</span>
           </div>
 
-          <!-- Animated SVG Math Visual -->
           <div class="relative z-10 my-4 flex flex-col items-center">
             <svg viewBox="0 0 360 220" class="w-full max-w-[330px]" fill="none">
               <defs>
@@ -1178,14 +945,10 @@
                   <stop offset="100%" stop-color="#34D399"/>
                 </linearGradient>
               </defs>
-              <!-- Axes -->
               <line x1="24" y1="184" x2="336" y2="184" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
               <line x1="60" y1="16" x2="60" y2="202" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
-              <!-- Area Shaded Under Curve -->
               <path d="M90 184 L90 142 Q170 28 265 110 L265 184 Z" fill="rgba(34,211,238,0.12)"/>
-              <!-- Animated Parabola/Cubic Curve -->
               <path class="math-trace-once" d="M36 168 C90 18, 180 28, 226 118 S300 180, 332 42" stroke="url(#gateCurveGrad)" stroke-width="3" stroke-linecap="round"/>
-              <!-- Tangent Line at Inflection -->
               <line x1="120" y1="68" x2="270" y2="132" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="5 5"/>
               <circle cx="195" cy="100" r="5" fill="#FACC15"/>
               <text x="205" y="94" fill="#FDE047" font-family="Fira Code" font-size="11" font-weight="600">f'(x) = slope</text>
@@ -1211,7 +974,7 @@
         <!-- Right Access Code Console -->
         <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center text-center">
           <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto logo-prism-halo mb-5">
-            <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Logo" class="w-full h-full rounded-[24px] object-cover bg-slate-950 block" onerror="this.style.display='none'" />
+            <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Logo" class="w-full h-full rounded-[22.5px] object-cover bg-slate-950 block" onerror="this.style.display='none'" />
           </div>
 
           <span class="text-[11px] font-mono-code uppercase tracking-[0.26em] text-cyan-300 font-bold mb-1">ExcelMathWithLucas</span>
@@ -1250,7 +1013,7 @@
   </div>
 
   <!-- ==================== UNIVERSAL INSTALL APP MODAL ==================== -->
-  <div id="installAppModal" class="hidden fixed inset-0 z-50 bg-[#030712]/78 backdrop-blur-lg flex items-center justify-center p-4">
+  <div id="installAppModal" class="hidden fixed inset-0 z-50 bg-[#030712]/78 flex items-center justify-center p-4">
     <div class="glass-elevated rounded-3xl w-full max-w-lg p-6 relative animate-panel-reveal">
       <button type="button" onclick="closeInstallModal()" class="absolute top-4 right-4 w-8 h-8 rounded-xl btn-glass flex items-center justify-center text-xs font-bold">✕</button>
       <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.22em] text-cyan-500">STANDALONE MODE</span>
@@ -1281,7 +1044,7 @@
   </div>
 
   <!-- ==================== DEEP FOCUS SPRINT SETUP MODAL ==================== -->
-  <div id="focusSetupModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-[#030712]/78 backdrop-blur-lg flex items-center justify-center p-4">
+  <div id="focusSetupModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-[#030712]/78 flex items-center justify-center p-4">
     <div class="glass-elevated rounded-3xl w-full max-w-md p-6 sm:p-7 animate-panel-reveal">
       <div class="flex items-center justify-between mb-4">
         <div>
@@ -1324,7 +1087,7 @@
   </div>
 
   <!-- ==================== SPRINT COMPLETE & OVERTIME MODAL ==================== -->
-  <div id="smartBreakModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-[#030712]/80 backdrop-blur-lg flex items-center justify-center p-4">
+  <div id="smartBreakModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-[#030712]/80 flex items-center justify-center p-4">
     <div class="glass-elevated rounded-3xl w-full max-w-md p-7 text-center animate-panel-reveal">
       <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.22em] bg-emerald-500/15 border border-emerald-400/35 text-emerald-500 dark:text-emerald-300 px-3 py-1 rounded-full">Sprint Complete</span>
       <h3 class="font-display-heading text-2xl font-extrabold mt-3 mb-1.5" id="smartBreakSummaryHeading">25 Minutes Logged</h3>
@@ -1344,8 +1107,8 @@
     </div>
   </div>
 
-  <!-- ==================== REMOVE CHAPTER CONFIRMATION MODAL (NEW) ==================== -->
-  <div id="removeChapterModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[72] bg-[#030712]/82 backdrop-blur-xl flex items-center justify-center p-4">
+  <!-- ==================== REMOVE CHAPTER CONFIRMATION MODAL ==================== -->
+  <div id="removeChapterModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[72] bg-[#030712]/82 flex items-center justify-center p-4">
     <div class="glass-elevated rounded-3xl w-full max-w-md p-6 sm:p-7 border border-rose-500/40 animate-panel-reveal" style="box-shadow: 0 24px 64px -16px rgba(225, 29, 72, 0.35);">
       <div class="flex items-start gap-3.5 mb-4">
         <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-500 flex items-center justify-center shrink-0">
@@ -1375,19 +1138,19 @@
   </div>
 
   <!-- ==================== LOCKDOWN ACTIVE TOP BAR ==================== -->
-  <div id="focusLockdownBar" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-50 bg-[#040814]/95 text-white border-b border-cyan-400/40 px-4 py-2 flex flex-wrap items-center justify-between gap-2 backdrop-blur-xl">
-    <div class="flex items-center gap-2.5">
-      <span class="live-radar-dot bg-cyan-400"></span>
-      <span id="focusLockdownStatusLabel" class="text-xs font-mono-code font-bold uppercase tracking-wider text-cyan-300">Locked In · Focus Active</span>
+  <div id="focusLockdownBar" data-no-text-edit="true" class="hidden sticky top-0 inset-x-0 z-50 bg-[#040814]/95 text-white border-b border-cyan-400/40 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="live-radar-dot bg-cyan-400 shrink-0"></span>
+      <span id="focusLockdownStatusLabel" class="text-xs font-mono-code font-bold uppercase tracking-wider text-cyan-300 truncate">Locked In · Focus Active</span>
     </div>
-    <div class="flex items-center gap-1.5">
+    <div class="flex items-center gap-1.5 shrink-0">
       <button type="button" onclick="setAmbientSoundscape('off')" data-bar-sound="off" class="bar-sound-btn px-2.5 py-0.5 text-[11px] font-bold rounded-lg btn-prism">Off</button>
       <button type="button" onclick="setAmbientSoundscape('rhodes')" data-bar-sound="rhodes" class="bar-sound-btn px-2.5 py-0.5 text-[11px] rounded-lg bg-slate-800 text-slate-200 cursor-pointer">Rhodes</button>
       <button type="button" onclick="setAmbientSoundscape('cafe')" data-bar-sound="cafe" class="bar-sound-btn px-2.5 py-0.5 text-[11px] rounded-lg bg-slate-800 text-slate-200 cursor-pointer">Café</button>
       <button type="button" onclick="setAmbientSoundscape('gamma')" data-bar-sound="gamma" class="bar-sound-btn px-2.5 py-0.5 text-[11px] rounded-lg bg-slate-800 text-slate-200 cursor-pointer">40Hz</button>
       <input type="range" id="ambientVolumeSlider" min="0" max="100" value="35" oninput="setAmbientVolume(this.value)" class="w-16 accent-cyan-400 cursor-pointer ml-1" />
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2 shrink-0">
       <span id="focusTimeRemainingDisplay" class="font-mono-code text-xs font-bold text-cyan-300 bg-slate-900 px-3 py-1 rounded-lg border border-cyan-400/30">25:00</span>
       <button type="button" onclick="confirmExitFocusLockdown()" class="text-[11px] bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white px-2.5 py-1 rounded-lg cursor-pointer transition">End</button>
     </div>
@@ -1395,7 +1158,6 @@
 
   <!-- ==================== COMMAND DOCK HEADER (h-16) ==================== -->
   <header id="mainHeader" class="h-16 command-dock flex items-center justify-between px-3 sm:px-6 sticky top-0 z-30 shrink-0 gap-2 sm:gap-3">
-    <!-- Left: Rail Toggle + Observatory Brand -->
     <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
       <button type="button" id="toggleSidebarBtn" onclick="toggleSidebar()" title="Toggle Syllabus Rail"
         class="h-10 px-2.5 sm:px-3 rounded-xl btn-glass flex items-center gap-2 text-xs font-bold shrink-0">
@@ -1404,7 +1166,7 @@
       </button>
 
       <div class="flex items-center gap-2.5 min-w-0 cursor-pointer group" onclick="if(!isEditingText) selectHomeView()">
-        <div class="w-8 h-8 rounded-xl p-[2px] shrink-0 transition-transform group-hover:scale-105" style="background: var(--accent-grad);">
+        <div class="w-8 h-8 rounded-xl p-[2px] shrink-0" style="background: var(--accent-grad);">
           <img src="1793377076129_edit_6603537396491.jpg" alt="Logo" class="w-full h-full rounded-[10px] object-cover bg-slate-950 block" onerror="this.style.display='none'" />
         </div>
         <div class="flex flex-col leading-none min-w-0">
@@ -1416,8 +1178,7 @@
       </div>
     </div>
 
-    <!-- Center: Floating Pill Workspace Switcher -->
-    <nav class="hidden md:flex items-center pill-rail gap-1">
+    <nav class="hidden md:flex items-center pill-rail gap-1 shrink-0">
       <button type="button" id="navOverviewBtn" onclick="if(!isEditingText) selectHomeView()" class="pill-nav-btn active">Overview</button>
       <button type="button" id="scratchpadToggleBtn" onclick="toggleScratchpadDrawer()" class="pill-nav-btn flex items-center gap-1.5">
         <span>Whiteboard</span>
@@ -1433,7 +1194,6 @@
       </button>
     </nav>
 
-    <!-- Right: Action Controls -->
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <button type="button" id="headerOnlineStudentsBadge" data-no-text-edit="true" onclick="selectHomeView()"
         class="hidden items-center gap-2 bg-emerald-500/10 text-emerald-500 dark:text-emerald-300 px-3 py-1.5 rounded-xl border border-emerald-400/35 text-[11px] font-mono-code font-bold cursor-pointer">
@@ -1442,31 +1202,30 @@
       </button>
 
       <button type="button" id="studentShareLiveBtn" data-no-text-edit="true" onclick="openStudentLiveShareModal()" title="Share your screen and/or webcam live with Lucas"
-        class="hidden items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl btn-glass text-xs font-bold">
+        class="hidden items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl btn-glass text-xs font-bold shrink-0">
         <span id="studentShareLiveBtnDot" class="text-emerald-400">●</span>
         <span class="hidden lg:inline">Live Share</span>
       </button>
 
       <button type="button" id="focusLockdownBtn" onclick="openFocusSetupModal()"
-        class="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl btn-glass text-xs font-bold">
+        class="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl btn-glass text-xs font-bold shrink-0">
         <span>🔥</span>
         <span class="hidden sm:inline">Focus</span>
       </button>
 
       <button type="button" id="messagesToggleBtn" data-no-text-edit="true" onclick="toggleMessagesDrawer()"
-        class="relative flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl btn-glass text-xs font-bold">
+        class="relative flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl btn-glass text-xs font-bold shrink-0">
         <span>Chat</span>
         <span id="unreadMessagesBadge" class="hidden w-2 h-2 rounded-full bg-rose-500 ring-2 ring-rose-500/30"></span>
       </button>
 
       <a id="topNavWhatsAppBtn" href="https://wa.me/6581980012?text=Hi%20Lucas!%20I'm%20submitting%20my%20SEC%20G3%20A-Math%20work%20to%20be%20marked%20and%20have%20some%20questions." target="_blank"
-        class="flex items-center gap-1.5 h-9 px-3 sm:px-4 rounded-xl btn-prism text-xs font-extrabold whitespace-nowrap">
+        class="flex items-center gap-1.5 h-9 px-3 sm:px-4 rounded-xl btn-prism text-xs font-extrabold whitespace-nowrap shrink-0">
         <span>Submit</span>
         <span class="hidden sm:inline">Work</span>
       </a>
 
-      <!-- Settings & Studio Menu -->
-      <div class="relative" data-no-text-edit="true">
+      <div class="relative shrink-0" data-no-text-edit="true">
         <button type="button" id="headerMenuToggleBtn" onclick="toggleHeaderMenu(event)" title="Studio Settings"
           class="h-9 px-2.5 rounded-xl btn-glass flex items-center gap-1">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
@@ -1485,7 +1244,6 @@
             <button type="button" onclick="closeHeaderMenu(); toggleFormulaDrawer();" class="p-2 rounded-xl btn-glass font-semibold text-center text-[11px]">Formulas</button>
           </div>
 
-          <!-- 4-Theme Accent Switcher -->
           <div class="px-1.5 py-1.5">
             <span class="text-[9px] font-mono-code font-bold opacity-55 uppercase tracking-[0.2em] block mb-1.5">Observatory Accent</span>
             <div class="grid grid-cols-4 gap-1">
@@ -1542,7 +1300,6 @@
         </div>
       </div>
 
-      <!-- Teacher Add / Manage / Remove Chapter Strip -->
       <div id="teacherAddChapterBar" data-no-text-edit="true" class="p-2.5 border-b border-slate-500/15 hidden shrink-0 space-y-1.5">
         <div class="grid grid-cols-2 gap-1.5">
           <button type="button" onclick="addNewChapter()" class="py-2 px-2.5 rounded-xl btn-prism text-[11px] font-extrabold">+ Chapter</button>
@@ -1567,7 +1324,7 @@
       <section id="homeViewContainer" class="w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-6 pb-28">
 
         <!-- Class Announcement Banner -->
-        <div id="broadcastNoticeBanner" data-no-text-edit="true" class="hidden w-full rounded-2xl glass-elevated border-l-4 border-cyan-400 px-5 py-3.5 animate-panel-reveal">
+        <div id="broadcastNoticeBanner" data-no-text-edit="true" class="hidden w-full rounded-2xl glass-elevated border-l-4 border-cyan-400 px-5 py-3.5">
           <div class="flex items-center gap-2 mb-0.5">
             <span class="live-radar-dot bg-cyan-400" style="width:7px;height:7px;"></span>
             <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.2em] text-cyan-500">Broadcast from Lucas</span>
@@ -1577,7 +1334,7 @@
         </div>
 
         <!-- Teacher Quick Studio Bar -->
-        <div id="homeTeacherStudioBar" data-no-text-edit="true" class="hidden w-full rounded-2xl glass-elevated border border-yellow-400/40 px-4 py-3 flex-wrap items-center justify-between gap-2 animate-panel-reveal">
+        <div id="homeTeacherStudioBar" data-no-text-edit="true" class="hidden w-full rounded-2xl glass-elevated border border-yellow-400/40 px-4 py-3 flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
             <span class="text-xs font-extrabold font-mono-code uppercase tracking-wider text-amber-500 dark:text-yellow-300">Teacher Studio Live</span>
@@ -1594,24 +1351,23 @@
         </div>
 
         <!-- TEACHER COMMAND CENTER -->
-        <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-3xl glass-elevated p-5 sm:p-6 text-left space-y-6 animate-panel-reveal">
+        <div id="teacherCommandCenterPanel" data-no-text-edit="true" class="hidden w-full rounded-3xl glass-elevated p-5 sm:p-6 text-left space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-500/20">
-            <div>
+            <div class="min-w-0 flex-1">
               <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.22em] text-cyan-500">MISSION CONTROL</span>
               <h3 class="font-display-heading text-xl font-bold">Teacher Command Center</h3>
               <p class="text-xs opacity-70">Live screen &amp; webcam monitoring, zero-lag whiteboard sync, tab alerts, roster &amp; awards</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="toggleMessagesDrawer()" class="px-3.5 py-2 rounded-xl btn-glass text-xs font-bold">Student Chat</button>
               <span id="activeNowSummaryText" class="text-[11px] font-mono-code font-bold bg-emerald-500/15 text-emerald-500 dark:text-emerald-300 px-3 py-2 rounded-xl border border-emerald-400/35">0 Online</span>
             </div>
           </div>
 
-          <!-- Incoming Live Share Banner -->
           <div id="teacherIncomingLiveBanner" class="hidden rounded-2xl border border-emerald-400/60 bg-emerald-500/15 p-3.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
               <span class="live-radar-dot bg-emerald-400 shrink-0"></span>
-              <span id="teacherIncomingLiveText" class="text-xs font-bold text-emerald-400">A student started Live Share</span>
+              <span id="teacherIncomingLiveText" class="text-xs font-bold text-emerald-400 truncate">A student started Live Share</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" id="teacherIncomingWatchBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">Watch Live View</button>
@@ -1619,10 +1375,9 @@
             </div>
           </div>
 
-          <!-- Live Student Screen / Webcam / Whiteboard Monitor -->
           <div id="teacherLiveMonitorBox" class="hidden rounded-2xl border border-cyan-400/45 bg-slate-950 p-4 text-white space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 <span class="live-radar-dot bg-rose-500 shrink-0"></span>
                 <span id="teacherLiveMonitorTitle" class="text-xs font-mono-code font-bold uppercase tracking-wider text-cyan-300 truncate">LIVE STUDENT MONITOR</span>
                 <span id="teacherLiveMonitorStatus" class="text-[11px] text-slate-400 truncate">Connecting...</span>
@@ -1670,7 +1425,6 @@
             </div>
           </div>
 
-          <!-- Per-Tab Confidence Alerts -->
           <div id="teacherConfidenceAlertsBox" class="hidden p-4 rounded-2xl border border-amber-400/45 bg-amber-500/10 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-amber-500 dark:text-amber-300">⚠️ Live Tab Confidence Alerts (Shaky / Need Help)</span>
@@ -1679,13 +1433,11 @@
             <div id="teacherConfidenceAlertsList" class="space-y-2"></div>
           </div>
 
-          <!-- Live Raise Hand Alerts -->
           <div id="teacherRaiseHandAlertsBox" class="hidden p-4 rounded-2xl border border-rose-500/45 bg-rose-500/10 space-y-2">
             <div class="text-xs font-bold text-rose-500 dark:text-rose-300">Live Raise Hand Pings</div>
             <div id="teacherRaiseHandList" class="space-y-2"></div>
           </div>
 
-          <!-- Add Student + Send Award Controls Side-by-Side on Large Screens -->
           <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
             <div class="p-4 rounded-2xl glass-surface space-y-3">
               <div class="flex items-center justify-between">
@@ -1723,10 +1475,8 @@
             </div>
           </div>
 
-          <!-- Student Cards Grid -->
           <div id="teacherStudentTelemetryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-          <!-- Class Notice & Walkthrough Settings -->
           <details class="rounded-2xl glass-surface p-4">
             <summary class="text-xs font-bold cursor-pointer">Class Announcement &amp; Walkthrough Video Settings</summary>
             <div class="mt-4 space-y-3">
@@ -1752,10 +1502,9 @@
         </div>
 
         <!-- ==================== 1. SIGNATURE PRISM HERO OBSERVATORY ==================== -->
-        <div class="prism-border-frame animate-panel-reveal">
+        <div class="prism-border-frame">
           <div class="hero-observatory-inner p-6 sm:p-9 lg:p-10 text-white">
-            <!-- Animated Parametric Calculus & Unit-Circle SVG Backdrop -->
-            <svg class="absolute right-0 top-0 h-full w-full lg:w-[68%] opacity-25 pointer-events-none" viewBox="0 0 800 420" fill="none" preserveAspectRatio="xMidYMid slice">
+            <svg class="absolute right-0 top-0 h-full w-full lg:w-[66%] opacity-20 pointer-events-none" viewBox="0 0 800 420" fill="none" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <linearGradient id="heroCurveCyan" x1="0" y1="0" x2="800" y2="0">
                   <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
@@ -1764,15 +1513,11 @@
                   <stop offset="100%" stop-color="#34D399"/>
                 </linearGradient>
               </defs>
-              <!-- Faint Polar Orbit -->
-              <circle cx="620" cy="190" r="145" stroke="#818CF8" stroke-width="0.9" stroke-dasharray="6 10" class="math-orbit-spin"/>
-              <circle cx="620" cy="190" r="95" stroke="#22D3EE" stroke-width="0.8" stroke-dasharray="2 7" class="math-orbit-spin-rev"/>
-              <!-- Axes -->
+              <circle cx="620" cy="190" r="145" stroke="#818CF8" stroke-width="0.9" stroke-dasharray="6 10"/>
+              <circle cx="620" cy="190" r="95" stroke="#22D3EE" stroke-width="0.8" stroke-dasharray="2 7"/>
               <path d="M80 265 H780 M440 20 V390" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
-              <!-- Tracing Quadratic / Cubic Waves -->
-              <path class="math-trace" d="M100 370 Q440 -90 770 370" stroke="url(#heroCurveCyan)" stroke-width="2.6" stroke-linecap="round"/>
-              <path class="math-trace math-trace-delay" d="M100 280 C220 110, 340 350, 480 185 S660 320, 790 120" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
-              <!-- Vertex & Turning Point Annotations -->
+              <path class="math-trace-once" d="M100 370 Q440 -90 770 370" stroke="url(#heroCurveCyan)" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M100 280 C220 110, 340 350, 480 185 S660 320, 790 120" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
               <circle cx="440" cy="140" r="5" fill="#FACC15"/>
               <line x1="360" y1="140" x2="520" y2="140" stroke="#FACC15" stroke-width="1.2" stroke-dasharray="5 5"/>
               <text x="452" y="130" fill="#FDE047" font-family="Fira Code" font-size="11" font-weight="600">f'(x) = 0 · max</text>
@@ -1780,12 +1525,11 @@
             </svg>
 
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-              <!-- Emblem & Greeting -->
               <div class="lg:col-span-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
                 <div class="shrink-0">
                   <div class="w-28 h-28 sm:w-36 sm:h-36 logo-prism-halo">
                     <img id="portalLogoImage" src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas Logo"
-                      class="w-full h-full rounded-[24px] object-cover bg-slate-950 block" onerror="this.style.display='none';" />
+                      class="w-full h-full rounded-[22.5px] object-cover bg-slate-950 block" onerror="this.style.display='none';" />
                   </div>
                 </div>
 
@@ -1815,19 +1559,18 @@
                 </div>
               </div>
 
-              <!-- Right A1 Telemetry Mini-Bento Grid -->
               <div class="lg:col-span-4 grid grid-cols-2 gap-2.5">
-                <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 backdrop-blur-md">
+                <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5">
                   <span class="text-[9px] font-mono-code font-bold uppercase tracking-[0.2em] text-slate-400 block">ACTIVE STREAK</span>
                   <div id="streakCountText" class="font-display-heading text-xl font-extrabold text-a1-gold mt-1">🔥 1 DAY</div>
                   <span class="text-[10px] font-mono-code text-slate-400">Daily momentum</span>
                 </div>
-                <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 backdrop-blur-md">
+                <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5">
                   <span class="text-[9px] font-mono-code font-bold uppercase tracking-[0.2em] text-slate-400 block">SYLLABUS</span>
                   <div id="heroChaptersCountStat" class="font-display-heading text-xl font-extrabold text-cyan-300 mt-1">17</div>
                   <span class="text-[10px] font-mono-code text-slate-400">Active topics</span>
                 </div>
-                <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 backdrop-blur-md col-span-2">
+                <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 col-span-2">
                   <div class="flex items-center justify-between text-[10px] font-mono-code mb-1.5">
                     <span id="progressStudentTitle" class="text-slate-300 font-bold uppercase">SYLLABUS PROGRESS</span>
                     <span id="overallPercentageText" class="text-emerald-300 font-bold">0% COMPLETE</span>
@@ -1845,42 +1588,17 @@
           </div>
         </div>
 
-        <!-- ==================== 2. KINETIC FORMULA MARQUEE RIBBON ==================== -->
-        <div class="formula-marquee-wrap rounded-2xl glass-surface py-2.5 px-4" data-no-text-edit="true" aria-hidden="true">
-          <div class="formula-marquee-track font-mono-code text-[11px] font-semibold text-cyan-600 dark:text-cyan-300/90">
-            <span>x = (−b ± √(b²−4ac)) / 2a</span>
-            <span class="opacity-40">◆</span>
-            <span>d/dx [ln f(x)] = f'(x) / f(x)</span>
-            <span class="opacity-40">◆</span>
-            <span>sin(A ± B) = sinA cosB ± cosA sinB</span>
-            <span class="opacity-40">◆</span>
-            <span>Tᵣ₊₁ = (ⁿᵣ) aⁿ⁻ʳ bʳ</span>
-            <span class="opacity-40">◆</span>
-            <span>a = dv/dt = d²s/dt²</span>
-            <span class="opacity-40">◆</span>
-            <span>logₐb = ln(b) / ln(a)</span>
-            <span class="opacity-40">◆</span>
-            <span>∫ (ax + b)ⁿ dx = (ax+b)ⁿ⁺¹ / [a(n+1)] + c</span>
-            <span class="opacity-40">◆</span>
-            <span>R cos(θ − α)</span>
-            <span class="opacity-40">◆</span>
-            <!-- Duplicate track for seamless loop -->
-            <span>x = (−b ± √(b²−4ac)) / 2a</span>
-            <span class="opacity-40">◆</span>
-            <span>d/dx [ln f(x)] = f'(x) / f(x)</span>
-            <span class="opacity-40">◆</span>
-            <span>sin(A ± B) = sinA cosB ± cosA sinB</span>
-            <span class="opacity-40">◆</span>
-            <span>Tᵣ₊₁ = (ⁿᵣ) aⁿ⁻ʳ bʳ</span>
-            <span class="opacity-40">◆</span>
-            <span>a = dv/dt = d²s/dt²</span>
-            <span class="opacity-40">◆</span>
-            <span>logₐb = ln(b) / ln(a)</span>
-            <span class="opacity-40">◆</span>
-            <span>∫ (ax + b)ⁿ dx = (ax+b)ⁿ⁺¹ / [a(n+1)] + c</span>
-            <span class="opacity-40">◆</span>
-            <span>R cos(θ − α)</span>
-          </div>
+        <!-- ==================== 2. FORMULA REFERENCE STRIP ==================== -->
+        <div class="formula-strip rounded-2xl glass-surface py-2.5 px-4 font-mono-code text-[11px] font-semibold text-cyan-600 dark:text-cyan-300/90" data-no-text-edit="true" aria-hidden="true">
+          <span class="shrink-0">x = (−b ± √(b²−4ac)) / 2a</span>
+          <span class="opacity-35 shrink-0">◆</span>
+          <span class="shrink-0">d/dx [ln f(x)] = f'(x) / f(x)</span>
+          <span class="opacity-35 shrink-0">◆</span>
+          <span class="shrink-0">sin(A ± B) = sinA cosB ± cosA sinB</span>
+          <span class="opacity-35 shrink-0">◆</span>
+          <span class="shrink-0">Tᵣ₊₁ = (ⁿᵣ) aⁿ⁻ʳ bʳ</span>
+          <span class="opacity-35 shrink-0">◆</span>
+          <span class="shrink-0">∫ (ax + b)ⁿ dx = (ax+b)ⁿ⁺¹ / [a(n+1)] + c</span>
         </div>
 
         <!-- ==================== 3. BENTO WORKSPACE TABS ==================== -->
@@ -1906,10 +1624,8 @@
             </div>
           </div>
 
-          <!-- Topic Matrix Grid -->
           <div id="dashTabPanel_matrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
 
-          <!-- Milestones & Awards Vault -->
           <div id="dashTabPanel_vault" class="hidden flex-col gap-6">
             <div class="rounded-3xl glass-surface p-6">
               <div class="mb-4">
@@ -1942,7 +1658,6 @@
             </div>
           </div>
 
-          <!-- Guide & Weekly Focus Goal -->
           <div id="dashTabPanel_guide" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-7 rounded-3xl glass-surface overflow-hidden">
               <div class="px-5 py-3.5 border-b border-slate-500/15 flex items-center justify-between">
@@ -1994,16 +1709,16 @@
       <!-- ==================== VIEW 2: LOCKED-IN CHAPTER LESSON STUDIO ==================== -->
       <section id="chapterViewContainer" class="hidden w-full max-w-6xl mx-auto p-3 sm:p-6 lg:p-8 flex-col gap-5 pb-32">
 
-        <!-- Chapter Header Card -->
-        <div class="rounded-3xl glass-elevated p-5 sm:p-6 flex flex-col gap-4 animate-panel-reveal relative overflow-hidden">
+        <!-- Chapter Header Card (Non-overlapping Title + Raise Hand / Actions) -->
+        <div class="rounded-3xl glass-elevated p-5 sm:p-6 flex flex-col gap-4 relative overflow-hidden">
           <div class="h-1 w-full absolute top-0 inset-x-0" style="background: var(--accent-grad);"></div>
-          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pt-1">
-            <div class="min-w-0">
+          <div class="chapter-header-row pt-1">
+            <div class="chapter-title-zone">
               <div class="flex items-center gap-2 mb-1.5 flex-wrap">
-                <button type="button" onclick="if(!isEditingText) selectHomeView()" class="text-xs font-bold opacity-70 hover:opacity-100 hover:text-cyan-500 cursor-pointer transition">← Observatory</button>
-                <span class="opacity-35">/</span>
-                <span id="currentChapterIndexText" class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-[10px] font-mono-code font-bold uppercase tracking-wider text-cyan-500">CHAPTER 01</span>
-                <span id="currentChapterMiniProgressLabel" class="text-[10px] font-mono-code opacity-60">0/4 tabs</span>
+                <button type="button" onclick="if(!isEditingText) selectHomeView()" class="text-xs font-bold opacity-70 hover:opacity-100 hover:text-cyan-500 cursor-pointer transition shrink-0">← Observatory</button>
+                <span class="opacity-35 shrink-0">/</span>
+                <span id="currentChapterIndexText" class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-[10px] font-mono-code font-bold uppercase tracking-wider text-cyan-500 shrink-0">CHAPTER 01</span>
+                <span id="currentChapterMiniProgressLabel" class="text-[10px] font-mono-code opacity-60 shrink-0">0/4 tabs</span>
               </div>
               <h2 id="currentChapterTitle" class="font-display-heading text-xl sm:text-3xl font-extrabold tracking-tight leading-tight" contenteditable="false" onblur="handleChapterTitleEdit(this.innerText)">Quadratic Functions</h2>
               <div class="progress-prism-track mt-2.5 max-w-xs" style="height:5px;">
@@ -2011,25 +1726,25 @@
               </div>
             </div>
 
-            <div class="flex items-center gap-2 flex-wrap shrink-0">
+            <div class="chapter-actions-zone">
               <button type="button" id="raiseHandToggleBtn" data-no-text-edit="true" onclick="toggleStudentRaiseHand()" class="px-3.5 py-2 rounded-xl btn-glass text-xs font-bold">
                 <span id="raiseHandBtnText">Raise Hand</span>
               </button>
 
-              <button type="button" id="teacherPreviewGateBtn" data-no-text-edit="true" onclick="toggleTeacherPreviewStudentGate()" class="hidden px-3.5 py-2 rounded-xl btn-glass text-xs font-bold">
+              <button type="button" id="teacherPreviewGateBtn" data-no-text-edit="true" onclick="toggleTeacherPreviewStudentGate()" class="hidden px-3.5 py-2 rounded-xl btn-glass text-xs font-bold whitespace-nowrap">
                 <span>Lock Preview: </span><span id="teacherPreviewGateStatus" class="text-rose-500">OFF</span>
               </button>
 
-              <button type="button" id="teacherManageTabsBtn" data-no-text-edit="true" onclick="openTeacherTabsModal()" class="hidden px-3.5 py-2 rounded-xl btn-prism text-xs">
+              <button type="button" id="teacherManageTabsBtn" data-no-text-edit="true" onclick="openTeacherTabsModal()" class="hidden px-3.5 py-2 rounded-xl btn-prism text-xs whitespace-nowrap">
                 Manage Tabs &amp; Files
               </button>
 
               <button type="button" id="teacherDeleteCurrentChapterBtn" data-no-text-edit="true" onclick="promptRemoveChapter(currentChapterIndex)"
-                class="hidden px-3.5 py-2 rounded-xl border border-rose-500/45 bg-rose-500/12 hover:bg-rose-500/22 text-rose-500 text-xs font-bold cursor-pointer transition">
+                class="hidden px-3.5 py-2 rounded-xl border border-rose-500/45 bg-rose-500/12 hover:bg-rose-500/22 text-rose-500 text-xs font-bold cursor-pointer transition whitespace-nowrap">
                 Remove Chapter
               </button>
 
-              <button type="button" id="splitScreenToggleBtn" onclick="toggleSplitScreenMode()" class="px-3.5 py-2 rounded-xl btn-glass text-xs font-bold">
+              <button type="button" id="splitScreenToggleBtn" onclick="toggleSplitScreenMode()" class="px-3.5 py-2 rounded-xl btn-glass text-xs font-bold whitespace-nowrap">
                 <span id="splitScreenBtnText">Split Screen</span>
               </button>
             </div>
@@ -2037,7 +1752,7 @@
 
           <div id="chapterExamTrapBanner" class="rounded-2xl border border-amber-400/35 bg-amber-500/10 px-4 py-3 text-xs flex items-start gap-2.5">
             <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-600 dark:text-amber-300 font-mono-code text-[10px] font-bold uppercase tracking-wider shrink-0">Exam Trap</span>
-            <span id="chapterExamTrapText" class="leading-relaxed opacity-90"></span>
+            <span id="chapterExamTrapText" class="leading-relaxed opacity-90 min-w-0 flex-1"></span>
           </div>
         </div>
 
@@ -2052,11 +1767,11 @@
           </div>
 
           <div id="worksheetActionToolbar" class="hidden rounded-2xl glass-surface px-5 py-3 flex-wrap items-center justify-between gap-3 text-xs">
-            <div>
+            <div class="min-w-0 flex-1">
               <span class="font-bold block" id="worksheetToolbarTitle">Practice Worksheet Ready</span>
               <span class="text-[11px] opacity-70">Watch Tab 2 for content &amp; first 5 Qs, then finish the full worksheet before unlocking Tab 3.</span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
               <a id="worksheetDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="px-4 py-1.5 rounded-xl btn-prism text-xs">Download</a>
               <a id="worksheetOpenPrintBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-xl btn-glass text-xs font-semibold">Open / Print</a>
             </div>
@@ -2064,8 +1779,8 @@
 
           <section id="mediaContainer" class="rounded-3xl bg-black border border-slate-700/60 shadow-prism-lg overflow-hidden flex flex-col">
             <div class="bg-slate-950 border-b border-slate-800 px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white text-xs shrink-0">
-              <span id="mediaStatusLabel" class="flex items-center gap-2 font-semibold text-slate-200"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>MEDIA PLAYER</span>
-              <div class="flex items-center gap-2 flex-wrap">
+              <span id="mediaStatusLabel" class="flex items-center gap-2 font-semibold text-slate-200 min-w-0"><span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span><span class="truncate">MEDIA PLAYER</span></span>
+              <div class="flex items-center gap-2 flex-wrap shrink-0">
                 <div id="videoSpeedControls" class="flex items-center gap-1.5 text-[11px]">
                   <span class="text-slate-400">Speed:</span>
                   <button type="button" onclick="setVideoSpeed(1)" class="speed-btn px-2 py-0.5 rounded-md btn-prism text-xs" data-speed="1">1x</button>
@@ -2097,9 +1812,8 @@
                 </div>
               </div>
 
-              <!-- Sequential Gate Overlay -->
-              <div id="sequentialLockOverlay" data-no-text-edit="true" class="hidden absolute inset-0 z-20 bg-[#030712]/92 backdrop-blur-2xl flex items-center justify-center p-4">
-                <div class="w-full max-w-md rounded-3xl border border-cyan-400/30 bg-slate-950/95 text-white p-6 shadow-prism-lg text-left space-y-4">
+              <div id="sequentialLockOverlay" data-no-text-edit="true" class="hidden absolute inset-0 z-20 bg-[#030712]/94 flex items-center justify-center p-4">
+                <div class="w-full max-w-md rounded-3xl border border-cyan-400/30 bg-slate-950 text-white p-6 shadow-prism-lg text-left space-y-4">
                   <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono-code font-bold text-center">
                     <div id="gateStep1Pill" class="py-1.5 px-2 rounded-lg border">1. Worksheet</div>
                     <div id="gateStep2Pill" class="py-1.5 px-2 rounded-lg border">2. 15-Q Video</div>
@@ -2136,7 +1850,6 @@
             </div>
           </section>
 
-          <!-- Completion & Confidence Control Bar -->
           <div class="rounded-2xl glass-surface px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
             <div class="flex items-center justify-between sm:justify-start gap-3 flex-wrap">
               <label class="flex items-center gap-2.5 cursor-pointer select-none font-bold">
@@ -2155,7 +1868,6 @@
             </div>
           </div>
 
-          <!-- Previous / Next Chapter Momentum Footer -->
           <div class="flex items-center justify-between gap-3 pt-1" data-no-text-edit="true">
             <button type="button" id="chapterPrevBtn" onclick="navigateAdjacentChapter(-1)" class="px-4 py-2.5 rounded-xl btn-glass text-xs font-bold flex items-center gap-2">← Previous</button>
             <button type="button" id="chapterNextBtn" onclick="navigateAdjacentChapter(1)" class="px-5 py-2.5 rounded-xl btn-prism text-xs flex items-center gap-2">Next Topic →</button>
@@ -2164,9 +1876,9 @@
 
         <!-- Split Screen Workspace -->
         <div id="splitScreenContainer" class="hidden flex-col gap-3">
-          <div class="rounded-2xl glass-surface px-4 py-2.5 flex items-center justify-between text-xs font-bold">
-            <span class="font-display-heading font-bold">Split Screen Observatory</span>
-            <div class="flex items-center gap-1.5">
+          <div class="rounded-2xl glass-surface px-4 py-2.5 flex items-center justify-between text-xs font-bold gap-2">
+            <span class="font-display-heading font-bold truncate">Split Screen Observatory</span>
+            <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" onclick="setSplitPaneRatio('equal')" id="splitRatioEqualBtn" class="px-3 py-1 rounded-lg btn-prism text-[11px]">1:1 Equal</button>
               <button type="button" onclick="setSplitPaneRatio('wide')" id="splitRatioWideBtn" class="px-3 py-1 rounded-lg btn-glass text-[11px] font-bold">Wide Whiteboard</button>
             </div>
@@ -2174,9 +1886,9 @@
 
           <div id="splitGridWrapper" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div id="splitLeftPaneContainer" class="rounded-2xl glass-surface flex flex-col h-[700px] overflow-hidden">
-              <div class="px-4 py-2 bg-slate-950 text-white flex items-center justify-between text-xs font-semibold shrink-0">
+              <div class="px-4 py-2 bg-slate-950 text-white flex items-center justify-between text-xs font-semibold shrink-0 gap-2">
                 <select id="splitLeftTabSelect" onchange="switchSplitLeftTab(this.value)" class="bg-slate-800 text-white border border-slate-700 px-2.5 py-1 text-xs rounded-lg max-w-[240px]"></select>
-                <a id="splitLeftOpenBtn" href="#" target="_blank" class="text-[11px] text-cyan-300 font-bold hover:underline">Open ↗</a>
+                <a id="splitLeftOpenBtn" href="#" target="_blank" class="text-[11px] text-cyan-300 font-bold hover:underline shrink-0">Open ↗</a>
               </div>
               <div class="flex-1 bg-slate-950 relative overflow-hidden">
                 <iframe id="ytIframe_splitLeft" class="w-full h-full border-0 hidden" src="" allowfullscreen></iframe>
@@ -2194,7 +1906,7 @@
                 <select id="splitRightTabSelect" onchange="switchSplitRightTab(this.value)" class="bg-slate-800 text-white border border-slate-700 px-2.5 py-1 text-xs rounded-lg max-w-[180px]">
                   <option value="notepad">Whiteboard</option>
                 </select>
-                <div id="splitPageTabsGroup" class="flex items-center bg-slate-800 rounded-lg p-0.5 text-[10px] font-bold">
+                <div id="splitPageTabsGroup" class="flex items-center bg-slate-800 rounded-lg p-0.5 text-[10px] font-bold shrink-0">
                   <button type="button" onclick="switchCanvasPage('split', 0)" data-page-btn="split_0" class="px-2 py-0.5 btn-prism rounded">P1</button>
                   <button type="button" onclick="switchCanvasPage('split', 1)" data-page-btn="split_1" class="px-2 py-0.5 text-slate-300 rounded">P2</button>
                   <button type="button" onclick="switchCanvasPage('split', 2)" data-page-btn="split_2" class="px-2 py-0.5 text-slate-300 rounded">P3</button>
@@ -2250,26 +1962,26 @@
 
     <!-- ==================== DRAWER 1: PRIVATE MESSAGES ==================== -->
     <aside id="messagesDrawer" data-no-text-edit="true" class="studio-drawer glass-elevated border-l flex flex-col">
-      <div class="px-4 py-3 bg-slate-950 text-white border-b border-slate-800 flex items-center justify-between shrink-0">
-        <div>
+      <div class="px-4 py-3 bg-slate-950 text-white border-b border-slate-800 flex items-center justify-between shrink-0 gap-2">
+        <div class="min-w-0">
           <h3 class="font-display-heading font-bold text-sm">Direct Messages</h3>
-          <span id="messagesThreadSubtitle" class="text-[11px] font-mono-code text-cyan-300 block">1-on-1 with Lucas</span>
+          <span id="messagesThreadSubtitle" class="text-[11px] font-mono-code text-cyan-300 block truncate">1-on-1 with Lucas</span>
         </div>
-        <button type="button" onclick="toggleMessagesDrawer()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs cursor-pointer">✕</button>
+        <button type="button" onclick="toggleMessagesDrawer()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs cursor-pointer shrink-0">✕</button>
       </div>
       <div id="messagesTeacherStudentTabs" class="hidden p-2 border-b border-slate-500/20 flex flex-wrap gap-1 shrink-0 text-xs font-bold"></div>
       <div id="messagesThreadContainer" class="flex-1 overflow-y-auto p-3.5 space-y-3"></div>
       <div class="p-3 border-t border-slate-500/20 flex items-center gap-2 shrink-0">
         <input type="text" id="privateMessageInput" placeholder="Ask Lucas a question..." onkeydown="if(event.key === 'Enter') sendPrivateTextMessage()" class="flex-1 input-prism rounded-xl px-3 py-2 text-xs" />
-        <button type="button" onclick="sendPrivateTextMessage()" class="px-4 py-2 rounded-xl btn-prism text-xs">Send</button>
+        <button type="button" onclick="sendPrivateTextMessage()" class="px-4 py-2 rounded-xl btn-prism text-xs shrink-0">Send</button>
       </div>
     </aside>
 
     <!-- ==================== DRAWER 2: MULTI-PAGE WHITEBOARD ==================== -->
     <aside id="scratchpadDrawer" class="studio-drawer size-standard glass-elevated border-l flex flex-col">
       <div class="px-3.5 py-2.5 bg-slate-950 text-white border-b border-slate-800 flex items-center justify-between shrink-0 gap-2">
-        <h3 class="font-display-heading font-bold text-sm">Drafting Whiteboard</h3>
-        <div class="flex items-center gap-1.5">
+        <h3 class="font-display-heading font-bold text-sm truncate">Drafting Whiteboard</h3>
+        <div class="flex items-center gap-1.5 shrink-0">
           <div class="flex items-center bg-slate-800 rounded-lg p-0.5 text-[10px] font-bold">
             <button type="button" onclick="setDrawerWorkspaceWidth('standard')" id="drawerSizeStdBtn" class="px-2 py-0.5 btn-prism rounded">580px</button>
             <button type="button" onclick="setDrawerWorkspaceWidth('wide')" id="drawerSizeWideBtn" class="px-2 py-0.5 text-slate-300 rounded">880px</button>
@@ -2333,9 +2045,9 @@
 
     <!-- ==================== DRAWER 3: INTERACTIVE GRAPHING CALCULATOR ==================== -->
     <aside id="graphDrawer" data-no-text-edit="true" class="studio-drawer size-standard bg-slate-950 border-l border-slate-800 flex flex-col">
-      <div class="px-3.5 py-2.5 bg-slate-950 text-white border-b border-slate-800 flex items-center justify-between shrink-0">
-        <h3 class="font-display-heading font-bold text-sm">Desmos Graph Lab</h3>
-        <div class="flex items-center gap-1.5">
+      <div class="px-3.5 py-2.5 bg-slate-950 text-white border-b border-slate-800 flex items-center justify-between shrink-0 gap-2">
+        <h3 class="font-display-heading font-bold text-sm truncate">Desmos Graph Lab</h3>
+        <div class="flex items-center gap-1.5 shrink-0">
           <div class="flex items-center bg-slate-800 rounded-lg p-0.5 text-[10px] font-bold">
             <button type="button" onclick="setGraphDrawerWidth('standard')" id="graphSizeStdBtn" class="px-2 py-0.5 btn-prism rounded">540px</button>
             <button type="button" onclick="setGraphDrawerWidth('full')" id="graphSizeFullBtn" class="px-2 py-0.5 text-slate-300 rounded">Full</button>
@@ -2357,9 +2069,9 @@
 
     <!-- ==================== DRAWER 4: SEC G3 FORMULA SHEET ==================== -->
     <aside id="formulaDrawer" class="studio-drawer bg-slate-950 border-l border-slate-800 flex flex-col">
-      <div class="px-3.5 py-2.5 bg-slate-950 text-white border-b border-slate-800 flex items-center justify-between shrink-0">
-        <h3 class="font-display-heading font-bold text-sm">Formula Reference (SEC G3)</h3>
-        <button type="button" onclick="toggleFormulaDrawer()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs cursor-pointer">✕</button>
+      <div class="px-3.5 py-2.5 bg-slate-950 text-white border-b border-slate-800 flex items-center justify-between shrink-0 gap-2">
+        <h3 class="font-display-heading font-bold text-sm truncate">Formula Reference (SEC G3)</h3>
+        <button type="button" onclick="toggleFormulaDrawer()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs cursor-pointer shrink-0">✕</button>
       </div>
       <div class="p-4 overflow-y-auto flex-1 bg-slate-950 flex flex-col items-center">
         <div class="a4-portrait-sheet bg-white rounded-2xl border border-slate-700 overflow-hidden relative flex items-center justify-center shrink-0 shadow-prism-lg">
@@ -2374,7 +2086,7 @@
   </div>
 
   <!-- ==================== TEACHER PASSWORD PIN MODAL ==================== -->
-  <div id="authModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[60] bg-[#030712]/78 backdrop-blur-lg flex items-center justify-center p-4">
+  <div id="authModal" data-no-text-edit="true" class="hidden fixed inset-0 z-[60] bg-[#030712]/78 flex items-center justify-center p-4">
     <div class="glass-elevated rounded-3xl w-full max-w-sm p-6 flex flex-col animate-panel-reveal">
       <span class="text-[10px] font-mono-code font-bold uppercase tracking-[0.22em] text-amber-500">MASTER ACCESS</span>
       <h3 class="font-display-heading text-xl font-bold mb-1">Teacher Login</h3>
@@ -2388,14 +2100,14 @@
   </div>
 
   <!-- ==================== TEACHER TAB & RESOURCE MANAGEMENT MODAL ==================== -->
-  <div id="teacherTabsModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-[#030712]/78 backdrop-blur-lg flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+  <div id="teacherTabsModal" data-no-text-edit="true" class="hidden fixed inset-0 z-50 bg-[#030712]/78 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="glass-elevated rounded-3xl w-full max-w-2xl p-5 sm:p-6 flex flex-col max-h-[90vh] animate-panel-reveal">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-500/20">
-        <div>
+      <div class="flex items-center justify-between pb-3 border-b border-slate-500/20 gap-2">
+        <div class="min-w-0">
           <h3 class="font-display-heading text-lg font-bold">Manage Chapter Tabs &amp; Files</h3>
-          <span id="teacherModalChapterLabel" class="text-xs font-mono-code font-bold text-cyan-500 uppercase">CHAPTER 01</span>
+          <span id="teacherModalChapterLabel" class="text-xs font-mono-code font-bold text-cyan-500 uppercase block truncate">CHAPTER 01</span>
         </div>
-        <button type="button" onclick="closeTeacherTabsModal()" class="px-3 py-1 rounded-xl btn-glass text-xs font-bold">✕</button>
+        <button type="button" onclick="closeTeacherTabsModal()" class="px-3 py-1 rounded-xl btn-glass text-xs font-bold shrink-0">✕</button>
       </div>
       <div class="flex-1 overflow-y-auto py-4 space-y-4" id="teacherTabsListContainer"></div>
       <div class="pt-3 border-t border-slate-500/20 flex flex-wrap items-center justify-between gap-2">
@@ -2420,7 +2132,7 @@
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast" data-no-text-edit="true" class="fixed bottom-5 left-5 bg-slate-950 text-white border border-cyan-400/45 text-xs font-bold px-4 py-2.5 rounded-xl shadow-prism-lg transition-opacity duration-300 opacity-0 pointer-events-none z-50">Changes saved!</div>
-  <!-- ==================== PART 3: FIREBASE REAL-TIME SYNC, STORAGE & LIVE SIGNALING ==================== -->
+    <!-- ==================== PART 3: FIREBASE REAL-TIME SYNC, STORAGE & LIVE SIGNALING ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
@@ -2611,7 +2323,6 @@
       if (typeof updateUnreadMessagesIndicator === 'function') updateUnreadMessagesIndicator();
     }, (error) => console.error("Students telemetry listener error:", error));
 
-    /* Live Session Signaling (Clean Reset + Atomic ICE Candidate Appends) */
     window.resetLiveSessionDoc = async function(studentCode, initialPayload) {
       if (!studentCode) return;
       try {
@@ -2696,7 +2407,7 @@
             .replace(/>/g, '&gt;');
     }
 
-    /* ================= STUDENT ROSTER MANAGEMENT (ADD, EDIT NAME/PIN, REMOVE) ================= */
+    /* ================= STUDENT ROSTER MANAGEMENT ================= */
     function loadStudentRosterFromStorage() {
       try {
         const raw = JSON.parse(localStorage.getItem('portal_student_roster'));
@@ -2858,7 +2569,7 @@
       showToast(`Removed ${target.name} from portal.`);
     }
 
-    /* ================= MULTI-DEVICE FRAUD DETECTION & FORCE LOGOUT ================= */
+    /* ================= MULTI-DEVICE CHECKS & FORCE LOGOUT ================= */
     function getOrCreateDeviceId() {
       let devId = localStorage.getItem('portal_device_id');
       if (!devId) {
@@ -3000,12 +2711,13 @@
         if (!cStr || processedSet.has(cStr)) continue;
         if (pc.remoteDescription && pc.remoteDescription.type) {
           processedSet.add(cStr);
-          try { await pc.addIceCandidate(new RTCIceCandidate(JSON.parse(cStr))); } catch (e) {}
+          try { await pc.addIceCandidate(new RTCIceCandidate(JSON.parse(candStrOrRaw(cStr)))); } catch (e) {}
         } else if (!pendingQueue.includes(cStr)) {
           pendingQueue.push(cStr);
         }
       }
     }
+    function candStrOrRaw(v) { return typeof v === 'string' ? v : JSON.stringify(v); }
 
     function getActiveWhiteboardEngine() {
       if (isSplitScreenActive && canvasEngines.split && canvasEngines.split.canvas) return canvasEngines.split;
@@ -4072,11 +3784,7 @@
         const panel = document.getElementById(`dashTabPanel_${key}`);
         const isActive = key === tabKey;
 
-        if (btn) {
-          btn.className = isActive
-            ? "pill-nav-btn active flex items-center gap-1.5"
-            : "pill-nav-btn flex items-center gap-1.5";
-        }
+        if (btn) btn.className = isActive ? "pill-nav-btn active flex items-center gap-1.5" : "pill-nav-btn flex items-center gap-1.5";
         if (panel) {
           if (isActive) {
             panel.classList.remove('hidden');
@@ -4139,13 +3847,7 @@
     }
 
     function getStudentVaultState() {
-      let state = {
-        forgedShields: {},
-        earnedBadges: {},
-        teacherAwards: [],
-        homeworkStatus: 'ready',
-        spotlightNote: ''
-      };
+      let state = { forgedShields: {}, earnedBadges: {}, teacherAwards: [], homeworkStatus: 'ready', spotlightNote: '' };
       try {
         const raw = JSON.parse(localStorage.getItem(getStudentVaultKey()));
         if (raw && typeof raw === 'object') state = { ...state, ...raw };
@@ -4197,7 +3899,7 @@
       canvas.height = window.innerHeight;
 
       const palette = ['#22d3ee', '#818cf8', '#34d399', '#facc15', '#ffffff'];
-      const particles = Array.from({ length: 88 }, () => ({
+      const particles = Array.from({ length: 80 }, () => ({
         x: canvas.width * (0.2 + Math.random() * 0.6),
         y: canvas.height * 0.48,
         vx: (Math.random() - 0.5) * 11,
@@ -4214,17 +3916,11 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         let alive = false;
         particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.24;
-          p.rot += p.vRot;
-          p.alpha -= 0.009;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.24; p.rot += p.vRot; p.alpha -= 0.009;
           if (p.alpha > 0) {
             alive = true;
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.alpha);
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
+            ctx.save(); ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y); ctx.rotate(p.rot);
             ctx.fillStyle = p.color;
             ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.62);
             ctx.restore();
@@ -4295,10 +3991,7 @@
       card.classList.add('animate-ovation-takeover');
       playCelebrationFanfare('charge');
 
-      setTimeout(() => {
-        overlay.classList.add('hidden');
-        card.classList.remove('animate-ovation-takeover');
-      }, 4400);
+      setTimeout(() => { overlay.classList.add('hidden'); card.classList.remove('animate-ovation-takeover'); }, 4400);
     }
 
     function evaluateAllCoreMilestones(celebrateNew = true) {
@@ -4380,13 +4073,12 @@
 
       if (autoGrid) {
         autoGrid.innerHTML = '';
-        milestones.forEach((m, i) => {
+        milestones.forEach(m => {
           const isUnlocked = Boolean(vault.earnedBadges && vault.earnedBadges[m.id]);
           const card = document.createElement('div');
-          card.style.setProperty('--stagger', i);
           card.className = isUnlocked
-            ? "sheen-card chapter-card-enter rounded-2xl border border-cyan-400/60 bg-cyan-500/10 p-4 flex flex-col justify-between gap-2.5"
-            : "chapter-card-enter rounded-2xl glass-surface p-4 flex flex-col justify-between gap-2.5 opacity-65";
+            ? "sheen-card rounded-2xl border border-cyan-400/60 bg-cyan-500/10 p-4 flex flex-col justify-between gap-2.5"
+            : "rounded-2xl glass-surface p-4 flex flex-col justify-between gap-2.5 opacity-65";
           card.innerHTML = `
             <div class="flex items-center justify-between">
               <span class="text-2xl">${m.icon}</span>
@@ -4405,17 +4097,16 @@
 
       if (teacherGrid) {
         teacherGrid.innerHTML = '';
-        TEACHER_AWARD_CATALOG.forEach((cat, i) => {
+        TEACHER_AWARD_CATALOG.forEach(cat => {
           const matchedEarned = teacherAwardsList.filter(a => a.title === cat.title);
           const isUnlocked = matchedEarned.length > 0;
           const latest = isUnlocked ? matchedEarned[matchedEarned.length - 1] : null;
           const countLabel = matchedEarned.length > 1 ? ` ×${matchedEarned.length}` : '';
 
           const card = document.createElement('div');
-          card.style.setProperty('--stagger', i);
           card.className = isUnlocked
-            ? "sheen-card chapter-card-enter rounded-2xl border border-yellow-400/60 bg-yellow-500/10 p-4 flex flex-col justify-between gap-2.5"
-            : "chapter-card-enter rounded-2xl glass-surface p-4 flex flex-col justify-between gap-2.5 opacity-65";
+            ? "sheen-card rounded-2xl border border-yellow-400/60 bg-yellow-500/10 p-4 flex flex-col justify-between gap-2.5"
+            : "rounded-2xl glass-surface p-4 flex flex-col justify-between gap-2.5 opacity-65";
           card.innerHTML = `
             <div class="flex items-center justify-between">
               <span class="text-2xl">${cat.icon}</span>
@@ -4479,10 +4170,7 @@
       void banner.offsetWidth;
       banner.classList.add('animate-hype-toast');
       playCelebrationFanfare('hype');
-      setTimeout(() => {
-        banner.classList.add('hidden');
-        banner.classList.remove('animate-hype-toast');
-      }, 5300);
+      setTimeout(() => { banner.classList.add('hidden'); banner.classList.remove('animate-hype-toast'); }, 5300);
     }
 
     /* ================= TEACHER AWARD, OVATION, HYPE SPARK & SPOTLIGHT ================= */
@@ -4558,7 +4246,7 @@
       if (!isTeacherUnlocked || !studentCode) return;
       const st = studentRoster.find(s => s.code === studentCode);
       const data = (window.remoteStudentsTelemetry && window.remoteStudentsTelemetry[studentCode]) || {};
-      const activity = data.currentActivity && data.currentActivity !== 'Dashboard Overview'
+      const activity = data.currentActivity && data.currentActivity !== 'Observatory Home'
         ? `on ${data.currentActivity}`
         : 'with your SEC G3 A-Math revision';
 
@@ -4667,9 +4355,7 @@
       if (currentChapterIndex !== null && chapters[currentChapterIndex]) {
         const ch = chapters[currentChapterIndex];
         activeTabId = ch.tabs[0].id;
-        renderChapterTabsBar();
-        loadActiveMedia();
-        updateTabCheckboxUI();
+        renderChapterTabsBar(); loadActiveMedia(); updateTabCheckboxUI();
         if (isSplitScreenActive) setupSplitScreenPanes();
       }
       showToast("All chapters synced to 4-tab layout.");
@@ -5499,7 +5185,7 @@
       showToast(`Chapter ${ch.id} reset.`);
     }
 
-    /* ================= PER-TAB CONFIDENCE TRACKING & TOPIC MATRIX (WITH REMOVE BUTTON) ================= */
+    /* ================= PER-TAB CONFIDENCE TRACKING & TOPIC MATRIX ================= */
     function getStudentTabConfidenceKey() {
       return currentStudent ? `tab_confidence_${currentStudent.code}` : 'tab_confidence_guest';
     }
@@ -5657,13 +5343,12 @@
           }).join('');
 
           const showDeleteBtn = isTeacherUnlocked;
-          const forceShowCls = isChapterManageMode ? "!opacity-100 !scale-100" : "";
+          const forceShowCls = isChapterManageMode ? "!opacity-100" : "";
 
           const card = document.createElement('div');
           card.setAttribute('data-matrix-chapter-id', ch.id);
-          card.style.setProperty('--stagger', Math.min(idx, 18));
           card.onclick = () => { if (!isEditingText) selectChapter(idx); };
-          card.className = `topic-matrix-card sheen-card chapter-card-enter glass-surface p-4 rounded-2xl text-left cursor-pointer flex flex-col justify-between gap-3 ${accentRing} ${isChapterManageMode && isTeacherUnlocked ? 'ring-1 ring-rose-500/40' : ''}`;
+          card.className = `topic-matrix-card sheen-card glass-surface p-4 rounded-2xl text-left cursor-pointer flex flex-col justify-between gap-3 ${accentRing} ${isChapterManageMode && isTeacherUnlocked ? 'ring-1 ring-rose-500/40' : ''}`;
           card.innerHTML = `
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2 flex-wrap">
@@ -5969,7 +5654,7 @@
             row.className = "p-2.5 rounded-xl glass-surface border border-rose-500/40 flex items-center justify-between gap-2 text-xs";
             row.innerHTML = `
               <span><strong>${escapeHtml(item.name)}</strong> raised hand on <strong>${escapeHtml(item.location)}</strong></span>
-              <div class="flex gap-1.5">
+              <div class="flex gap-1.5 shrink-0">
                 <button type="button" onclick="teacherRequestLiveMonitor('${item.code}')" class="px-2.5 py-1 rounded-lg btn-glass text-cyan-500 text-[11px] font-bold">🎥 Live View</button>
                 <button type="button" onclick="toggleMessagesDrawer('${item.code}')" class="px-2.5 py-1 rounded-lg btn-prism text-[11px]">Reply</button>
                 <button type="button" onclick="resolveStudentRaiseHand('${item.code}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">Resolve</button>
@@ -6079,7 +5764,7 @@
       });
     }
   </script>
-  <!-- ==================== PART 4: CORE ENGINE, CHAPTER REMOVAL, WHITEBOARD, DESMOS & INIT ==================== -->
+    <!-- ==================== PART 4: CORE ENGINE, CHAPTER REMOVAL, WHITEBOARD, DESMOS & INIT ==================== -->
   <script>
     /* ================= 4-THEME ACCENT SWITCHER (PRISM / COBALT / MATRIX / SOLAR) ================= */
     function initSanctuaryTheme() {
@@ -6314,33 +5999,25 @@
             const gain = ctx.createGain();
             const filter = ctx.createBiquadFilter();
 
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now);
-            overtone.type = 'triangle';
-            overtone.frequency.setValueAtTime(freq * 2, now);
+            osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
+            overtone.type = 'triangle'; overtone.frequency.setValueAtTime(freq * 2, now);
 
             const overtoneGain = ctx.createGain();
             overtoneGain.gain.setValueAtTime(0.018, now);
             overtoneGain.gain.exponentialRampToValueAtTime(0.0005, now + 1.2);
 
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(780, now);
+            filter.type = 'lowpass'; filter.frequency.setValueAtTime(780, now);
 
             const stagger = i * 0.045;
             gain.gain.setValueAtTime(0.0005, now + stagger);
             gain.gain.linearRampToValueAtTime(0.048, now + stagger + 0.18);
             gain.gain.exponentialRampToValueAtTime(0.0008, now + stagger + 4.2);
 
-            osc.connect(filter);
-            overtone.connect(overtoneGain);
-            overtoneGain.connect(filter);
-            filter.connect(gain);
-            gain.connect(ambientAudioState.masterGain);
+            osc.connect(filter); overtone.connect(overtoneGain); overtoneGain.connect(filter);
+            filter.connect(gain); gain.connect(ambientAudioState.masterGain);
 
-            osc.start(now + stagger);
-            overtone.start(now + stagger);
-            osc.stop(now + stagger + 4.3);
-            overtone.stop(now + stagger + 4.3);
+            osc.start(now + stagger); overtone.start(now + stagger);
+            osc.stop(now + stagger + 4.3); overtone.stop(now + stagger + 4.3);
           });
         };
         playRhodesChord();
@@ -6352,26 +6029,19 @@
         roomNoise.loop = true;
 
         const lowShelf = ctx.createBiquadFilter();
-        lowShelf.type = 'lowpass';
-        lowShelf.frequency.value = 480;
+        lowShelf.type = 'lowpass'; lowShelf.frequency.value = 480;
 
         const roomGain = ctx.createGain();
         roomGain.gain.value = 0.55;
 
         const murmurLfo = ctx.createOscillator();
-        murmurLfo.type = 'sine';
-        murmurLfo.frequency.value = 0.23;
+        murmurLfo.type = 'sine'; murmurLfo.frequency.value = 0.23;
         const murmurDepth = ctx.createGain();
         murmurDepth.gain.value = 0.14;
-        murmurLfo.connect(murmurDepth);
-        murmurDepth.connect(roomGain.gain);
+        murmurLfo.connect(murmurDepth); murmurDepth.connect(roomGain.gain);
 
-        roomNoise.connect(lowShelf);
-        lowShelf.connect(roomGain);
-        roomGain.connect(ambientAudioState.masterGain);
-
-        roomNoise.start();
-        murmurLfo.start();
+        roomNoise.connect(lowShelf); lowShelf.connect(roomGain); roomGain.connect(ambientAudioState.masterGain);
+        roomNoise.start(); murmurLfo.start();
         ambientAudioState.activeNodes.push(roomNoise, lowShelf, roomGain, murmurLfo, murmurDepth);
         showToast("Study Café active.");
       } else if (mode === 'gamma') {
@@ -6390,11 +6060,8 @@
         const droneGain = ctx.createGain();
         droneGain.gain.value = 0.075;
 
-        leftOsc.connect(filter);
-        rightOsc.connect(filter);
-        fifthOsc.connect(filter);
-        filter.connect(droneGain);
-        droneGain.connect(ambientAudioState.masterGain);
+        leftOsc.connect(filter); rightOsc.connect(filter); fifthOsc.connect(filter);
+        filter.connect(droneGain); droneGain.connect(ambientAudioState.masterGain);
 
         leftOsc.start(); rightOsc.start(); fifthOsc.start();
         ambientAudioState.activeNodes.push(leftOsc, rightOsc, fifthOsc, filter, droneGain);
@@ -6469,7 +6136,7 @@
       if (btnStd) btnStd.className = sizeKey === 'standard' ? "px-2 py-0.5 btn-prism rounded" : "px-2 py-0.5 text-slate-300 rounded";
       if (btnFull) btnFull.className = sizeKey === 'full' ? "px-2 py-0.5 btn-prism rounded" : "px-2 py-0.5 text-slate-300 rounded";
 
-      setTimeout(() => { if (desmosCalculator) { try { desmosCalculator.resize(); } catch (e) {} } }, 310);
+      setTimeout(() => { if (desmosCalculator) { try { desmosCalculator.resize(); } catch (e) {} } }, 280);
     }
 
     function toggleGraphDrawer() {
@@ -6486,7 +6153,7 @@
         setTimeout(() => {
           initDesmosCalculator();
           if (isStudentLiveSharing && studentScreenMode === 'portal') pushPortalViewportSnapshot();
-        }, 310);
+        }, 280);
       }
     }
 
@@ -6510,7 +6177,7 @@
       }
     }
 
-    /* ================= UNIVERSAL "EDIT EVERY TEXT" ENGINE ================= */
+    /* ================= UNIVERSAL "EDIT EVERY TEXT" ENGINE (GATED TO EDIT MODE) ================= */
     let textOverrides = {};
     let isScanningText = false;
     let textScanTimer = null;
@@ -6543,7 +6210,7 @@
     window.applyRemoteTextOverrides = function(remoteOverrides) {
       textOverrides = remoteOverrides || {};
       localStorage.setItem('portal_text_overrides', JSON.stringify(textOverrides));
-      scanAndBindAllTextNodes();
+      if (isEditingText) scanAndBindAllTextNodes();
     };
 
     function getDomTextKey(parentEl, defaultText) {
@@ -6625,14 +6292,12 @@
       if (tabEl && currentChapterIndex !== null && chapters[currentChapterIndex]) {
         const tId = tabEl.getAttribute('data-tab-id');
         const tabObj = chapters[currentChapterIndex].tabs.find(t => t.id === tId);
-        if (tabObj && span.dataset.tabField === 'title') {
-          tabObj.title = newVal.trim() || tabObj.title;
-        }
+        if (tabObj && span.dataset.tabField === 'title') tabObj.title = newVal.trim() || tabObj.title;
       }
     }
 
     function scanAndBindAllTextNodes() {
-      if (isScanningText) return;
+      if (isScanningText || !isEditingText) return;
       isScanningText = true;
       try {
         const skipTags = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'IFRAME', 'VIDEO', 'CANVAS', 'IMG', 'SVG', 'KBD']);
@@ -6665,7 +6330,7 @@
           if (parent.dataset.tabField) span.dataset.tabField = parent.dataset.tabField;
 
           span.textContent = Object.prototype.hasOwnProperty.call(textOverrides, key) ? textOverrides[key] : rawText;
-          span.contentEditable = isEditingText ? 'true' : 'false';
+          span.contentEditable = 'true';
           bindEditableSpanEvents(span);
           parent.replaceChild(span, textNode);
         });
@@ -6675,20 +6340,24 @@
           if (document.activeElement !== span && key && Object.prototype.hasOwnProperty.call(textOverrides, key)) {
             if (span.textContent !== textOverrides[key]) span.textContent = textOverrides[key];
           }
-          span.contentEditable = isEditingText ? 'true' : 'false';
+          span.contentEditable = 'true';
           bindEditableSpanEvents(span);
         });
       } finally { isScanningText = false; }
     }
 
     function scheduleTextScan() {
+      if (!isEditingText) return;
       clearTimeout(textScanTimer);
-      textScanTimer = setTimeout(() => scanAndBindAllTextNodes(), 35);
+      textScanTimer = setTimeout(() => scanAndBindAllTextNodes(), 60);
     }
 
     function initUniversalTextObserver() {
-      if (portalMutationObserver) portalMutationObserver.disconnect();
-      portalMutationObserver = new MutationObserver(() => { if (!isScanningText) scheduleTextScan(); });
+      if (portalMutationObserver) { portalMutationObserver.disconnect(); portalMutationObserver = null; }
+      if (!isEditingText) return;
+      portalMutationObserver = new MutationObserver(() => {
+        if (!isScanningText && isEditingText) scheduleTextScan();
+      });
       portalMutationObserver.observe(document.body, { childList: true, subtree: true });
     }
 
@@ -6818,7 +6487,7 @@
         const btn = document.getElementById(`drawerSize${k}Btn`);
         if (btn) btn.className = sizeKey === keyMap ? "px-2 py-0.5 btn-prism rounded" : "px-2 py-0.5 text-slate-300 rounded";
       });
-      setTimeout(() => resizeCanvasSmoothly('drawer'), 320);
+      setTimeout(() => resizeCanvasSmoothly('drawer'), 280);
     }
 
     function setSplitPaneRatio(ratioKey) {
@@ -6838,7 +6507,7 @@
         if (btnEq) btnEq.className = "px-3 py-1 rounded-lg btn-prism text-[11px]";
         if (btnWide) btnWide.className = "px-3 py-1 rounded-lg btn-glass text-[11px] font-bold";
       }
-      setTimeout(() => resizeCanvasSmoothly('split'), 200);
+      setTimeout(() => resizeCanvasSmoothly('split'), 180);
     }
 
     function toggleCanvasGrid(target) {
@@ -7142,6 +6811,10 @@
       eng.ctx = eng.canvas.getContext('2d');
       resizeCanvasSmoothly(targetKey);
       window.addEventListener('resize', () => resizeCanvasSmoothly(targetKey));
+      if (typeof ResizeObserver === 'function') {
+        const ro = new ResizeObserver(() => resizeCanvasSmoothly(targetKey));
+        ro.observe(eng.canvas);
+      }
       eng.canvas.addEventListener('pointerdown', (e) => handleCanvasPointerDown(targetKey, e));
       eng.canvas.addEventListener('pointermove', (e) => handleCanvasPointerMove(targetKey, e));
       eng.canvas.addEventListener('pointerup', (e) => handleCanvasPointerUp(targetKey, e));
@@ -7319,7 +6992,7 @@
         setTimeout(() => {
           resizeCanvasSmoothly('drawer');
           if (isStudentLiveSharing && studentScreenMode === 'portal') pushPortalViewportSnapshot();
-        }, 320);
+        }, 280);
       }
     }
 
@@ -7442,7 +7115,7 @@
         if (splitPane) { splitPane.classList.add('hidden'); splitPane.classList.remove('flex'); }
         singlePane?.classList.remove('hidden');
         if (btnText) btnText.textContent = "Split Screen";
-        if (toggleBtn) toggleBtn.className = "px-3.5 py-2 rounded-xl btn-glass text-xs font-bold";
+        if (toggleBtn) toggleBtn.className = "px-3.5 py-2 rounded-xl btn-glass text-xs font-bold whitespace-nowrap";
       }
       if (isStudentLiveSharing && studentScreenMode === 'portal') setTimeout(() => pushPortalViewportSnapshot(), 300);
       scheduleTextScan();
@@ -7571,7 +7244,7 @@
       if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.add('hidden');
     });
 
-    /* ================= FOCUS LOCKDOWN & OVERTIME ================= */
+    /* ================= FOCUS LOCKDOWN & OVERTIME (SHARP MESSAGE) ================= */
     let focusTimerInterval = null, focusTimeRemaining = 0, focusSprintInitialMinutes = 0;
     function openFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.remove('hidden'); }
     function closeFocusSetupModal() { document.getElementById('focusSetupModal')?.classList.add('hidden'); }
@@ -7598,7 +7271,10 @@
       card.classList.add('animate-lock-in-banner');
       playCelebrationFanfare('charge');
 
-      setTimeout(() => { overlay.classList.add('hidden'); card.classList.remove('animate-lock-in-banner'); }, 2450);
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        card.classList.remove('animate-lock-in-banner');
+      }, 2400);
     }
 
     function startFocusLockdown(overtimeMins = null) {
@@ -8280,7 +7956,6 @@
       const validTabIds = getActiveTabIdSet();
       const validChIds = new Set(chapters.map(c => c.id));
 
-      // 1. Clean completed tabs
       const progKey = getStudentProgressKey();
       try {
         const rawProg = JSON.parse(localStorage.getItem(progKey)) || [];
@@ -8288,7 +7963,6 @@
         if (cleanProg.length !== rawProg.length) localStorage.setItem(progKey, JSON.stringify(cleanProg));
       } catch (e) {}
 
-      // 2. Clean manual gate unlocks
       const unlockKey = getStudentSequenceUnlocksKey();
       try {
         const rawUnlocks = JSON.parse(localStorage.getItem(unlockKey)) || {};
@@ -8300,7 +7974,6 @@
         if (changed) localStorage.setItem(unlockKey, JSON.stringify(rawUnlocks));
       } catch (e) {}
 
-      // 3. Clean per-tab confidence tags
       const confKey = getStudentTabConfidenceKey();
       try {
         const rawConf = JSON.parse(localStorage.getItem(confKey)) || {};
@@ -8312,7 +7985,6 @@
         if (changed) localStorage.setItem(confKey, JSON.stringify(rawConf));
       } catch (e) {}
 
-      // 4. Clean forged chapter shields
       const vaultKey = getStudentVaultKey();
       try {
         const rawVault = JSON.parse(localStorage.getItem(vaultKey));
@@ -8325,7 +7997,6 @@
         }
       } catch (e) {}
 
-      // 5. Clean last_lesson pointer if pointing to a removed chapter
       if (currentStudent) {
         try {
           const llRaw = localStorage.getItem(`last_lesson_${currentStudent.code}`);
@@ -8449,7 +8120,6 @@
 
       closeRemoveChapterModal();
 
-      // Trigger smooth exit animation on visible sidebar & matrix elements first
       document.querySelectorAll(`[data-chapter-id="${ch.id}"], [data-matrix-chapter-id="${ch.id}"]`).forEach(el => {
         el.classList.add('chapter-removing');
       });
@@ -8457,7 +8127,6 @@
       const snapshotChapter = JSON.parse(JSON.stringify(ch));
       const removedTabIds = (ch.tabs || []).map(t => t.id);
 
-      // Snapshot local data so Undo restores it completely
       const prevLocalProgress = getStudentCompletedTabs();
       const prevUnlocks = getStudentSequenceUnlocks();
       const prevConf = getStudentTabConfidenceMap();
@@ -8480,14 +8149,11 @@
           prevOverrides
         };
 
-        // Track removed chapter ID so cloud listeners prune cleanly
         if (!removedChapterIds.includes(snapshotChapter.id)) removedChapterIds.push(snapshotChapter.id);
         saveRemovedChapterIdsToStorage();
 
-        // Remove from chapters array
         chapters.splice(liveIdx, 1);
 
-        // Remove related textOverrides keys
         const removedTabSet = new Set(removedTabIds);
         Object.keys(textOverrides).forEach(k => {
           if (k.startsWith(`chapter_id_${snapshotChapter.id}::`)) delete textOverrides[k];
@@ -8497,7 +8163,6 @@
         });
         localStorage.setItem('portal_text_overrides', JSON.stringify(textOverrides));
 
-        // Update current view pointer safely
         const wasViewingRemoved = (currentChapterIndex === liveIdx);
         if (currentChapterIndex !== null) {
           if (wasViewingRemoved) {
@@ -8508,14 +8173,10 @@
           }
         }
 
-        // Purge local & remote student references
         pruneStaleChapterReferencesForCurrentStudent();
         propagateChapterRemovalToCloudStudents(snapshotChapter, removedTabIds);
-
-        // Save chapters + text overrides + removedChapterIds to Firebase
         saveChaptersToStorage();
 
-        // Re-render every dependent view across the entire portal
         const searchInput = document.getElementById('chapterSearchInput');
         renderChapterNav(searchInput ? searchInput.value : '');
         updateProgressDisplay();
@@ -8535,10 +8196,9 @@
           if (isSplitScreenActive) setupSplitScreenPanes();
         }
 
-        // Show Undo Bar
         showChapterUndoBar(`Removed CH ${snapshotChapter.id}: ${snapshotChapter.title}`);
         showToast(`Chapter ${snapshotChapter.id} removed & portal updated.`);
-      }, 320);
+      }, 240);
     }
 
     function showChapterUndoBar(labelText) {
@@ -8564,13 +8224,10 @@
       document.getElementById('chapterUndoBar')?.classList.add('hidden');
 
       const insertAt = Math.min(rec.index, chapters.length);
-      if (!chapters.some(c => c.id === rec.chapter.id)) {
-        chapters.splice(insertAt, 0, rec.chapter);
-      }
+      if (!chapters.some(c => c.id === rec.chapter.id)) chapters.splice(insertAt, 0, rec.chapter);
       removedChapterIds = removedChapterIds.filter(id => id !== rec.chapter.id);
       saveRemovedChapterIdsToStorage();
 
-      // Restore local progress/vault/confidence/unlocks/lastLesson
       if (Array.isArray(rec.prevLocalProgress)) localStorage.setItem(getStudentProgressKey(), JSON.stringify(rec.prevLocalProgress));
       if (rec.prevUnlocks) localStorage.setItem(getStudentSequenceUnlocksKey(), JSON.stringify(rec.prevUnlocks));
       if (rec.prevConf) localStorage.setItem(getStudentTabConfidenceKey(), JSON.stringify(rec.prevConf));
@@ -8657,7 +8314,6 @@
       checkAndUpdateDailyStreak(); loadHomepageGuideVideo();
       renderChampionsVault(); renderLucasCoachingSpotlight(); updateHomeworkStatusUI();
       renderWeeklyFocusGoalRing(); renderTrafficLightHeatmap();
-      scanAndBindAllTextNodes(); initUniversalTextObserver();
     }
 
     function saveChaptersToStorage() {
@@ -8678,7 +8334,6 @@
 
       pruneStaleChapterReferencesForCurrentStudent();
 
-      // Remap currentChapterIndex to the chapter ID the user was viewing
       if (prevCurrentId !== null) {
         const relocatedIdx = chapters.findIndex(c => c.id === prevCurrentId);
         if (relocatedIdx === -1) {
@@ -8794,7 +8449,7 @@
                 ? '<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>'
                 : '';
 
-          const forceShowCls = isChapterManageMode ? "!opacity-100 !scale-100" : "";
+          const forceShowCls = isChapterManageMode ? "!opacity-100" : "";
           const deleteBtnHtml = isTeacherUnlocked
             ? `<button type="button" title="Remove Chapter ${ch.id}" onclick="event.stopPropagation(); promptRemoveChapter(${idx});"
                  class="chapter-delete-btn ${forceShowCls} w-5 h-5 rounded-md ${isCurrent ? 'bg-black/20 text-white hover:!bg-rose-600 hover:!text-white' : 'bg-rose-500/12 text-rose-500'} flex items-center justify-center text-[10px] font-bold shrink-0">✕</button>`
@@ -9030,12 +8685,18 @@
       isEditingText = !isEditingText;
       const status = document.getElementById('editTextStatus'), homeStatus = document.getElementById('homeEditTextStatus'), banner = document.getElementById('universalEditBanner');
       document.body.classList.toggle('universal-edit-active', isEditingText);
-      scanAndBindAllTextNodes();
       if (isEditingText) {
+        initUniversalTextObserver();
+        scanAndBindAllTextNodes();
         if (banner) { banner.classList.remove('hidden'); banner.classList.add('flex'); }
         if (status) status.textContent = "ON";
         if (homeStatus) homeStatus.textContent = "ON";
       } else {
+        if (portalMutationObserver) { portalMutationObserver.disconnect(); portalMutationObserver = null; }
+        clearTimeout(textScanTimer);
+        document.querySelectorAll('[data-editable-text="true"]').forEach(span => {
+          span.contentEditable = 'false';
+        });
         if (banner) { banner.classList.add('hidden'); banner.classList.remove('flex'); }
         if (status) status.textContent = "OFF";
         if (homeStatus) homeStatus.textContent = "OFF";
