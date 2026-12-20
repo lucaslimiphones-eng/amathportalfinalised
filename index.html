@@ -1676,8 +1676,8 @@
             </div>
           </section>
 
-          <!-- 2. SLIM 4-CELL TELEMETRY STRIP (NO CLUTTER, FIX #10 LIGHT-MODE RING TRACKS) -->
-          <section class="int-card rounded-[22px] p-4 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-4 items-center" data-no-text-edit="true">
+          <!-- 2. SLIM 4-CELL TELEMETRY STRIP (FIXED STACKING CONTEXT & UNBLOCKED WEEKLY GOAL POPOVER) -->
+          <section class="relative z-30 int-card rounded-[22px] p-4 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-4 items-center" data-no-text-edit="true">
 
             <!-- Cell 1: Syllabus Mastery -->
             <div class="flex items-center gap-3.5 min-w-0">
@@ -1697,7 +1697,7 @@
               </div>
             </div>
 
-            <!-- Cell 2: Weekly Focus Goal (Click-to-Adjust Popover — Zero Clunky Inputs on Page) -->
+            <!-- Cell 2: Weekly Focus Goal (Unblocked Click-to-Adjust Popover) -->
             <div class="relative flex items-center gap-3.5 min-w-0 lg:border-l lg:border-[var(--int-border)] lg:pl-4">
               <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
                 <svg class="w-12 h-12" viewBox="0 0 76 76" aria-hidden="true">
@@ -1718,9 +1718,14 @@
                 </span>
               </div>
 
-              <!-- Click-to-Edit Goal Popover -->
-              <div id="weeklyGoalPopover" class="hidden absolute top-full left-0 mt-2 z-30 w-56 rounded-2xl int-card border border-[var(--int-border-strong)] p-3.5 shadow-2xl space-y-2.5">
-                <span class="text-[10px] royal-mono font-bold uppercase tracking-wider text-[var(--int-text-3)] block">Weekly Target (mins)</span>
+              <!-- Click-to-Edit Goal Popover (Always On Top, Never Clipped) -->
+              <div id="weeklyGoalPopover" onclick="event.stopPropagation()"
+                   class="hidden absolute top-full right-0 lg:left-0 lg:right-auto mt-2.5 z-50 w-60 rounded-2xl bg-[var(--int-surface-solid)] border border-[var(--accent-ring)] p-4 shadow-2xl space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] royal-mono font-bold uppercase tracking-wider royal-text-gold">Weekly Target (mins)</span>
+                  <button type="button" onclick="document.getElementById('weeklyGoalPopover')?.classList.add('hidden')"
+                          class="text-[11px] text-[var(--int-text-3)] hover:text-[var(--int-text)] cursor-pointer">✕</button>
+                </div>
                 <div class="flex items-center gap-2">
                   <input type="number" id="weeklyFocusGoalInput" min="15" max="1200" value="120" aria-label="Weekly goal in minutes"
                          onkeydown="if(event.key==='Enter') saveCustomWeeklyFocusGoal()"
