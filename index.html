@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ExcelMathWithLucas · Royal A1 Mathematical Sanctum · SEC G3 A-Math</title>
+  <title>ExcelMathWithLucas · A1 Mathematical Sanctum · SEC G3 A-Math</title>
 
   <meta name="application-name" content="ExcelMathWithLucas" />
   <meta name="apple-mobile-web-app-title" content="ExcelMath A1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#060509" />
+  <meta name="theme-color" content="#09080C" />
   <link rel="apple-touch-icon" href="1793377076129_edit_6603537396491.jpg" />
   <link rel="icon" type="image/jpeg" href="1793377076129_edit_6603537396491.jpg" />
 
-  <!-- Zero-Flash Theme, Metal Accent & Security Pre-Paint Guard -->
+  <!-- Zero-Flash Theme, Accent & Security Pre-Paint Guard -->
   <script>
     (function () {
       try {
@@ -30,8 +30,8 @@
         var accentMap = {
           imperial: 'imperial', gold: 'imperial', astral: 'imperial',
           emerald: 'emerald', euler: 'emerald',
-          sapphire: 'sapphire', riemann: 'sapphire',
-          ruby: 'ruby', gauss: 'ruby'
+          ember: 'ember', sapphire: 'ember', riemann: 'ember',
+          crimson: 'crimson', ruby: 'crimson', gauss: 'crimson'
         };
         root.setAttribute('data-accent', accentMap[rawAccent] || 'imperial');
       } catch (e) {}
@@ -68,126 +68,123 @@
 
   <style>
     /* =========================================================================
-       ROYAL OBSIDIAN & 24K GOLD MATHEMATICAL SANCTUM DESIGN SYSTEM
-       DARK  : VELVET OBSIDIAN (#060509) × 24K CHAMPAGNE GOLD (#D4AF37 / #F6E2A3)
-       LIGHT : IMPERIAL IVORY (#FAF6EF) × ROYAL CHARCOAL (#171411) × ANTIQUE GOLD
+       ELEGANT FIRE · LION · TIGER SANCTUM DESIGN SYSTEM (ZERO BLUE · BALANCED GOLD)
+       DARK  : DEEP OBSIDIAN (#09080C / #131118) × WARM IVORY (#FAF6EE) × MEASURED GOLD
+       LIGHT : WARM ALABASTER (#F7F5F0 / #FFFFFF) × ROYAL INK (#171411) × ANTIQUE GOLD
        ========================================================================= */
     :root {
-      --bg: #FAF6EF;
-      --bg-elevated: #F1EADF;
+      --bg: #F7F5F0;
+      --bg-elevated: #EFECE4;
       --surface: #FFFFFF;
       --surface-solid: #FFFFFF;
-      --surface-alt: #F6F1E8;
-      --chrome-bg: rgba(250, 246, 239, 0.90);
-      --border: rgba(160, 120, 40, 0.20);
-      --border-strong: rgba(145, 106, 28, 0.36);
-      --border-hairline: rgba(23, 20, 17, 0.08);
+      --surface-alt: #F3EFE6;
+      --chrome-bg: rgba(250, 248, 243, 0.92);
+      --border: rgba(23, 20, 17, 0.12);
+      --border-strong: rgba(154, 113, 28, 0.34);
+      --border-hairline: rgba(23, 20, 17, 0.07);
       --text: #171411;
-      --text-2: #4A4237;
-      --text-3: #7A6F60;
+      --text-2: #474036;
+      --text-3: #756B5D;
 
-      /* Primary Imperial Gold Tokens */
-      --accent: #9E7420;
-      --accent-2: #C29636;
-      --accent-bright: #7A5812;
-      --accent-soft: rgba(184, 140, 48, 0.11);
-      --accent-ring: rgba(160, 120, 36, 0.42);
-      --accent-glow: rgba(184, 140, 48, 0.22);
-      --gold-grad: linear-gradient(125deg, #876015 0%, #B88B2E 38%, #E2BE68 58%, #9A701D 100%);
-      --btn-grad: linear-gradient(135deg, #C99C3B 0%, #9E731F 55%, #7F5914 100%);
-      --btn-gold-grad: linear-gradient(135deg, #E8C973 0%, #C2922F 55%, #9A6F1B 100%);
-      --btn-ink: #FFFFFF;
+      /* Measured Antique Gold Accent */
+      --accent: #9E721E;
+      --accent-2: #B88728;
+      --accent-bright: #7A5612;
+      --accent-soft: rgba(158, 114, 30, 0.09);
+      --accent-ring: rgba(158, 114, 30, 0.38);
+      --accent-glow: rgba(158, 114, 30, 0.18);
+      --gold-grad: linear-gradient(120deg, #7D5812 0%, #B38324 48%, #8F6616 100%);
+      --btn-grad: linear-gradient(135deg, #B8892B 0%, #966B19 100%);
+      --btn-gold-grad: linear-gradient(135deg, #CFA03E 0%, #9E721E 100%);
+      --btn-ink: #FAF6EE;
 
-      /* Jewel Status Accents */
+      /* Status Accents (Zero Blue) */
       --emerald: #047857;
       --emerald-soft: rgba(4, 120, 87, 0.10);
-      --emerald-ring: rgba(4, 120, 87, 0.34);
+      --emerald-ring: rgba(4, 120, 87, 0.32);
       --amber: #B45309;
       --amber-soft: rgba(180, 83, 9, 0.10);
-      --amber-ring: rgba(180, 83, 9, 0.34);
-      --crimson: #BE123C;
-      --crimson-soft: rgba(190, 18, 60, 0.10);
-      --crimson-ring: rgba(190, 18, 60, 0.34);
-      --sapphire: #1D4ED8;
-      --sapphire-soft: rgba(29, 78, 216, 0.10);
+      --amber-ring: rgba(180, 83, 9, 0.32);
+      --crimson: #B91C1C;
+      --crimson-soft: rgba(185, 28, 28, 0.10);
+      --crimson-ring: rgba(185, 28, 28, 0.34);
+      --ember-accent: #C2410C;
+      --ember-soft: rgba(194, 65, 12, 0.10);
 
-      --grid-minor: rgba(158, 116, 32, 0.042);
-      --grid-major: rgba(158, 116, 32, 0.088);
-      --shadow-card: 0 12px 32px -18px rgba(23, 20, 17, 0.14), 0 1px 2px rgba(23, 20, 17, 0.04);
-      --shadow-grand: 0 32px 80px -24px rgba(23, 20, 17, 0.22), 0 0 0 1px rgba(160, 120, 40, 0.22);
-      --hero-bg: linear-gradient(135deg, #17130D 0%, #241D13 52%, #13100C 100%);
-      --hero-border: rgba(212, 175, 55, 0.42);
+      --grid-minor: rgba(23, 20, 17, 0.028);
+      --grid-major: rgba(158, 114, 30, 0.055);
+      --shadow-card: 0 10px 28px -18px rgba(23, 20, 17, 0.14), 0 1px 2px rgba(23, 20, 17, 0.04);
+      --shadow-grand: 0 28px 72px -24px rgba(23, 20, 17, 0.22), 0 0 0 1px rgba(23, 20, 17, 0.08);
+      --hero-bg: linear-gradient(135deg, #161310 0%, #221B14 55%, #120F0D 100%);
+      --hero-border: rgba(207, 160, 62, 0.32);
     }
 
     html.dark {
-      --bg: #060509;
-      --bg-elevated: #110E16;
-      --surface: #0E0C12;
-      --surface-solid: #0D0B11;
-      --surface-alt: #15121B;
-      --chrome-bg: rgba(9, 7, 13, 0.88);
-      --border: rgba(212, 175, 55, 0.18);
-      --border-strong: rgba(212, 175, 55, 0.36);
-      --border-hairline: rgba(246, 226, 163, 0.08);
+      --bg: #09080C;
+      --bg-elevated: #131118;
+      --surface: #110F16;
+      --surface-solid: #100E15;
+      --surface-alt: #18151F;
+      --chrome-bg: rgba(11, 10, 15, 0.90);
+      --border: rgba(250, 246, 238, 0.11);
+      --border-strong: rgba(212, 175, 55, 0.34);
+      --border-hairline: rgba(250, 246, 238, 0.06);
       --text: #FAF6EE;
-      --text-2: #C8BCA6;
-      --text-3: #8C806D;
+      --text-2: #C7BFA9;
+      --text-3: #877E6F;
 
       --accent: #D4AF37;
-      --accent-2: #F6E2A3;
-      --accent-bright: #F3D98C;
-      --accent-soft: rgba(212, 175, 55, 0.12);
-      --accent-ring: rgba(212, 175, 55, 0.48);
-      --accent-glow: rgba(212, 175, 55, 0.28);
-      --gold-grad: linear-gradient(118deg, #C79A31 0%, #F7E5AE 36%, #D4AF37 64%, #FBEFC8 88%, #B88B28 100%);
-      --btn-grad: linear-gradient(135deg, #F6E2A3 0%, #D4AF37 48%, #A67C22 100%);
-      --btn-gold-grad: linear-gradient(135deg, #FAF0CA 0%, #DFB948 52%, #AD8224 100%);
-      --btn-ink: #0C0904;
+      --accent-2: #E8C568;
+      --accent-bright: #E8C568;
+      --accent-soft: rgba(212, 175, 55, 0.10);
+      --accent-ring: rgba(212, 175, 55, 0.42);
+      --accent-glow: rgba(212, 175, 55, 0.22);
+      --gold-grad: linear-gradient(120deg, #E8C568 0%, #C6952E 52%, #E5BE5C 100%);
+      --btn-grad: linear-gradient(135deg, #E0B84C 0%, #BA8C27 100%);
+      --btn-gold-grad: linear-gradient(135deg, #E7C266 0%, #C2912A 100%);
+      --btn-ink: #0B0905;
 
       --emerald: #34D399;
-      --emerald-soft: rgba(52, 211, 153, 0.13);
-      --emerald-ring: rgba(52, 211, 153, 0.38);
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --emerald-ring: rgba(52, 211, 153, 0.34);
       --amber: #FBBF24;
-      --amber-soft: rgba(251, 191, 36, 0.13);
-      --amber-ring: rgba(251, 191, 36, 0.38);
-      --crimson: #FB7185;
-      --crimson-soft: rgba(251, 113, 133, 0.13);
-      --crimson-ring: rgba(251, 113, 133, 0.42);
-      --sapphire: #60A5FA;
-      --sapphire-soft: rgba(96, 165, 250, 0.13);
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --amber-ring: rgba(251, 191, 36, 0.34);
+      --crimson: #F87171;
+      --crimson-soft: rgba(248, 113, 113, 0.12);
+      --crimson-ring: rgba(248, 113, 113, 0.38);
+      --ember-accent: #FB923C;
+      --ember-soft: rgba(251, 146, 60, 0.12);
 
-      --grid-minor: rgba(212, 175, 55, 0.028);
-      --grid-major: rgba(212, 175, 55, 0.062);
-      --shadow-card: inset 0 1px 0 rgba(246, 226, 163, 0.06), 0 18px 40px -22px rgba(0, 0, 0, 0.92);
-      --shadow-grand: inset 0 1px 0 rgba(246, 226, 163, 0.12), 0 36px 96px -24px rgba(0, 0, 0, 0.96);
-      --hero-bg: linear-gradient(135deg, #0D0A12 0%, #19140E 52%, #0B090F 100%);
-      --hero-border: rgba(212, 175, 55, 0.38);
+      --grid-minor: rgba(250, 246, 238, 0.018);
+      --grid-major: rgba(212, 175, 55, 0.042);
+      --shadow-card: inset 0 1px 0 rgba(250, 246, 238, 0.04), 0 16px 36px -22px rgba(0, 0, 0, 0.88);
+      --shadow-grand: inset 0 1px 0 rgba(250, 246, 238, 0.08), 0 32px 84px -24px rgba(0, 0, 0, 0.94);
+      --hero-bg: linear-gradient(135deg, #120F17 0%, #1D1712 55%, #0E0C12 100%);
+      --hero-border: rgba(212, 175, 55, 0.30);
     }
 
-    /* Optional Royal Metal Accents (Tucked neatly inside Workspace Menu) */
+    /* Optional Sub-Palettes (Strictly Zero Blue) */
     html[data-accent="emerald"] {
       --accent: #10B981; --accent-2: #D4AF37; --accent-bright: #6EE7B7;
-      --accent-soft: rgba(16, 185, 129, 0.13); --accent-ring: rgba(16, 185, 129, 0.44); --accent-glow: rgba(16, 185, 129, 0.28);
-      --gold-grad: linear-gradient(120deg, #10B981 0%, #6EE7B7 42%, #F6E2A3 80%, #D4AF37 100%);
-      --btn-grad: linear-gradient(135deg, #34D399 0%, #059669 58%, #047857 100%); --btn-ink: #03150E;
+      --accent-soft: rgba(16, 185, 129, 0.11); --accent-ring: rgba(16, 185, 129, 0.40); --accent-glow: rgba(16, 185, 129, 0.22);
+      --btn-grad: linear-gradient(135deg, #10B981 0%, #047857 100%); --btn-ink: #04160F;
     }
-    html:not(.dark)[data-accent="emerald"] { --accent: #047857; --accent-bright: #065F46; --btn-ink: #FFFFFF; }
+    html:not(.dark)[data-accent="emerald"] { --accent: #047857; --accent-bright: #065F46; --btn-ink: #FAF6EE; }
 
-    html[data-accent="sapphire"] {
-      --accent: #60A5FA; --accent-2: #F6E2A3; --accent-bright: #93C5FD;
-      --accent-soft: rgba(96, 165, 250, 0.13); --accent-ring: rgba(96, 165, 250, 0.44); --accent-glow: rgba(59, 130, 246, 0.28);
-      --gold-grad: linear-gradient(120deg, #60A5FA 0%, #BFDBFE 42%, #F6E2A3 82%, #D4AF37 100%);
-      --btn-grad: linear-gradient(135deg, #60A5FA 0%, #2563EB 58%, #1E40AF 100%); --btn-ink: #FFFFFF;
+    html[data-accent="ember"] {
+      --accent: #EA580C; --accent-2: #E8C568; --accent-bright: #FB923C;
+      --accent-soft: rgba(234, 88, 12, 0.11); --accent-ring: rgba(234, 88, 12, 0.40); --accent-glow: rgba(234, 88, 12, 0.22);
+      --btn-grad: linear-gradient(135deg, #EA580C 0%, #B45309 100%); --btn-ink: #FAF6EE;
     }
-    html:not(.dark)[data-accent="sapphire"] { --accent: #1D4ED8; --accent-bright: #1E3A8A; }
+    html:not(.dark)[data-accent="ember"] { --accent: #C2410C; --accent-bright: #9A3412; --btn-ink: #FAF6EE; }
 
-    html[data-accent="ruby"] {
-      --accent: #FB7185; --accent-2: #F6E2A3; --accent-bright: #FDA4AF;
-      --accent-soft: rgba(251, 113, 133, 0.13); --accent-ring: rgba(251, 113, 133, 0.44); --accent-glow: rgba(225, 29, 72, 0.28);
-      --gold-grad: linear-gradient(120deg, #E11D48 0%, #FDA4AF 40%, #F6E2A3 82%, #D4AF37 100%);
-      --btn-grad: linear-gradient(135deg, #FB7185 0%, #BE123C 58%, #881337 100%); --btn-ink: #FFFFFF;
+    html[data-accent="crimson"] {
+      --accent: #E11D48; --accent-2: #E8C568; --accent-bright: #FDA4AF;
+      --accent-soft: rgba(225, 29, 72, 0.11); --accent-ring: rgba(225, 29, 72, 0.40); --accent-glow: rgba(225, 29, 72, 0.22);
+      --btn-grad: linear-gradient(135deg, #E11D48 0%, #9F1239 100%); --btn-ink: #FAF6EE;
     }
-    html:not(.dark)[data-accent="ruby"] { --accent: #BE123C; --accent-bright: #9F1239; }
+    html:not(.dark)[data-accent="crimson"] { --accent: #BE123C; --accent-bright: #9F1239; --btn-ink: #FAF6EE; }
 
     /* =========================================================================
        CORE RESET, FIXED BACKDROP LAYER (iOS SAFE) & SHELL ISOLATION
@@ -214,7 +211,6 @@
       overflow-x: clip;
     }
 
-    /* Dedicated fixed layer prevents iPad/iOS background-attachment scroll lag */
     #sanctumBackdropLayer {
       position: fixed;
       inset: 0;
@@ -222,27 +218,23 @@
       pointer-events: none;
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 72% 48% at 50% -6%, var(--accent-soft), transparent 62%),
-        radial-gradient(ellipse 55% 42% at 15% 100%, rgba(212, 175, 55, 0.055), transparent 60%),
-        radial-gradient(ellipse 55% 42% at 88% 92%, rgba(212, 175, 55, 0.045), transparent 58%),
+        radial-gradient(ellipse 68% 42% at 50% 38%, rgba(212, 175, 55, 0.065), transparent 68%),
+        radial-gradient(ellipse 52% 38% at 50% 100%, rgba(234, 88, 12, 0.045), transparent 65%),
         linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
         linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 144px 144px, 144px 144px, 36px 36px, 36px 36px;
+      background-size: 100% 100%, 100% 100%, 144px 144px, 144px 144px, 36px 36px, 36px 36px;
     }
 
-    /* Strictly Mutually Exclusive Homepage vs Authenticated Portal */
     #authGateOverlay { display: block; position: relative; z-index: 1; }
     #portalAppShell { display: none; position: relative; z-index: 1; }
     body.portal-authenticated #authGateOverlay { display: none !important; }
     body.portal-authenticated #portalAppShell { display: flex; flex-direction: column; min-height: 100dvh; }
 
-    /* Glitch-Free Overlay Hide Contract (prevents hidden + flex collisions) */
     .sanctum-modal.hidden { display: none !important; }
     .sanctum-modal:not(.hidden) { display: flex !important; }
 
-    /* Teacher-Only Visibility Contract */
     .teacher-security-only,
     .teacher-security-block { display: none !important; }
     body.is-teacher .teacher-security-only:not(.hidden) { display: flex !important; }
@@ -252,9 +244,9 @@
     select option { background-color: var(--surface-solid); color: var(--text); }
 
     /* =========================================================================
-       ROYAL TYPOGRAPHY & OPTICAL GRADIENT LOCKUPS (ZERO CLIPPING)
+       TYPOGRAPHY & READABLE QUOTE CONTRAST
        ========================================================================= */
-    .royal-display { font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.015em; }
+    .royal-display { font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.02em; }
     .royal-serif { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -0.005em; }
     .royal-math { font-family: 'STIX Two Text', Georgia, serif; font-style: italic; font-weight: 700; }
     .royal-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
@@ -264,40 +256,74 @@
     .text-emerald-royal { color: var(--emerald); }
     .text-amber-royal { color: var(--amber); }
     .text-crimson-royal { color: var(--crimson); }
-    .text-sapphire-royal { color: var(--sapphire); }
+    .text-ember-royal { color: var(--ember-accent); }
 
-    .gold-foil-text {
+    /* Soft calm backdrop behind quote so background lines & sparks never wash out text */
+    .sanctum-quote-veil {
+      position: relative;
+      padding: 1.25rem 1.5rem;
+      border-radius: 24px;
+    }
+    .sanctum-quote-veil::before {
+      content: "";
+      position: absolute;
+      inset: -10% -6%;
+      z-index: -1;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(9, 8, 12, 0.78) 0%,
+        rgba(9, 8, 12, 0.42) 56%,
+        transparent 78%
+      );
+    }
+    html:not(.dark) .sanctum-quote-veil::before {
+      background: radial-gradient(
+        ellipse at center,
+        rgba(247, 245, 240, 0.90) 0%,
+        rgba(247, 245, 240, 0.56) 58%,
+        transparent 80%
+      );
+    }
+
+    .sanctum-quote-primary {
+      color: #FAF6EE;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+    }
+    html:not(.dark) .sanctum-quote-primary {
+      color: #171411;
+      text-shadow: none;
+    }
+
+    .sanctum-quote-gold {
       display: inline;
       background: var(--gold-grad);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      background-size: 220% auto;
       padding: 0.04em 0.14em 0.12em 0.02em;
-      animation: goldFoilShimmer 7s ease-in-out infinite;
     }
 
-    /* Fine Gilded Ornamental Divider */
-    .gilded-rule {
+    /* Clean Architectural Divider with Subtle Tiger-Stripe Ticks */
+    .sanctum-divider {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       width: 100%;
     }
-    .gilded-rule::before,
-    .gilded-rule::after {
+    .sanctum-divider::before,
+    .sanctum-divider::after {
       content: "";
       height: 1px;
       flex: 1;
-      max-width: 140px;
+      max-width: 120px;
       background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
     }
-    .gilded-rule-left::before { display: none; }
-    .gilded-rule-left::after { max-width: 200px; background: linear-gradient(90deg, var(--border-strong), transparent); }
 
     /* =========================================================================
-       ENGRAVED FOLIO CARDS, CORNER ORNAMENTS & VAULT
+       BALANCED FOLIO CARDS, CORNER TICKS & VAULT (GOLD USED WITH RESTRAINT)
        ========================================================================= */
     .folio-card {
       background: var(--surface);
@@ -314,16 +340,16 @@
       background: var(--surface);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-card);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.24s ease,
-                  box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
     }
     .folio-interactive::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 58%);
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 58%);
       opacity: 0;
       transition: opacity 0.28s ease;
       pointer-events: none;
@@ -331,7 +357,7 @@
     .folio-interactive:hover {
       transform: translateY(-4px);
       border-color: var(--accent-ring);
-      box-shadow: 0 22px 46px -20px var(--accent-glow), 0 0 0 1px var(--accent-soft);
+      box-shadow: 0 20px 44px -20px var(--accent-glow);
     }
     .folio-interactive:hover::before { opacity: 1; }
     .folio-interactive .folio-arrow {
@@ -342,49 +368,50 @@
       color: var(--accent);
     }
 
-    /* Architectural Double-Hairline Royal Access Vault */
+    /* Clean Vault Frame (Subtle Gold Rim Over Neutral Surface) */
     .royal-vault-frame {
       position: relative;
-      border-radius: 28px;
+      border-radius: 26px;
       padding: 1px;
-      background: linear-gradient(155deg, var(--accent-ring) 0%, rgba(212, 175, 55, 0.16) 45%, var(--accent-ring) 100%);
-      box-shadow: var(--shadow-grand), 0 0 64px -24px var(--accent-glow);
+      background: linear-gradient(155deg, var(--accent-ring) 0%, var(--border) 50%, var(--accent-ring) 100%);
+      box-shadow: var(--shadow-grand);
     }
     .royal-vault-inner {
       position: relative;
-      border-radius: 27px;
+      border-radius: 25px;
       background: var(--chrome-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       overflow: hidden;
     }
-    /* Delicate Engraved Corner Brackets */
+
+    /* Sharp Corner Ticks (Lion Regal Frame + Tiger Precision) */
     .corner-ornament::before,
     .corner-ornament::after {
       content: "";
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-color: var(--accent-ring);
       border-style: solid;
       pointer-events: none;
-      opacity: 0.72;
+      opacity: 0.65;
     }
-    .corner-ornament::before { top: 14px; left: 14px; border-width: 1px 0 0 1px; }
-    .corner-ornament::after { top: 14px; right: 14px; border-width: 1px 1px 0 0; }
+    .corner-ornament::before { top: 13px; left: 13px; border-width: 1.5px 0 0 1.5px; }
+    .corner-ornament::after { top: 13px; right: 13px; border-width: 1.5px 1.5px 0 0; }
     .corner-ornament-btm::before,
     .corner-ornament-btm::after {
       content: "";
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-color: var(--accent-ring);
       border-style: solid;
       pointer-events: none;
-      opacity: 0.72;
+      opacity: 0.65;
     }
-    .corner-ornament-btm::before { bottom: 14px; left: 14px; border-width: 0 0 1px 1px; }
-    .corner-ornament-btm::after { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; }
+    .corner-ornament-btm::before { bottom: 13px; left: 13px; border-width: 0 0 1.5px 1.5px; }
+    .corner-ornament-btm::after { bottom: 13px; right: 13px; border-width: 0 1.5px 1.5px 0; }
 
     /* Crest Emblem */
     .royal-crest {
@@ -392,19 +419,17 @@
       display: inline-flex; align-items: center; justify-content: center;
       border-radius: 14px; padding: 1.5px;
       background: var(--btn-gold-grad);
-      box-shadow: 0 8px 22px -8px var(--accent-glow);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .royal-crest:hover { transform: scale(1.06); }
+    .royal-crest:hover { transform: scale(1.05); }
     .royal-crest-core {
       width: 100%; height: 100%;
       border-radius: 12.5px;
-      background: #0D0B11;
+      background: var(--surface-solid);
       overflow: hidden;
       display: flex; align-items: center; justify-content: center;
     }
 
-    /* Chrome Topbar */
     .royal-topbar {
       background: var(--chrome-bg);
       border-bottom: 1px solid var(--border);
@@ -413,28 +438,28 @@
     }
 
     /* =========================================================================
-       KINETIC GILDED BUTTONS & INPUTS
+       BUTTONS, INPUTS & 8-KEYHOLE PIN PAD
        ========================================================================= */
     .btn-royal {
       position: relative; overflow: hidden;
       background: var(--btn-grad); color: var(--btn-ink); font-weight: 700;
-      box-shadow: 0 10px 26px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease, box-shadow 0.22s ease;
+      box-shadow: 0 8px 22px -10px var(--accent-glow);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease, box-shadow 0.2s ease;
       cursor: pointer; white-space: nowrap;
     }
     .btn-royal::after {
-      content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
-      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.42), transparent);
-      transition: left 0.6s ease;
+      content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.34), transparent);
+      transition: left 0.58s ease;
       pointer-events: none;
     }
-    .btn-royal:hover { transform: translateY(-1.5px); filter: brightness(1.06); box-shadow: 0 14px 30px -10px var(--accent-glow); }
-    .btn-royal:hover::after { left: 145%; }
+    .btn-royal:hover { transform: translateY(-1.5px); filter: brightness(1.06); }
+    .btn-royal:hover::after { left: 140%; }
     .btn-royal:active { transform: scale(0.975); }
 
     .btn-imperial {
-      background: var(--btn-gold-grad); color: #0E0B05; font-weight: 800;
-      box-shadow: 0 10px 26px -10px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255,255,255,0.45);
+      background: var(--btn-gold-grad); color: #0B0905; font-weight: 800;
+      box-shadow: 0 8px 22px -10px var(--accent-glow);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
       cursor: pointer; white-space: nowrap;
     }
@@ -451,7 +476,7 @@
 
     .btn-emerald {
       background: linear-gradient(135deg, #10B981 0%, #047857 100%); color: #FFFFFF; font-weight: 700;
-      box-shadow: 0 8px 20px -10px rgba(16, 185, 129, 0.42);
+      box-shadow: 0 8px 20px -10px rgba(16, 185, 129, 0.38);
       transition: filter 0.16s ease, transform 0.16s ease;
       cursor: pointer; white-space: nowrap;
     }
@@ -468,7 +493,6 @@
       border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    /* Segmented Controls & Sliding Gold Role Switch */
     .royal-seg-rail {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -484,7 +508,7 @@
     .royal-seg-btn:hover { color: var(--text); }
     .royal-seg-btn.active {
       background: var(--btn-grad); color: var(--btn-ink);
-      box-shadow: 0 6px 16px -6px var(--accent-glow);
+      box-shadow: 0 6px 14px -6px var(--accent-glow);
     }
 
     .royal-role-switch {
@@ -496,8 +520,7 @@
       position: absolute; top: 4px; bottom: 4px; left: 4px;
       width: calc(50% - 4px); border-radius: 10px;
       background: var(--btn-grad);
-      box-shadow: 0 6px 16px -6px var(--accent-glow);
-      transition: transform 0.32s cubic-bezier(0.34, 1.38, 0.64, 1);
+      transition: transform 0.3s cubic-bezier(0.34, 1.38, 0.64, 1);
       pointer-events: none; z-index: 1;
     }
     .royal-role-switch.is-teacher .royal-role-thumb { transform: translateX(100%); }
@@ -508,7 +531,6 @@
     }
     .royal-role-btn.active { color: var(--btn-ink); }
 
-    /* Faceted 8-Slot Diamond Keyhole PIN Studio (iOS Zoom-Proof 16px Input) */
     .keyhole-stage { position: relative; cursor: text; }
     .keyhole-hidden-input {
       position: absolute; inset: 0; width: 100%; height: 100%;
@@ -516,33 +538,31 @@
     }
     .keyhole-tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; }
     .keyhole-tile {
-      position: relative; height: 52px; border-radius: 12px;
+      position: relative; height: 50px; border-radius: 12px;
       background: var(--surface-alt); border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
-      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .keyhole-diamond {
-      width: 9px; height: 9px;
+      width: 8px; height: 8px;
       background: var(--btn-gold-grad);
       transform: rotate(45deg) scale(0);
       opacity: 0;
-      box-shadow: 0 0 12px var(--accent-glow);
-      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
     }
     .keyhole-tile.filled {
       border-color: var(--accent);
       background: var(--accent-soft);
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px -10px var(--accent-glow);
     }
     .keyhole-tile.filled .keyhole-diamond { transform: rotate(45deg) scale(1); opacity: 1; }
-    .keyhole-tile.strike-pop { animation: keyholeStrike 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+    .keyhole-tile.strike-pop { animation: keyholeStrike 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
     .keyhole-tile.active-cursor {
       border-color: var(--accent);
-      box-shadow: 0 0 0 2.5px var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--accent-soft);
     }
     .keyhole-tile.active-cursor::after {
-      content: ""; position: absolute; bottom: 8px; width: 12px; height: 1.5px;
+      content: ""; position: absolute; bottom: 7px; width: 12px; height: 1.5px;
       border-radius: 9999px; background: var(--accent);
       animation: royalBlink 1s step-end infinite;
     }
@@ -553,7 +573,6 @@
       font-size: 1.25rem; font-weight: 700; text-align: center; padding-left: 0.85rem;
     }
 
-    /* Progress Bars & Swatches */
     .royal-progress-track {
       position: relative; height: 6px; border-radius: 9999px;
       overflow: hidden; background: var(--bg-elevated);
@@ -563,7 +582,6 @@
       transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Homepage Canvas & Golden Unlock Curtain */
     #royalMathCanvas {
       position: fixed; inset: 0; width: 100%; height: 100%;
       pointer-events: none; z-index: 0;
@@ -572,23 +590,22 @@
       position: fixed; inset: 0; z-index: 95;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(circle at center, rgba(246, 226, 163, 0.38) 0%, rgba(212, 175, 55, 0.16) 42%, rgba(6, 5, 9, 0.94) 100%);
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.24) 0%, rgba(9, 8, 12, 0.92) 100%);
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #royalUnlockCurtain.active { opacity: 1; }
 
-    /* Sparkle Accent Stars */
     .sparkle-glyph {
       display: inline-block;
-      color: var(--accent-2);
-      animation: sparkleTwinkle 3.8s ease-in-out infinite;
+      color: var(--accent);
+      animation: sparkleTwinkle 4.2s ease-in-out infinite;
     }
-    .sparkle-delay-1 { animation-delay: 0.9s; }
-    .sparkle-delay-2 { animation-delay: 1.8s; }
+    .sparkle-delay-1 { animation-delay: 1.1s; }
+    .sparkle-delay-2 { animation-delay: 2.2s; }
 
-    /* Strand Pill Badges (Harmonized Royal Tones) */
+    /* Strand Pill Badges (Zero Blue) */
     .strand-algebra { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); }
-    .strand-geom    { background: var(--sapphire-soft); color: var(--sapphire); border: 1px solid rgba(96, 165, 250, 0.32); }
+    .strand-geom    { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-ring); }
     .strand-calc    { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-ring); }
 
     /* =========================================================================
@@ -596,8 +613,8 @@
        ========================================================================= */
     #chaptersBackdrop {
       position: fixed; inset: 0; z-index: 44;
-      background: rgba(6, 5, 9, 0.68);
-      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      background: rgba(9, 8, 12, 0.66);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
       opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
     }
     #chaptersBackdrop.open { opacity: 1; pointer-events: auto; }
@@ -618,7 +635,7 @@
       transform: translate3d(-50%, 0, 0); z-index: 39;
       background: var(--chrome-bg); border: 1px solid var(--border-strong);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.50), 0 0 0 1px var(--accent-soft);
+      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.48);
       border-radius: 9999px; padding: 6px;
       display: flex; align-items: center; gap: 4px;
       max-width: 95vw; overflow-x: auto;
@@ -633,7 +650,7 @@
       cursor: pointer; white-space: nowrap;
     }
     .royal-dock-item:hover { background: var(--accent-soft); color: var(--text); transform: translateY(-1px); }
-    .royal-dock-item.active { background: var(--btn-grad); color: var(--btn-ink); font-weight: 700; box-shadow: 0 6px 16px -6px var(--accent-glow); }
+    .royal-dock-item.active { background: var(--btn-grad); color: var(--btn-ink); font-weight: 700; }
 
     .royal-ch-item { border: 1px solid transparent; transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease; }
     .royal-ch-item:hover { background: var(--surface-alt); border-color: var(--border); transform: translateX(3px); }
@@ -673,7 +690,6 @@
     #scratchpadDrawer.size-standard { width: 620px; max-width: 100vw; }
     #scratchpadDrawer.size-wide { width: 900px; max-width: 100vw; }
 
-    /* Unified Drawer & Media Header Bars (Theme-Aware) */
     .drawer-headbar {
       background: var(--surface-alt);
       border-bottom: 1px solid var(--border);
@@ -691,10 +707,10 @@
     .math-grid {
       background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px !important;
       background-image:
-        linear-gradient(to right, rgba(160, 120, 40, 0.20) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(160, 120, 40, 0.20) 1px, transparent 1px),
-        linear-gradient(to right, rgba(23, 20, 17, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(23, 20, 17, 0.06) 1px, transparent 1px) !important;
+        linear-gradient(to right, rgba(158, 114, 30, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(158, 114, 30, 0.18) 1px, transparent 1px),
+        linear-gradient(to right, rgba(23, 20, 17, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 20, 17, 0.05) 1px, transparent 1px) !important;
     }
 
     .royal-ts-chip {
@@ -705,7 +721,6 @@
     }
     .royal-ts-chip:hover { background: var(--btn-grad); color: var(--btn-ink); transform: translateY(-1px); }
 
-    /* Subtle Oversized Watermark Glyphs inside Folio Cards */
     .folio-watermark {
       position: absolute;
       right: 16px; bottom: -14px;
@@ -714,15 +729,15 @@
       font-size: 4.5rem;
       line-height: 1;
       color: var(--accent);
-      opacity: 0.045;
+      opacity: 0.04;
       pointer-events: none;
       user-select: none;
       transition: opacity 0.28s ease, transform 0.3s ease;
     }
-    .folio-interactive:hover .folio-watermark { opacity: 0.095; transform: translateY(-4px); }
+    .folio-interactive:hover .folio-watermark { opacity: 0.085; transform: translateY(-3px); }
 
     /* =========================================================================
-       EDIT MODE, FULLSCREEN, PIP & ROYAL KEYFRAME ANIMATIONS
+       EDIT MODE, FULLSCREEN, PIP & ANIMATIONS
        ========================================================================= */
     body.universal-edit-active [data-editable-text="true"] {
       -webkit-user-select: text !important; user-select: text !important; cursor: text !important;
@@ -772,36 +787,31 @@
     .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 9999px; flex-shrink: 0; position: relative; }
     .live-dot.pulsing::after {
       content: ""; position: absolute; inset: -3px; border-radius: 9999px;
-      background: inherit; opacity: 0.42; animation: royalPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+      background: inherit; opacity: 0.4; animation: royalPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
 
-    @keyframes royalPing { 75%, 100% { transform: scale(2.1); opacity: 0; } }
-    @keyframes goldFoilShimmer {
-      0% { background-position: 0% center; }
-      50% { background-position: 100% center; }
-      100% { background-position: 0% center; }
-    }
+    @keyframes royalPing { 75%, 100% { transform: scale(2); opacity: 0; } }
     @keyframes sparkleTwinkle {
-      0%, 100% { opacity: 0.35; transform: scale(0.86) rotate(0deg); }
-      50% { opacity: 1; transform: scale(1.18) rotate(12deg); }
+      0%, 100% { opacity: 0.35; transform: scale(0.88) rotate(0deg); }
+      50% { opacity: 0.95; transform: scale(1.14) rotate(10deg); }
     }
     @keyframes keyholeStrike {
-      0% { transform: scale(0.88); box-shadow: 0 0 0 0 var(--accent-glow); }
-      45% { transform: translateY(-3px) scale(1.08); box-shadow: 0 0 20px 2px var(--accent-glow); }
+      0% { transform: scale(0.9); }
+      45% { transform: translateY(-3px) scale(1.06); }
       100% { transform: translateY(-2px) scale(1); }
     }
     @keyframes royalBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
     @keyframes royalEnter {
-      from { opacity: 0; transform: translate3d(0, 16px, 0); }
+      from { opacity: 0; transform: translate3d(0, 14px, 0); }
       to   { opacity: 1; transform: translate3d(0, 0, 0); }
     }
     @keyframes royalFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+      50% { transform: translateY(-5px); }
     }
     @keyframes royalRingExpand {
-      0% { opacity: 0.7; transform: scale(0.7); }
-      100% { opacity: 0; transform: scale(1.85); }
+      0% { opacity: 0.65; transform: scale(0.75); }
+      100% { opacity: 0; transform: scale(1.8); }
     }
     @keyframes royalErrorShake {
       0%, 100% { transform: translateX(0); }
@@ -811,7 +821,7 @@
       80% { transform: translateX(3px); }
     }
     @keyframes royalPopFade {
-      0%   { opacity: 0; transform: scale(0.92); }
+      0%   { opacity: 0; transform: scale(0.93); }
       14%  { opacity: 1; transform: scale(1); }
       86%  { opacity: 1; transform: scale(1); }
       100% { opacity: 0; transform: scale(0.97); }
@@ -823,27 +833,25 @@
       100% { opacity: 0; transform: translate3d(-50%, -12px, 0); }
     }
 
-    .royal-anim-in { animation: royalEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .royal-delay-1 { animation-delay: 0.09s; }
-    .royal-delay-2 { animation-delay: 0.18s; }
-    .royal-delay-3 { animation-delay: 0.28s; }
+    .royal-anim-in { animation: royalEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .royal-delay-1 { animation-delay: 0.08s; }
+    .royal-delay-2 { animation-delay: 0.16s; }
     .royal-float { animation: royalFloat 4.4s ease-in-out infinite; }
-    .royal-shake { animation: royalErrorShake 0.38s ease; }
-    .royal-ring-pulse { animation: royalRingExpand 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .royal-shake { animation: royalErrorShake 0.36s ease; }
+    .royal-ring-pulse { animation: royalRingExpand 2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
     .animate-lock-in-banner { animation: royalPopFade 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .animate-ovation-takeover { animation: royalPopFade 4.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .animate-hype-toast { animation: royalToastDrop 5s ease forwards; }
 
-    /* Subtle glint on unlocked Honours Vault awards */
     .earned-glint { position: relative; overflow: hidden; }
     .earned-glint::after {
       content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
-      background: linear-gradient(105deg, transparent, rgba(246, 226, 163, 0.16), transparent);
-      animation: glintSweep 6.5s ease-in-out infinite;
+      background: linear-gradient(105deg, transparent, rgba(232, 197, 104, 0.14), transparent);
+      animation: glintSweep 6.8s ease-in-out infinite;
       pointer-events: none;
     }
     @keyframes glintSweep {
-      0%, 72% { left: -120%; }
+      0%, 74% { left: -120%; }
       100% { left: 160%; }
     }
 
@@ -863,31 +871,31 @@
 </head>
 <body class="min-h-screen antialiased">
 
-  <!-- Fixed Architectural Obsidian & Hairline Grid Layer (iPad Scroll-Safe) -->
+  <!-- Fixed Neutral & Gold Hairline Grid Layer (iPad Scroll-Safe) -->
   <div id="sanctumBackdropLayer" aria-hidden="true"></div>
 
-  <!-- Golden Curtain Unlock Transition -->
+  <!-- Golden Unlock Transition -->
   <div id="royalUnlockCurtain" aria-hidden="true"></div>
 
   <!-- ==================== 1. FOCUS IGNITION CEREMONY ==================== -->
   <div id="lockInIgnitionOverlay" data-no-text-edit="true"
-       class="sanctum-modal hidden fixed inset-0 z-[85] bg-[#060509]/92 backdrop-blur-md items-center justify-center p-4 pointer-events-none">
+       class="sanctum-modal hidden fixed inset-0 z-[85] bg-[#09080C]/92 backdrop-blur-md items-center justify-center p-4 pointer-events-none">
     <div id="lockInIgnitionCard"
-         class="relative max-w-md w-full rounded-[28px] border border-[#D4AF37]/50 bg-[#0E0C12] p-10 text-center shadow-2xl overflow-hidden corner-ornament">
+         class="relative max-w-md w-full rounded-[26px] border border-[var(--accent-ring)] bg-[#110F16] p-10 text-center shadow-2xl overflow-hidden corner-ornament">
       <div class="corner-ornament-btm"></div>
       <div class="relative w-16 h-16 mx-auto mb-6 flex items-center justify-center">
-        <span class="absolute inset-0 rounded-full border border-[#D4AF37]/50 royal-ring-pulse"></span>
-        <div class="w-16 h-16 rounded-full flex items-center justify-center text-3xl royal-math font-bold text-[#0C0904] shadow-lg"
+        <span class="absolute inset-0 rounded-full border border-[var(--accent-ring)] royal-ring-pulse"></span>
+        <div class="w-16 h-16 rounded-full flex items-center justify-center text-3xl royal-math font-bold text-[#0B0905] shadow-lg"
              style="background: var(--btn-gold-grad);">∫</div>
       </div>
-      <span class="text-[10px] royal-mono font-bold uppercase tracking-[0.28em] text-[#D4AF37] block mb-2">
+      <span class="text-[10px] royal-mono font-bold uppercase tracking-[0.28em] text-gold block mb-2">
         ✦ Deep Focus Protocol ✦
       </span>
       <h2 class="royal-serif italic text-4xl sm:text-5xl font-semibold text-[#FAF6EE] leading-tight">
         Lock in.<br/>
-        <span class="gold-foil-text royal-display not-italic text-2xl sm:text-3xl font-bold tracking-wide">A1 Standard Mode.</span>
+        <span class="sanctum-quote-gold royal-display not-italic text-2xl sm:text-3xl font-bold tracking-wide">A1 Standard Mode.</span>
       </h2>
-      <p id="lockInSubtitleText" class="text-xs royal-mono text-[#C8BCA6] mt-4">
+      <p id="lockInSubtitleText" class="text-xs royal-mono text-[#C7BFA9] mt-4">
         25-Minute Sprint · Zero Distractions
       </p>
     </div>
@@ -895,18 +903,18 @@
 
   <!-- ==================== 2. LIVE STANDING OVATION OVERLAY FROM LUCAS ==================== -->
   <div id="standingOvationOverlay" data-no-text-edit="true"
-       class="sanctum-modal hidden fixed inset-0 z-[86] bg-[#060509]/92 backdrop-blur-md items-center justify-center p-4 pointer-events-none">
+       class="sanctum-modal hidden fixed inset-0 z-[86] bg-[#09080C]/92 backdrop-blur-md items-center justify-center p-4 pointer-events-none">
     <div id="standingOvationCard"
-         class="max-w-lg w-full rounded-[28px] border border-[#D4AF37]/60 bg-[#0E0C12] p-10 text-center shadow-2xl relative overflow-hidden corner-ornament">
+         class="max-w-lg w-full rounded-[26px] border border-[var(--accent-ring)] bg-[#110F16] p-10 text-center shadow-2xl relative overflow-hidden corner-ornament">
       <div class="corner-ornament-btm"></div>
       <div class="w-16 h-16 mx-auto rounded-2xl btn-imperial flex items-center justify-center text-3xl mb-4">👏</div>
-      <span class="text-[10px] royal-mono font-bold uppercase tracking-[0.28em] text-[#F6E2A3] block mb-2">
+      <span class="text-[10px] royal-mono font-bold uppercase tracking-[0.28em] text-gold-bright block mb-2">
         ✦ Standing Ovation From Lucas ✦
       </span>
       <h2 id="standingOvationHeadline" class="royal-display text-2xl sm:text-3xl font-bold text-[#FAF6EE] mb-2">
         Outstanding A1 Effort!
       </h2>
-      <p id="standingOvationSubtext" class="text-xs sm:text-sm text-[#C8BCA6] max-w-md mx-auto leading-relaxed">
+      <p id="standingOvationSubtext" class="text-xs sm:text-sm text-[#C7BFA9] max-w-md mx-auto leading-relaxed">
         Lucas recognized your SEC G3 A-Math discipline and accuracy.
       </p>
     </div>
@@ -914,11 +922,11 @@
 
   <!-- ==================== 3. LIVE CHEER BANNER FROM LUCAS ==================== -->
   <div id="liveHypeSparkBanner" data-no-text-edit="true"
-       class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[78] w-[92vw] max-w-md rounded-full border border-[#D4AF37]/55 bg-[#0E0C12]/96 backdrop-blur-xl text-[#FAF6EE] px-5 py-3 shadow-2xl flex items-center gap-3.5">
-    <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm text-[#0C0904] shrink-0"
+       class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[78] w-[92vw] max-w-md rounded-full border border-[var(--accent-ring)] bg-[#110F16]/96 backdrop-blur-xl text-[#FAF6EE] px-5 py-3 shadow-2xl flex items-center gap-3.5">
+    <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm text-[#0B0905] shrink-0"
          style="background: var(--btn-gold-grad);">✦</div>
     <div class="min-w-0 flex-1">
-      <span class="text-[9.5px] royal-mono font-bold uppercase tracking-[0.22em] text-[#F6E2A3] block">Live Cheer From Lucas</span>
+      <span class="text-[9.5px] royal-mono font-bold uppercase tracking-[0.22em] text-gold-bright block">Live Cheer From Lucas</span>
       <p id="liveHypeSparkMessage" class="text-xs font-semibold text-[#FAF6EE] leading-snug">
         Lucas is cheering you on — keep sharpening your SEC G3 A-Math!
       </p>
@@ -1019,7 +1027,7 @@
   <div id="studentActiveLiveBar" data-no-text-edit="true"
        class="hidden sticky top-0 inset-x-0 z-50 bg-[#07261C] text-[#D1FAE5] border-b border-[#34D399]/40 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
     <div class="flex items-center gap-2.5 min-w-0 flex-1">
-      <span class="live-dot pulsing bg-[#FB7185]"></span>
+      <span class="live-dot pulsing bg-[#F87171]"></span>
       <span id="studentActiveLiveLabel" class="royal-mono font-bold uppercase tracking-wider text-[10px] sm:text-[11px] truncate">Live · Streaming to Lucas</span>
     </div>
     <div class="flex items-center flex-wrap gap-1.5 shrink-0">
@@ -1027,21 +1035,21 @@
       <button type="button" id="studentToggleCamBtn" onclick="toggleStudentWebcam()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[10px] sm:text-[11px] font-bold cursor-pointer transition">Cam: OFF</button>
       <button type="button" id="studentFlipCamBtn" onclick="flipStudentCamera()" title="Switch Front / Rear Camera" class="hidden px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[10px] sm:text-[11px] font-bold cursor-pointer transition">Flip Cam</button>
       <button type="button" id="studentToggleSelfPreviewBtn" onclick="toggleStudentSelfPreview()" title="Show or hide your webcam preview" class="hidden px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[#34D399] text-[10px] sm:text-[11px] font-bold cursor-pointer transition">Self View</button>
-      <button type="button" onclick="stopStudentLiveShare(true)" class="px-3.5 py-1 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[10px] sm:text-[11px] font-bold cursor-pointer transition">Stop Sharing</button>
+      <button type="button" onclick="stopStudentLiveShare(true)" class="px-3.5 py-1 rounded-full bg-rose-700 hover:bg-rose-600 text-white text-[10px] sm:text-[11px] font-bold cursor-pointer transition">Stop Sharing</button>
     </div>
   </div>
 
   <!-- ==================== 7. DRAGGABLE SELF-PREVIEW WEBCAM BUBBLE ==================== -->
   <div id="studentSelfCamPip" data-no-text-edit="true"
-       class="hidden fixed bottom-24 left-5 z-50 bg-[#060509] border border-[#D4AF37]/50 rounded-2xl shadow-2xl flex-col overflow-hidden">
-    <div id="selfCamDragHandle" class="bg-[#110E16] border-b border-white/10 px-2.5 py-1.5 flex items-center justify-between gap-1 cursor-move select-none">
+       class="hidden fixed bottom-24 left-5 z-50 bg-[#09080C] border border-[var(--accent-ring)] rounded-2xl shadow-2xl flex-col overflow-hidden">
+    <div id="selfCamDragHandle" class="bg-[#131118] border-b border-white/10 px-2.5 py-1.5 flex items-center justify-between gap-1 cursor-move select-none">
       <div class="flex items-center gap-2 min-w-0">
         <span class="live-dot bg-[#34D399]" style="width:6px;height:6px;"></span>
-        <span class="text-[10px] royal-mono font-bold text-[#F6E2A3] truncate">YOUR CAM</span>
+        <span class="text-[10px] royal-mono font-bold text-gold-bright truncate">YOUR CAM</span>
       </div>
       <div class="flex items-center gap-1 shrink-0">
         <button type="button" onclick="flipStudentCamera()" title="Flip Camera" class="px-1.5 py-0.5 bg-white/10 hover:bg-white/20 text-white rounded text-[9px] font-bold cursor-pointer">Flip</button>
-        <button type="button" onclick="toggleStudentWebcam()" title="Turn Camera Off" class="px-1.5 py-0.5 bg-rose-600/85 hover:bg-rose-500 text-white rounded text-[9px] font-bold cursor-pointer">Off</button>
+        <button type="button" onclick="toggleStudentWebcam()" title="Turn Camera Off" class="px-1.5 py-0.5 bg-rose-700/85 hover:bg-rose-600 text-white rounded text-[9px] font-bold cursor-pointer">Off</button>
         <button type="button" onclick="toggleStudentSelfPreview()" title="Hide Preview" class="px-1.5 py-0.5 bg-white/10 hover:bg-white/20 text-white rounded text-[9px] font-bold cursor-pointer">✕</button>
       </div>
     </div>
@@ -1055,18 +1063,18 @@
        onclick="if(event.target===this) closeCelebrationOverlay()"
        class="sanctum-modal hidden fixed inset-0 z-[82] bg-black/88 backdrop-blur-md items-center justify-center p-4 overflow-y-auto">
     <canvas id="celebrationParticlesCanvas" class="fixed inset-0 w-full h-full pointer-events-none"></canvas>
-    <div class="relative z-10 w-full max-w-sm rounded-[28px] border border-[#D4AF37]/55 bg-[#0E0C12] p-9 text-center text-[#FAF6EE] shadow-2xl flex flex-col items-center overflow-hidden royal-anim-in corner-ornament">
+    <div class="relative z-10 w-full max-w-sm rounded-[26px] border border-[var(--accent-ring)] bg-[#110F16] p-9 text-center text-[#FAF6EE] shadow-2xl flex flex-col items-center overflow-hidden royal-anim-in corner-ornament">
       <div class="corner-ornament-btm"></div>
-      <span id="celebrationCategoryTag" class="px-3.5 py-1 rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/12 text-[#F6E2A3] royal-mono text-[10px] font-bold uppercase tracking-[0.22em] mb-4">✦ Unlocked</span>
-      <div id="celebrationEmblemBox" class="w-20 h-20 rounded-2xl bg-[#060509] border border-[#D4AF37]/50 flex items-center justify-center text-4xl mb-4 royal-float shadow-lg">
+      <span id="celebrationCategoryTag" class="px-3.5 py-1 rounded-full border border-[var(--accent-ring)] bg-[var(--accent-soft)] text-gold-bright royal-mono text-[10px] font-bold uppercase tracking-[0.22em] mb-4">✦ Unlocked</span>
+      <div id="celebrationEmblemBox" class="w-20 h-20 rounded-2xl bg-[#09080C] border border-[var(--accent-ring)] flex items-center justify-center text-4xl mb-4 royal-float shadow-lg">
         <span id="celebrationEmblemIcon">🏆</span>
       </div>
       <h3 id="celebrationTitle" class="royal-display text-2xl font-bold text-[#FAF6EE] mb-1.5">Milestone Unlocked</h3>
-      <p id="celebrationSubtitle" class="text-xs text-[#C8BCA6] leading-relaxed mb-5">Strong progress on SEC G3 Additional Mathematics.</p>
+      <p id="celebrationSubtitle" class="text-xs text-[#C7BFA9] leading-relaxed mb-5">Strong progress on SEC G3 Additional Mathematics.</p>
 
-      <div id="celebrationTeacherNoteBox" class="hidden w-full rounded-2xl border border-[#D4AF37]/38 bg-[#D4AF37]/10 p-3.5 mb-5 text-left">
-        <span class="text-[10px] royal-mono font-bold uppercase tracking-wider text-[#F6E2A3] block mb-0.5">Note from Lucas</span>
-        <p id="celebrationTeacherNoteText" class="text-xs text-[#FAF0CA] leading-relaxed"></p>
+      <div id="celebrationTeacherNoteBox" class="hidden w-full rounded-2xl border border-[var(--accent-ring)] bg-[var(--accent-soft)] p-3.5 mb-5 text-left">
+        <span class="text-[10px] royal-mono font-bold uppercase tracking-wider text-gold-bright block mb-0.5">Note from Lucas</span>
+        <p id="celebrationTeacherNoteText" class="text-xs text-[#FAF6EE] leading-relaxed"></p>
       </div>
 
       <button type="button" onclick="closeCelebrationOverlay()" class="w-full py-3 rounded-full btn-imperial text-xs uppercase tracking-[0.16em]">Continue →</button>
@@ -1084,7 +1092,7 @@
     </div>
     <div class="flex items-center gap-2 shrink-0">
       <button type="button" onclick="resetAllTextOverrides()" class="text-xs font-bold bg-white text-[#171411] px-3.5 py-1 rounded-full cursor-pointer shadow-sm">Reset All</button>
-      <button type="button" onclick="toggleEditTextMode()" class="text-xs font-extrabold bg-[#0C0904] text-[#F6E2A3] px-4 py-1 rounded-full cursor-pointer shadow-sm">Save &amp; Done</button>
+      <button type="button" onclick="toggleEditTextMode()" class="text-xs font-extrabold bg-[#0B0905] text-[#E8C568] px-4 py-1 rounded-full cursor-pointer shadow-sm">Save &amp; Done</button>
     </div>
   </div>
 
@@ -1109,8 +1117,8 @@
 
   <!-- ==================== 10. FLOATING PICTURE-IN-PICTURE MINI VIDEO PLAYER ==================== -->
   <div id="floatingVideoPipWindow" data-no-text-edit="true"
-       class="hidden fixed bottom-24 right-5 z-50 bg-[#060509] border border-[#D4AF37]/50 rounded-2xl shadow-2xl flex-col overflow-hidden pip-small">
-    <div id="pipDragHandle" class="bg-[#110E16] border-b border-white/10 px-3.5 py-2 flex items-center justify-between gap-2 cursor-move select-none">
+       class="hidden fixed bottom-24 right-5 z-50 bg-[#09080C] border border-[var(--accent-ring)] rounded-2xl shadow-2xl flex-col overflow-hidden pip-small">
+    <div id="pipDragHandle" class="bg-[#131118] border-b border-white/10 px-3.5 py-2 flex items-center justify-between gap-2 cursor-move select-none">
       <div class="flex items-center gap-2 min-w-0 flex-1">
         <span class="live-dot bg-[#D4AF37]" style="width:6px;height:6px;"></span>
         <span id="pipWindowTitle" class="text-[11px] font-bold tracking-wide text-[#FAF6EE] truncate">Floating Lesson</span>
@@ -1118,7 +1126,7 @@
       <div class="flex items-center gap-1 shrink-0">
         <button type="button" onclick="togglePipWindowSize()" id="pipSizeToggleBtn" class="px-2 py-0.5 bg-white/10 hover:bg-white/20 text-white rounded text-[10px] font-bold cursor-pointer">+ Size</button>
         <button type="button" onclick="dockFloatingVideoBack()" class="px-2.5 py-0.5 btn-royal rounded text-[10px]">Dock</button>
-        <button type="button" onclick="closeFloatingVideoPip()" class="px-2 py-0.5 bg-white/10 hover:bg-rose-600 text-white rounded text-[10px] font-bold cursor-pointer">✕</button>
+        <button type="button" onclick="closeFloatingVideoPip()" class="px-2 py-0.5 bg-white/10 hover:bg-rose-700 text-white rounded text-[10px] font-bold cursor-pointer">✕</button>
       </div>
     </div>
     <div class="w-full aspect-video bg-black relative">
@@ -1128,16 +1136,16 @@
   </div>
 
   <!-- =========================================================================
-       11. ULTRA-CLEAN GRAND HOMEPAGE (#authGateOverlay)
-       ROYAL GOLDEN SPIRAL & SPARKLES CANVAS · COMMANDING MANTRA · 8-KEYHOLE VAULT
+       11. CLEAN HIGH-CONTRAST HOMEPAGE (#authGateOverlay)
+       FIRE · LION · TIGER ELEGANCE · CLEAR QUOTE · 8-KEYHOLE VAULT
        ========================================================================= -->
   <div id="authGateOverlay">
-    <!-- Interactive 60fps Golden Ratio Spiral, Celestial Astrolabe & Sparkles Canvas -->
+    <!-- Calm 60fps Ember, Golden Ratio & Geometric Sanctum Canvas -->
     <canvas id="royalMathCanvas" aria-hidden="true"></canvas>
 
     <div class="relative z-10 min-h-dvh flex flex-col justify-between max-w-5xl mx-auto px-5 sm:px-8 py-6 sm:py-8">
 
-      <!-- Minimal Imperial Header -->
+      <!-- Clean Top Header -->
       <header class="w-full flex items-center justify-between gap-4 royal-anim-in">
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="w-10 h-10 royal-crest shrink-0">
@@ -1145,48 +1153,45 @@
               <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas"
                    class="w-full h-full object-cover block"
                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-              <span class="hidden royal-math text-sm font-bold text-[#F6E2A3]">∫</span>
+              <span class="hidden royal-math text-sm font-bold text-gold">∫</span>
             </div>
           </div>
           <div class="leading-tight min-w-0">
             <span class="royal-display text-sm sm:text-base font-bold tracking-[0.12em] uppercase block truncate">
               ExcelMath <span class="text-gold">With Lucas</span>
             </span>
-            <span class="text-[9.5px] royal-mono uppercase tracking-[0.26em] text-[var(--text-3)] block mt-0.5">
+            <span class="text-[9.5px] royal-mono uppercase tracking-[0.24em] text-[var(--text-3)] block mt-0.5">
               SEC G3 A-Math · Syllabus 4049
             </span>
           </div>
         </div>
 
-        <button type="button" onclick="toggleDarkMode()" title="Switch Obsidian Dark / Imperial Ivory Light" data-no-text-edit="true"
+        <button type="button" onclick="toggleDarkMode()" title="Switch Dark / Light Mode" data-no-text-edit="true"
                 class="h-9 px-4 rounded-full btn-ghost-royal text-[10.5px] royal-mono uppercase tracking-[0.18em] flex items-center gap-2 shrink-0">
           <span id="gateThemeIcon">☀️</span>
           <span id="gateThemeLabel">Obsidian</span>
         </button>
       </header>
 
-      <!-- Centered Grand Sanctum Stage -->
-      <main class="w-full my-auto flex flex-col items-center text-center py-8 sm:py-10 gap-8 sm:gap-10">
+      <!-- Centered High-Contrast Quote + 8-Keyhole Vault -->
+      <main class="w-full my-auto flex flex-col items-center text-center py-6 sm:py-8 gap-7 sm:gap-9">
 
-        <!-- Monumental Centerpiece Mantra -->
-        <section class="max-w-4xl mx-auto space-y-5 royal-anim-in royal-delay-1">
-          <div class="gilded-rule max-w-md mx-auto">
-            <span class="royal-mono text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.32em] text-gold whitespace-nowrap">
-              <span class="sparkle-glyph mr-1.5">✦</span>The A1 Standard<span class="sparkle-glyph sparkle-delay-1 ml-1.5">✦</span>
+        <section class="sanctum-quote-veil max-w-4xl mx-auto space-y-4 royal-anim-in royal-delay-1">
+          <div class="sanctum-divider max-w-md mx-auto">
+            <span class="royal-mono text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.28em] text-gold whitespace-nowrap">
+              <span class="sparkle-glyph mr-1.5">✦</span>Lionheart Focus · Tiger Precision<span class="sparkle-glyph sparkle-delay-1 ml-1.5">✦</span>
             </span>
           </div>
 
-          <h1 class="royal-serif font-semibold leading-[1.06] tracking-tight text-[var(--text)]"
-              style="font-size: clamp(2.5rem, 6.2vw, 4.75rem);">
+          <h1 class="sanctum-quote-primary royal-serif font-semibold leading-[1.08] tracking-tight"
+              style="font-size: clamp(2.45rem, 5.8vw, 4.5rem);">
             “Practice so much until<br/>
-            <span class="italic gold-foil-text font-semibold">being bad at math isn’t even an option.</span>”
+            <span class="italic sanctum-quote-gold font-semibold">being bad at math isn’t even an option.</span>”
           </h1>
 
-          <div class="flex items-center justify-center gap-3 text-[11px] royal-mono uppercase tracking-[0.26em] text-[var(--text-3)]">
-            <span class="sparkle-glyph sparkle-delay-2">✦</span>
-            <span>ExcelMathWithLucas · Private Sanctum</span>
-            <span class="sparkle-glyph">✦</span>
-          </div>
+          <p class="text-[11px] royal-mono uppercase tracking-[0.24em] text-[var(--text-3)]">
+            <span class="sparkle-glyph sparkle-delay-2 mr-1">✦</span>ExcelMathWithLucas · Focused Sanctum<span class="sparkle-glyph ml-1">✦</span>
+          </p>
         </section>
 
         <!-- Clean Royal 8-Keyhole Access Vault -->
@@ -1203,14 +1208,14 @@
               </p>
             </div>
 
-            <!-- Sliding Gilded Role Switch -->
+            <!-- Sliding Role Switch -->
             <div id="gateRoleSwitchTrack" class="royal-role-switch" data-no-text-edit="true">
               <div class="royal-role-thumb" aria-hidden="true"></div>
               <button type="button" id="gateRoleStudentPill" onclick="setGateLoginRole('student')" class="royal-role-btn active">Student</button>
               <button type="button" id="gateRoleTeacherPill" onclick="setGateLoginRole('teacher')" class="royal-role-btn">Teacher</button>
             </div>
 
-            <!-- Student 8-Slot Diamond Keyhole PIN -->
+            <!-- Student 8-Slot Keyhole PIN -->
             <div id="gateStudentForm" class="space-y-5">
               <div>
                 <div class="flex items-center justify-between mb-2">
@@ -1248,7 +1253,7 @@
               </button>
             </div>
 
-            <!-- Teacher 8-Slot Diamond Keyhole PIN -->
+            <!-- Teacher 8-Slot Keyhole PIN -->
             <div id="gateTeacherForm" class="hidden space-y-5">
               <div>
                 <div class="flex items-center justify-between mb-2">
@@ -1312,28 +1317,28 @@
   </div>
   <!-- ==================== END OF PART 1 — CONTINUE DIRECTLY WITH PART 2 ==================== -->
   <!-- =========================================================================
-       PART 2: ROYAL SANCTUM WORKSPACE SHELL (#portalAppShell)
+       PART 2: SANCTUM WORKSPACE SHELL (#portalAppShell)
        CHRONOMETER HERO · STRAND MATRIX · TEACHER COMMAND · DRAWERS & MODALS
        ========================================================================= -->
   <div id="portalAppShell">
 
     <!-- 12. ACTIVE DEEP-FOCUS SPRINT BAR -->
     <div id="focusLockdownBar" data-no-text-edit="true"
-         class="hidden sticky top-0 inset-x-0 z-50 bg-[#0D0B11]/95 backdrop-blur-xl border-b border-[#D4AF37]/40 text-[#FAF6EE] px-4 py-2.5">
+         class="hidden sticky top-0 inset-x-0 z-50 bg-[#100E15]/95 backdrop-blur-xl border-b border-[var(--border-strong)] text-[#FAF6EE] px-4 py-2.5">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-3 min-w-0">
           <span class="live-dot pulsing bg-[#34D399]"></span>
-          <span id="focusLockdownStatusLabel" class="royal-mono text-[11px] font-bold uppercase tracking-wider text-[#F6E2A3] truncate">
+          <span id="focusLockdownStatusLabel" class="royal-mono text-[11px] font-bold uppercase tracking-wider text-gold-bright truncate">
             Deep Practice Sprint Active
           </span>
           <span id="focusTimeRemainingDisplay"
-                class="royal-mono text-sm font-extrabold px-3.5 py-0.5 rounded-full bg-white/10 border border-[#D4AF37]/35 text-[#FAF6EE]">
+                class="royal-mono text-sm font-extrabold px-3.5 py-0.5 rounded-full bg-white/10 border border-[var(--border-strong)] text-[#FAF6EE]">
             25:00
           </span>
         </div>
 
         <div class="flex items-center flex-wrap gap-1.5">
-          <span class="text-[10px] royal-mono uppercase tracking-wider text-[#8C806D] hidden md:inline mr-1">Sound:</span>
+          <span class="text-[10px] royal-mono uppercase tracking-wider text-[#877E6F] hidden md:inline mr-1">Sound:</span>
           <button type="button" data-bar-sound="off" onclick="setAmbientSoundscape('off')" class="bar-sound-btn px-3 py-0.5 text-[11px] font-bold rounded-full btn-royal">Mute</button>
           <button type="button" data-bar-sound="rhodes" onclick="setAmbientSoundscape('rhodes')" class="bar-sound-btn px-3 py-0.5 text-[11px] rounded-full bg-white/10 text-[#FAF6EE] cursor-pointer">Rhodes</button>
           <button type="button" data-bar-sound="cafe" onclick="setAmbientSoundscape('cafe')" class="bar-sound-btn px-3 py-0.5 text-[11px] rounded-full bg-white/10 text-[#FAF6EE] cursor-pointer">Cafe</button>
@@ -1373,7 +1378,7 @@
       </div>
     </div>
 
-    <!-- ==================== 15. STICKY ROYAL TOPBAR ==================== -->
+    <!-- ==================== 15. STICKY TOPBAR ==================== -->
     <header class="sticky top-0 z-40 royal-topbar w-full">
       <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-2.5">
         <!-- Left: Chapters Drawer Trigger + Brand -->
@@ -1390,7 +1395,7 @@
                 <img src="1793377076129_edit_6603537396491.jpg" alt="ExcelMathWithLucas"
                      class="w-full h-full object-cover block"
                      onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-                <span class="hidden royal-math text-xs font-bold text-[#F6E2A3]">∫</span>
+                <span class="hidden royal-math text-xs font-bold text-gold">∫</span>
               </div>
             </div>
             <div class="leading-none min-w-0 hidden md:block">
@@ -1439,7 +1444,7 @@
                   class="relative h-9 w-9 sm:w-auto sm:px-3.5 rounded-full btn-ghost-royal text-xs flex items-center justify-center gap-1.5">
             <span>💬</span>
             <span class="hidden lg:inline text-[11px]">Chat</span>
-            <span id="unreadMessagesBadge" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#FB7185] ring-2 ring-[var(--bg)]"></span>
+            <span id="unreadMessagesBadge" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#F87171] ring-2 ring-[var(--bg)]"></span>
           </button>
 
           <button type="button" id="expandMediaBtn" onclick="toggleMediaFullscreen()" title="Fullscreen Lesson"
@@ -1450,12 +1455,12 @@
           <div id="studentChip" class="hidden items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-[var(--surface-alt)] border border-[var(--border)]">
             <span id="studentChipName" class="text-xs font-bold max-w-[84px] truncate">Student</span>
             <button type="button" onclick="studentSignOut()" title="Lock &amp; Sign Out"
-                    class="px-2.5 py-0.5 rounded-full bg-[var(--crimson-soft)] hover:bg-rose-600 text-crimson-royal hover:text-white text-[10px] font-bold cursor-pointer transition">
+                    class="px-2.5 py-0.5 rounded-full bg-[var(--crimson-soft)] hover:bg-rose-700 text-crimson-royal hover:text-white text-[10px] font-bold cursor-pointer transition">
               Lock
             </button>
           </div>
 
-          <!-- Palette, Tools & Teacher Menu (Fixed w-72 class) -->
+          <!-- Palette, Tools & Teacher Menu (Zero Blue) -->
           <div class="relative">
             <button type="button" id="headerMenuToggleBtn" onclick="toggleHeaderMenu(event)" title="Theme, Tools &amp; Teacher Mode"
                     class="h-9 w-9 rounded-full btn-ghost-royal flex items-center justify-center text-sm">
@@ -1475,8 +1480,8 @@
                 <div class="grid grid-cols-2 gap-1.5">
                   <button type="button" id="accentBtn_imperial" onclick="setSanctuaryTheme('imperial')" class="py-1.5 rounded-full btn-royal text-[10px]">Imperial Gold</button>
                   <button type="button" id="accentBtn_emerald" onclick="setSanctuaryTheme('emerald')" class="py-1.5 rounded-full btn-ghost-royal text-[10px]">Royal Emerald</button>
-                  <button type="button" id="accentBtn_sapphire" onclick="setSanctuaryTheme('sapphire')" class="py-1.5 rounded-full btn-ghost-royal text-[10px]">Crown Sapphire</button>
-                  <button type="button" id="accentBtn_ruby" onclick="setSanctuaryTheme('ruby')" class="py-1.5 rounded-full btn-ghost-royal text-[10px]">Velvet Ruby</button>
+                  <button type="button" id="accentBtn_ember" onclick="setSanctuaryTheme('ember')" class="py-1.5 rounded-full btn-ghost-royal text-[10px]">Lion Ember</button>
+                  <button type="button" id="accentBtn_crimson" onclick="setSanctuaryTheme('crimson')" class="py-1.5 rounded-full btn-ghost-royal text-[10px]">Velvet Crimson</button>
                 </div>
               </div>
 
@@ -1577,7 +1582,7 @@
     <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 pt-6 pb-28">
 
       <!-- =====================================================================
-           VIEW A: ROYAL DASHBOARD (#homeViewContainer)
+           VIEW A: SANCTUM DASHBOARD (#homeViewContainer)
            ===================================================================== -->
       <div id="homeViewContainer" class="max-w-7xl mx-auto space-y-7 royal-anim-in">
 
@@ -1602,14 +1607,14 @@
           </div>
         </div>
 
-        <!-- 1. GRAND HERO BANNER + DUAL ENGRAVED WATCH-DIAL CHRONOMETERS -->
-        <section class="relative rounded-[28px] p-7 sm:p-10 text-[#FAF6EE] overflow-hidden corner-ornament"
+        <!-- 1. HERO BANNER + DUAL CHRONOMETER RINGS -->
+        <section class="relative rounded-[26px] p-7 sm:p-10 text-[#FAF6EE] overflow-hidden corner-ornament"
                  style="background: var(--hero-bg); border: 1px solid var(--hero-border); box-shadow: var(--shadow-grand);">
           <div class="corner-ornament-btm"></div>
           <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7 space-y-5">
               <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="px-3.5 py-1 rounded-full bg-white/10 border border-[#D4AF37]/35 royal-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#F6E2A3]">
+                <span class="px-3.5 py-1 rounded-full bg-white/8 border border-[var(--border-strong)] royal-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#E8C568]">
                   ✦ SEC G3 A-Math · A1 Sanctum
                 </span>
                 <span id="heroHomeworkStatusText"
@@ -1621,9 +1626,9 @@
 
               <div class="space-y-3">
                 <h1 id="personalizedWelcomeHeader" class="royal-display text-3xl sm:text-5xl font-bold leading-[1.08] tracking-wide">
-                  Welcome <span class="royal-serif italic font-semibold text-4xl sm:text-6xl gold-foil-text">to the Sanctum</span>
+                  Welcome <span class="royal-serif italic font-semibold text-4xl sm:text-6xl sanctum-quote-gold">to the Sanctum</span>
                 </h1>
-                <p class="text-xs sm:text-[13.5px] text-[#C8BCA6] max-w-xl leading-relaxed">
+                <p class="text-xs sm:text-[13.5px] text-[#C7BFA9] max-w-xl leading-relaxed">
                   “Practice so much until being bad at math isn’t even an option.” Work every chapter cleanly through four mastery checkpoints.
                 </p>
               </div>
@@ -1649,40 +1654,40 @@
                 </button>
 
                 <button type="button" onclick="switchDashboardTab('guide')"
-                        class="px-4 py-2.5 rounded-full bg-white/8 hover:bg-white/14 border border-[#D4AF37]/30 text-[#F6E2A3] text-xs font-semibold cursor-pointer transition">
+                        class="px-4 py-2.5 rounded-full bg-white/8 hover:bg-white/14 border border-[var(--border-strong)] text-[#E8C568] text-xs font-semibold cursor-pointer transition">
                   ▶ Walkthrough
                 </button>
               </div>
             </div>
 
-            <!-- Dual Engraved Watch-Dial Chronometer Rings -->
+            <!-- Dual Watch-Dial Chronometer Rings -->
             <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5" data-no-text-edit="true">
-              <div class="rounded-[24px] bg-black/35 border border-[#D4AF37]/25 p-5 flex flex-col items-center text-center gap-3">
-                <div class="relative w-22 h-22 flex items-center justify-center" style="width:88px;height:88px;">
+              <div class="rounded-[22px] bg-black/40 border border-white/12 p-5 flex flex-col items-center text-center gap-3">
+                <div class="relative flex items-center justify-center" style="width:88px;height:88px;">
                   <svg class="w-full h-full" viewBox="0 0 88 88" aria-hidden="true">
-                    <circle cx="44" cy="44" r="41" fill="none" stroke="rgba(212,175,55,0.22)" stroke-width="1" stroke-dasharray="1.5 5.5" />
+                    <circle cx="44" cy="44" r="41" fill="none" stroke="rgba(212,175,55,0.20)" stroke-width="1" stroke-dasharray="1.5 5.5" />
                     <circle cx="44" cy="44" r="34" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="5" />
                     <circle id="heroMasteryRingCircle" cx="44" cy="44" r="34" fill="none" stroke="#D4AF37"
                             stroke-width="5" stroke-linecap="round" stroke-dasharray="213.63" stroke-dashoffset="213.63" />
                   </svg>
-                  <span id="overallPercentageBadge" class="absolute royal-mono text-sm font-extrabold text-[#F6E2A3]">0%</span>
+                  <span id="overallPercentageBadge" class="absolute royal-mono text-sm font-extrabold text-[#E8C568]">0%</span>
                 </div>
                 <div class="space-y-1 w-full">
-                  <span id="progressStudentTitle" class="text-[9.5px] royal-mono font-bold uppercase tracking-[0.18em] text-[#F6E2A3] block truncate">
+                  <span id="progressStudentTitle" class="text-[9.5px] royal-mono font-bold uppercase tracking-[0.18em] text-[#E8C568] block truncate">
                     SYLLABUS MASTERY
                   </span>
                   <span id="overallPercentageText" class="text-xs font-bold text-[#FAF6EE] block">0% COMPLETE</span>
                   <div class="royal-progress-track mt-1.5" style="height:4px; background:rgba(255,255,255,0.12);">
                     <div id="overallProgressBar" class="royal-progress-fill" style="width:0%"></div>
                   </div>
-                  <span id="completedItemsCountText" class="text-[10px] royal-mono text-[#C8BCA6] block pt-0.5">0 of 68 steps · <span id="heroChaptersCountStat">17</span> ch</span>
+                  <span id="completedItemsCountText" class="text-[10px] royal-mono text-[#C7BFA9] block pt-0.5">0 of 68 steps · <span id="heroChaptersCountStat">17</span> ch</span>
                 </div>
               </div>
 
-              <div class="rounded-[24px] bg-black/35 border border-[#D4AF37]/25 p-5 flex flex-col items-center text-center gap-3">
+              <div class="rounded-[22px] bg-black/40 border border-white/12 p-5 flex flex-col items-center text-center gap-3">
                 <div class="relative flex items-center justify-center" style="width:88px;height:88px;">
                   <svg class="w-full h-full" viewBox="0 0 88 88" aria-hidden="true">
-                    <circle cx="44" cy="44" r="41" fill="none" stroke="rgba(52,211,153,0.22)" stroke-width="1" stroke-dasharray="1.5 5.5" />
+                    <circle cx="44" cy="44" r="41" fill="none" stroke="rgba(52,211,153,0.20)" stroke-width="1" stroke-dasharray="1.5 5.5" />
                     <circle cx="44" cy="44" r="32" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="5" />
                     <circle id="weeklyFocusRingCircle" cx="44" cy="44" r="32" fill="none" stroke="#34D399"
                             stroke-width="5" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
@@ -1692,7 +1697,7 @@
                 <div class="space-y-1 w-full">
                   <span class="text-[9.5px] royal-mono font-bold uppercase tracking-[0.18em] text-[#6EE7B7] block">WEEKLY SPRINT GOAL</span>
                   <span id="weeklyFocusProgressText" class="text-xs font-bold text-[#FAF6EE] block">0 / 120 mins</span>
-                  <div class="flex items-center justify-center gap-2 text-[10px] royal-mono text-[#C8BCA6]">
+                  <div class="flex items-center justify-center gap-2 text-[10px] royal-mono text-[#C7BFA9]">
                     <span>Best: <strong id="pbLongestSprintText" class="text-[#FAF6EE]">0m</strong></span>
                     <span>·</span>
                     <span>Wk: <strong id="pbBestWeekText" class="text-[#FAF6EE]">0m</strong></span>
@@ -1715,7 +1720,7 @@
               <div class="royal-crest-core">
                 <img src="1793377076129_edit_6603537396491.jpg" alt="Lucas" class="w-full h-full object-cover"
                      onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-                <span class="hidden royal-math text-sm font-bold text-[#F6E2A3]">L</span>
+                <span class="hidden royal-math text-sm font-bold text-gold">L</span>
               </div>
             </div>
             <div class="min-w-0">
@@ -1767,48 +1772,48 @@
           </div>
 
           <!-- Live Screen, Webcam & Whiteboard Monitor -->
-          <div id="teacherLiveMonitorBox" class="hidden rounded-2xl bg-[#060509] border border-[#D4AF37]/45 p-4 text-[#FAF6EE] space-y-3">
+          <div id="teacherLiveMonitorBox" class="hidden rounded-2xl bg-[#09080C] border border-[var(--border-strong)] p-4 text-[#FAF6EE] space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span id="teacherLiveMonitorTitle" class="royal-mono text-xs font-bold text-[#F6E2A3] block">LIVE MONITOR</span>
-                <span id="teacherLiveMonitorStatus" class="text-[11px] text-[#C8BCA6]">Connecting...</span>
+                <span id="teacherLiveMonitorTitle" class="royal-mono text-xs font-bold text-gold-bright block">LIVE MONITOR</span>
+                <span id="teacherLiveMonitorStatus" class="text-[11px] text-[#C7BFA9]">Connecting...</span>
               </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" id="teacherToggleBoardPaneBtn" onclick="toggleTeacherMonitorBoardPane()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">Hide Board</button>
                 <button type="button" onclick="toggleTeacherScreenFullscreen()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">⛶ Fullscreen</button>
-                <button type="button" onclick="teacherStopLiveMonitor(true)" class="px-3.5 py-1 rounded-full bg-rose-600 hover:bg-rose-500 text-xs font-bold cursor-pointer">End Session</button>
+                <button type="button" onclick="teacherStopLiveMonitor(true)" class="px-3.5 py-1 rounded-full bg-rose-700 hover:bg-rose-600 text-xs font-bold cursor-pointer">End Session</button>
               </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
               <div id="teacherScreenMonitorStage" class="lg:col-span-6 rounded-xl bg-black border border-white/10 overflow-hidden flex flex-col relative">
-                <div class="px-3 py-1.5 bg-[#110E16] border-b border-white/10 flex items-center justify-between text-[10px] royal-mono">
+                <div class="px-3 py-1.5 bg-[#131118] border-b border-white/10 flex items-center justify-between text-[10px] royal-mono">
                   <span id="teacherRemoteScreenLabel">Student Screen</span>
-                  <span id="teacherRemoteScreenModeBadge" class="text-[#F6E2A3] font-bold">WAITING</span>
+                  <span id="teacherRemoteScreenModeBadge" class="text-gold-bright font-bold">WAITING</span>
                 </div>
                 <div class="relative aspect-video bg-black flex items-center justify-center">
                   <video id="teacherRemoteScreenVideo" class="w-full h-full object-contain" autoplay playsinline muted></video>
                   <img id="teacherRemoteScreenFallbackImg" alt="Portal Live Frame" class="hidden w-full h-full object-contain" />
-                  <div id="teacherScreenOfflineOverlay" class="hidden absolute inset-0 flex items-center justify-center text-xs text-[#8C806D]">Screen share paused</div>
+                  <div id="teacherScreenOfflineOverlay" class="hidden absolute inset-0 flex items-center justify-center text-xs text-[#877E6F]">Screen share paused</div>
                 </div>
               </div>
 
               <div id="teacherCamMonitorCol" class="lg:col-span-3 rounded-xl bg-black border border-white/10 overflow-hidden flex flex-col relative">
-                <div class="px-3 py-1.5 bg-[#110E16] border-b border-white/10 flex items-center justify-between text-[10px] royal-mono">
+                <div class="px-3 py-1.5 bg-[#131118] border-b border-white/10 flex items-center justify-between text-[10px] royal-mono">
                   <span id="teacherRemoteCamLabel">Webcam</span>
-                  <span id="teacherRemoteCamStatusBadge" class="text-[#8C806D] font-bold">OFF</span>
+                  <span id="teacherRemoteCamStatusBadge" class="text-[#877E6F] font-bold">OFF</span>
                 </div>
                 <div class="relative aspect-video lg:aspect-auto lg:flex-1 bg-black flex items-center justify-center min-h-[150px]">
                   <video id="teacherRemoteCamVideo" class="hidden w-full h-full object-cover" autoplay playsinline muted></video>
                   <img id="teacherRemoteCamFallbackImg" alt="Student Webcam Live Frame" class="hidden w-full h-full object-cover" />
-                  <div id="teacherRemoteCamOffOverlay" class="text-xs text-[#8C806D]">Camera Off</div>
+                  <div id="teacherRemoteCamOffOverlay" class="text-xs text-[#877E6F]">Camera Off</div>
                 </div>
               </div>
 
               <div id="teacherBoardMonitorCol" class="lg:col-span-3 rounded-xl bg-white border border-white/10 overflow-hidden flex flex-col">
-                <div class="px-3 py-1.5 bg-[#110E16] border-b border-white/10 flex items-center justify-between text-[10px] royal-mono text-white">
+                <div class="px-3 py-1.5 bg-[#131118] border-b border-white/10 flex items-center justify-between text-[10px] royal-mono text-white">
                   <span>Live Board</span>
-                  <span id="teacherLiveBoardPageTag" class="text-[#F6E2A3] font-bold">P1</span>
+                  <span id="teacherLiveBoardPageTag" class="text-gold-bright font-bold">P1</span>
                 </div>
                 <canvas id="teacherRemoteWhiteboardCanvas" width="480" height="360" class="w-full h-full object-contain bg-white flex-1"></canvas>
               </div>
@@ -1964,13 +1969,13 @@
                 <span class="royal-display text-base font-bold tracking-wide">Sanctum Walkthrough</span>
                 <span class="royal-mono text-[10px] uppercase tracking-[0.2em] text-gold">Quick Tour</span>
               </div>
-              <div class="aspect-video bg-[#060509] relative flex items-center justify-center">
+              <div class="aspect-video bg-[#09080C] relative flex items-center justify-center">
                 <video id="portalGuideVideo" class="hidden w-full h-full object-contain" controls playsinline></video>
                 <iframe id="portalGuideIframe" class="hidden w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 <div id="guideVideoEmptyState" class="p-8 text-center space-y-2">
-                  <span class="text-4xl royal-math text-[#D4AF37] block">∫</span>
+                  <span class="text-4xl royal-math text-gold block">∫</span>
                   <p class="royal-display text-lg font-bold text-[#FAF6EE]">Walkthrough video coming soon</p>
-                  <p class="text-xs text-[#C8BCA6]">Follow the 4-step A1 mastery protocol on the right to begin.</p>
+                  <p class="text-xs text-[#C7BFA9]">Follow the 4-step A1 mastery protocol on the right to begin.</p>
                 </div>
               </div>
               <div id="guideTimestampsBar" class="hidden px-5 py-3.5 drawer-headbar border-t border-[var(--border)] border-b-0">
@@ -2098,8 +2103,8 @@
           </div>
 
           <!-- Media Stage -->
-          <div id="mediaContainer" class="rounded-[24px] overflow-hidden border border-[var(--border-strong)] bg-[#060509] shadow-2xl">
-            <div class="px-5 py-3 bg-[#110E16] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-[#FAF6EE]" data-no-text-edit="true">
+          <div id="mediaContainer" class="rounded-[24px] overflow-hidden border border-[var(--border-strong)] bg-[#09080C] shadow-2xl">
+            <div class="px-5 py-3 bg-[#131118] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-[#FAF6EE]" data-no-text-edit="true">
               <div id="mediaStatusLabel" class="flex items-center gap-2 text-xs font-semibold min-w-0 flex-1">
                 <span class="w-2 h-2 rounded-full bg-[#D4AF37] shrink-0"></span>
                 <span class="truncate">Ready</span>
@@ -2112,7 +2117,7 @@
                   <button type="button" data-speed="1.5" onclick="setVideoSpeed(1.5)" class="speed-btn px-2.5 py-0.5 rounded-full bg-white/10 text-white text-xs cursor-pointer">1.5×</button>
                   <button type="button" data-speed="2" onclick="setVideoSpeed(2)" class="speed-btn px-2.5 py-0.5 rounded-full bg-white/10 text-white text-xs cursor-pointer">2×</button>
                   <select id="customSpeedDropdown" onchange="setVideoSpeed(parseFloat(this.value))"
-                          class="bg-[#060509] border border-white/15 rounded-full px-2 py-0.5 text-[11px] royal-mono text-white cursor-pointer">
+                          class="bg-[#09080C] border border-white/15 rounded-full px-2 py-0.5 text-[11px] royal-mono text-white cursor-pointer">
                     <option value="0.75">0.75×</option>
                     <option value="1" selected>1×</option>
                     <option value="1.25">1.25×</option>
@@ -2133,7 +2138,7 @@
               </div>
             </div>
 
-            <div class="relative aspect-video bg-[#060509] overflow-hidden">
+            <div class="relative aspect-video bg-[#09080C] overflow-hidden">
               <div id="mediaContentWrapper" class="w-full h-full transition duration-200">
                 <iframe id="ytIframe_main" class="hidden w-full h-full border-0" src="" title="Lesson Video"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -2142,38 +2147,38 @@
                 <iframe id="activeMediaIframe" class="hidden w-full h-full border-0 bg-white" title="Lesson Document"></iframe>
 
                 <div id="mediaPlaceholder" class="w-full h-full flex flex-col items-center justify-center p-8 text-center text-[#FAF6EE] space-y-2">
-                  <span class="text-5xl royal-math text-[#D4AF37] opacity-85">∫</span>
+                  <span class="text-5xl royal-math text-gold opacity-85">∫</span>
                   <p class="royal-display text-xl font-bold">Resource Pending Upload</p>
-                  <p class="text-xs text-[#C8BCA6] max-w-sm">Lucas will attach the worksheet or video walkthrough here shortly. Teachers can add links or files via Manage Resources.</p>
+                  <p class="text-xs text-[#C7BFA9] max-w-sm">Lucas will attach the worksheet or video walkthrough here shortly. Teachers can add links or files via Manage Resources.</p>
                 </div>
               </div>
 
               <!-- Sequential Mastery Checkpoint Overlay -->
               <div id="sequentialLockOverlay" data-no-text-edit="true"
-                   class="hidden absolute inset-0 z-20 bg-[#060509]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-                <div class="w-full max-w-lg rounded-[26px] border border-[#D4AF37]/45 bg-[#0E0C12] p-7 text-[#FAF6EE] shadow-2xl space-y-4">
+                   class="hidden absolute inset-0 z-20 bg-[#09080C]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+                <div class="w-full max-w-lg rounded-[26px] border border-[var(--border-strong)] bg-[#110F16] p-7 text-[#FAF6EE] shadow-2xl space-y-4">
                   <div class="grid grid-cols-3 gap-1.5 text-[10px] royal-mono font-bold text-center">
-                    <div id="gateStep1Pill" class="py-1.5 px-2 rounded-full border border-[#D4AF37]/65 bg-[#D4AF37]/15 text-[#F6E2A3]">1. Worksheet</div>
-                    <div id="gateStep2Pill" class="py-1.5 px-2 rounded-full border border-white/10 bg-[#060509] text-[#8C806D]">2. 15-Q Video</div>
-                    <div id="gateStep3Pill" class="py-1.5 px-2 rounded-full border border-white/10 bg-[#060509] text-[#8C806D]">3. Solutions</div>
+                    <div id="gateStep1Pill" class="py-1.5 px-2 rounded-full border border-[var(--border-strong)] bg-[var(--accent-soft)] text-gold-bright">1. Worksheet</div>
+                    <div id="gateStep2Pill" class="py-1.5 px-2 rounded-full border border-white/10 bg-[#09080C] text-[#877E6F]">2. 15-Q Video</div>
+                    <div id="gateStep3Pill" class="py-1.5 px-2 rounded-full border border-white/10 bg-[#09080C] text-[#877E6F]">3. Solutions</div>
                   </div>
 
                   <div>
-                    <span id="gateStageBadge" class="text-[10px] royal-mono font-bold uppercase tracking-[0.22em] text-[#D4AF37] block mb-1">
+                    <span id="gateStageBadge" class="text-[10px] royal-mono font-bold uppercase tracking-[0.22em] text-gold block mb-1">
                       MASTERY CHECKPOINT
                     </span>
                     <h3 id="gateOverlayTitle" class="royal-display text-xl font-bold">Complete the Practice Worksheet First</h3>
-                    <p id="gateOverlayReason" class="text-xs text-[#C8BCA6] mt-1 leading-relaxed"></p>
+                    <p id="gateOverlayReason" class="text-xs text-[#C7BFA9] mt-1 leading-relaxed"></p>
                   </div>
 
                   <div class="space-y-2.5 pt-1">
-                    <label class="flex items-start gap-2.5 p-3.5 rounded-2xl border border-white/10 bg-[#060509] cursor-pointer hover:border-[#D4AF37]/45 transition">
+                    <label class="flex items-start gap-2.5 p-3.5 rounded-2xl border border-white/10 bg-[#09080C] cursor-pointer hover:border-[var(--border-strong)] transition">
                       <input type="checkbox" id="gateConfirmWorksheetCheckbox" onchange="handleManualGateCheckboxesChange()"
                              class="mt-0.5 w-4 h-4 rounded accent-[#D4AF37] cursor-pointer shrink-0" />
                       <span class="text-xs text-[#FAF6EE] leading-snug">I have genuinely attempted all questions on the Practice Worksheet.</span>
                     </label>
 
-                    <label id="gateConfirmVideoBox" class="hidden items-start gap-2.5 p-3.5 rounded-2xl border border-white/10 bg-[#060509] cursor-pointer hover:border-[#34D399]/45 transition">
+                    <label id="gateConfirmVideoBox" class="hidden items-start gap-2.5 p-3.5 rounded-2xl border border-white/10 bg-[#09080C] cursor-pointer hover:border-[#34D399]/45 transition">
                       <input type="checkbox" id="gateConfirmVideoCheckbox" onchange="handleManualGateCheckboxesChange()"
                              class="mt-0.5 w-4 h-4 rounded accent-[#34D399] cursor-pointer shrink-0" />
                       <span class="text-xs text-[#FAF6EE] leading-snug">I have watched the 15-Question Walkthrough Video to review my steps.</span>
@@ -2194,14 +2199,14 @@
               </div>
             </div>
 
-            <div id="videoTimestampsBar" class="hidden px-5 py-3 bg-[#110E16] border-t border-white/10">
+            <div id="videoTimestampsBar" class="hidden px-5 py-3 bg-[#131118] border-t border-white/10">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-[10px] royal-mono font-bold uppercase tracking-wider text-[#8C806D] mr-1">Jump to:</span>
+                <span class="text-[10px] royal-mono font-bold uppercase tracking-wider text-[#877E6F] mr-1">Jump to:</span>
                 <div id="timestampsContainer" class="flex flex-wrap gap-1.5"></div>
               </div>
             </div>
 
-            <div id="worksheetActionToolbar" class="hidden px-5 py-3 bg-[#110E16] border-t border-white/10 flex-wrap items-center justify-between gap-2 text-[#FAF6EE]">
+            <div id="worksheetActionToolbar" class="hidden px-5 py-3 bg-[#131118] border-t border-white/10 flex-wrap items-center justify-between gap-2 text-[#FAF6EE]">
               <span id="worksheetToolbarTitle" class="text-xs font-semibold">Worksheet Ready</span>
               <div class="flex items-center gap-2" data-no-text-edit="true">
                 <a id="worksheetDownloadBtn" href="#" download class="px-3.5 py-1.5 rounded-full btn-royal text-[11px]">↓ Download</a>
@@ -2249,25 +2254,25 @@
           </div>
 
           <div id="splitGridWrapper" data-ratio="equal">
-            <div id="splitLeftPaneContainer" class="rounded-[22px] overflow-hidden border border-[var(--border-strong)] bg-[#060509] flex flex-col min-h-[540px]">
-              <div class="px-3.5 py-2.5 bg-[#110E16] border-b border-white/10 flex items-center justify-between gap-2" data-no-text-edit="true">
+            <div id="splitLeftPaneContainer" class="rounded-[22px] overflow-hidden border border-[var(--border-strong)] bg-[#09080C] flex flex-col min-h-[540px]">
+              <div class="px-3.5 py-2.5 bg-[#131118] border-b border-white/10 flex items-center justify-between gap-2" data-no-text-edit="true">
                 <select id="splitLeftTabSelect" onchange="switchSplitLeftTab(this.value)"
-                        class="flex-1 min-w-0 bg-[#060509] border border-white/15 rounded-full px-3 py-1 text-xs font-semibold text-white cursor-pointer"></select>
+                        class="flex-1 min-w-0 bg-[#09080C] border border-white/15 rounded-full px-3 py-1 text-xs font-semibold text-white cursor-pointer"></select>
                 <a id="splitLeftOpenBtn" href="#" target="_blank" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold">↗ Open</a>
               </div>
-              <div class="relative flex-1 bg-[#060509]">
+              <div class="relative flex-1 bg-[#09080C]">
                 <iframe id="ytIframe_splitLeft" class="hidden w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 <video id="splitLeftVideo" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
                 <img id="splitLeftImage" alt="Split Left Resource" class="hidden w-full h-full object-contain bg-black" />
                 <iframe id="splitLeftIframe" class="hidden w-full h-full border-0 bg-white"></iframe>
-                <div id="splitLeftPlaceholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-xs text-[#C8BCA6]">Select a resource</div>
+                <div id="splitLeftPlaceholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-xs text-[#C7BFA9]">Select a resource</div>
               </div>
             </div>
 
             <div id="splitRightPaneContainer" class="rounded-[22px] overflow-hidden border border-[var(--border-strong)] bg-white flex flex-col min-h-[540px]">
-              <div class="px-3.5 py-2.5 bg-[#110E16] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-white" data-no-text-edit="true">
+              <div class="px-3.5 py-2.5 bg-[#131118] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-white" data-no-text-edit="true">
                 <select id="splitRightTabSelect" onchange="switchSplitRightTab(this.value)"
-                        class="bg-[#060509] border border-white/15 rounded-full px-3 py-1 text-xs font-semibold text-white cursor-pointer">
+                        class="bg-[#09080C] border border-white/15 rounded-full px-3 py-1 text-xs font-semibold text-white cursor-pointer">
                   <option value="notepad">Whiteboard</option>
                 </select>
                 <div class="flex items-center gap-1">
@@ -2282,7 +2287,7 @@
               </div>
 
               <div id="splitRightCanvasView" class="flex-1 flex flex-col">
-                <div class="px-3 py-2 bg-[#1A1621] text-white flex flex-wrap items-center gap-1.5 text-[10px]" data-no-text-edit="true">
+                <div class="px-3 py-2 bg-[#1A1721] text-white flex flex-wrap items-center gap-1.5 text-[10px]" data-no-text-edit="true">
                   <button type="button" id="splitToolPenBtn" onclick="setTool('split','pen')" class="px-2.5 py-1 btn-royal rounded-full">Pen</button>
                   <button type="button" id="splitToolLineBtn" onclick="setTool('split','line')" class="px-2.5 py-1 bg-white/10 text-white rounded-full">Line</button>
                   <button type="button" id="splitToolCircleBtn" onclick="setTool('split','circle')" class="px-2.5 py-1 bg-white/10 text-white rounded-full">Circle</button>
@@ -2291,8 +2296,8 @@
                   <input type="range" id="splitSizeSlider" min="1" max="36" value="3" oninput="updateThickness('split', this.value)" class="w-16 accent-[#D4AF37]" />
                   <span id="splitSizeValueLabel" class="royal-mono text-[10px]">3px</span>
                   <button type="button" onclick="setCanvasColor('split','#171411')" class="w-4 h-4 rounded-full bg-[#171411] border border-white/40 cursor-pointer"></button>
-                  <button type="button" onclick="setCanvasColor('split','#1D4ED8')" class="w-4 h-4 rounded-full bg-[#1D4ED8] border border-white/40 cursor-pointer"></button>
-                  <button type="button" onclick="setCanvasColor('split','#BE123C')" class="w-4 h-4 rounded-full bg-[#BE123C] border border-white/40 cursor-pointer"></button>
+                  <button type="button" onclick="setCanvasColor('split','#C2410C')" class="w-4 h-4 rounded-full bg-[#C2410C] border border-white/40 cursor-pointer"></button>
+                  <button type="button" onclick="setCanvasColor('split','#B91C1C')" class="w-4 h-4 rounded-full bg-[#B91C1C] border border-white/40 cursor-pointer"></button>
                   <button type="button" onclick="setCanvasColor('split','#047857')" class="w-4 h-4 rounded-full bg-[#047857] border border-white/40 cursor-pointer"></button>
                   <button type="button" id="splitAutoShapeToggleBtn" onclick="toggleAutoShapeMode('split')" class="px-2 py-1 bg-white/10 rounded-full cursor-pointer">Auto-Shape: ON</button>
                   <button type="button" onclick="toggleCanvasGrid('split')" class="px-2 py-1 bg-white/10 rounded-full cursor-pointer">Grid: <span id="splitGridStatusText">OFF</span></button>
@@ -2303,12 +2308,12 @@
                 </div>
               </div>
 
-              <div id="splitRightContentView" class="hidden relative flex-1 bg-[#060509]">
+              <div id="splitRightContentView" class="hidden relative flex-1 bg-[#09080C]">
                 <iframe id="ytIframe_splitRight" class="hidden w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 <video id="splitRightVideo" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
                 <img id="splitRightImage" alt="Split Right Resource" class="hidden w-full h-full object-contain bg-black" />
                 <iframe id="splitRightIframe" class="hidden w-full h-full border-0 bg-white"></iframe>
-                <div id="splitRightPlaceholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-xs text-[#C8BCA6]">No resource</div>
+                <div id="splitRightPlaceholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-xs text-[#C7BFA9]">No resource</div>
               </div>
             </div>
           </div>
@@ -2317,7 +2322,7 @@
       </div>
     </main>
 
-    <!-- ==================== 18. FLOATING ROYAL COMMAND DOCK ==================== -->
+    <!-- ==================== 18. FLOATING COMMAND DOCK ==================== -->
     <nav id="studyDock" class="royal-command-dock dock-hidden" data-no-text-edit="true" aria-label="Sanctum Dock">
       <button type="button" id="navOverviewBtn" onclick="selectHomeView()" class="royal-dock-item active">
         <span>⌂</span><span>Sanctum</span>
@@ -2336,7 +2341,7 @@
       </button>
     </nav>
 
-    <!-- ==================== 19. SLIDE-OVER STUDY DRAWERS (THEME-AWARE) ==================== -->
+    <!-- ==================== 19. SLIDE-OVER STUDY DRAWERS ==================== -->
 
     <!-- DRAWER A: 3-PAGE AUTO-SHAPE WHITEBOARD -->
     <aside id="scratchpadDrawer" data-no-text-edit="true" class="royal-drawer size-standard flex flex-col">
@@ -2358,7 +2363,7 @@
         </div>
       </div>
 
-      <div class="px-3.5 py-2.5 bg-[#110E16] text-white border-b border-white/10 flex flex-wrap items-center gap-1.5 text-[11px] shrink-0">
+      <div class="px-3.5 py-2.5 bg-[#131118] text-white border-b border-white/10 flex flex-wrap items-center gap-1.5 text-[11px] shrink-0">
         <button type="button" id="drawerToolPenBtn" onclick="setTool('drawer','pen')" class="px-3 py-1 btn-royal rounded-full">Pen</button>
         <button type="button" id="drawerToolLineBtn" onclick="setTool('drawer','line')" class="px-3 py-1 bg-white/10 text-white rounded-full">Line</button>
         <button type="button" id="drawerToolCircleBtn" onclick="setTool('drawer','circle')" class="px-3 py-1 bg-white/10 text-white rounded-full">Circle</button>
@@ -2372,8 +2377,8 @@
 
         <div class="flex items-center gap-1 ml-1">
           <button type="button" onclick="setCanvasColor('drawer','#171411')" class="w-4 h-4 rounded-full bg-[#171411] border border-white/40 cursor-pointer"></button>
-          <button type="button" onclick="setCanvasColor('drawer','#1D4ED8')" class="w-4 h-4 rounded-full bg-[#1D4ED8] border border-white/40 cursor-pointer"></button>
-          <button type="button" onclick="setCanvasColor('drawer','#BE123C')" class="w-4 h-4 rounded-full bg-[#BE123C] border border-white/40 cursor-pointer"></button>
+          <button type="button" onclick="setCanvasColor('drawer','#C2410C')" class="w-4 h-4 rounded-full bg-[#C2410C] border border-white/40 cursor-pointer"></button>
+          <button type="button" onclick="setCanvasColor('drawer','#B91C1C')" class="w-4 h-4 rounded-full bg-[#B91C1C] border border-white/40 cursor-pointer"></button>
           <button type="button" onclick="setCanvasColor('drawer','#047857')" class="w-4 h-4 rounded-full bg-[#047857] border border-white/40 cursor-pointer"></button>
         </div>
 
@@ -2409,12 +2414,12 @@
           <button type="button" onclick="toggleGraphDrawer()" class="ml-1 w-8 h-8 rounded-full btn-ghost-royal text-xs">✕</button>
         </div>
       </div>
-      <div class="px-4 py-2.5 bg-[#110E16] border-b border-white/10 flex flex-wrap gap-1.5 shrink-0">
-        <button type="button" onclick="loadGraphPreset('quadratic')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-[#D4AF37] hover:text-[#0C0904] text-white text-[11px] font-bold cursor-pointer transition">Quadratic</button>
-        <button type="button" onclick="loadGraphPreset('modulus')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-[#D4AF37] hover:text-[#0C0904] text-white text-[11px] font-bold cursor-pointer transition">Modulus</button>
-        <button type="button" onclick="loadGraphPreset('trig')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-[#D4AF37] hover:text-[#0C0904] text-white text-[11px] font-bold cursor-pointer transition">Trig Waves</button>
-        <button type="button" onclick="loadGraphPreset('explog')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-[#D4AF37] hover:text-[#0C0904] text-white text-[11px] font-bold cursor-pointer transition">eˣ &amp; ln(x)</button>
-        <button type="button" onclick="loadGraphPreset('clear')" class="px-3 py-1 rounded-full bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white text-[11px] font-bold cursor-pointer transition ml-auto">Clear</button>
+      <div class="px-4 py-2.5 bg-[#131118] border-b border-white/10 flex flex-wrap gap-1.5 shrink-0">
+        <button type="button" onclick="loadGraphPreset('quadratic')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-[#D4AF37] hover:text-[#0B0905] text-white text-[11px] font-bold cursor-pointer transition">Quadratic</button>
+        <button type="button" onclick="loadGraphPreset('modulus')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-[#D4AF37] hover:text-[#0B0905] text-white text-[11px] font-bold cursor-pointer transition">Modulus</button>
+        <button type="button" onclick="loadGraphPreset('trig')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-[#D4AF37] hover:text-[#0B0905] text-white text-[11px] font-bold cursor-pointer transition">Trig Waves</button>
+        <button type="button" onclick="loadGraphPreset('explog')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-[#D4AF37] hover:text-[#0B0905] text-white text-[11px] font-bold cursor-pointer transition">eˣ &amp; ln(x)</button>
+        <button type="button" onclick="loadGraphPreset('clear')" class="px-3 py-1 rounded-full bg-rose-500/20 hover:bg-rose-700 text-rose-200 hover:text-white text-[11px] font-bold cursor-pointer transition ml-auto">Clear</button>
       </div>
       <div class="relative flex-1 w-full bg-white min-h-0">
         <div id="desmosCalculatorContainer" class="w-full h-full"></div>
@@ -2473,7 +2478,7 @@
       </div>
     </aside>
 
-    <!-- ==================== 20. ROYAL SANCTUM MODALS & UNDO BAR ==================== -->
+    <!-- ==================== 20. SANCTUM MODALS & UNDO BAR ==================== -->
 
     <!-- MODAL A: TEACHER MASTER PIN -->
     <div id="authModal" data-no-text-edit="true"
@@ -2580,10 +2585,10 @@
 
     <!-- UNDO CHAPTER REMOVAL BAR -->
     <div id="chapterUndoBar" data-no-text-edit="true"
-         class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-[74] rounded-full bg-[#0E0C12] border border-[#D4AF37]/55 text-[#FAF6EE] px-5 py-2.5 shadow-2xl flex items-center gap-3 text-xs">
+         class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-[74] rounded-full bg-[#110F16] border border-[var(--border-strong)] text-[#FAF6EE] px-5 py-2.5 shadow-2xl flex items-center gap-3 text-xs">
       <span id="chapterUndoText" class="font-semibold">Chapter removed</span>
       <button type="button" onclick="undoLastChapterRemoval()" class="px-3.5 py-1 rounded-full btn-royal text-[11px]">Undo</button>
-      <button type="button" onclick="dismissChapterUndoBar()" class="text-[#8C806D] hover:text-white cursor-pointer">✕</button>
+      <button type="button" onclick="dismissChapterUndoBar()" class="text-[#877E6F] hover:text-white cursor-pointer">✕</button>
     </div>
 
     <!-- MODAL E: FOCUS SPRINT SETUP -->
@@ -2688,11 +2693,11 @@
 
   <!-- FLOATING NOTIFICATION TOAST -->
   <div id="toast" data-no-text-edit="true"
-       class="fixed top-20 right-6 z-[90] px-4 py-2.5 rounded-full bg-[#0E0C12] border border-[#D4AF37]/50 text-[#FAF6EE] text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 max-w-xs">
+       class="fixed top-20 right-6 z-[90] px-4 py-2.5 rounded-full bg-[#110F16] border border-[var(--border-strong)] text-[#FAF6EE] text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 max-w-xs">
     Ready
   </div>
   <!-- ==================== END OF PART 2 — CONTINUE DIRECTLY WITH PART 3 ==================== -->
-  <!-- ==================== PART 3A: CRASH-SAFE FIREBASE SYNC, STORAGE & BOOT BUFFER ==================== -->
+  <!-- ==================== PART 3A: FIREBASE SYNC, STORAGE & BOOT BUFFER ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
@@ -3026,7 +3031,6 @@
     window.remoteLiveSignals = {};
     window.remoteTeacherSession = {};
 
-    // Scoped grace ONLY for native browser pickers, live share prompts & external submission links
     function grantExternalPromptGrace(ms = 20000) {
       externalPromptGraceUntil = Math.max(externalPromptGraceUntil, Date.now() + ms);
     }
@@ -3050,7 +3054,7 @@
     }
 
     function buildPersonalizedWelcomeMarkup(name) {
-      return `Welcome, <span class="royal-serif italic font-semibold text-4xl sm:text-6xl gold-foil-text">${escapeHtml(name)}</span>`;
+      return `Welcome, <span class="royal-serif italic font-semibold text-4xl sm:text-6xl sanctum-quote-gold">${escapeHtml(name)}</span>`;
     }
 
     /* ================= 1. MOE G3 A-MATH STRAND CLASSIFICATION & WATERMARKS ================= */
@@ -3406,7 +3410,7 @@
           : "teacher-security-only inline-btn h-9 px-3 rounded-full btn-ghost-royal text-[10.5px] royal-mono font-bold items-center gap-1.5";
       }
       if (dot) {
-        dot.className = isAlert ? "live-dot pulsing bg-[#FB7185]" : "live-dot bg-[#34D399]";
+        dot.className = isAlert ? "live-dot pulsing bg-[#F87171]" : "live-dot bg-[#34D399]";
         dot.style.width = "6px"; dot.style.height = "6px";
       }
       if (text) text.textContent = `${badgeCount} ${badgeCount === 1 ? 'Dev' : 'Devs'}${isAlert ? ' !' : ''}`;
@@ -3974,8 +3978,8 @@
     function renderFallbackPortalSummaryCanvas(targetLabel) {
       const snap = document.createElement('canvas'); snap.width = 640; snap.height = 360;
       const ctx = snap.getContext('2d');
-      ctx.fillStyle = '#060509'; ctx.fillRect(0, 0, snap.width, snap.height);
-      ctx.fillStyle = '#F6E2A3'; ctx.font = 'bold 14px monospace';
+      ctx.fillStyle = '#09080C'; ctx.fillRect(0, 0, snap.width, snap.height);
+      ctx.fillStyle = '#E8C568'; ctx.font = 'bold 14px monospace';
       ctx.fillText(`PORTAL VIEW · ${currentStudent ? currentStudent.name : 'Student'}`, 24, 30);
       ctx.fillStyle = '#FAF6EE'; ctx.font = 'bold 12px sans-serif';
       ctx.fillText(`${targetLabel} · Scroll Y: ${Math.round(window.scrollY || 0)}px`.slice(0, 74), 24, 52);
@@ -4005,7 +4009,7 @@
             scale, x: scrollX, y: scrollY, width: vw, height: vh,
             scrollX: -scrollX, scrollY: -scrollY, windowWidth: vw, windowHeight: vh,
             useCORS: true, allowTaint: false, logging: false,
-            backgroundColor: document.documentElement.classList.contains('dark') ? '#060509' : '#FAF6EF',
+            backgroundColor: document.documentElement.classList.contains('dark') ? '#09080C' : '#F7F5F0',
             ignoreElements: (el) => {
               if (!el || !el.id) return false;
               return ['studentSelfCamPip', 'toast', 'celebrationParticlesCanvas', 'lockInIgnitionOverlay', 'standingOvationOverlay', 'royalMathCanvas', 'sanctumBackdropLayer', 'royalUnlockCurtain'].includes(el.id);
@@ -4516,7 +4520,7 @@
         if (camVid) { camVid.classList.add('hidden'); camVid.srcObject = null; }
         if (camImg) { camImg.classList.add('hidden'); camImg.removeAttribute('src'); }
         offOverlay?.classList.remove('hidden');
-        if (badge) { badge.textContent = 'OFF'; badge.className = 'text-[#8C806D] font-bold'; }
+        if (badge) { badge.textContent = 'OFF'; badge.className = 'text-[#877E6F] font-bold'; }
       }
     }
 
@@ -4535,7 +4539,7 @@
       if (screenVid) { screenVid.classList.remove('hidden'); screenVid.srcObject = null; }
       if (screenImg) { screenImg.classList.add('hidden'); screenImg.removeAttribute('src'); }
       if (screenOffline) screenOffline.classList.add('hidden');
-      if (screenBadge) { screenBadge.textContent = 'WAITING'; screenBadge.className = 'text-[#F6E2A3] font-bold'; }
+      if (screenBadge) { screenBadge.textContent = 'WAITING'; screenBadge.className = 'text-gold-bright font-bold'; }
       updateTeacherCamMonitorState(false, 'user', false, '');
       applyTeacherMonitorGridLayout();
       monitorBox?.classList.remove('hidden');
@@ -4642,7 +4646,7 @@
         updateTeacherCamMonitorState(false, sig.cameraFacing || 'user', false, '');
         if (screenVid) screenVid.srcObject = null;
         screenVid?.classList.add('hidden'); screenImg?.classList.add('hidden'); screenOffline?.classList.remove('hidden');
-        if (screenBadge) { screenBadge.textContent = 'ENDED'; screenBadge.className = 'text-[#FB7185] font-bold'; }
+        if (screenBadge) { screenBadge.textContent = 'ENDED'; screenBadge.className = 'text-[#F87171] font-bold'; }
         return;
       }
 
@@ -4651,11 +4655,11 @@
         if (screenImg && sig.portalScreenFrame) { screenImg.src = sig.portalScreenFrame; screenImg.classList.remove('hidden'); }
         const scrollNote = typeof sig.scrollY === 'number' ? ` · Y:${sig.scrollY}px` : '';
         if (screenLabel) screenLabel.textContent = `Portal View (${sig.deviceLabel || 'Browser'}${scrollNote})`;
-        if (screenBadge) { screenBadge.textContent = 'LIVE PORTAL'; screenBadge.className = 'text-[#F6E2A3] font-bold'; }
+        if (screenBadge) { screenBadge.textContent = 'LIVE PORTAL'; screenBadge.className = 'text-gold-bright font-bold'; }
         if (statusEl) statusEl.textContent = `Connected · Live Portal View${scrollNote}`;
       } else if (sig.screenMode === 'none') {
         screenVid?.classList.add('hidden'); screenImg?.classList.add('hidden'); screenOffline?.classList.remove('hidden');
-        if (screenBadge) { screenBadge.textContent = 'PAUSED'; screenBadge.className = 'text-[#8C806D] font-bold'; }
+        if (screenBadge) { screenBadge.textContent = 'PAUSED'; screenBadge.className = 'text-[#877E6F] font-bold'; }
       } else if (sig.screenMode === 'webrtc') {
         screenImg?.classList.add('hidden'); screenOffline?.classList.add('hidden'); screenVid?.classList.remove('hidden');
         if (screenLabel) screenLabel.textContent = `Full Screen (${sig.deviceLabel || 'Desktop'})`;
@@ -4785,7 +4789,7 @@
       noteEl.textContent = customNote ? `"${customNote}"` : `"Ask me lots of questions in Chat or WhatsApp whenever you're stuck, and submit all completed worksheets so I can mark your steps!"`;
     }
 
-    /* ================= 9. HONOURS VAULT, SHIELDS & SPARKLE CELEBRATIONS ================= */
+    /* ================= 9. HONOURS VAULT, SHIELDS & GOLD/EMBER SPARKLE CELEBRATIONS ================= */
     function getDynamicMilestones() {
       const totalCh = chapters.length, halfMark = Math.max(1, Math.ceil(totalCh / 2));
       return [
@@ -4855,11 +4859,11 @@
     function startCelebrationParticles() {
       const canvas = document.getElementById('celebrationParticlesCanvas'); if (!canvas) return;
       const ctx = canvas.getContext('2d'); canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-      const palette = ['#F6E2A3', '#D4AF37', '#FAF0CA', '#34D399', '#B88B28'];
-      const particles = Array.from({ length: 92 }, (_, idx) => ({
+      const palette = ['#E8C568', '#D4AF37', '#FB923C', '#34D399', '#B88728'];
+      const particles = Array.from({ length: 88 }, (_, idx) => ({
         x: canvas.width * (0.2 + Math.random() * 0.6), y: canvas.height * 0.48,
         vx: (Math.random() - 0.5) * 11, vy: -5.5 - Math.random() * 8.5,
-        size: 3.5 + Math.random() * 4.5, isStar: idx % 3 === 0,
+        size: 3.5 + Math.random() * 4.2, isStar: idx % 3 === 0,
         color: palette[Math.floor(Math.random() * palette.length)],
         rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.22, alpha: 1
       }));
@@ -5229,8 +5233,8 @@
       if (vidCheckbox) vidCheckbox.checked = ctx.videoConfirmed;
 
       const donePill = "py-1.5 px-2 rounded-full border border-[#34D399]/50 bg-[#34D399]/15 text-[#A7F3D0]";
-      const activePill = "py-1.5 px-2 rounded-full border border-[#D4AF37]/65 bg-[#D4AF37]/18 text-[#F6E2A3]";
-      const lockedPill = "py-1.5 px-2 rounded-full border border-white/10 bg-[#060509] text-[#8C806D]";
+      const activePill = "py-1.5 px-2 rounded-full border border-[var(--border-strong)] bg-[var(--accent-soft)] text-gold-bright";
+      const lockedPill = "py-1.5 px-2 rounded-full border border-white/10 bg-[#09080C] text-[#877E6F]";
 
       if (evalResult.stage === 'tab3_needs_manual_worksheet') {
         if (step1Pill) step1Pill.className = activePill; if (step2Pill) step2Pill.className = lockedPill; if (step3Pill) step3Pill.className = lockedPill;
@@ -5608,7 +5612,7 @@
             const tabBtn = document.createElement('button');
             tabBtn.type = 'button'; tabBtn.onclick = () => selectTeacherChatStudent(st.code);
             tabBtn.className = isSelected ? "py-1 px-3 rounded-full btn-royal flex items-center gap-1 text-[11px]" : "py-1 px-3 rounded-full btn-ghost-royal flex items-center gap-1 text-[11px]";
-            tabBtn.innerHTML = `<span>${escapeHtml(st.name)}</span>${unread ? '<span class="w-1.5 h-1.5 rounded-full bg-[#FB7185]"></span>' : ''}`;
+            tabBtn.innerHTML = `<span>${escapeHtml(st.name)}</span>${unread ? '<span class="w-1.5 h-1.5 rounded-full bg-[#F87171]"></span>' : ''}`;
             tabsContainer.appendChild(tabBtn);
           });
         }
@@ -5867,7 +5871,7 @@
         const lvl = btn.getAttribute('data-conf-btn'), isSelected = lvl === activeLevel;
         if (lvl === 'solid') btn.className = isSelected ? "conf-btn px-3.5 py-1.5 rounded-full border border-emerald-600 bg-emerald-700 text-white text-[11px] font-bold cursor-pointer shadow-sm" : "conf-btn px-3.5 py-1.5 rounded-full btn-ghost-royal text-[11px] font-bold";
         else if (lvl === 'shaky') btn.className = isSelected ? "conf-btn px-3.5 py-1.5 rounded-full border border-[#D97706] bg-[#D97706] text-white text-[11px] font-bold cursor-pointer shadow-sm" : "conf-btn px-3.5 py-1.5 rounded-full btn-ghost-royal text-[11px] font-bold";
-        else if (lvl === 'help') btn.className = isSelected ? "conf-btn px-3.5 py-1.5 rounded-full border border-[#BE123C] bg-rose-700 text-white text-[11px] font-bold cursor-pointer shadow-sm" : "conf-btn px-3.5 py-1.5 rounded-full btn-ghost-royal text-[11px] font-bold";
+        else if (lvl === 'help') btn.className = isSelected ? "conf-btn px-3.5 py-1.5 rounded-full border border-[#B91C1C] bg-rose-700 text-white text-[11px] font-bold cursor-pointer shadow-sm" : "conf-btn px-3.5 py-1.5 rounded-full btn-ghost-royal text-[11px] font-bold";
       });
     }
 
@@ -5991,7 +5995,7 @@
         legend.innerHTML = `
           <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#34D399]"></span> ${solidCount} Confident</span>
           <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#FBBF24]"></span> ${shakyCount} Review</span>
-          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#FB7185]"></span> ${helpCount} Help</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#F87171]"></span> ${helpCount} Help</span>
         `;
       }
       if (typeof scheduleTextScan === 'function') scheduleTextScan();
@@ -6151,7 +6155,7 @@
         const matrixCellsHtml = chapters.map(ch => {
           const dots = (ch.tabs || []).map(t => {
             const ent = getConfidenceEntryForTab(tabConfMap, ch, t), lvl = ent ? ent.level : 'unrated';
-            const color = lvl === 'solid' ? 'bg-[#34D399]' : lvl === 'shaky' ? 'bg-[#FBBF24]' : lvl === 'help' ? 'bg-[#FB7185]' : 'bg-[var(--border-strong)]';
+            const color = lvl === 'solid' ? 'bg-[#34D399]' : lvl === 'shaky' ? 'bg-[#FBBF24]' : lvl === 'help' ? 'bg-[#F87171]' : 'bg-[var(--border-strong)]';
             return `<span title="CH ${ch.id} · ${escapeHtml(t.title)}: ${lvl.toUpperCase()}" class="w-1.5 h-1.5 rounded-[2px] ${color}"></span>`;
           }).join('');
           return `<div class="flex flex-col gap-0.5 items-center shrink-0" title="CH ${ch.id}: ${escapeHtml(ch.title)}">${dots}</div>`;
@@ -6162,7 +6166,7 @@
           : `<button type="button" onclick="teacherRequestLiveMonitor('${student.code}')" class="px-2.5 py-1 rounded-full btn-ghost-royal text-gold text-[10px] font-bold">🎥 Live View</button>`;
 
         const card = document.createElement('div');
-        card.className = `rounded-[24px] folio-card p-5 flex flex-col justify-between gap-3.5 ${isMultiDevice ? 'ring-2 ring-[#FB7185] border-[#FB7185]' : (onlineNow ? 'border-[var(--emerald-ring)]' : '')}`;
+        card.className = `rounded-[24px] folio-card p-5 flex flex-col justify-between gap-3.5 ${isMultiDevice ? 'ring-2 ring-[#F87171] border-[#F87171]' : (onlineNow ? 'border-[var(--emerald-ring)]' : '')}`;
         card.innerHTML = `
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-1.5 flex-wrap">
@@ -6390,16 +6394,16 @@
     }
   </script>
   <!-- ==================== END OF PART 3 — CONTINUE DIRECTLY WITH PART 4 ==================== -->
-  <!-- ==================== PART 4: ROYAL CANVAS, SPARKLES, BOARD & BOOT ==================== -->
+  <!-- ==================== PART 4: FIRE·LION·TIGER CANVAS, SPARKLES, BOARD & BOOT ==================== -->
   <script>
-    /* ================= 1. ROYAL GOLDEN SPIRAL, ASTROLABE & SPARKLES CANVAS ================= */
+    /* ================= 1. FIRE·LION·TIGER GOLDEN RATIO & SPARKLES CANVAS ================= */
     const royalCanvasState = {
       rafId: null,
       time: 0,
-      pointerNormX: 0.5,
-      pointerNormY: 0.45,
-      smoothNormX: 0.5,
-      smoothNormY: 0.45,
+      pointerNormX: 0,
+      pointerNormY: 0,
+      smoothNormX: 0,
+      smoothNormY: 0,
       sparkles: [],
       active: false,
       width: 0,
@@ -6407,25 +6411,25 @@
     };
 
     const FLOATING_MATH_SYMBOLS = [
-      { glyph: '∫', xRatio: 0.11, yRatio: 0.24, size: 32, drift: 8, phase: 0.2 },
-      { glyph: 'φ', xRatio: 0.88, yRatio: 0.21, size: 28, drift: 9, phase: 1.4 },
-      { glyph: '∑', xRatio: 0.14, yRatio: 0.74, size: 26, drift: 7, phase: 2.3 },
-      { glyph: 'θ', xRatio: 0.86, yRatio: 0.72, size: 28, drift: 8, phase: 3.1 },
-      { glyph: 'π', xRatio: 0.24, yRatio: 0.15, size: 22, drift: 6, phase: 4.0 },
-      { glyph: '∂', xRatio: 0.76, yRatio: 0.84, size: 24, drift: 7, phase: 5.1 }
+      { glyph: '∫', xRatio: 0.10, yRatio: 0.24, size: 30, drift: 7, phase: 0.2 },
+      { glyph: 'φ', xRatio: 0.89, yRatio: 0.22, size: 26, drift: 8, phase: 1.4 },
+      { glyph: '∑', xRatio: 0.13, yRatio: 0.74, size: 25, drift: 6, phase: 2.3 },
+      { glyph: 'θ', xRatio: 0.87, yRatio: 0.73, size: 26, drift: 7, phase: 3.1 },
+      { glyph: 'π', xRatio: 0.23, yRatio: 0.14, size: 20, drift: 5, phase: 4.0 },
+      { glyph: '∂', xRatio: 0.77, yRatio: 0.85, size: 22, drift: 6, phase: 5.1 }
     ];
 
     function seedRoyalSparkles(w, h) {
-      const count = Math.min(58, Math.max(24, Math.round((w * h) / 28000)));
+      const count = Math.min(46, Math.max(20, Math.round((w * h) / 34000)));
       royalCanvasState.sparkles = Array.from({ length: count }, (_, i) => ({
         xRatio: Math.random(),
         yRatio: Math.random(),
-        baseRadius: 1.2 + Math.random() * 2.2,
-        twinkleSpeed: 1.2 + Math.random() * 2.1,
+        baseRadius: 1.1 + Math.random() * 1.9,
+        twinkleSpeed: 1.0 + Math.random() * 1.8,
         phase: Math.random() * Math.PI * 2,
-        driftSpeed: 0.008 + Math.random() * 0.014,
+        driftSpeed: 0.007 + Math.random() * 0.011,
         isFourPoint: i % 3 === 0,
-        isChampagne: i % 2 === 0
+        isEmber: i % 4 === 0
       }));
     }
 
@@ -6494,9 +6498,9 @@
         }
 
         if (!reducedMotion) {
-          royalCanvasState.time += 0.008;
-          royalCanvasState.smoothNormX += (royalCanvasState.pointerNormX - royalCanvasState.smoothNormX) * 0.045;
-          royalCanvasState.smoothNormY += (royalCanvasState.pointerNormY - royalCanvasState.smoothNormY) * 0.045;
+          royalCanvasState.time += 0.007;
+          royalCanvasState.smoothNormX += (royalCanvasState.pointerNormX - royalCanvasState.smoothNormX) * 0.04;
+          royalCanvasState.smoothNormY += (royalCanvasState.pointerNormY - royalCanvasState.smoothNormY) * 0.04;
         }
 
         const w = royalCanvasState.width;
@@ -6508,19 +6512,21 @@
 
         ctx.clearRect(0, 0, w, h);
 
-        const goldStroke = isDark ? 'rgba(212, 175, 55, 0.14)' : 'rgba(158, 116, 32, 0.13)';
-        const goldBrightStroke = isDark ? 'rgba(246, 226, 163, 0.24)' : 'rgba(158, 116, 32, 0.20)';
-        const sparkGold = isDark ? '#F6E2A3' : '#B88A2A';
-        const sparkWarm = isDark ? '#D4AF37' : '#8F6717';
+        // Restrained warm gold & ember tones (zero blue)
+        const ringStroke = isDark ? 'rgba(212, 175, 55, 0.085)' : 'rgba(158, 114, 30, 0.085)';
+        const spiralStroke = isDark ? 'rgba(232, 197, 104, 0.13)' : 'rgba(158, 114, 30, 0.12)';
+        const emberStroke = isDark ? 'rgba(251, 146, 60, 0.09)' : 'rgba(194, 65, 12, 0.08)';
+        const sparkGold = isDark ? '#E8C568' : '#9E721E';
+        const sparkEmber = isDark ? '#FB923C' : '#C2410C';
 
         ctx.save();
 
-        // 1. Celestial Astrolabe / Unit-Circle Compass behind Centerpiece
-        const cx = w * 0.5 + px * 26;
-        const cy = h * 0.44 + py * 20;
+        // 1. Regal Lion-Crown Compass / Astrolabe Ring (softened so quote stays crisp)
+        const cx = w * 0.5 + px * 20;
+        const cy = h * 0.42 + py * 16;
         const baseR = Math.min(w, h) * 0.34;
 
-        ctx.strokeStyle = goldStroke;
+        ctx.strokeStyle = ringStroke;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(cx, cy, baseR, 0, Math.PI * 2);
@@ -6528,17 +6534,17 @@
 
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(t * 0.18);
-        ctx.strokeStyle = goldStroke;
+        ctx.rotate(t * 0.14);
+        ctx.strokeStyle = ringStroke;
         ctx.beginPath();
         ctx.arc(0, 0, baseR * 0.78, 0, Math.PI * 2);
         ctx.stroke();
 
-        // 12 Radial Degree Ticks
+        // 12 Precision Degree Ticks
         for (let i = 0; i < 12; i++) {
           const ang = (i * Math.PI) / 6;
-          const inner = baseR * 0.74;
-          const outer = baseR * 0.82;
+          const inner = baseR * 0.75;
+          const outer = baseR * 0.81;
           ctx.beginPath();
           ctx.moveTo(Math.cos(ang) * inner, Math.sin(ang) * inner);
           ctx.lineTo(Math.cos(ang) * outer, Math.sin(ang) * outer);
@@ -6546,18 +6552,18 @@
         }
         ctx.restore();
 
-        // 2. Logarithmic Golden Ratio Spiral (r = a * e^(b*theta), phi = 1.618)
+        // 2. Logarithmic Golden Ratio Spiral (varphi = 1.618)
         const phiGrowth = Math.log(1.61803398875) / (Math.PI / 2);
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(-t * 0.28);
-        ctx.strokeStyle = goldBrightStroke;
-        ctx.lineWidth = 1.35;
+        ctx.rotate(-t * 0.22);
+        ctx.strokeStyle = spiralStroke;
+        ctx.lineWidth = 1.15;
         ctx.beginPath();
         let started = false;
-        for (let theta = 0; theta <= Math.PI * 4.5; theta += 0.05) {
-          const r = 7 * Math.exp(phiGrowth * theta * 0.42);
-          if (r > Math.max(w, h) * 0.55) break;
+        for (let theta = 0; theta <= Math.PI * 4.2; theta += 0.05) {
+          const r = 7 * Math.exp(phiGrowth * theta * 0.4);
+          if (r > Math.max(w, h) * 0.52) break;
           const sx = r * Math.cos(theta);
           const sy = r * Math.sin(theta);
           if (!started) { ctx.moveTo(sx, sy); started = true; }
@@ -6565,54 +6571,53 @@
         }
         ctx.stroke();
 
-        // 3. Delicate Polar Rose Curve (r = cos(4*theta))
-        const roseR = baseR * 0.52 * (0.96 + 0.04 * Math.sin(t * 1.4));
-        ctx.strokeStyle = goldStroke;
+        // 3. Sharp Tiger-Stripe Radial Ray Accents (outer rim only)
+        ctx.strokeStyle = emberStroke;
         ctx.lineWidth = 1;
-        ctx.beginPath();
-        for (let a = 0; a <= Math.PI * 2 + 0.04; a += 0.04) {
-          const rr = roseR * Math.cos(4 * a - t * 0.35);
-          const rx = rr * Math.cos(a);
-          const ry = rr * Math.sin(a);
-          if (a === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+        for (let k = 0; k < 4; k++) {
+          const baseAng = (k * Math.PI) / 2 + Math.sin(t * 0.8 + k) * 0.05;
+          const rIn = baseR * 0.86;
+          const rOut = baseR * 1.06;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(baseAng) * rIn, Math.sin(baseAng) * rIn);
+          ctx.lineTo(Math.cos(baseAng) * rOut, Math.sin(baseAng) * rOut);
+          ctx.stroke();
         }
-        ctx.stroke();
         ctx.restore();
 
-        // 4. Faint Engraved Mathematical Symbols with Gentle Parallax & Float
-        ctx.font = 'italic 700 28px "STIX Two Text", Georgia, serif';
-        ctx.fillStyle = isDark ? 'rgba(246, 226, 163, 0.085)' : 'rgba(145, 106, 28, 0.095)';
+        // 4. Faint Engraved Mathematical Symbols in Outer Margins
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
+        ctx.fillStyle = isDark ? 'rgba(232, 197, 104, 0.055)' : 'rgba(158, 114, 30, 0.065)';
         FLOATING_MATH_SYMBOLS.forEach((sym, idx) => {
-          const depth = 12 + (idx % 3) * 8;
+          const depth = 10 + (idx % 3) * 6;
           const sx = sym.xRatio * w + px * depth;
-          const sy = sym.yRatio * h + py * depth + Math.sin(t * 1.25 + sym.phase) * sym.drift;
+          const sy = sym.yRatio * h + py * depth + Math.sin(t * 1.1 + sym.phase) * sym.drift;
           ctx.font = `italic 700 ${sym.size}px "STIX Two Text", Georgia, serif`;
           ctx.fillText(sym.glyph, sx, sy);
         });
 
-        // 5. Twinkling 24K Gold Sparkle Dust
+        // 5. Calm Twinkling Gold & Warm Ember Sparks
         royalCanvasState.sparkles.forEach((sp) => {
           if (!reducedMotion) {
-            sp.yRatio -= sp.driftSpeed * 0.04;
+            sp.yRatio -= sp.driftSpeed * 0.035;
             if (sp.yRatio < -0.04) {
               sp.yRatio = 1.04;
               sp.xRatio = Math.random();
             }
           }
-          const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * sp.twinkleSpeed * 1.8 + sp.phase));
-          const sx = sp.xRatio * w + px * 16;
-          const sy = sp.yRatio * h + py * 12;
+          const twinkle = 0.22 + 0.68 * (0.5 + 0.5 * Math.sin(t * sp.twinkleSpeed * 1.6 + sp.phase));
+          const sx = sp.xRatio * w + px * 14;
+          const sy = sp.yRatio * h + py * 10;
 
           ctx.save();
-          ctx.globalAlpha = twinkle * (isDark ? 0.85 : 0.65);
-          ctx.fillStyle = sp.isChampagne ? sparkGold : sparkWarm;
+          ctx.globalAlpha = twinkle * (isDark ? 0.68 : 0.48);
+          ctx.fillStyle = sp.isEmber ? sparkEmber : sparkGold;
           if (sp.isFourPoint) {
-            drawCanvasStar(sx, sy, sp.baseRadius * 2.2, sp.baseRadius * 0.62);
+            drawCanvasStar(sx, sy, sp.baseRadius * 2.0, sp.baseRadius * 0.58);
           } else {
             ctx.beginPath();
-            ctx.arc(sx, sy, sp.baseRadius * 0.75, 0, Math.PI * 2);
+            ctx.arc(sx, sy, sp.baseRadius * 0.7, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.restore();
@@ -6640,16 +6645,16 @@
         requestAnimationFrame(() => {
           setTimeout(() => curtain.classList.remove('active'), 80);
         });
-      }, 280);
+      }, 260);
     }
 
-    /* ================= 2. 4-PALETTE THEME & OBSIDIAN / IVORY SWITCHER ================= */
+    /* ================= 2. 4-PALETTE THEME & OBSIDIAN / ALABASTER SWITCHER ================= */
     function normalizeAccentKey(raw) {
       const map = {
         imperial: 'imperial', gold: 'imperial', astral: 'imperial', solar: 'imperial', sunset: 'imperial',
         emerald: 'emerald', euler: 'emerald', jade: 'emerald',
-        sapphire: 'sapphire', riemann: 'sapphire', electric: 'sapphire', blueprint: 'sapphire',
-        ruby: 'ruby', gauss: 'ruby', violet: 'ruby'
+        ember: 'ember', sapphire: 'ember', riemann: 'ember', electric: 'ember', blueprint: 'ember',
+        crimson: 'crimson', ruby: 'crimson', gauss: 'crimson', violet: 'crimson'
       };
       return map[raw] || 'imperial';
     }
@@ -6667,8 +6672,8 @@
       const themeMap = [
         { key: 'imperial', id: 'accentBtn_imperial', label: 'Imperial Gold' },
         { key: 'emerald', id: 'accentBtn_emerald', label: 'Royal Emerald' },
-        { key: 'sapphire', id: 'accentBtn_sapphire', label: 'Crown Sapphire' },
-        { key: 'ruby', id: 'accentBtn_ruby', label: 'Velvet Ruby' }
+        { key: 'ember', id: 'accentBtn_ember', label: 'Lion Ember' },
+        { key: 'crimson', id: 'accentBtn_crimson', label: 'Velvet Crimson' }
       ];
       themeMap.forEach(t => {
         const btn = document.getElementById(t.id);
@@ -6709,10 +6714,10 @@
       const themeMeta = document.querySelector('meta[name="theme-color"]');
 
       if (icon) icon.textContent = isDark ? '☀️' : '🌙';
-      if (text) text.textContent = isDark ? 'OBSIDIAN' : 'IVORY';
+      if (text) text.textContent = isDark ? 'OBSIDIAN' : 'ALABASTER';
       if (gateIcon) gateIcon.textContent = isDark ? '☀️' : '🌙';
-      if (gateLabel) gateLabel.textContent = isDark ? 'Obsidian' : 'Ivory';
-      if (themeMeta) themeMeta.setAttribute('content', isDark ? '#060509' : '#FAF6EF');
+      if (gateLabel) gateLabel.textContent = isDark ? 'Obsidian' : 'Alabaster';
+      if (themeMeta) themeMeta.setAttribute('content', isDark ? '#09080C' : '#F7F5F0');
     }
 
     /* ================= 3. KEYBOARD, PIN PASTE & APPLE PENCIL SHORTCUTS ================= */
@@ -6796,7 +6801,6 @@
         }
       });
 
-      // Grant safe external grace on file inputs, live share prompts & external submission links
       document.addEventListener('click', (e) => {
         const fileLabel = e.target.closest('label');
         if (fileLabel && fileLabel.querySelector('input[type="file"]')) {
@@ -7011,7 +7015,7 @@
       }, 500);
     }
 
-    /* ================= 5. DESMOS GRAPHING CALCULATOR (TRANSITION-SAFE RESIZE) ================= */
+    /* ================= 5. DESMOS GRAPHING CALCULATOR (ZERO BLUE PRESETS & RESIZE) ================= */
     let desmosCalculator = null, desmosLoadPromise = null, desmosResizeObserver = null;
 
     function ensureDesmosScriptLoaded() {
@@ -7052,7 +7056,7 @@
         return;
       }
 
-      container.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-slate-600 text-xs gap-2"><span class="royal-mono font-bold">Loading Desmos Graphing Calculator...</span></div>`;
+      container.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-stone-700 text-xs gap-2"><span class="royal-mono font-bold">Loading Desmos Graphing Calculator...</span></div>`;
 
       try {
         await ensureDesmosScriptLoaded();
@@ -7073,7 +7077,7 @@
         setTimeout(() => { if (desmosCalculator) { try { desmosCalculator.resize(); } catch (e) {} } }, 200);
       } catch (err) {
         desmosLoadPromise = null;
-        container.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-slate-700 text-xs space-y-3"><p class="font-bold uppercase">Graphing Engine Could Not Load</p><p class="text-[11px] max-w-xs">Check your internet connection or click Retry below.</p><button type="button" onclick="initDesmosCalculator('quadratic')" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold cursor-pointer">Retry Loading Desmos</button></div>`;
+        container.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-stone-800 text-xs space-y-3"><p class="font-bold uppercase">Graphing Engine Could Not Load</p><p class="text-[11px] max-w-xs">Check your internet connection or click Retry below.</p><button type="button" onclick="initDesmosCalculator('quadratic')" class="px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-bold cursor-pointer">Retry Loading Desmos</button></div>`;
       }
     }
 
@@ -7082,18 +7086,18 @@
       desmosCalculator.setBlank();
       if (presetKey === 'clear') return;
       if (presetKey === 'quadratic') {
-        desmosCalculator.setExpression({ id: 'q1', latex: 'y = x^2 - 4x + 3', color: '#9E7420' });
+        desmosCalculator.setExpression({ id: 'q1', latex: 'y = x^2 - 4x + 3', color: '#9E721E' });
         desmosCalculator.setExpression({ id: 'q2', latex: 'x = 2', lineStyle: Desmos.Styles.DASHED, color: '#047857' });
       } else if (presetKey === 'modulus') {
-        desmosCalculator.setExpression({ id: 'm1', latex: 'y = |2x - 3|', color: '#9E7420' });
+        desmosCalculator.setExpression({ id: 'm1', latex: 'y = |2x - 3|', color: '#9E721E' });
         desmosCalculator.setExpression({ id: 'm2', latex: 'y = x + 1', color: '#047857' });
       } else if (presetKey === 'trig') {
         desmosCalculator.setExpression({ id: 't1', latex: 'y = 2\\sin(2x) + 1', color: '#047857' });
         desmosCalculator.setExpression({ id: 't2', latex: 'y = \\cos(x)', color: '#B45309' });
       } else if (presetKey === 'explog') {
-        desmosCalculator.setExpression({ id: 'e1', latex: 'y = e^x', color: '#BE123C' });
+        desmosCalculator.setExpression({ id: 'e1', latex: 'y = e^x', color: '#B91C1C' });
         desmosCalculator.setExpression({ id: 'e2', latex: 'y = \\ln(x)', color: '#047857' });
-        desmosCalculator.setExpression({ id: 'e3', latex: 'y = x', lineStyle: Desmos.Styles.DASHED, color: '#7A6F60' });
+        desmosCalculator.setExpression({ id: 'e3', latex: 'y = x', lineStyle: Desmos.Styles.DASHED, color: '#756B5D' });
       }
     }
 
@@ -7542,7 +7546,6 @@
       split: { canvasId: 'splitScratchCanvas', canvas: null, ctx: null, dpr: 1, cssW: 0, cssH: 0, activePage: 0, pages: [null, null, null], undoStacks: [[], [], []], currentTool: 'pen', currentColor: '#171411', penThickness: 3, eraserThickness: 24, isAutoShapeOn: true, isDrawing: false, startX: 0, startY: 0, lastX: 0, lastY: 0, midX: 0, midY: 0, holdAnchorX: 0, holdAnchorY: 0, holdTimer: null, strokePoints: [], scratchBuf: null, snappedShape: null }
     };
 
-    // Reusable scratch buffer eliminates per-stroke full-canvas DOM allocations
     function captureIntoScratchBuffer(eng) {
       if (!eng.canvas || eng.canvas.width === 0 || eng.canvas.height === 0) return null;
       if (!eng.scratchBuf) eng.scratchBuf = document.createElement('canvas');
@@ -7828,8 +7831,8 @@
 
       for (let i = 0; i < 3; i++) {
         const yOffset = i * (h + headerHeight);
-        sCtx.fillStyle = '#060509'; sCtx.fillRect(0, yOffset, w, headerHeight);
-        sCtx.fillStyle = '#F6E2A3'; sCtx.font = `bold ${Math.round(13 * (eng.dpr || 1))}px monospace`;
+        sCtx.fillStyle = '#09080C'; sCtx.fillRect(0, yOffset, w, headerHeight);
+        sCtx.fillStyle = '#E8C568'; sCtx.font = `bold ${Math.round(13 * (eng.dpr || 1))}px monospace`;
         sCtx.fillText(`EXCELMATH SANCTUM · ${studentLabel} · ${chapterLabel} — PAGE ${i + 1} OF 3`, 16 * (eng.dpr || 1), yOffset + Math.round(28 * (eng.dpr || 1)));
         const pageCanvas = eng.pages[i]; if (pageCanvas && pageCanvas.width > 0 && pageCanvas.height > 0) sCtx.drawImage(pageCanvas, 0, yOffset + headerHeight);
       }
@@ -7850,10 +7853,10 @@
 
     function initPWA() {
       const manifestData = {
-        name: "ExcelMathWithLucas · Royal A1 Sanctum", short_name: "ExcelMath A1", start_url: window.location.pathname || "./",
+        name: "ExcelMathWithLucas · A1 Sanctum", short_name: "ExcelMath A1", start_url: window.location.pathname || "./",
         scope: window.location.pathname ? window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1) : "./",
         display: "standalone", display_override: ["window-controls-overlay", "standalone", "minimal-ui"],
-        background_color: "#060509", theme_color: "#060509", orientation: "any",
+        background_color: "#09080C", theme_color: "#09080C", orientation: "any",
         icons: [
           { src: "1793377076129_edit_6603537396491.jpg", sizes: "192x192", type: "image/jpeg", purpose: "any" },
           { src: "1793377076129_edit_6603537396491.jpg", sizes: "512x512", type: "image/jpeg", purpose: "any maskable" }
@@ -7924,7 +7927,7 @@
         if (video) { video.classList.add('hidden'); video.pause(); }
         if (imageEl) { imageEl.classList.add('hidden'); imageEl.src = ''; }
         if (iframe) { iframe.classList.add('hidden'); iframe.src = ''; }
-        if (placeholder) { placeholder.classList.remove('hidden'); placeholder.innerHTML = `<p class="font-bold text-[#F6E2A3] mb-1">Locked — Checkpoint Required</p><p class="text-[11px] text-[#C8BCA6]">Switch to Single View and tick the confirmation box to unlock.</p>`; }
+        if (placeholder) { placeholder.classList.remove('hidden'); placeholder.innerHTML = `<p class="font-bold text-gold-bright mb-1">Locked — Checkpoint Required</p><p class="text-[11px] text-[#C7BFA9]">Switch to Single View and tick the confirmation box to unlock.</p>`; }
         return;
       }
 
@@ -8366,7 +8369,7 @@
       }
 
       const welcomeHeader = document.getElementById('personalizedWelcomeHeader'), progressTitle = document.getElementById('progressStudentTitle'), searchInput = document.getElementById('chapterSearchInput');
-      if (welcomeHeader) welcomeHeader.innerHTML = `Welcome <span class="royal-serif italic font-semibold text-4xl sm:text-6xl gold-foil-text">to the Sanctum</span>`;
+      if (welcomeHeader) welcomeHeader.innerHTML = `Welcome <span class="royal-serif italic font-semibold text-4xl sm:text-6xl sanctum-quote-gold">to the Sanctum</span>`;
       if (progressTitle) progressTitle.textContent = 'SYLLABUS MASTERY';
       if (searchInput) searchInput.value = '';
 
@@ -8614,7 +8617,7 @@
 
     function updateDynamicWhatsAppLinks() {
       const studentName = currentStudent ? currentStudent.name : 'Student', topNavWaBtn = document.getElementById('topNavWhatsAppBtn');
-      let currentContext = "ExcelMath Royal A1 Sanctum";
+      let currentContext = "ExcelMath A1 Sanctum";
       if (currentChapterIndex !== null && chapters[currentChapterIndex]) {
         const ch = chapters[currentChapterIndex], tab = ch.tabs.find(t => t.id === activeTabId);
         currentContext = `Chapter ${ch.id} (${ch.title})${tab ? ' - ' + tab.title : ''}`;
@@ -8740,7 +8743,7 @@
     function syncChapterManageButtonsUI() {
       const sideStatus = document.getElementById('sidebarManageChaptersStatus'), homeStatus = document.getElementById('homeManageChaptersStatus'), sideBtn = document.getElementById('sidebarManageChaptersBtn');
       const label = isChapterManageMode ? 'ON' : 'OFF';
-      if (sideStatus) { sideStatus.textContent = label; sideStatus.className = isChapterManageMode ? 'text-[#0C0904] font-extrabold' : 'text-crimson-royal'; }
+      if (sideStatus) { sideStatus.textContent = label; sideStatus.className = isChapterManageMode ? 'text-[#0B0905] font-extrabold' : 'text-crimson-royal'; }
       if (homeStatus) homeStatus.textContent = label;
       if (sideBtn) sideBtn.className = isChapterManageMode ? "py-2 px-3 rounded-full btn-royal text-[11px]" : "py-2 px-3 rounded-full btn-ghost-royal text-[11px] font-bold";
     }
@@ -9168,7 +9171,7 @@
           visibleCount++;
 
           const chKey = getChapterStableKey(ch), isCurrent = currentChapterIndex === idx, st = getChapterRolledUpConfidence(ch, tabMap), isMastered = isChapterShieldEarned(vault, ch);
-          const dotHtml = st === 'solid' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#34D399] shrink-0 mt-1.5"></span>' : (st === 'shaky' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#FBBF24] shrink-0 mt-1.5"></span>' : (st === 'help' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#FB7185] shrink-0 mt-1.5"></span>' : ''));
+          const dotHtml = st === 'solid' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#34D399] shrink-0 mt-1.5"></span>' : (st === 'shaky' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#FBBF24] shrink-0 mt-1.5"></span>' : (st === 'help' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#F87171] shrink-0 mt-1.5"></span>' : ''));
           const forceShowCls = isChapterManageMode ? "!opacity-100" : "";
           const manageBtnsHtml = isTeacherUnlocked
             ? `<button type="button" title="Move Up (Auto-Renumbers)" onclick="event.stopPropagation(); moveChapterByDelta(${idx}, -1);" class="chapter-move-btn ${forceShowCls} w-5 h-5 rounded-full bg-[var(--bg-elevated)] text-[var(--text-2)] flex items-center justify-center text-[9px] font-bold shrink-0 ${idx === 0 ? 'opacity-25 pointer-events-none' : ''}">↑</button>
@@ -9210,7 +9213,7 @@
 
       ch.tabs.forEach((tab, idx) => {
         const isActive = activeTabId === tab.id, isDone = isTabCompleted(tab.id), btn = document.createElement('button'), gateEval = evaluateTabGateState(ch, tab), confEntry = getConfidenceEntryForTab(tabMap, ch, tab), confLvl = confEntry ? confEntry.level : null;
-        const confDot = confLvl === 'solid' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#34D399]"></span>' : (confLvl === 'shaky' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#FBBF24]"></span>' : (confLvl === 'help' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#FB7185]"></span>' : ''));
+        const confDot = confLvl === 'solid' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#34D399]"></span>' : (confLvl === 'shaky' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#FBBF24]"></span>' : (confLvl === 'help' ? '<span class="w-1.5 h-1.5 rounded-full bg-[#F87171]"></span>' : ''));
 
         btn.type = 'button'; btn.setAttribute('data-tab-id', tab.id); btn.onclick = () => { if (!isEditingText) switchTab(tab.id); };
         btn.className = `tab-btn px-4 py-2 rounded-full text-xs transition flex items-center gap-2 cursor-pointer ${isActive ? 'btn-royal' : (gateEval.isLocked ? 'btn-ghost-royal opacity-60 hover:opacity-85' : 'btn-ghost-royal text-[var(--text-2)]')}`;
